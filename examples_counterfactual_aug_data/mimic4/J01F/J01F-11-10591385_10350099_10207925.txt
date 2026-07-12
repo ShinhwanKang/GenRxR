@@ -1,0 +1,140 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01F).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01F.
+- We also have a list of medical variables possibly associated with J01F (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Helicobacter pylori [H. pylori]@, @Acute bronchitis@, @Influenza with other respiratory manifestations@, @Chronic obstructive asthma with (acute) exacerbation@, @Bacterial pneumonia, unspecified@, @Asthma, unspecified type, with (acute) exacerbation@, @Pneumonia, organism unspecified@, @Bronchiectasis without acute exacerbation@, @Human immunodeficiency virus [HIV] disease@, @Malignant neoplasm of other parts of bronchus or lung@].
+Procedures: [@Biopsy of anus@, @Drainage of Lumbar Vertebral Joint, Percutaneous Approach, Diagnostic@, @Change Pressure Dressing on Neck@, @Manual reduction of rectal prolapse@, @Drainage of Right Hip Joint, Percutaneous Approach@, @Fluoroscopy of Right Jugular Veins using High Osmolar Contrast, Guidance@, @Excision of Multiple Parathyroid Glands, Open Approach@, @Release Ileum, Percutaneous Endoscopic Approach@, @Extraction of Trachea, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Repair Chest Wall, External Approach@].
+Medications: [P01A, R01A, D06B, J05A, G03A, J02A, M03A, R03A, J01A, L01D, A12C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10591385:
+First visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Hemorrhagic disorder due to extrinsic circulating anticoagulants@, @Contact with and (suspected) exposure to other viral communicable diseases@, @Adverse effect of anticoagulants, initial encounter@, @Unspecified place or not applicable@, @Deficiency of other specified B group vitamins@, @Other hemorrhoids@, @Obesity, unspecified@, @Body mass index [BMI] 34.0-34.9, adult@, @Elevation of levels of liver transaminase levels@, @Surgical operation with anastomosis, bypass or graft as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@]
+Procedures: [@Inspection of Upper Intestinal Tract, Via Natural or Artificial Opening Endoscopic@, @Inspection of Lower Intestinal Tract, Via Natural or Artificial Opening Endoscopic@, @Inspection of Upper Intestinal Tract, Via Natural or Artificial Opening@]
+Medications: [B03B, A12A, N02A]
+Second visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Bariatric surgery status@, @Spinal stenosis, lumbar region, without neurogenic claudication@, @Iron deficiency anemia, unspecified@, @Intestinal disaccharidase deficiencies and disaccharide malabsorption@, @Nonspecific reaction to tuberculin skin test without active tuberculosis@, @Other and unspecified alcohol dependence, in remission@, @Personal history of tobacco use@]
+Procedures: [@Other endoscopy of small intestine@, @Colonoscopy@]
+Medications: [N01A, A02A, A02B, N02A, A12C, N02B]
+Third visit
+Diagnoses: [@Incisional hernia without mention of obstruction or gangrene@, @Bariatric surgery status@, @Spondylosis of unspecified site, without mention of myelopathy@]
+Procedures: [@Laparoscopic incisional hernia repair with graft or prosthesis@]
+Medications: [N01A, J01D, A02B, N02A, B01A]
+
+Patient #10350099:
+First visit
+Diagnoses: [@Essential (primary) hypertension@, @Body mass index [BMI] 45.0-49.9, adult@, @Type 2 diabetes mellitus without complications@, @Major depressive disorder, single episode, unspecified@, @Elevated white blood cell count, unspecified@, @Presence of right artificial knee joint@, @Personal history of other venous thrombosis and embolism@, @Personal history of pulmonary embolism@, @Long term (current) use of anticoagulants@, @Hyperlipidemia, unspecified@, @Unspecified asthma, uncomplicated@, @Fibromyalgia@, @Gastro-esophageal reflux disease without esophagitis@, @Anxiety disorder, unspecified@, @Tachycardia, unspecified@, @Retention of urine, unspecified@, @Obesity, unspecified@]
+Procedures: [@Replacement of Left Knee Joint with Synthetic Substitute, Cemented, Open Approach@]
+Medications: [A10B, N05C, C09A, C01B, N03A, H04A, J01D, A02A, A12A, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Other pulmonary embolism without acute cor pulmonale@, @Body mass index [BMI] 45.0-49.9, adult@, @Type 2 diabetes mellitus with diabetic polyneuropathy@, @Long term (current) use of anticoagulants@, @Essential (primary) hypertension@, @Bipolar disorder, unspecified@, @Type 2 diabetes mellitus with hyperglycemia@, @Irritable bowel syndrome without diarrhea@, @Mild intermittent asthma, uncomplicated@, @Attention-deficit hyperactivity disorder, unspecified type@, @Hyperlipidemia, unspecified@, @Fibromyalgia@, @Migraine, unspecified, not intractable, without status migrainosus@, @Morbid (severe) obesity due to excess calories@]
+Procedures: [@Replacement of Right Knee Joint with Synthetic Substitute, Cemented, Open Approach@]
+Medications: [N02C, A03B, A10B, C03A, R03A, N03A, N05B, H04A, A12B, J01D, A10A, A02A, A12A, N02A, B05C, N02B, B01A, A06A]
+
+Patient #10207925:
+First visit
+Diagnoses: [@Hematoma complicating a procedure@, @Acute posthemorrhagic anemia@, @Hyposmolality and/or hyponatremia@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Dehydration@, @Abnormal coagulation profile@, @Anticoagulants causing adverse effects in therapeutic use@, @Osteoporosis, unspecified@, @Unspecified acquired hypothyroidism@, @Unspecified essential hypertension@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [B03A, C03D, H03A, C01B, C03C, A02A, C07A, A02B, N02A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Retention of urine, unspecified@, @Unspecified essential hypertension@, @Hyperparathyroidism, unspecified@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Obliteration of vaginal vault@, @Other dilation and curettage@, @Other cystoscopy@]
+Medications: [C03A, C08C, H03A, C09A, N06A, A02A, C07A, A12A, A02B, N02A, N02B, A06A]
+Third visit
+Diagnoses: [@Other encephalopathy@, @Hyposmolality and/or hyponatremia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Thoracic or lumbosacral neuritis or radiculitis, unspecified@, @Knee joint replacement@, @Hip joint replacement@, @Unspecified acquired hypothyroidism@, @Chronic kidney disease, unspecified@, @Aortic valve disorders@, @Leukocytosis, unspecified@]
+Procedures: [@Injection of therapeutic substance into joint or ligament@]
+Medications: [C03A, H03A, C01B, N03A, A12B, A02A, C07A, A02B, N02A, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01F, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01F.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01F.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01F, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+**1. Summaries of Each Patient:**
+
+**Patient #10591385:**
+During the first visit, this patient experienced complications related to blood disorders, likely due to anticoagulant use, and had a history of obesity and liver enzyme elevation. Procedures focused on endoscopic inspections of the intestinal tract. Medications included treatments for anemia and pain relief. In the second visit, the patient had ongoing anemia issues, a history of bariatric surgery, and spinal stenosis. Procedures involved further intestinal examinations, and medications addressed pain, acid reflux, and nutritional supplements. By the third visit, the patient had an incisional hernia and continued to manage post-bariatric surgery status, with a laparoscopic hernia repair performed. Medications included antibiotics, pain relief, and anticoagulants.
+
+**Patient #10350099:**
+Initially, this patient dealt with hypertension, obesity, type 2 diabetes, and mental health issues like depression and anxiety. They had a history of knee joint replacement and long-term anticoagulant use. Medications addressed diabetes, hypertension, and mental health. In the second visit, the patient had complications from pulmonary embolism, worsening diabetes, and bipolar disorder. Procedures included another knee replacement, and medications expanded to cover asthma and migraines, alongside ongoing treatments for diabetes and hypertension.
+
+**Patient #10207925:**
+The first visit revealed complications from a procedure, anemia, dehydration, and issues related to anticoagulant use. The patient also had osteoporosis and hypothyroidism. A blood transfusion was performed, and medications included treatments for hypertension and hypothyroidism. In the second visit, the patient faced urinary retention and continued hypertension and hypothyroidism issues. Procedures involved gynecological interventions, and medications remained consistent with previous treatments. By the third visit, the patient developed chronic kidney disease and neurological issues, with joint and valve replacements noted. Medications continued to address hypertension and hypothyroidism.
+
+**2. Selection of the Most Suitable Patient:**
+
+**Patient #10350099** is the most suitable candidate for receiving J01F. This patient has a history of pulmonary embolism and asthma, which could potentially benefit from the antibacterial properties of J01F, especially if there is a suspicion of bacterial involvement in respiratory issues. The presence of asthma and a history of embolism suggest a potential for respiratory infections, which J01F could help manage.
+
+**3. Generate Counterfactual Data for the Selected Patient:**
+
+---
+Counterfactual Data for Patient #10350099:
+
+First visit:
+Original diagnoses: [@Essential (primary) hypertension@, @Body mass index [BMI] 45.0-49.9, adult@, @Type 2 diabetes mellitus without complications@, @Major depressive disorder, single episode, unspecified@, @Elevated white blood cell count, unspecified@, @Presence of right artificial knee joint@, @Personal history of other venous thrombosis and embolism@, @Personal history of pulmonary embolism@, @Long term (current) use of anticoagulants@, @Hyperlipidemia, unspecified@, @Unspecified asthma, uncomplicated@, @Fibromyalgia@, @Gastro-esophageal reflux disease without esophagitis@, @Anxiety disorder, unspecified@, @Tachycardia, unspecified@, @Retention of urine, unspecified@, @Obesity, unspecified@]
+New diagnoses: [@Bacterial pneumonia, unspecified@]
+Original procedures: [@Replacement of Left Knee Joint with Synthetic Substitute, Cemented, Open Approach@]
+New procedures: []
+Original medications: [A10B, N05C, C09A, C01B, N03A, H04A, J01D, A02A, A12A, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [J01F, R03A]
+
+Second visit:
+Original diagnoses: [@Other pulmonary embolism without acute cor pulmonale@, @Body mass index [BMI] 45.0-49.9, adult@, @Type 2 diabetes mellitus with diabetic polyneuropathy@, @Long term (current) use of anticoagulants@, @Essential (primary) hypertension@, @Bipolar disorder, unspecified@, @Type 2 diabetes mellitus with hyperglycemia@, @Irritable bowel syndrome without diarrhea@, @Mild intermittent asthma, uncomplicated@, @Attention-deficit hyperactivity disorder, unspecified type@, @Hyperlipidemia, unspecified@, @Fibromyalgia@, @Migraine, unspecified, not intractable, without status migrainosus@, @Morbid (severe) obesity due to excess calories@]
+New diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@]
+Original procedures: [@Replacement of Right Knee Joint with Synthetic Substitute, Cemented, Open Approach@]
+New procedures: []
+Original medications: [N02C, A03B, A10B, C03A, R03A, N03A, N05B, H04A, A12B, J01D, A10A, A02A, A12A, N02A, B05C, N02B, B01A, A06A]
+New medications: [J01F]
+
+---

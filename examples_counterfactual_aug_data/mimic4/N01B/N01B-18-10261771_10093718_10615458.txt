@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N01B.
+- We also have a list of medical variables possibly associated with N01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Fever@, @Anoxic brain damage, not elsewhere classified@, @Other acute pain@, @Abscess of intestine@, @Drug withdrawal@, @Malignant neoplasm of lower lobe, bronchus or lung@, @Ulcer of calf@, @Pulmonary insufficiency following trauma and surgery@, @Other acute postoperative pain@, @Defibrination syndrome@].
+Procedures: [@Abd-perineal rect resect@, @Injection of other agent, except neurolytic@, @Vesicostomy@, @Excision or destruction of lesion of chest wall@, @Excision of lesion or tissue of diaphragm@, @Tot intra-abd colectomy@, @Anastomosis to anus@, @Truncal vagotomy@, @Manual rupture of joint adhesions@, @Partial gastrectomy with anastomosis to jejunum@].
+Medications: [J01G, G03C, P01B, N02A, N02B, N06B, B03A, M01A, H01C, A03F, G04C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10261771:
+First visit
+Diagnoses: [@Other primary cardiomyopathies@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Thrombocytopenia, unspecified@, @Esophageal reflux@, @Volume depletion, unspecified@, @Orthostatic hypotension@, @Dysthymic disorder@]
+Procedures: [@Biopsy of bone marrow@, @Closed biopsy of skin and subcutaneous tissue@, @Injection or infusion of immunoglobulin@]
+Medications: [A05A, J01F, L04A, D06B, D01A, R05D, R05C, C01C, B03B, A07E, J01M, R03A, N03A, N05B, A12B, J01D, N06A, A07A, A02A, A01A, A02B, B05C, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Dysthymic disorder@, @Orthostatic hypotension@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Abdominal pain, other specified site@, @Constipation, unspecified@, @Anemia, unspecified@, @Drug induced neutropenia@]
+Procedures: [@Biopsy of bone marrow@]
+Medications: [P01A, A05A, C01A, L04A, D06B, J05A, B03B, N05A, N05B, A12B, N06A, C07A, A02B, B05C, A12C, A06A]
+Third visit
+Diagnoses: [@Peripheral stem cells replaced by transplant@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Dysthymic disorder@, @Abdominal pain, epigastric@, @Diarrhea@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Nausea alone@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [A05A, C01A, L04A, D01A, J05A, A07D, J01E, B03B, D04A, N05A, N05B, A12B, A04A, N06A, A02A, C07A, A12A, A02B, B05C, A12C, N02B, A06A]
+
+Patient #10093718:
+First visit
+Diagnoses: [@Acute respiratory failure with hypercapnia@, @Acute respiratory failure with hypoxia@, @Toxic encephalopathy@, @Ileus, unspecified@, @Urinary tract infection, site not specified@, @Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter@, @Anxiety disorder, unspecified@, @Unspecified viral hepatitis C without hepatic coma@, @Unspecified place or not applicable@, @Nonspecific elevation of levels of transaminase and lactic acid dehydrogenase [LDH]@, @Antisocial personality disorder@, @Opioid abuse, uncomplicated@, @Cocaine abuse, uncomplicated@, @Homelessness@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Patient room in hospital as the place of occurrence of the external cause@]
+Procedures: [@Respiratory Ventilation, Greater than 96 Consecutive Hours@, @Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening@, @Drainage of Spinal Canal, Percutaneous Approach, Diagnostic@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [A11D, N07B, N05C, N01A, N05B, C03C, A07A, C07A, A12A, A02B, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10615458:
+First visit
+Diagnoses: [@Other primary cardiomyopathies@, @Delirium due to conditions classified elsewhere@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Other persistent mental disorders due to conditions classified elsewhere@, @Atrial fibrillation@, @Other specified cardiac dysrhythmias@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Other left bundle branch block@, @Other postprocedural status@]
+Procedures: [@Other plastic operations on muscle@, @Excision of lesion of other soft tissue@, @Nonexcisional debridement of wound, infection or burn@]
+Medications: [D10A, C09C, C10A, J01D, N06A, C07A, A12A, A01A, A02B, N02A, B05C, N02B, B01A]
+Second visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Unspecified essential hypertension@, @Other left bundle branch block@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Anemia, unspecified@, @Other and unspecified hyperlipidemia@, @Personal history of malignant melanoma of skin@, @Other postprocedural status@]
+Procedures: [@Other radiotherapeutic procedure@, @Injection or infusion of cancer chemotherapeutic substance@, @Insertion of totally implantable vascular access device [VAD]@]
+Medications: [C09C, C10A, A04A, N06A, C07A, A01A, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Atrial fibrillation@, @Cough@, @Irritable bowel syndrome@, @Unspecified essential hypertension@, @Other left bundle branch block@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Anemia, unspecified@, @Other and unspecified hyperlipidemia@, @Personal history of malignant melanoma of skin@, @Other postprocedural status@]
+Procedures: [@Other radiotherapeutic procedure@, @Injection or infusion of cancer chemotherapeutic substance@]
+Medications: [R05D, C09C, N05A, R03A, A12B, C10A, A04A, N06A, C07A, A01A, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+#### Patient #10261771:
+This patient has a complex medical history with recurrent visits. Initially, they presented with cardiomyopathy, migraines, and mood disorders, alongside conditions like thrombocytopenia and esophageal reflux. Their treatment involved biopsies and immunoglobulin infusions, suggesting immune or hematological concerns. Over subsequent visits, the patient developed drug-induced neutropenia and anemia, likely due to antineoplastic and immunosuppressive therapies. Gastrointestinal issues such as abdominal pain, constipation, and diarrhea were also noted. The patient's medication regimen includes antidepressants, antipsychotics, and gastrointestinal agents, indicating ongoing management of mood disorders and digestive symptoms. Given the presence of pain and mood disorders, N01B, a pain management medication, could be considered to address persistent pain and improve quality of life.
+
+#### Patient #10093718:
+This patient has critical respiratory issues, including acute respiratory failure with hypercapnia and hypoxia, compounded by toxic encephalopathy and substance abuse disorders. Their treatment involved prolonged mechanical ventilation and invasive procedures for respiratory support. The presence of anxiety and antisocial personality disorders, along with homelessness, suggests significant psychosocial challenges. The medication list includes sedatives, antipsychotics, and respiratory agents, reflecting the need for comprehensive management of both physical and mental health conditions. Given the acute and severe nature of their respiratory and neurological conditions, introducing N01B may not be immediately beneficial or safe.
+
+#### Patient #10615458:
+This patient has a history of cardiovascular issues, including coronary artery disease and atrial fibrillation, with interventions like angioplasty. They also have a history of mental disorders and postprocedural complications. Over time, the patient has been treated for hypertension, hyperlipidemia, and anemia, with a focus on cardiovascular and cancer-related therapies. The medication regimen includes cardiovascular agents, antidepressants, and analgesics. While the patient has a history of pain management, the primary focus remains on cardiovascular and oncological care. The introduction of N01B could be considered for pain management, but the primary need appears to be cardiovascular stability.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: Patient #10261771**
+
+**Reasoning:** This patient has a history of pain-related conditions (e.g., migraines, abdominal pain) and mood disorders, which align with the potential benefits of N01B for pain management. The presence of gastrointestinal symptoms and the use of multiple medications suggest a need for careful management of side effects, where N01B could provide targeted relief.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #10261771:
+
+First visit:
+Original diagnoses: [@Other primary cardiomyopathies@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Thrombocytopenia, unspecified@, @Esophageal reflux@, @Volume depletion, unspecified@, @Orthostatic hypotension@, @Dysthymic disorder@]
+New diagnoses: [@Other acute pain@]
+Original procedures: [@Biopsy of bone marrow@, @Closed biopsy of skin and subcutaneous tissue@, @Injection or infusion of immunoglobulin@]
+New procedures: [@Injection of other agent, except neurolytic@]
+Original medications: [A05A, J01F, L04A, D06B, D01A, R05D, R05C, C01C, B03B, A07E, J01M, R03A, N03A, N05B, A12B, J01D, N06A, A07A, A02A, A01A, A02B, B05C, A12C, N02B, A06A]
+New medications: [N01B, N02A]
+
+Second visit:
+Original diagnoses: [@Dysthymic disorder@, @Orthostatic hypotension@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Abdominal pain, other specified site@, @Constipation, unspecified@, @Anemia, unspecified@, @Drug induced neutropenia@]
+New diagnoses: [@Other acute pain@]
+Original procedures: [@Biopsy of bone marrow@]
+New procedures: []
+Original medications: [P01A, A05A, C01A, L04A, D06B, J05A, B03B, N05A, N05B, A12B, N06A, C07A, A02B, B05C, A12C, A06A]
+New medications: [N01B, N02A]
+
+Third visit:
+Original diagnoses: [@Peripheral stem cells replaced by transplant@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Dysthymic disorder@, @Abdominal pain, epigastric@, @Diarrhea@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Nausea alone@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+New diagnoses: [@Other acute pain@]
+Original procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+New procedures: []
+Original medications: [A05A, C01A, L04A, D01A, J05A, A07D, J01E, B03B, D04A, N05A, N05B, A12B, A04A, N06A, A02A, C07A, A12A, A02B, B05C, A12C, N02B, A06A]
+New medications: [N01B, N02A]
+---

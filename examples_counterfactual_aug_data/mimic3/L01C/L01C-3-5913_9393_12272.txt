@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01C.
+- We also have a list of medical variables possibly associated with L01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@, @Fever presenting with conditions classified elsewhere@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Ankylosing spondylitis@, @Other specified aplastic anemias@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Unspecified disorder of adrenal glands@, @Genital herpes, unspecified@, @Hodgkin's disease, unspecified type, unspecified site, extranodal and solid organ sites@].
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Biopsy of uvula and soft palate@, @Open biopsy of thyroid gland@, @Closed [needle] biopsy of tongue@, @Closed [percutaneous] [needle] biopsy of lung@, @Percutaneous vertebroplasty@, @Blepharorrhaphy@, @Injection of other agent into spinal canal@, @Teleradiotherapy using photons@, @Endoscopic excision or destruction of lesion or tissue of lung@].
+Medications: [L01X, L01D, L01B, P01A, M04A, A04A, D06B, B05C, A01A, J02A, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #5913:
+First visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Congestive heart failure, unspecified@, @Acidosis@, @Septic shock@, @Acute respiratory failure@, @Hyperosmolality and/or hypernatremia@, @Thrombocytopenia, unspecified@, @Dehydration@, @Subendocardial infarction, initial episode of care@, @Calculus of ureter@, @Hydronephrosis@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@]
+Procedures: [@Other cystoscopy@, @Ureteral catheterization@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [A10B, D01A, C01B, J01C, J01D, C09A, C01C, R01A, A10A, N06A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Calculus of kidney@, @Hydronephrosis@, @Unspecified septicemia@, @Other postoperative infection@, @Severe sepsis@, @Acute kidney failure, unspecified@, @Septic shock@, @Unspecified hypertensive heart disease with heart failure@, @Acute systolic heart failure@, @Congestive heart failure, unspecified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Disseminated candidiasis@, @Diseases of tricuspid valve@, @Osteoporosis, unspecified@, @Gout, unspecified@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Percutaneous nephrostomy with fragmentation@, @Ureteral catheterization@, @Retrograde pyelogram@, @Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@]
+Medications: [J02A, A10B, J01X, S01E, C01D, B02B, D04A, J01C, C02D, J01D, N05A, C09A, R01A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #9393:
+First visit
+Diagnoses: [@Unilateral paralysis of vocal cords or larynx, partial@, @Unspecified acquired hypothyroidism@, @Heart valve replaced by other means@, @Unspecified essential hypertension@]
+Procedures: [@Other repair of larynx@]
+Medications: [H03A, N05B, N02A, C07A, A01A, N02B, A06A, A02B]
+Second visit
+Diagnoses: [@Mechanical complication of other vascular device, implant, and graft@, @Aortic valve disorders@, @Pulmonary collapse@, @Dissection of aorta, thoracic@, @Unilateral paralysis of vocal cords or larynx, partial@, @Thoracic aneurysm, ruptured@, @Hematoma complicating a procedure@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Left heart cardiac catheterization@, @Aorta-subclavian-carotid bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Resection of vessel with replacement, thoracic vessels@, @Coronary arteriography using two catheters@, @Biopsy of lymphatic structure@, @Other intrathoracic vascular shunt or bypass@]
+Medications: [S01E, N07A, H03A, A02A, C02D, C09A, C01C, N05B, N01A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Dissection of aorta, thoracic@, @Acute pericarditis, unspecified@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M01A, N07A, H03A, C02D, N01A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A06A, A02B]
+
+Patient #12272:
+First visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Acute diastolic heart failure@, @End stage renal disease@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Ulcer of heel and midfoot@, @Unspecified pleural effusion@, @Unspecified septicemia@, @Severe sepsis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hypotension of hemodialysis@, @Anemia in chronic kidney disease@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Hemodialysis@, @Insertion of endotracheal tube@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Transfusion of other serum@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C01B, N05A, C01C, N01A, N05C, R03A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hypotension, unspecified@, @Volume depletion, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Unspecified protein-calorie malnutrition@, @Ulcer of heel and midfoot@, @Other and unspecified coagulation defects@, @Dehydration@, @Other general symptoms@, @Depressive disorder, not elsewhere classified@, @Esophageal reflux@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Hemodialysis@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [B02B, A07E, C01B, N05A, J01M, N06A, R03A, A07A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #5913:**
+- **First Visit:** This patient presents with a complex medical history, including severe infections such as septicemia and septic shock, alongside acute kidney failure and heart complications like congestive heart failure. The patient also suffers from diabetes and hypertension. The treatments involved include nutritional support and catheterization procedures, indicating critical care management.
+- **Second Visit:** The patient's condition remains severe, with recurring kidney issues and infections, including postoperative infections and candidiasis. Heart conditions persist, and there is a history of myocardial infarction. The procedures suggest ongoing management of kidney and heart issues, with medications for infection control and heart support.
+
+**Patient #9393:**
+- **First Visit:** This patient has vocal cord paralysis and hypothyroidism, alongside hypertension. The primary intervention was a surgical repair of the larynx, indicating a focus on respiratory and endocrine management.
+- **Second Visit:** The patient experiences significant cardiovascular issues, including aortic dissection and valve disorders, with complications from vascular devices. Surgical interventions are extensive, focusing on heart and vascular repairs, indicating a critical cardiovascular condition.
+- **Third Visit:** The focus remains on cardiovascular issues, with continued management of aortic dissection and pericarditis. The treatments suggest ongoing surgical and medical management of heart conditions.
+
+**Patient #12272:**
+- **First Visit:** This patient suffers from severe respiratory and renal conditions, including end-stage renal disease and acute respiratory failure. The presence of heart failure and chronic airway obstruction indicates a complex interplay of cardiovascular and respiratory issues. Treatments include mechanical ventilation and dialysis, suggesting intensive care.
+- **Second Visit:** The patient's condition involves chronic kidney disease and atrial fibrillation, with nutritional deficiencies and infections. The management includes dialysis and nutritional support, indicating ongoing chronic disease management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #5913** is the most suitable candidate for receiving L01C. This decision is based on the patient's severe infections, kidney issues, and heart complications, which align with the potential benefits of L01C, particularly in managing complex oncological or hematological conditions that might involve chemotherapy or related treatments.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #5913:
+First visit:
+Original diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Congestive heart failure, unspecified@, @Acidosis@, @Septic shock@, @Acute respiratory failure@, @Hyperosmolality and/or hypernatremia@, @Thrombocytopenia, unspecified@, @Dehydration@, @Subendocardial infarction, initial episode of care@, @Calculus of ureter@, @Hydronephrosis@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@]
+New diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@]
+Original procedures: [@Other cystoscopy@, @Ureteral catheterization@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [A10B, D01A, C01B, J01C, J01D, C09A, C01C, R01A, A10A, N06A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01C, L01X]
+
+Second visit:
+Original diagnoses: [@Calculus of kidney@, @Hydronephrosis@, @Unspecified septicemia@, @Other postoperative infection@, @Severe sepsis@, @Acute kidney failure, unspecified@, @Septic shock@, @Unspecified hypertensive heart disease with heart failure@, @Acute systolic heart failure@, @Congestive heart failure, unspecified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Disseminated candidiasis@, @Diseases of tricuspid valve@, @Osteoporosis, unspecified@, @Gout, unspecified@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Percutaneous nephrostomy with fragmentation@, @Ureteral catheterization@, @Retrograde pyelogram@, @Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@]
+New procedures: [@Teleradiotherapy using photons@]
+Original medications: [J02A, A10B, J01X, S01E, C01D, B02B, D04A, J01C, C02D, J01D, N05A, C09A, R01A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01C, L01D]
+---

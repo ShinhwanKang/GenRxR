@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01A.
+- We also have a list of medical variables possibly associated with L01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Wegener's granulomatosis@, @Other and unspecified intracranial hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Malignant neoplasm of other parts of brain@, @Unspecified otitis media@, @Cystitis, unspecified@, @Acute idiopathic pericarditis@, @Sialoadenitis@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Autologous bone marrow transplant without purging@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Allogeneic bone marrow transplant without purging@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Allogeneic hematopoietic stem cell transpant without purging@, @Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@, @Injection or infusion of cancer chemotherapeutic substance@, @Injection of other agent into spinal canal@].
+Medications: [L01B, L01D, P01A, D06B, J02A, A07D, G03C, L01X, B02B, J01E, D07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #18089:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Other primary cardiomyopathies@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of one coronary artery@, @Extracorporeal circulation auxiliary to open heart surgery@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@, @Implant of pulsation balloon@, @Atrial cardioversion@, @Transfusion of packed cells@]
+Medications: [G03C, C01A, N07A, A02A, C02D, C09A, C01C, N01A, A10A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Atrial flutter@, @Other primary cardiomyopathies@, @Atrial fibrillation@, @Unspecified pleural effusion@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Diseases of tricuspid valve@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Transfusion of other serum@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [B02B, A02A, R03A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #6952:
+First visit
+Diagnoses: [@Acute pancreatitis@, @Acute kidney failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Diabetes with unspecified complication, type II or unspecified type, uncontrolled@, @Nonspecific abnormal findings in stool contents@, @Anemia, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Personal history of malignant neoplasm of bladder@, @Other artificial opening of urinary tract status@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Unspecified disorder of kidney and ureter@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of tobacco use@, @Old myocardial infarction@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [G04B, C02A, C09C, C01D, A04A, C01B, J01C, C02D, N05A, C09A, N06A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of other specified sites of bladder@, @Chronic kidney disease, unspecified@, @Intestinal infection due to Clostridium difficile@, @Hemorrhage complicating a procedure@, @Paroxysmal ventricular tachycardia@, @Other and unspecified angina pectoris@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Renal agenesis and dysgenesis@, @Removal of other organ (partial) (total) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Formation of cutaneous uretero-ileostomy@, @Pelvic evisceration@, @Nephroureterectomy@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [N01B, C02A, D04A, A02A, C02D, N05C, A12A, N02A, C07A, B05C, A01A, N02B, A12C, A06A]
+
+Patient #711:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute respiratory failure@, @Influenza with pneumonia@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Pneumonia due to Klebsiella pneumoniae@, @Candidiasis of other urogenital sites@, @Acute on chronic combined systolic and diastolic heart failure@, @Intestinal infection due to Clostridium difficile@, @Severe sepsis@, @Infection with microorganisms resistant to penicillins@, @Other and unspecified complications of medical care, not elsewhere classified@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@, @Unspecified accident@]
+Procedures: [@Temporary tracheostomy@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J02A, C03A, A11D, J05A, J01F, A10B, J01X, C01A, D06A, C05A, R05C, H03A, B02B, C01B, A02A, J01D, N05A, C09A, C01C, R01A, N01A, A10A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Arterial embolism and thrombosis of lower extremity@, @Gangrene@, @Cellulitis and abscess of foot, except toes@, @Ulcer of other part of foot@, @Other specified retention of urine@, @Late effects of acute poliomyelitis@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Old myocardial infarction@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Excisional debridement of wound, infection, or burn@, @Other (peripheral) vascular shunt or bypass@, @Procedure on single vessel@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@]
+Medications: [G04C, A10B, C01D, C02D, C09A, J01M, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute respiratory failure@, @Acute on chronic diastolic heart failure@, @Intestinal infection due to Clostridium difficile@, @Unspecified protein-calorie malnutrition@, @Urinary tract infection, site not specified@, @Other and unspecified infection due to central venous catheter@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Acute kidney failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Infection with microorganisms resistant to penicillins@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@, @Atherosclerosis of native arteries of the extremities, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Other intubation of respiratory tract@, @Venous catheterization, not elsewhere classified@, @Thoracentesis@]
+Medications: [A07D, J01X, S01E, C05A, H03A, B02B, C01B, J01D, R01A, J01M, N06A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #18089:
+This patient has a history of significant cardiovascular issues, including a heart attack, cardiomyopathy, atrial fibrillation, and coronary artery disease. They have undergone various cardiac procedures such as bypass surgeries and catheterizations. The patient also experienced complications like postoperative infections and cellulitis. Their medication regimen includes treatments for heart conditions, hypertension, and pain management. Given their cardiac focus, the introduction of L01A, typically used in cancer treatment, may not be directly relevant unless there is an underlying or emerging oncological condition.
+
+Patient #6952:
+This patient presents with a complex medical history involving acute pancreatitis, kidney failure, and infections, including Clostridium difficile. They have a history of bladder cancer and coronary artery disease, with procedures like angioplasty and nephroureterectomy. Their medications address cardiovascular issues, infections, and mental health. The history of bladder cancer could make them a candidate for L01A if there is a recurrence or new oncological concern, as L01A is used in cancer therapy.
+
+Patient #711:
+This patient has a critical history of septicemia, respiratory failure, and heart failure, alongside diabetes and hypertension. They have undergone procedures for respiratory support and nutritional supplementation. The patient also has a history of infections resistant to antibiotics. Their medication list is extensive, covering infections, cardiovascular issues, and diabetes. While their primary issues are not oncological, the presence of severe systemic infections and heart failure suggests they are not the most suitable candidate for L01A, unless a new cancer diagnosis arises.
+
+2. Selection of the Most Suitable Patient:
+Patient #6952 is the most plausible candidate for receiving L01A due to their history of bladder cancer. The presence of a malignant neoplasm and the potential for recurrence or metastasis makes them a suitable candidate for antineoplastic therapy, which L01A provides.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #6952:
+First visit:
+Original diagnoses: [@Acute pancreatitis@, @Acute kidney failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Diabetes with unspecified complication, type II or unspecified type, uncontrolled@, @Nonspecific abnormal findings in stool contents@, @Anemia, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Personal history of malignant neoplasm of bladder@, @Other artificial opening of urinary tract status@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Unspecified disorder of kidney and ureter@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of tobacco use@, @Old myocardial infarction@]
+New diagnoses: [@Encounter for antineoplastic immunotherapy@, @Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [G04B, C02A, C09C, C01D, A04A, C01B, J01C, C02D, N05A, C09A, N06A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01A, L01B]
+
+Second visit:
+Original diagnoses: [@Malignant neoplasm of other specified sites of bladder@, @Chronic kidney disease, unspecified@, @Intestinal infection due to Clostridium difficile@, @Hemorrhage complicating a procedure@, @Paroxysmal ventricular tachycardia@, @Other and unspecified angina pectoris@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Renal agenesis and dysgenesis@, @Removal of other organ (partial) (total) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+New diagnoses: [@Acute lymphoid leukemia, without mention of having achieved remission@]
+Original procedures: [@Formation of cutaneous uretero-ileostomy@, @Pelvic evisceration@, @Nephroureterectomy@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: [@Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@]
+Original medications: [N01B, C02A, D04A, A02A, C02D, N05C, A12A, N02A, C07A, B05C, A01A, N02B, A12C, A06A]
+New medications: [L01A, L01D]
+---

@@ -1,0 +1,113 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C08D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C08D.
+- We also have a list of medical variables possibly associated with C08D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Unspecified circulatory system disorder@, @Bimalleolar fracture, closed@, @Accidental poisoning by agents primarily affecting cardiovascular system@, @Other cataract@, @Other hemoptysis@, @Malignant neoplasm of ampulla of vater@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Cocaine dependence, unspecified@, @Lichenification and lichen simplex chronicus@, @Other specified hemiplegia and hemiparesis affecting unspecified side@].
+Procedures: [@Closed [endoscopic] [needle] biopsy of nasal sinus@, @Other diagnostic procedures on rectum, rectosigmoid and perirectal tissue@, @Suture of laceration of chest wall@, @Implantation of automatic cardioverter/defibrillator pulse generator only@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Insertion of sternal fixation device with rigid plates@, @Intracardiac echocardiography@, @Application of other cast@, @Replacement of automatic cardioverter/defibrillator pulse generator only@, @Closed [percutaneous] [needle] biopsy of thyroid gland@].
+Medications: [R01B, L01C, A02B, R03D, A06A, P01A, D06B, C01B, J04A, S01E, C03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9984:
+First visit
+Diagnoses: [@Intestinal infection due to Clostridium difficile@, @Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure, unspecified@, @Acidosis@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+Procedures: [@Ileostomy, not otherwise specified@, @Arterial catheterization@]
+Medications: [C05A, B02B, C01C, N05B, N01A, R03A, C10A, A12A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Closed fracture of upper end of tibia alone@, @Closed fracture of C1-C4 level with unspecified spinal cord injury@, @Closed fracture of sacrum and coccyx without mention of spinal cord injury@, @Closed fracture of pubis@, @Thrombocytopenia, unspecified@, @Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Other early complications of trauma@, @Unspecified essential hypertension@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Application of external fixator device, tibia and fibula@, @Fasciotomy@, @Open reduction of fracture with internal fixation, tibia and fibula@, @Removal of implanted devices from bone, tibia and fibula@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [C09C, D06A, D04A, J01C, J01M, N01A, C10A, A12A, N02A, A12B, C07A, B05C, A12C, B01A, A06A, A02B]
+
+Patient #15508:
+First visit
+Diagnoses: [@Twin birth, mate liveborn, born in hospital, delivered without mention of cesarean section@, @Other preterm infants, 2,000-2,499 grams@, @Neonatal jaundice associated with preterm delivery@, @33-34 completed weeks of gestation@, @Observation for suspected infectious condition@, @Routine or ritual circumcision@, @Need for prophylactic vaccination and inoculation against viral hepatitis@]
+Procedures: [@Circumcision@, @Prophylactic administration of vaccine against other diseases@, @Other phototherapy@]
+Medications: [D06A, J01C]
+
+Patient #32380:
+First visit
+Diagnoses: [@Paroxysmal ventricular tachycardia@, @Chronic systolic heart failure@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Other specified forms of chronic ischemic heart disease@, @Atrial fibrillation@, @Mitral valve insufficiency and aortic valve insufficiency@, @Anxiety state, unspecified@, @Long-term (current) use of anticoagulants@, @Congestive heart failure, unspecified@, @Automatic implantable cardiac defibrillator in situ@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@]
+Medications: [C01A, R05C, A04A, A02A, C09A, C01C, N05B, N01A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C08D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C08D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C08D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C08D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #9984:
+During the first visit, this patient presented with an intestinal infection and respiratory issues due to inhalation, alongside acute kidney failure and metabolic acidosis. They also have a history of hypertension and high cholesterol, which are relevant to cardiovascular health. The procedures included ileostomy and arterial catheterization, indicating significant gastrointestinal and cardiovascular interventions. The second visit was marked by multiple fractures due to a traffic accident, leading to procedures like debridement and fixation of fractures. Hypertension remained a concern, and thrombocytopenia was noted, suggesting potential complications in blood clotting.
+
+Patient #15508:
+This patient is a newborn, having been delivered as part of a twin birth. They were preterm with low birth weight and experienced neonatal jaundice. The medical care included routine circumcision and vaccination, with phototherapy for jaundice. The focus was on neonatal care and prevention of infections, with no apparent cardiovascular issues that would warrant C08D.
+
+Patient #32380:
+This patient has a complex cardiovascular history, including ventricular tachycardia, chronic heart failure, coronary artery disease, and atrial fibrillation. They have undergone heart-related procedures and have an implantable cardiac defibrillator. The medication regimen reflects management of heart conditions, hypertension, and hyperlipidemia. Anxiety and anemia are additional concerns. The patient's cardiovascular profile suggests they could benefit from medications affecting the heart and blood vessels.
+
+2. Selection of the Most Suitable Patient:
+Patient #32380 is the most plausible candidate for receiving C08D. This patient has a comprehensive history of cardiovascular issues, including heart failure, arrhythmias, and coronary artery disease, which are conditions where C08D, a calcium channel blocker, might be beneficial. The potential benefits include improved management of hypertension and heart rhythm stabilization.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #32380:
+First visit:
+Original diagnoses: [@Paroxysmal ventricular tachycardia@, @Chronic systolic heart failure@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Other specified forms of chronic ischemic heart disease@, @Atrial fibrillation@, @Mitral valve insufficiency and aortic valve insufficiency@, @Anxiety state, unspecified@, @Long-term (current) use of anticoagulants@, @Congestive heart failure, unspecified@, @Automatic implantable cardiac defibrillator in situ@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@]
+New diagnoses: [@Unspecified circulatory system disorder@]
+Original procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@]
+New procedures: [@Intracardiac echocardiography@]
+Original medications: [C01A, R05C, A04A, A02A, C09A, C01C, N05B, N01A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [C08D, R01B]
+---

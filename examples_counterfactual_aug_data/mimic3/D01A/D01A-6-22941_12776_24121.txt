@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D01A.
+- We also have a list of medical variables possibly associated with D01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Perforation of esophagus@, @Tumor lysis syndrome@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Other specified congenital anomalies of brain@, @Acute post-thoracotomy pain@, @Accidents occurring in public building@, @Accidental fall from commode@, @Other stomatitis and mucositis (ulcerative)@, @Candidal esophagitis@, @Candidiasis of other urogenital sites@].
+Procedures: [@Other transplant of liver@, @Total hepatectomy@, @Repair of other bile ducts@, @Pancreatic transplant, not otherwise specified@, @Other repair of esophagus@, @Re-entry operation (aorta)@, @Upper GI series@, @Ligation of thoracic duct@, @Nephrostomy@, @Allogeneic bone marrow transplant without purging@].
+Medications: [C03X, L01D, J02A, P02B, M01C, A12C, J05A, L01B, B02A, J01X, L04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #22941:
+First visit
+Diagnoses: [@Angiodysplasia of stomach and duodenum with hemorrhage@, @Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Acute on chronic systolic heart failure@, @Acute posthemorrhagic anemia@, @Alkalosis@, @Urinary tract infection, site not specified@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Gastroparesis@, @Polyneuropathy in diabetes@, @Other specified cardiac dysrhythmias@, @Other antihypertensive agents causing adverse effects in therapeutic use@, @Hypovolemia@, @Coronary atherosclerosis of native coronary artery@, @Heart valve replaced by other means@, @Unspecified acquired hypothyroidism@, @Personal history, urinary (tract) infection@, @Long-term (current) use of insulin@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [G03X, A11C, C09C, C08C, B03B, H03A, C01D, A02A, J01M, A10A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Mitral valve insufficiency and aortic valve stenosis@, @Atrial fibrillation@, @Atrial flutter@, @Intermediate coronary syndrome@, @Urinary tract infection, site not specified@, @Retention of urine, unspecified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Coronary atherosclerosis of autologous vein bypass graft@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Combined right and left heart cardiac catheterization@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Transfusion of packed cells@, @Pulmonary artery wedge monitoring@, @Monitoring of cardiac output by other technique@, @Venous catheterization, not elsewhere classified@]
+Medications: [G03X, C09C, D10A, A03B, D06A, N07A, J01E, B03B, H03A, D04A, A02A, J01C, C02D, C01C, J01M, N01A, A10A, N05C, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #12776:
+First visit
+Diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Septic shock@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Dehydration@, @Infection with microorganisms resistant to penicillins@, @Severe sepsis@, @Anemia, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+Medications: [R06A, J01C, C01C, A07A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Septic shock@, @Urinary tract infection, site not specified@, @Dehydration@, @Infection with microorganisms resistant to penicillins@, @Streptococcal septicemia@, @Severe sepsis@, @Metabolic encephalopathy@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [S01E, C01C, A07A, A12A, N02A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #24121:
+First visit
+Diagnoses: [@Other specified forms of chronic ischemic heart disease@, @Anemia, unspecified@, @Depressive disorder, not elsewhere classified@, @Other pulmonary embolism and infarction@, @Mitral valve insufficiency and aortic valve insufficiency@, @Rheumatic heart failure (congestive)@, @Acidosis@, @Hydronephrosis@, @Paroxysmal ventricular tachycardia@, @Coronary atherosclerosis of native coronary artery@, @Contusion of abdominal wall@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Other iatrogenic hypotension@, @Percutaneous transluminal coronary angioplasty status@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Injection or infusion of thrombolytic agent@, @Arteriography of pulmonary arteries@, @Transfusion of packed cells@]
+Medications: [C03D, J01D, C09A, N06A, N05C, C10A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Cardiogenic shock@, @Rheumatic heart failure (congestive)@, @Mitral valve insufficiency and aortic valve insufficiency@, @Atrial fibrillation@, @Primary pulmonary hypertension@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Old myocardial infarction@, @Family history of ischemic heart disease@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Left heart cardiac catheterization@, @Coronary arteriography using a single catheter@]
+Medications: [C03D, A03B, C01D, C02D, C09A, N05C, C10A, C03C, A12B, C07A, B05C, A01A, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #22941:**
+During the first visit, this patient presented with a complex cardiovascular profile, including heart failure, atrial fibrillation, and coronary artery disease, alongside diabetes with complications and acute kidney failure. The treatment involved managing bleeding in the gastrointestinal tract and addressing anemia through transfusions. The second visit continued to focus on cardiovascular issues, with additional procedures to replace a heart valve and perform cardiac catheterization. The patient also dealt with infections and urinary issues. The primary focus was on managing heart conditions and complications from diabetes.
+
+**Patient #12776:**
+This patient experienced severe infections, including septicemia and septic shock, leading to acute kidney failure and heart failure. Treatment primarily involved managing infections and sepsis, with supportive care for dehydration and anemia. The second visit mirrored the first, with persistent infections and metabolic complications, emphasizing the need for aggressive infection control and supportive therapies.
+
+**Patient #24121:**
+The first visit highlighted chronic heart disease, pulmonary embolism, and valve insufficiencies, with a focus on managing ischemic heart disease and associated complications like anemia and depression. The second visit involved acute cardiac events, including myocardial infarction and cardiogenic shock, requiring intensive cardiac procedures and management of hypertension and diabetes. The patient's history of heart disease and diabetes was a consistent theme across visits.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #22941** is the most plausible candidate for receiving D01A. This decision is based on the patient's complex cardiovascular profile, including heart failure and atrial fibrillation, which could potentially benefit from D01A. The presence of diabetes with complications and recurrent infections also aligns with the potential benefits of D01A, which may address some of these issues.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #22941:
+First visit:
+Original diagnoses: [@Angiodysplasia of stomach and duodenum with hemorrhage@, @Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Acute on chronic systolic heart failure@, @Acute posthemorrhagic anemia@, @Alkalosis@, @Urinary tract infection, site not specified@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Gastroparesis@, @Polyneuropathy in diabetes@, @Other specified cardiac dysrhythmias@, @Other antihypertensive agents causing adverse effects in therapeutic use@, @Hypovolemia@, @Coronary atherosclerosis of native coronary artery@, @Heart valve replaced by other means@, @Unspecified acquired hypothyroidism@, @Personal history, urinary (tract) infection@, @Long-term (current) use of insulin@]
+New diagnoses: [@Candidal esophagitis@, @Candidiasis of other urogenital sites@]
+Original procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: [@Upper GI series@]
+Original medications: [G03X, A11C, C09C, C08C, B03B, H03A, C01D, A02A, J01M, A10A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [D01A, J02A]
+
+Second visit:
+Original diagnoses: [@Congestive heart failure, unspecified@, @Mitral valve insufficiency and aortic valve stenosis@, @Atrial fibrillation@, @Atrial flutter@, @Intermediate coronary syndrome@, @Urinary tract infection, site not specified@, @Retention of urine, unspecified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Coronary atherosclerosis of autologous vein bypass graft@]
+New diagnoses: [@Candidal esophagitis@]
+Original procedures: [@Open and other replacement of aortic valve with tissue graft@, @Combined right and left heart cardiac catheterization@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Transfusion of packed cells@, @Pulmonary artery wedge monitoring@, @Monitoring of cardiac output by other technique@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Nephrostomy@]
+Original medications: [G03X, C09C, D10A, A03B, D06A, N07A, J01E, B03B, H03A, D04A, A02A, J01C, C02D, C01C, J01M, N01A, A10A, N05C, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D01A, J02A]
+---

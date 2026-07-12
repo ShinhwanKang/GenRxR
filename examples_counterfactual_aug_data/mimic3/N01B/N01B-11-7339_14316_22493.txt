@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N01B.
+- We also have a list of medical variables possibly associated with N01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Injury to other specified intrathoracic organs without mention of open wound into cavity@, @Injury to liver with open wound into cavity, laceration, unspecified@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@, @Flail chest@, @Tracheoesophageal fistula@, @Malignant neoplasm of lower third of esophagus@, @Assault by other and unspecified firearm@, @Malignant neoplasm of rectum@, @Chronic and other pulmonary manifestations due to radiation@, @Emphysematous bleb@].
+Procedures: [@Other surgical collapse of lung@, @Urinary diversion to intestine@, @Other and unspecified pneumonectomy@, @Gastrotomy@, @Other excision of vessels, abdominal veins@, @Local excision of other lesion or tissue of esophagus@, @Suture of laceration of trachea@, @Repair and plastic operations on spleen@, @Repair of other fistula of bladder@, @Lysis of adhesions of trachea or larynx@].
+Medications: [V04C, N02A, D04A, A12A, G03X, R01B, M01A, G02C, G03C, A12C, B01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7339:
+First visit
+Diagnoses: [@Portal hypertension@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Alcoholic cirrhosis of liver@, @Postinflammatory pulmonary fibrosis@, @Hypovolemia@, @Leukocytopenia, unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@, @Internal hemorrhoids without mention of complication@, @Alcohol abuse, continuous@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Asthma, unspecified type, unspecified@, @Psoriatic arthropathy@]
+Procedures: [@Other endoscopy of small intestine@, @Colonoscopy@, @Gastric lavage@, @Transfusion of other serum@, @Transfusion of packed cells@, @Transfusion of platelets@]
+Medications: [R06A, B03B, A07E, N05B, N05C, C10A, C07A, B05C, N02B, A12C, A02B]
+
+Patient #14316:
+First visit
+Diagnoses: [@Hyposmolality and/or hyponatremia@, @Chronic hepatitis C with hepatic coma@, @Hepatorenal syndrome@, @Acute kidney failure, unspecified@, @Pneumonia, organism unspecified@, @Unspecified septicemia@, @Acute respiratory failure@, @Severe sepsis@, @Septic shock@, @Complications of transplanted liver@, @Unspecified pleural effusion@, @Candidal esophagitis@, @Portal hypertension@, @Other vascular complications of medical care, not elsewhere classified@, @Disruption of external operation (surgical) wound@, @Unspecified protein-calorie malnutrition@, @Other specified intestinal obstruction@, @Cirrhosis of liver without mention of alcohol@, @Depressive disorder, not elsewhere classified@, @Other specified cardiac dysrhythmias@, @Anemia in chronic kidney disease@, @Acidosis@, @Disorders of phosphorus metabolism@, @Other specified disorders of stomach and duodenum@, @Phlebitis and thrombophlebitis of superficial veins of upper extremities@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Personal history of malignant neoplasm of liver@, @Awaiting organ transplant status@, @Personal history of alcoholism@, @Personal history of tobacco use@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Thoracentesis@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Other endoscopy of small intestine@, @Enteral infusion of concentrated nutritional substances@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Closed [endoscopic] biopsy of bronchus@, @Arterial catheterization@, @Percutaneous abdominal drainage@]
+Medications: [C03X, J02A, M03A, D11A, C03D, J01X, H04A, D01A, J01E, A03F, B02B, A04A, A02A, J01D, N05A, C01C, R01A, N01A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute and subacute necrosis of liver@, @Complications of transplanted liver@, @Unspecified viral hepatitis C without hepatic coma@, @Alcoholic cirrhosis of liver@, @Compression of vein@, @Other specified disorders of pancreatic internal secretion@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Personal history of malignant neoplasm of liver@, @Duodenal ulcer, unspecified as acute or chronic, without hemorrhage or perforation, without mention of obstruction@, @Portal hypertension@, @Unspecified essential hypertension@]
+Procedures: [@Other transplant of liver@, @Total hepatectomy@, @Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Transplant from cadaver@, @Endoscopic retrograde cholangiopancreatography [ERCP]@, @Closed (percutaneous) [needle] biopsy of liver@, @Other cholangiogram@, @Irrigation of cholecystostomy and other biliary tube@, @Arteriography of other intra-abdominal arteries@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@, @Transfusion of packed cells@, @Transfusion of platelets@, @Phlebography of the portal venous system using contrast material@]
+Medications: [L04A, J05A, D11A, D01A, J01E, A07E, J01C, N05B, N01A, A10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Complications of transplanted liver@, @Acute pancreatitis@, @Acidosis@, @Unspecified viral hepatitis C without hepatic coma@, @Urinary complications, not elsewhere classified@, @Other iatrogenic hypotension@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Obstruction of bile duct@, @Tachycardia, unspecified@, @Other specified disorders of pancreatic internal secretion@]
+Procedures: [@Closed (percutaneous) [needle] biopsy of liver@, @Endoscopic insertion of stent (tube) into bile duct@, @Other cholangiogram@, @Arterial catheterization@, @Transfusion of packed cells@]
+Medications: [J05A, D11A, D01A, J01E, A07E, J01C, A10A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #22493:
+First visit
+Diagnoses: [@Accidental puncture or laceration during a procedure, not elsewhere classified@, @Unspecified essential hypertension@, @Coronary atherosclerosis of autologous vein bypass graft@, @Coronary atherosclerosis of native coronary artery@, @Long-term (current) use of anticoagulants@, @Subendocardial infarction, initial episode of care@, @Atrial fibrillation@, @Acute kidney failure, unspecified@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Coronary arteriography using a single catheter@, @Other and unspecified coronary arteriography@, @Transfusion of packed cells@, @Transfusion of other serum@]
+Medications: [C08C, C01D, B02B, A07E, C01B, A02A, C02D, C09A, C10A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Coronary atherosclerosis of autologous vein bypass graft@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Unspecified disorder of kidney and ureter@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Percutaneous transluminal coronary angioplasty status@, @Anemia, unspecified@, @Personal history of malignant neoplasm of stomach@, @Personal history of malignant melanoma of skin@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Left heart cardiac catheterization@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Coronary arteriography using two catheters@, @Transfusion of other serum@, @Transfusion of packed cells@]
+Medications: [A10B, C01A, A03B, C08C, B03B, C01D, B02B, D04A, C02D, C09A, J01M, A10A, N05C, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #7339:**
+This patient presents with a history of liver-related issues, including alcoholic cirrhosis and portal hypertension, alongside complications such as acute kidney failure and anemia. The patient also suffers from respiratory conditions like asthma and pulmonary fibrosis, as well as hypertension and hypercholesterolemia. The treatment history includes various transfusions and endoscopic procedures, indicating significant ongoing management of their conditions. Given the liver and respiratory complications, prescribing N01B, typically used for pain management, might be considered if pain is a significant issue, but careful consideration of liver function is necessary.
+
+**Patient #14316:**
+This patient has a complex medical history involving liver transplantation and associated complications, including chronic hepatitis C and cirrhosis. They have experienced severe systemic infections and respiratory failure, requiring intensive interventions like mechanical ventilation and dialysis. The patient also has a history of depression and nutritional deficiencies. Over multiple visits, the patient has undergone numerous invasive procedures related to liver and biliary management. Given the extensive liver and systemic issues, introducing N01B could potentially aid in managing pain or discomfort, but the risk of further hepatic or respiratory compromise must be considered.
+
+**Patient #22493:**
+This patient has cardiovascular issues, including coronary artery disease and atrial fibrillation, with a history of myocardial infarction and heart failure. They have undergone several cardiac procedures, including stent placements and angioplasty. The patient also deals with hypertension and hyperlipidemia, alongside a history of anticoagulant use. Given the cardiovascular focus, N01B might be considered for pain management related to cardiac procedures, but the potential impact on cardiovascular stability would need careful evaluation.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #14316** is the most plausible candidate for receiving N01B. This decision is based on the patient's complex history of liver transplantation and associated pain or discomfort, which could potentially be alleviated by N01B. The patient's history of severe systemic infections and respiratory issues suggests a need for careful monitoring, but the potential benefits in managing post-transplant pain or discomfort make this patient a suitable candidate.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #14316:
+
+First visit:
+Original diagnoses: [@Hyposmolality and/or hyponatremia@, @Chronic hepatitis C with hepatic coma@, @Hepatorenal syndrome@, @Acute kidney failure, unspecified@, @Pneumonia, organism unspecified@, @Unspecified septicemia@, @Acute respiratory failure@, @Severe sepsis@, @Septic shock@, @Complications of transplanted liver@, @Unspecified pleural effusion@, @Candidal esophagitis@, @Portal hypertension@, @Other vascular complications of medical care, not elsewhere classified@, @Disruption of external operation (surgical) wound@, @Unspecified protein-calorie malnutrition@, @Other specified intestinal obstruction@, @Cirrhosis of liver without mention of alcohol@, @Depressive disorder, not elsewhere classified@, @Other specified cardiac dysrhythmias@, @Anemia in chronic kidney disease@, @Acidosis@, @Disorders of phosphorus metabolism@, @Other specified disorders of stomach and duodenum@, @Phlebitis and thrombophlebitis of superficial veins of upper extremities@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Personal history of malignant neoplasm of liver@, @Awaiting organ transplant status@, @Personal history of alcoholism@, @Personal history of tobacco use@]
+New diagnoses: [@Chronic and other pulmonary manifestations due to radiation@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Thoracentesis@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Other endoscopy of small intestine@, @Enteral infusion of concentrated nutritional substances@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Closed [endoscopic] biopsy of bronchus@, @Arterial catheterization@, @Percutaneous abdominal drainage@]
+New procedures: [@Other surgical collapse of lung@]
+Original medications: [C03X, J02A, M03A, D11A, C03D, J01X, H04A, D01A, J01E, A03F, B02B, A04A, A02A, J01D, N05A, C01C, R01A, N01A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N01B, V04C]
+
+Second visit:
+Original diagnoses: [@Acute and subacute necrosis of liver@, @Complications of transplanted liver@, @Unspecified viral hepatitis C without hepatic coma@, @Alcoholic cirrhosis of liver@, @Compression of vein@, @Other specified disorders of pancreatic internal secretion@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Personal history of malignant neoplasm of liver@, @Duodenal ulcer, unspecified as acute or chronic, without hemorrhage or perforation, without mention of obstruction@, @Portal hypertension@, @Unspecified essential hypertension@]
+New diagnoses: [@Emphysematous bleb@]
+Original procedures: [@Other transplant of liver@, @Total hepatectomy@, @Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Transplant from cadaver@, @Endoscopic retrograde cholangiopancreatography [ERCP]@, @Closed (percutaneous) [needle] biopsy of liver@, @Other cholangiogram@, @Irrigation of cholecystostomy and other biliary tube@, @Arteriography of other intra-abdominal arteries@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@, @Transfusion of packed cells@, @Transfusion of platelets@, @Phlebography of the portal venous system using contrast material@]
+New procedures: [@Repair and plastic operations on spleen@]
+Original medications: [L04A, J05A, D11A, D01A, J01E, A07E, J01C, N05B, N01A, A10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N01B, G03X]
+
+Third visit:
+Original diagnoses: [@Complications of transplanted liver@, @Acute pancreatitis@, @Acidosis@, @Unspecified viral hepatitis C without hepatic coma@, @Urinary complications, not elsewhere classified@, @Other iatrogenic hypotension@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Obstruction of bile duct@, @Tachycardia, unspecified@, @Other specified disorders of pancreatic internal secretion@]
+New diagnoses: [@Tracheoesophageal fistula@]
+Original procedures: [@Closed (percutaneous) [needle] biopsy of liver@, @Endoscopic insertion of stent (tube) into bile duct@, @Other cholangiogram@, @Arterial catheterization@, @Transfusion of packed cells@]
+New procedures: [@Suture of laceration of trachea@]
+Original medications: [J05A, D11A, D01A, J01E, A07E, J01C, A10A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N01B, M01A]
+---

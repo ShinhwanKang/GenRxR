@@ -1,0 +1,137 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (P01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed P01B.
+- We also have a list of medical variables possibly associated with P01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Congenital pigmentary anomalies of skin@, @Sicca syndrome@, @Other specified anomalies of kidney@, @Pneumocystosis@, @Retinal hemorrhage@, @Regional enteritis of small intestine@, @Chronic glomerulonephritis in diseases classified elsewhere@, @Chronic pain syndrome@, @Acquired spondylolisthesis@, @Raynaud's syndrome@].
+Procedures: [@Dilation and curettage following delivery or abortion@, @Other local excision or destruction of lesion or tissue of anus@, @Unilateral vulvectomy@, @Other cardiovascular stress test@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Subtalar fusion@, @Other fusion of foot@, @Bilateral nephrectomy@, @Ureteroscopy@].
+Medications: [P01A, G03C, J04A, L01X, L01A, B02A, R06A, L01B, D10A, J01F, G02C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #14701:
+First visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Hemorrhage of gastrointestinal tract, unspecified@, @Candidal esophagitis@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Background diabetic retinopathy@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Major depressive affective disorder, single episode, unspecified@, @Polyneuropathy in diabetes@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Unspecified essential hypertension@, @Other esophagitis@, @Pure hypercholesterolemia@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [D01A, A03F, A02A, N05A, N03A, C09A, C01C, N05B, A10A, N06A, N05C, C10A, A12A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #32195:
+First visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @End stage renal disease@, @Hypertensive chronic kidney disease, benign, with chronic kidney disease stage V or end stage renal disease@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Polyneuropathy in diabetes@, @Dysthymic disorder@, @Other and unspecified hyperlipidemia@, @Gastroparesis@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Background diabetic retinopathy@]
+Procedures: [@Peritoneal dialysis@]
+Medications: [A11C, N07B, A10B, V03A, A03F, A04A, N03A, A10A, N06A, C10A, C03C, C07A, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @End stage renal disease@, @Other suppurative peritonitis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Infection following other infusion, injection, transfusion, or vaccination@, @Long-term (current) use of insulin@, @Intestinal infection due to other organism, not elsewhere classified@, @Dysthymic disorder@, @Other and unspecified hyperlipidemia@, @Awaiting organ transplant status@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Background diabetic retinopathy@, @Anemia in chronic kidney disease@]
+Procedures: [@Peritoneal dialysis@]
+Medications: [N04B, A11C, N07B, A10B, H04A, V03A, D07A, A04A, N03A, C09A, A10A, N06A, C10A, A07A, C03C, A12B, C07A, B05C, N02B, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Other suppurative peritonitis@, @Acute respiratory failure@, @Other staphylococcal septicemia@, @Severe sepsis@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Hyposmolality and/or hyponatremia@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Background diabetic retinopathy@, @Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Polyneuropathy in diabetes@, @Obstructive sleep apnea (adult)(pediatric)@, @Thrombocytopenia, unspecified@, @Candidiasis of vulva and vagina@]
+Procedures: [@Peritoneal dialysis@, @Arterial catheterization@, @Transfusion of packed cells@]
+Medications: [A11C, A10B, C01E, D01A, V03A, A03F, C08C, A04A, A02A, N03A, J01M, A10A, N06A, C10A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #17399:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Pressure ulcer, other site@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@, @Osteoarthrosis, unspecified whether generalized or localized, other specified sites@, @Depressive disorder, not elsewhere classified@, @Morbid obesity@, @Long-term (current) use of anticoagulants@, @Tracheostomy status@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Fiber-optic bronchoscopy@]
+Medications: [R03D, C08C, D07A, H03A, C01D, C01B, J01D, R01A, N06A, N05C, R03A, A07A, B05C, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Mechanical complication of tracheostomy@, @Chronic airway obstruction, not elsewhere classified@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Chronic respiratory failure@, @Dependence on respirator, status@, @Other diseases of trachea and bronchus@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Morbid obesity@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Bronchoscopy through artificial stoma@, @Fiber-optic bronchoscopy@]
+Medications: [C08C, D07A, H03A, C01D, C02D, R01A, N06A, N05C, R03A, C03C, A01A, N02B, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing P01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving P01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received P01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [P01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #14701:
+This patient is dealing with multiple complications of type I diabetes, including ketoacidosis, renal, ophthalmic, and neurological manifestations. They also have a history of gastrointestinal issues, such as esophagitis and gastritis, and a personal history of breast cancer. The patient is managing depression and hypertension. Their treatment has included an esophagogastroduodenoscopy for diagnostic purposes. The extensive list of medications suggests management of diabetes, hypertension, depression, and cholesterol levels.
+
+Patient #32195:
+This patient has severe complications from type I diabetes, including end-stage renal disease and neurological and ophthalmic issues. They are undergoing peritoneal dialysis and have a history of infections and anemia related to kidney disease. The patient is also experiencing dysthymia and hyperlipidemia. Over multiple visits, their condition has worsened, with additional infections and respiratory failure. Their medication regimen is extensive, addressing diabetes, kidney disease, infections, and mental health.
+
+Patient #17399:
+This patient suffers from respiratory and cardiac issues, including acute respiratory failure, chronic bronchitis, and congestive heart failure. They also have diabetes type II, hypothyroidism, and obesity. The patient is dependent on mechanical ventilation and has undergone procedures like bronchoscopy and catheterization. Their medication list includes treatments for respiratory conditions, heart issues, and diabetes.
+
+2. Selection of the Most Suitable Patient:
+Patient #32195 is the most suitable candidate for receiving P01B. This decision is based on their severe and progressive complications from diabetes, including end-stage renal disease and recurrent infections. The potential benefits of P01B, which is often used for parasitic infections, could be relevant given their history of infections and compromised immune status.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #32195:
+First visit:
+Original diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @End stage renal disease@, @Hypertensive chronic kidney disease, benign, with chronic kidney disease stage V or end stage renal disease@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Polyneuropathy in diabetes@, @Dysthymic disorder@, @Other and unspecified hyperlipidemia@, @Gastroparesis@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Background diabetic retinopathy@]
+New diagnoses: [@Pneumocystosis@, @Chronic pain syndrome@]
+Original procedures: [@Peritoneal dialysis@]
+New procedures: [@Ureteroscopy@]
+Original medications: [A11C, N07B, A10B, V03A, A03F, A04A, N03A, A10A, N06A, C10A, C03C, C07A, A12C, B01A, A06A]
+New medications: [P01B, J04A]
+
+Second visit:
+Original diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @End stage renal disease@, @Other suppurative peritonitis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Infection following other infusion, injection, transfusion, or vaccination@, @Long-term (current) use of insulin@, @Intestinal infection due to other organism, not elsewhere classified@, @Dysthymic disorder@, @Other and unspecified hyperlipidemia@, @Awaiting organ transplant status@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Background diabetic retinopathy@, @Anemia in chronic kidney disease@]
+New diagnoses: [@Retinal hemorrhage@]
+Original procedures: [@Peritoneal dialysis@]
+New procedures: [@Other cardiovascular stress test@]
+Original medications: [N04B, A11C, N07B, A10B, H04A, V03A, D07A, A04A, N03A, C09A, A10A, N06A, C10A, A07A, C03C, A12B, C07A, B05C, N02B, A12C, B01A, A06A]
+New medications: [P01B, L01X]
+
+Third visit:
+Original diagnoses: [@Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Other suppurative peritonitis@, @Acute respiratory failure@, @Other staphylococcal septicemia@, @Severe sepsis@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Hyposmolality and/or hyponatremia@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Background diabetic retinopathy@, @Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Polyneuropathy in diabetes@, @Obstructive sleep apnea (adult)(pediatric)@, @Thrombocytopenia, unspecified@, @Candidiasis of vulva and vagina@]
+New diagnoses: [@Raynaud's syndrome@]
+Original procedures: [@Peritoneal dialysis@, @Arterial catheterization@, @Transfusion of packed cells@]
+New procedures: [@Subtalar fusion@]
+Original medications: [A11C, A10B, C01E, D01A, V03A, A03F, C08C, A04A, A02A, N03A, J01M, A10A, N06A, C10A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+New medications: [P01B, L01A]
+---

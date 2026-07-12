@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G02C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G02C.
+- We also have a list of medical variables possibly associated with G02C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Secondary and unspecified malignant neoplasm of lymph nodes of multiple sites@, @Excessive or frequent menstruation@, @Urge incontinence@, @Acute, but ill-defined, cerebrovascular disease@, @Staphylococcal meningitis@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group A@, @Osteoarthrosis, localized, not specified whether primary or secondary, pelvic region and thigh@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Celiac artery compression syndrome@, @Meningitis due to gram-negative bacteria, not elsewhere classified@].
+Procedures: [@Cisternal puncture@, @Hip bearing surface, metal-on-polyethylene@, @Other operations on joint structures@, @Arthrodesis of knee@, @Revision of hip replacement, acetabular component@, @Insertion of temporary non-implantable extracorporeal circulatory assist device@, @Other partial ostectomy, tibia and fibula@, @Removal of intracranial neurostimulator lead(s)@, @Other therapeutic apheresis@, @Biopsy of bone, tibia and fibula@].
+Medications: [H03B, A03A, G03C, M03B, J04A, R06A, L02B, N03A, P01B, R03D, N01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #1840:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonitis due to inhalation of food or vomitus@, @Acute on chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Subendocardial infarction, initial episode of care@, @Atrial fibrillation@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other persistent mental disorders due to conditions classified elsewhere@, @Pure hypercholesterolemia@, @Old myocardial infarction@, @Esophageal reflux@, @Long-term (current) use of anticoagulants@, @Unspecified essential hypertension@, @Aftercare for healing traumatic fracture of hip@, @Aftercare for healing traumatic fracture of other bone@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [N06D, R05C, B02B, J01C, C09A, C01C, N05C, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Closed fracture of intertrochanteric section of neck of femur@, @Fall from other slipping, tripping, or stumbling@, @Closed fracture of metatarsal bone(s)@, @Atrial fibrillation@, @Dehydration@, @Pneumonitis due to inhalation of food or vomitus@, @Unspecified septicemia@, @Systolic heart failure, unspecified@, @Acute kidney failure, unspecified@, @Rhabdomyolysis@, @Severe sepsis@, @Unspecified essential hypertension@, @Long-term (current) use of anticoagulants@, @Esophageal reflux@, @Peptic ulcer of unspecified site, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other specified forms of chronic ischemic heart disease@, @Other persistent mental disorders due to conditions classified elsewhere@, @History of fall@, @Nonspecific abnormal findings in stool contents@]
+Procedures: [@Open reduction of fracture with internal fixation, femur@, @Pulmonary artery wedge monitoring@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Transfusion of other serum@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [N06D, A11D, D10A, B03B, B02B, J01D, C09A, C01C, N05B, R01A, J01M, N01A, N05C, R03A, C10A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #2116:
+First visit
+Diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Intestinal infection due to Clostridium difficile@, @Hyperosmolality and/or hypernatremia@, @Acidosis@, @Candidiasis of mouth@, @Other specified cardiac dysrhythmias@, @Anemia of other chronic disease@]
+Procedures: [@Non-invasive mechanical ventilation@, @Arterial catheterization@]
+Medications: [D10A, A10B, C01A, D01A, C05A, C08C, D07A, A07E, C09A, N05B, R01A, J01M, N06A, R03A, C10A, A12B, A01A, N02B, B01A, A02B]
+Second visit
+Diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Pneumonia, organism unspecified@, @Malignant neoplasm of lower lobe, bronchus or lung@, @Acute and chronic respiratory failure@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Cardiac pacemaker in situ@, @Diverticulosis of colon (without mention of hemorrhage)@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R05D, J01F, A10B, C05A, R05C, C08C, D07A, A07E, C09A, N05B, R01A, J01M, N06A, N05C, R03A, C10A, B05C, N02B, B01A, A06A, A02B]
+
+Patient #631:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Diastolic heart failure, unspecified@, @Aortic valve disorders@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Hypoxemia@, @Coronary atherosclerosis of native coronary artery@, @Diverticulosis of colon (without mention of hemorrhage)@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Cardiac pacemaker in situ@, @Cyst of kidney, acquired@, @Other chronic pulmonary heart diseases@]
+Procedures: [@Diagnostic ultrasound of heart@, @Non-invasive mechanical ventilation@]
+Medications: [J01F, C08C, C01D, C02D, J01D, N05B, R01A, N06A, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Acidosis@, @Chronic kidney disease, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Aortic valve disorders@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Sinoatrial node dysfunction@, @Diverticulosis of colon (without mention of hemorrhage)@, @Old myocardial infarction@, @Cardiac pacemaker in situ@, @Anemia in chronic kidney disease@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Closed [endoscopic] biopsy of large intestine@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@]
+Medications: [D07A, C01D, C02D, N05B, R01A, J01M, N01A, N06A, N05C, R03A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G02C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G02C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G02C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G02C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #1840:**
+During the first visit, this patient experienced severe cardiovascular and respiratory issues, including heart failure, atrial fibrillation, and respiratory failure. They also had diabetes and a history of myocardial infarction. Treatment included mechanical ventilation and anticoagulant use. In the second visit, the patient suffered fractures due to a fall, continued to experience heart and respiratory issues, and developed acute kidney failure and rhabdomyolysis. Management involved fracture fixation and intensive monitoring, with a continued focus on heart and respiratory support.
+
+**Patient #2116:**
+Initially, this patient dealt with exacerbated chronic bronchitis, respiratory failure, and pneumonia. They also had an intestinal infection and cardiac dysrhythmias, requiring non-invasive ventilation and arterial catheterization. The second visit revealed a progression to lung cancer, ongoing respiratory failure, and hypertension, with a cardiac pacemaker in place. The treatment involved invasive ventilation and nutritional support, indicating severe respiratory and nutritional needs.
+
+**Patient #631:**
+In the first visit, this patient faced acute respiratory failure, heart failure, and chronic kidney disease, alongside coronary artery disease and a diaphragmatic hernia. They required diagnostic heart imaging and non-invasive ventilation. The second visit showed continued heart and kidney issues, with additional complications like gastric ulcers and anemia. The treatment included endoscopic procedures and blood transfusions, highlighting ongoing cardiac and gastrointestinal challenges.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #631** is the most plausible candidate for receiving G02C. This patient has significant cardiovascular issues, including heart failure and coronary artery disease, which could potentially benefit from the hormonal regulation effects of G02C. Additionally, the presence of chronic kidney disease and anemia suggests a complex clinical picture where G02C might offer some therapeutic advantage.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #631:
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Diastolic heart failure, unspecified@, @Aortic valve disorders@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Hypoxemia@, @Coronary atherosclerosis of native coronary artery@, @Diverticulosis of colon (without mention of hemorrhage)@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Cardiac pacemaker in situ@, @Cyst of kidney, acquired@, @Other chronic pulmonary heart diseases@]
+New diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, pelvic region and thigh@, @Excessive or frequent menstruation@]
+Original procedures: [@Diagnostic ultrasound of heart@, @Non-invasive mechanical ventilation@]
+New procedures: [@Other operations on joint structures@]
+Original medications: [J01F, C08C, C01D, C02D, J01D, N05B, R01A, N06A, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [G02C, H03B]
+
+Second visit:
+Original diagnoses: [@Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Acidosis@, @Chronic kidney disease, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Aortic valve disorders@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Sinoatrial node dysfunction@, @Diverticulosis of colon (without mention of hemorrhage)@, @Old myocardial infarction@, @Cardiac pacemaker in situ@, @Anemia in chronic kidney disease@]
+New diagnoses: [@Urge incontinence@]
+Original procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Closed [endoscopic] biopsy of large intestine@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@]
+New procedures: [@Other therapeutic apheresis@]
+Original medications: [D07A, C01D, C02D, N05B, R01A, J01M, N01A, N06A, N05C, R03A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G02C, M03B]
+---

@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01D.
+- We also have a list of medical variables possibly associated with C01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Malignant neoplasm of bladder, part unspecified@, @Encounter for antineoplastic immunotherapy@, @Body Mass Index 45.0-49.9, adult@, @Rheumatic aortic stenosis@, @Accidents occurring in public building@, @Accidental fall from commode@, @Elevated blood pressure reading without diagnosis of hypertension@, @Open fracture of unspecified part of fibula with tibia@, @Glaucoma stage, unspecified@, @Unspecified congenital anomaly of heart@].
+Procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Revision of lead [electrode]@, @Repair of atrial septal defect with tissue graft@, @Replacement of automatic cardioverter/defibrillator lead(s) only@, @Percutaneous nephrostomy with fragmentation@, @Allogeneic bone marrow transplant without purging@, @Insertion of sternal fixation device with rigid plates@, @Aspiration of bursa@, @Heart revascularization by arterial implant@, @Phacoemulsification and aspiration of cataract@].
+Medications: [C07A, N07A, C10A, A01A, A03F, C03C, C02D, A10A, C03B, C03A, C08C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #40059:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Cerebral edema@, @Malignant neoplasm of main bronchus@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Other hemoptysis@, @Other ureteric obstruction@, @Hydronephrosis@, @Personal history of malignant neoplasm of prostate@, @Other alteration of consciousness@, @Unspecified essential hypertension@, @Esophageal reflux@, @Tobacco use disorder@, @Long-term (current) use of steroids@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Other repair of cerebral meninges@, @Other immobilization, pressure, and attention to wound@, @Other radiotherapeutic procedure@]
+Medications: [C03A, G04C, H04A, J01E, A03F, C08C, A04A, C02D, J01D, N03A, N06A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Encephalopathy, unspecified@, @Paroxysmal ventricular tachycardia@, @Alkalosis@, @Unspecified pleural effusion@, @Foreign body in other specified parts bronchus and lung@, @Secondary malignant neoplasm of brain and spinal cord@, @Hyposmolality and/or hyponatremia@, @Pulmonary collapse@, @Malignant neoplasm of upper lobe, bronchus or lung@, @Other hemoptysis@, @Congestive heart failure, unspecified@, @Hypercalcemia@, @Unspecified essential hypertension@, @Esophageal reflux@, @Hyperpotassemia@, @Hematuria, unspecified@, @Other abnormal glucose@, @Do not resuscitate status@, @Personal history of malignant neoplasm of prostate@, @Inhalation and ingestion of other object causing obstruction of respiratory tract or suffocation@]
+Procedures: [@Other radiotherapeutic procedure@]
+Medications: [G04C, H04A, C08C, N05A, N03A, R01A, J01M, R03A, A07A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #8665:
+First visit
+Diagnoses: [@Mitral valve disorders@, @Atrial fibrillation@, @Unspecified pleural effusion@, @Pulmonary collapse@, @Hemorrhage complicating a procedure@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Unspecified essential hypertension@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Annuloplasty@, @Other operations on heart and pericardium@, @Insertion of intercostal catheter for drainage@, @Fiber-optic bronchoscopy@, @Reopening of recent thoracotomy site@, @Other electric countershock of heart@]
+Medications: [N07A, D04A, C02D, N03A, C01C, N05B, N01A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Inguinal hernia, without mention of obstruction or gangrene, unilateral or unspecified (not specified as recurrent)@, @Acute posthemorrhagic anemia@, @Other pulmonary insufficiency, not elsewhere classified@, @Congestive heart failure, unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Other and unspecified coagulation defects@]
+Procedures: [@Other and open repair of direct inguinal hernia with graft or prosthesis@, @Other laparotomy@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Insertion of (naso-)intestinal tube@]
+Medications: [C05A, B02B, A07E, C02D, N03A, C09A, N05B, N01A, N06A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Diseases of tricuspid valve@, @Rheumatic heart failure (congestive)@, @Chronic kidney disease, unspecified@, @Anemia, unspecified@, @Atrial fibrillation@, @Mitral valve insufficiency and aortic valve insufficiency@, @Unspecified essential hypertension@, @Long-term (current) use of anticoagulants@, @Diverticulosis of colon (without mention of hemorrhage)@, @Dysthymic disorder@]
+Procedures: [@Other endoscopy of small intestine@, @Colonoscopy@]
+Medications: [C05A, B02B, N05A, N03A, N05B, N06A, C03C, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+
+Patient #24177:
+First visit
+Diagnoses: [@Mechanical complication due to other implant and internal device, not elsewhere classified@, @Intestinal infection due to Clostridium difficile@, @Congestive heart failure, unspecified@, @Attention to tracheostomy@, @Unspecified essential hypertension@, @Long-term (current) use of steroids@]
+Procedures: [@Removal of intraluminal foreign body from trachea and bronchus without incision@, @Bronchial dilation@, @Transfusion of packed cells@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [A07E, J01C, N03A, C09A, N05B, R01A, N06A, R03A, C10A, A12A, C03C, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Mechanical complication of tracheostomy@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Intestinal infection due to Clostridium difficile@, @Pulmonary collapse@, @Unspecified essential hypertension@]
+Procedures: [@Revision of tracheostomy@, @Other bronchoscopy@, @Other intubation of respiratory tract@, @Removal of intraluminal foreign body from trachea and bronchus without incision@, @Bronchial dilation@, @Replacement of tracheostomy tube@, @Other operations on trachea@, @Closed [endoscopic] biopsy of bronchus@, @Non-invasive mechanical ventilation@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [J01F, C01E, A07E, C01B, J01C, C02D, J01D, C09A, N05B, R01A, N06A, N05C, R03A, C10A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #40059:**
+During the first visit, this patient presented with multiple malignant conditions, including brain, spinal cord, and bronchus neoplasms, alongside complications like cerebral edema and hemoptysis. They also have a history of prostate cancer and hypertension, with treatments involving brain lesion excisions and radiotherapy. Medications include antihypertensives and steroids. The second visit revealed respiratory issues such as pneumonia and pleural effusion, with continued cancer-related complications. Cardiovascular concerns like ventricular tachycardia and heart failure were noted, alongside electrolyte imbalances. Treatment continued with radiotherapy and a broad range of medications, including antihypertensives and antipsychotics.
+
+**Patient #8665:**
+In the first visit, this patient experienced cardiac issues, notably mitral valve disorders and atrial fibrillation, with complications from surgical procedures. Hypertension and anemia were also present. Treatments included heart surgeries and bronchoscopy, with medications for heart conditions and hypertension. The second visit focused on respiratory and renal issues, including pulmonary insufficiency and acute kidney failure, with interventions like mechanical ventilation and blood transfusions. The third visit highlighted gastrointestinal bleeding and chronic heart and kidney conditions, with ongoing atrial fibrillation and hypertension. Treatments included endoscopic procedures and medications for heart failure and hypertension.
+
+**Patient #24177:**
+This patient initially dealt with complications from implants and devices, alongside infections and heart failure. Hypertension and long-term steroid use were notable, with treatments involving tracheostomy care and mechanical ventilation. The second visit saw acute respiratory failure and further complications from tracheostomy, with continued infections and heart failure. Interventions included tracheostomy revisions and bronchoscopies, with medications for infections and heart conditions.
+
+2. Selection of the Most Suitable Patient:
+Patient #8665 is the most plausible candidate for receiving C01D. This patient has a history of cardiac issues, including atrial fibrillation and heart valve disorders, which are relevant to the use of C01D, a cardiovascular medication. The presence of hypertension and heart failure further supports the potential benefit of C01D in managing their cardiovascular conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #8665:
+First visit:
+Original diagnoses: [@Mitral valve disorders@, @Atrial fibrillation@, @Unspecified pleural effusion@, @Pulmonary collapse@, @Hemorrhage complicating a procedure@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Unspecified essential hypertension@, @Iron deficiency anemia, unspecified@]
+New diagnoses: [@Elevated blood pressure reading without diagnosis of hypertension@]
+Original procedures: [@Annuloplasty@, @Other operations on heart and pericardium@, @Insertion of intercostal catheter for drainage@, @Fiber-optic bronchoscopy@, @Reopening of recent thoracotomy site@, @Other electric countershock of heart@]
+New procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@]
+Original medications: [N07A, D04A, C02D, N03A, C01C, N05B, N01A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01D, C10A]
+
+Second visit:
+Original diagnoses: [@Inguinal hernia, without mention of obstruction or gangrene, unilateral or unspecified (not specified as recurrent)@, @Acute posthemorrhagic anemia@, @Other pulmonary insufficiency, not elsewhere classified@, @Congestive heart failure, unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Other and unspecified coagulation defects@]
+New diagnoses: [@Rheumatic aortic stenosis@]
+Original procedures: [@Other and open repair of direct inguinal hernia with graft or prosthesis@, @Other laparotomy@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Insertion of (naso-)intestinal tube@]
+New procedures: [@Heart revascularization by arterial implant@]
+Original medications: [C05A, B02B, A07E, C02D, N03A, C09A, N05B, N01A, N06A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01D, C03B]
+
+Third visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Diseases of tricuspid valve@, @Rheumatic heart failure (congestive)@, @Chronic kidney disease, unspecified@, @Anemia, unspecified@, @Atrial fibrillation@, @Mitral valve insufficiency and aortic valve insufficiency@, @Unspecified essential hypertension@, @Long-term (current) use of anticoagulants@, @Diverticulosis of colon (without mention of hemorrhage)@, @Dysthymic disorder@]
+New diagnoses: [@Unspecified congenital anomaly of heart@]
+Original procedures: [@Other endoscopy of small intestine@, @Colonoscopy@]
+New procedures: [@Repair of atrial septal defect with tissue graft@]
+Original medications: [C05A, B02B, N05A, N03A, N05B, N06A, C03C, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+New medications: [C01D, C03A]
+---

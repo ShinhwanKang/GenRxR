@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G02C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G02C.
+- We also have a list of medical variables possibly associated with G02C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Secondary and unspecified malignant neoplasm of lymph nodes of multiple sites@, @Excessive or frequent menstruation@, @Urge incontinence@, @Acute, but ill-defined, cerebrovascular disease@, @Staphylococcal meningitis@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group A@, @Osteoarthrosis, localized, not specified whether primary or secondary, pelvic region and thigh@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Celiac artery compression syndrome@, @Meningitis due to gram-negative bacteria, not elsewhere classified@].
+Procedures: [@Cisternal puncture@, @Hip bearing surface, metal-on-polyethylene@, @Other operations on joint structures@, @Arthrodesis of knee@, @Revision of hip replacement, acetabular component@, @Insertion of temporary non-implantable extracorporeal circulatory assist device@, @Other partial ostectomy, tibia and fibula@, @Removal of intracranial neurostimulator lead(s)@, @Other therapeutic apheresis@, @Biopsy of bone, tibia and fibula@].
+Medications: [H03B, A03A, G03C, M03B, J04A, R06A, L02B, N03A, P01B, R03D, N01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #5689:
+First visit
+Diagnoses: [@Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Complications of transplanted kidney@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Hematoma complicating a procedure@, @Congestive heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Anemia of other chronic disease@]
+Procedures: [@Other kidney transplantation@, @Transplant from cadaver@, @Ureteral catheterization@, @Ureterotomy@, @Nephroureterectomy@, @Incision of vessel, abdominal veins@, @Closed [percutaneous] [needle] biopsy of kidney@, @Injection or infusion of oxazolidinone class of antibiotics@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@, @Atrial cardioversion@, @Transfusion of packed cells@]
+Medications: [L04A, J05A, D11A, J01X, J01E, D07A, A07E, D04A, C01B, C01C, N05B, A10A, N05C, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Intestinal infection due to other organism, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Hypotension of hemodialysis@, @Chronic diastolic heart failure@, @Pressure ulcer, lower back@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Automatic implantable cardiac defibrillator in situ@, @Unspecified disorder of kidney and ureter@]
+Procedures: [@Hemodialysis@]
+Medications: [C01A, C01E, V03A, A04A, J01C, R01A, R03A, C10A, A07A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute vascular insufficiency of intestine@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other ascites@, @Pressure ulcer, lower back@, @Unspecified septicemia@, @Severe sepsis@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Cirrhosis of liver without mention of alcohol@, @Fitting and adjustment of cardiac pacemaker@]
+Procedures: [@Exploratory laparotomy@, @Venous catheterization, not elsewhere classified@]
+Medications: [D10A, A04A, A12A, N02A, C07A, B05C, A01A, A12C, B01A, A02B]
+
+Patient #9272:
+First visit
+Diagnoses: [@Aspergillosis@, @Pneumonia in aspergillosis@, @Alkalosis@, @Acidosis@, @Unspecified septicemia@, @Sepsis@, @Multiple myeloma, without mention of having achieved remission@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of platelets@]
+Medications: [D06B, J02A, J01F, B02B, J01M, A07A, A12B, B05C, N02B, A12C, A06A]
+Second visit
+Diagnoses: [@Multiple myeloma, without mention of having achieved remission@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Severe sepsis@, @Aspergillosis@, @Septic shock@, @Acute kidney failure, unspecified@, @Acidosis@, @Alkalosis@, @Hyposmolality and/or hyponatremia@, @Open wound of chest (wall), without mention of complication@, @Infection with microorganisms resistant to penicillins@, @Hypercalcemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Person awaiting admission to adequate facility elsewhere@, @Abnormal coagulation profile@]
+Procedures: [@Spinal tap@, @Incision with removal of foreign body or device from skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@, @Transfusion of packed cells@, @Transfusion of platelets@]
+Medications: [B02A, D06B, M04A, B02B, A07E, C01B, R01A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #30410:
+First visit
+Diagnoses: [@Diastolic heart failure, unspecified@, @Acute kidney failure, unspecified@, @Acidosis@, @Other primary cardiomyopathies@, @Cardiac arrest@, @Chronic kidney disease, unspecified@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Morbid obesity@, @Malignant neoplasm of prostate@, @Pure hypercholesterolemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Arterial catheterization@]
+Medications: [C08D, C09C, R05C, C01C, N05B, A10A, N06A, N05C, C10A, A12A, C03C, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G02C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G02C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G02C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G02C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #5689:**
+  - **First Visit:** This patient presents with complex renal and cardiac issues, including diabetes-related kidney problems, end-stage renal disease, and atrial fibrillation. They have undergone kidney transplantation and require regular hemodialysis. Their treatment includes a range of cardiovascular and renal medications.
+  - **Second Visit:** The patient's condition remains severe with persistent end-stage renal disease and heart failure. They experience complications from hemodialysis, such as hypotension, and continue to manage diabetes and hypertension.
+  - **Third Visit:** The patient now faces additional challenges, including severe sepsis and liver cirrhosis, alongside ongoing renal and cardiac issues. They have a history of myocardial infarction and require interventions like exploratory laparotomy.
+
+- **Patient #9272:**
+  - **First Visit:** This patient is dealing with severe infections, including aspergillosis and septicemia, alongside metabolic imbalances like acidosis and alkalosis. They have multiple myeloma and diabetes, necessitating transfusions and antimicrobial therapies.
+  - **Second Visit:** The patient's condition has worsened, with complications from vascular devices and severe sepsis leading to septic shock. They have acute kidney failure and continue to manage multiple myeloma and diabetes. Treatments include transfusions and removal of infected devices.
+
+- **Patient #30410:**
+  - **First Visit:** This patient has significant cardiac and renal issues, including heart failure, acute kidney failure, and cardiomyopathy. They are also managing prostate cancer and obesity. The treatment plan involves mechanical ventilation and cardiovascular support, with medications targeting heart failure and cholesterol management.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #5689** is the most plausible candidate for receiving G02C. This decision is based on the presence of complex renal and cardiac conditions, including atrial fibrillation and heart failure, which could potentially benefit from the hormonal regulation effects of G02C. Additionally, the patient's history of multiple hospital visits and severe complications suggests a need for comprehensive management that could include hormonal therapies.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #5689:
+
+First visit:
+Original diagnoses: [@Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Complications of transplanted kidney@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Hematoma complicating a procedure@, @Congestive heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Anemia of other chronic disease@]
+New diagnoses: [@Excessive or frequent menstruation@, @Osteoarthrosis, localized, not specified whether primary or secondary, pelvic region and thigh@]
+Original procedures: [@Other kidney transplantation@, @Transplant from cadaver@, @Ureteral catheterization@, @Ureterotomy@, @Nephroureterectomy@, @Incision of vessel, abdominal veins@, @Closed [percutaneous] [needle] biopsy of kidney@, @Injection or infusion of oxazolidinone class of antibiotics@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@, @Atrial cardioversion@, @Transfusion of packed cells@]
+New procedures: [@Other operations on joint structures@]
+Original medications: [L04A, J05A, D11A, J01X, J01E, D07A, A07E, D04A, C01B, C01C, N05B, A10A, N05C, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G02C, H03B]
+
+Second visit:
+Original diagnoses: [@Intestinal infection due to other organism, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Hypotension of hemodialysis@, @Chronic diastolic heart failure@, @Pressure ulcer, lower back@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Automatic implantable cardiac defibrillator in situ@, @Unspecified disorder of kidney and ureter@]
+New diagnoses: [@Urge incontinence@]
+Original procedures: [@Hemodialysis@]
+New procedures: []
+Original medications: [C01A, C01E, V03A, A04A, J01C, R01A, R03A, C10A, A07A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G02C, A03A]
+
+Third visit:
+Original diagnoses: [@Acute vascular insufficiency of intestine@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other ascites@, @Pressure ulcer, lower back@, @Unspecified septicemia@, @Severe sepsis@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Cirrhosis of liver without mention of alcohol@, @Fitting and adjustment of cardiac pacemaker@]
+New diagnoses: [@Toxic diffuse goiter without mention of thyrotoxic crisis or storm@]
+Original procedures: [@Exploratory laparotomy@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Biopsy of bone, tibia and fibula@]
+Original medications: [D10A, A04A, A12A, N02A, C07A, B05C, A01A, A12C, B01A, A02B]
+New medications: [G02C, G03C]
+---

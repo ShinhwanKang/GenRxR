@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01E.
+- We also have a list of medical variables possibly associated with C01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Outcome of delivery, single liveborn@, @Other current conditions classifiable elsewhere of mother, delivered, with or without mention of antepartum condition@, @Carrier or suspected carrier of group B streptococcus@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Other and unspecified cord entanglement, without mention of compression, complicating labor and delivery, delivered, with or without mention of antepartum condition@, @Elderly multigravida, delivered with or without mention of antepartum condition@, @First-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Post term pregnancy, delivered, with or without mention of antepartum condition@, @Previous cesarean delivery, delivered, with or without mention of antepartum condition@, @Supervision of elderly multigravida, third trimester@].
+Procedures: [@Repair of other current obstetric laceration@, @Low cervical cesarean section@, @Other manually assisted delivery@, @Other artificial rupture of membranes@, @Fetal EKG (scalp)@, @Medical induction of labor@, @Other bilateral ligation and division of fallopian tubes@, @Repair of current obstetric laceration of rectum and sphincter ani@, @Classical cesarean section@, @Laparoscopically assisted vaginal hysterectomy (LAVH)@].
+Medications: [J07A, H01B, M01A, C05A, R05D, A02A, N04A, G03X, A03F, G03A, N02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10419455:
+First visit
+Diagnoses: [@Anorexia@, @Loss of weight@, @Hyposmolality and/or hyponatremia@, @Constipation, unspecified@, @Unspecified essential hypertension@, @Anxiety state, unspecified@, @Depressive disorder, not elsewhere classified@, @Nausea alone@, @Other malaise and fatigue@, @Other diseases of lung, not elsewhere classified@, @Adult failure to thrive@]
+Procedures: [@Electrocardiogram@, @Other nonoperative respiratory measurements@, @Routine chest x-ray, so described@, @Other puncture of vein@, @Other computerized axial tomography@, @Computerized axial tomography of abdomen@]
+Medications: [N05C, N05B, A04A, N06A, C07A, A12C, N02B, B01A, A06A]
+
+Patient #10409536:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Multiple sclerosis@, @Retention of urine, unspecified@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@]
+Medications: [A03B, M03B, M01A, N05C, C09A, A12B, C10A, C07A, A01A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Stenosis of coronary artery stent, initial encounter@, @Acute respiratory failure with hypoxia@, @Pneumonia, unspecified organism@, @Cardiogenic shock@, @Acute on chronic systolic (congestive) heart failure@, @Ventricular tachycardia@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Hyperlipidemia, unspecified@, @Multiple sclerosis@, @Dependence on wheelchair@, @Personal history of nicotine dependence@, @Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris@, @Elevation of levels of liver transaminase levels@, @Adverse effect of cephalosporins and other beta-lactam antibiotics, initial encounter@, @Patient room in hospital as the place of occurrence of the external cause@, @Other secondary thrombocytopenia@, @Ischemic cardiomyopathy@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@]
+Procedures: [@Dilation of Coronary Artery, One Artery, Percutaneous Approach@, @Assistance with Cardiac Output using Balloon Pump, Continuous@, @Fragmentation in Coronary Artery, One Artery, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@, @Insertion of Monitoring Device into Pulmonary Trunk, Percutaneous Approach@, @Ultrasonography of Single Coronary Artery, Intravascular@]
+Medications: [C01D, C09A, C03C, A07A, C07A, B01A]
+Third visit
+Diagnoses: [@Acute respiratory failure with hypercapnia@, @Acidosis@, @Stenosis of coronary artery stent, initial encounter@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Paroxysmal atrial fibrillation@, @Multiple sclerosis@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Long term (current) use of aspirin@, @Hyperlipidemia, unspecified@, @Hypotension, unspecified@, @Bradycardia, unspecified@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@]
+Procedures: [@Dilation of Coronary Artery, One Artery with Two Drug-eluting Intraluminal Devices, Percutaneous Approach@, @Measurement of Cardiac Sampling and Pressure, Right Heart, Percutaneous Approach@]
+Medications: [A02A, A12C, B01A, A06A]
+
+Patient #10229778:
+First visit
+Diagnoses: [@Bacteremia@, @Atrial flutter@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Cardiac pacemaker in situ@, @Syncope and collapse@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Percutaneous transluminal coronary angioplasty status@, @Other and unspecified hyperlipidemia@, @Anemia, unspecified@, @Obesity, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Long-term (current) use of anticoagulants@, @Aortocoronary bypass status@, @Do not resuscitate status@]
+Procedures: [@Diagnostic ultrasound of heart@, @Central venous catheter placement with guidance@]
+Medications: [G04C, C09C, D06A, D11A, J01C, C01B, R03A, C10A, A07A, A02A, A01A, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Hypertensive heart disease with heart failure@, @Acute respiratory failure with hypercapnia@, @Acute respiratory failure with hypoxia@, @Pleural effusion in other conditions classified elsewhere@, @Atelectasis@, @Acidosis@, @Chronic atrial fibrillation, unspecified@, @Acute on chronic diastolic (congestive) heart failure@, @Sick sinus syndrome@, @Malignant neoplasm of bladder, unspecified@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Ischemic cardiomyopathy@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Contact with and (suspected) exposure to other viral communicable diseases@, @Altered mental status, unspecified@, @Do not resuscitate@, @Other retention of urine@, @Gastro-esophageal reflux disease without esophagitis@, @Pure hypercholesterolemia, unspecified@, @Emphysema, unspecified@, @Constipation, unspecified@, @Other nonspecific abnormal finding of lung field@, @Long term (current) use of antithrombotics/antiplatelets@, @Presence of cardiac pacemaker@, @Personal history of nicotine dependence@, @Personal history of other infectious and parasitic diseases@, @Personal history of peptic ulcer disease@]
+Procedures: [@Drainage of Right Pleural Cavity with Drainage Device, Percutaneous Approach@, @Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Approach@]
+Medications: [C03C, A01A]
+Third visit
+Diagnoses: [@Acute on chronic diastolic (congestive) heart failure@, @Acute posthemorrhagic anemia@, @Chronic atrial fibrillation, unspecified@, @Bacteremia@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Atelectasis@, @Syncope and collapse@, @Hypotension, unspecified@, @Long term (current) use of anticoagulants@, @Enterococcus as the cause of diseases classified elsewhere@, @Chronic kidney disease, unspecified@, @Personal history of nicotine dependence@, @Hypoxemia@, @Benign prostatic hyperplasia without lower urinary tract symptoms@, @Gross hematuria@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Old myocardial infarction@, @Presence of aortocoronary bypass graft@, @Presence of cardiac pacemaker@, @Hyperlipidemia, unspecified@, @Personal history of malignant neoplasm of bladder@, @Do not resuscitate@, @Atrioventricular block, second degree@]
+Procedures: [@Excision of Stomach, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+Medications: [C03C, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10419455:**
+  This patient presents with a range of conditions primarily related to mental health and metabolic issues. They experience significant weight loss, anxiety, depression, and fatigue, alongside essential hypertension. Their treatment includes medications for mental health, gastrointestinal issues, and hypertension. The procedures performed focus on diagnostic imaging and monitoring, indicating a need for comprehensive assessment of their overall health status. The presence of hypertension could potentially justify the use of C01E if cardiovascular complications arise.
+
+- **Patient #10409536:**
+  This patient has a complex cardiovascular history, including coronary artery disease, heart failure, and multiple sclerosis. They have undergone several cardiac procedures, such as angioplasty and stent placements, and experience recurrent issues like respiratory failure and arrhythmias. The medication regimen includes treatments for heart conditions, hypertension, and cholesterol management. Over multiple visits, the patient's cardiovascular instability and history of heart failure make them a strong candidate for C01E, which could help manage their heart conditions.
+
+- **Patient #10229778:**
+  This patient deals with chronic cardiovascular and kidney issues, including heart failure, atrial fibrillation, and chronic kidney disease. They also have a history of infections and anemia. Their treatment involves medications for heart and kidney conditions, as well as anticoagulants. Procedures focus on cardiac and respiratory support. Given their chronic heart failure and atrial fibrillation, C01E could be beneficial in managing their cardiovascular health.
+
+2. Selection of the Most Suitable Patient:
+
+Patient #10409536 is the most suitable candidate for receiving C01E. This decision is based on their extensive cardiovascular history, including coronary artery disease, heart failure, and arrhythmias. The potential benefits of C01E in stabilizing heart conditions and improving cardiac output align well with this patient's clinical needs.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10409536:
+
+First visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Multiple sclerosis@, @Retention of urine, unspecified@]
+New diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Multiple sclerosis@, @Retention of urine, unspecified@, @Other and unspecified cord entanglement, without mention of compression, complicating labor and delivery, delivered, with or without mention of antepartum condition@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@]
+New procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Low cervical cesarean section@]
+Original medications: [A03B, M03B, M01A, N05C, C09A, A12B, C10A, C07A, A01A, A12C, N02B, B01A, A06A]
+New medications: [C01E, A03B, M03B, M01A, N05C, C09A, A12B, C10A, C07A, A01A, A12C, N02B, B01A, A06A]
+
+Second visit:
+Original diagnoses: [@Stenosis of coronary artery stent, initial encounter@, @Acute respiratory failure with hypoxia@, @Pneumonia, unspecified organism@, @Cardiogenic shock@, @Acute on chronic systolic (congestive) heart failure@, @Ventricular tachycardia@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Hyperlipidemia, unspecified@, @Multiple sclerosis@, @Dependence on wheelchair@, @Personal history of nicotine dependence@, @Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris@, @Elevation of levels of liver transaminase levels@, @Adverse effect of cephalosporins and other beta-lactam antibiotics, initial encounter@, @Patient room in hospital as the place of occurrence of the external cause@, @Other secondary thrombocytopenia@, @Ischemic cardiomyopathy@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@]
+New diagnoses: [@Stenosis of coronary artery stent, initial encounter@, @Acute respiratory failure with hypoxia@, @Pneumonia, unspecified organism@, @Cardiogenic shock@, @Acute on chronic systolic (congestive) heart failure@, @Ventricular tachycardia@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Hyperlipidemia, unspecified@, @Multiple sclerosis@, @Dependence on wheelchair@, @Personal history of nicotine dependence@, @Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris@, @Elevation of levels of liver transaminase levels@, @Adverse effect of cephalosporins and other beta-lactam antibiotics, initial encounter@, @Patient room in hospital as the place of occurrence of the external cause@, @Other secondary thrombocytopenia@, @Ischemic cardiomyopathy@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Supervision of elderly multigravida, third trimester@]
+Original procedures: [@Dilation of Coronary Artery, One Artery, Percutaneous Approach@, @Assistance with Cardiac Output using Balloon Pump, Continuous@, @Fragmentation in Coronary Artery, One Artery, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@, @Insertion of Monitoring Device into Pulmonary Trunk, Percutaneous Approach@, @Ultrasonography of Single Coronary Artery, Intravascular@]
+New procedures: [@Dilation of Coronary Artery, One Artery, Percutaneous Approach@, @Assistance with Cardiac Output using Balloon Pump, Continuous@, @Fragmentation in Coronary Artery, One Artery, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@, @Insertion of Monitoring Device into Pulmonary Trunk, Percutaneous Approach@, @Ultrasonography of Single Coronary Artery, Intravascular@, @Repair of other current obstetric laceration@]
+Original medications: [C01D, C09A, C03C, A07A, C07A, B01A]
+New medications: [C01E, C01D, C09A, C03C, A07A, C07A, B01A]
+
+Third visit:
+Original diagnoses: [@Acute respiratory failure with hypercapnia@, @Acidosis@, @Stenosis of coronary artery stent, initial encounter@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Paroxysmal atrial fibrillation@, @Multiple sclerosis@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Long term (current) use of aspirin@, @Hyperlipidemia, unspecified@, @Hypotension, unspecified@, @Bradycardia, unspecified@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@]
+New diagnoses: [@Acute respiratory failure with hypercapnia@, @Acidosis@, @Stenosis of coronary artery stent, initial encounter@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Paroxysmal atrial fibrillation@, @Multiple sclerosis@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Long term (current) use of aspirin@, @Hyperlipidemia, unspecified@, @Hypotension, unspecified@, @Bradycardia, unspecified@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Previous cesarean delivery, delivered, with or without mention of antepartum condition@]
+Original procedures: [@Dilation of Coronary Artery, One Artery with Two Drug-eluting Intraluminal Devices, Percutaneous Approach@, @Measurement of Cardiac Sampling and Pressure, Right Heart, Percutaneous Approach@]
+New procedures: [@Dilation of Coronary Artery, One Artery with Two Drug-eluting Intraluminal Devices, Percutaneous Approach@, @Measurement of Cardiac Sampling and Pressure, Right Heart, Percutaneous Approach@, @Medical induction of labor@]
+Original medications: [A02A, A12C, B01A, A06A]
+New medications: [C01E, A02A, A12C, B01A, A06A]
+---

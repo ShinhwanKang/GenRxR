@@ -1,0 +1,151 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N07A.
+- We also have a list of medical variables possibly associated with N07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Benign neoplasm of heart@, @Body Mass Index 45.0-49.9, adult@, @Rheumatic aortic stenosis@, @Unspecified congenital anomaly of heart@, @Adhesive pericarditis@, @Myasthenia gravis with (acute) exacerbation@, @Congenital insufficiency of aortic valve@, @Acquired cardiac septal defect@, @Thoracic aneurysm, ruptured@, @Mechanical complication due to heart valve prosthesis@].
+Procedures: [@Extracorporeal circulation auxiliary to open heart surgery@, @Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @Open and other replacement of aortic valve with tissue graft@, @(Aorto)coronary bypass of three coronary arteries@, @(Aorto)coronary bypass of one coronary artery@, @Open and other replacement of mitral valve with tissue graft@, @Annuloplasty@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Open and other replacement of aortic valve@].
+Medications: [N01A, A12A, N02B, A10A, B05C, A02B, A01A, A06A, C01C, M01A, C03C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #25815:
+First visit
+Diagnoses: [@Ankylosing spondylitis@, @Urinary tract infection, site not specified@, @Pneumonia due to other gram-negative bacteria@, @Cervical spondylosis with myelopathy@, @Anticoagulants causing adverse effects in therapeutic use@, @Bipolar I disorder, most recent episode (or current) unspecified@, @Unspecified essential hypertension@]
+Procedures: [@Atlas-axis spinal fusion@, @Temporary tracheostomy@, @Other exploration and decompression of spinal canal@, @Other cervical fusion of the posterior column, posterior technique@, @Fusion or refusion of 4-8 vertebrae@, @Interruption of the vena cava@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Transfusion of packed cells@, @Insertion of endotracheal tube@]
+Medications: [G03C, A03B, C02D, N05B, J01M, N01A, N06A, N05C, R03A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Mechanical complication of tracheostomy@, @Cardiac arrest@, @Bacteremia@, @Surgical operation with formation of external stoma causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@, @Rheumatoid arthritis@, @Unspecified essential hypertension@, @Gastrostomy status@, @Anemia, unspecified@, @Bipolar disorder, unspecified@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Bronchoscopy through artificial stoma@]
+Medications: [C02D, J01M, A07A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonitis due to inhalation of food or vomitus@, @Sepsis@, @Tracheostomy status@, @Gastrostomy status@, @Bipolar I disorder, most recent episode (or current) unspecified@, @Cervical spondylosis with myelopathy@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Spinal tap@, @Infusion of vasopressor agent@, @Transfusion of packed cells@]
+Medications: [G03C, C02D, N05B, J01M, A12B, C07A, A01A, N02B, A12C, A06A, A02B]
+
+Patient #15894:
+First visit
+Diagnoses: [@Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Other primary cardiomyopathies@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Pure hypercholesterolemia@, @Other specified cardiac dysrhythmias@, @Anemia, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+Procedures: [@Injection or infusion of nesiritide@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [C03D, C01A, H03A, C01D, N05A, C09A, C01C, R01A, J01M, N06A, C10A, C03C, A12B, B05C, A01A, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Benign neoplasm of colon@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Unspecified acquired hypothyroidism@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+Procedures: [@Open and other right hemicolectomy@, @Other small-to-large intestinal anastomosis@, @Transfusion of packed cells@]
+Medications: [C02C, H03A, C01C, N05C, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A06A]
+
+Patient #29722:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Cardiogenic shock@, @Acute kidney failure with lesion of tubular necrosis@, @Pneumonia, organism unspecified@, @Cirrhosis of liver without mention of alcohol@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Congestive heart failure, unspecified@, @Acute on chronic systolic heart failure@, @Chronic kidney disease, Stage III (moderate)@, @Ulcer of calf@, @Severe sepsis@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Coronary atherosclerosis of native coronary artery@, @Polyneuropathy in diabetes@, @Other and unspecified hyperlipidemia@, @Venous (peripheral) insufficiency, unspecified@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [D06A, V03A, A04A, J01D, N03A, C01C, A10A, A07A, B05C, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Dehydration@, @Congestive heart failure, unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Polyneuropathy in diabetes@, @Hypotension, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Venous (peripheral) insufficiency, unspecified@, @Long-term (current) use of insulin@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C03B, S01E, C05A, N03A, N05B, A10A, N06A, A07A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Hepatic encephalopathy@, @Acute kidney failure, unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Other convulsions@, @Cirrhosis of liver without mention of alcohol@, @Combined systolic and diastolic heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Diabetes with other specified manifestations, type II or unspecified type, uncontrolled@, @Cellulitis and abscess of upper arm and forearm@, @Malnutrition of moderate degree@, @Ulcer of other part of lower limb@, @Coronary atherosclerosis of native coronary artery@, @Personal history of tobacco use@, @Unspecified pruritic disorder@, @Abnormal coagulation profile@, @Venous (peripheral) insufficiency, unspecified@]
+Procedures: [@Hemodialysis@, @Venous catheterization for renal dialysis@, @Biopsy of bone marrow@, @Other immobilization, pressure, and attention to wound@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@]
+Medications: [S01E, D06A, D01A, C05A, V03A, D04A, C01B, N03A, C09A, N05B, A10A, A07A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #25815:**
+- **First Visit:** This patient presents with a complex medical history including conditions like ankylosing spondylitis and cervical spondylosis, which are indicative of chronic musculoskeletal issues. They also have a history of pneumonia and urinary tract infections, suggesting susceptibility to infections. The patient has been treated with various procedures, including spinal fusion and tracheostomy, indicating severe respiratory and spinal complications. Medications include anticoagulants and antipsychotics, reflecting management of bipolar disorder and hypertension.
+- **Second Visit:** The patient's condition appears to have deteriorated, with complications from tracheostomy leading to cardiac arrest and bacteremia. The presence of rheumatoid arthritis and hypertension persists, and the patient continues to receive intensive care, including mechanical ventilation and bronchoscopy.
+- **Third Visit:** The patient is now dealing with septicemia and sepsis, alongside respiratory complications from tracheostomy. The ongoing management of bipolar disorder and spinal issues is evident, with treatments focusing on infection control and respiratory support.
+
+**Patient #15894:**
+- **First Visit:** This patient suffers from significant cardiac issues, including heart failure and atrial fibrillation, alongside hypertension and hypercholesterolemia. The presence of coronary atherosclerosis and anemia suggests a compromised cardiovascular system. Treatments include cardiac medications and procedures like transfusions.
+- **Second Visit:** The focus shifts slightly to include benign neoplasm of the colon, alongside ongoing cardiac complications. The patient has undergone surgical procedures for colon issues, while continuing to manage heart-related conditions with medications.
+
+**Patient #29722:**
+- **First Visit:** This patient presents with severe systemic issues, including septicemia and cardiogenic shock, alongside acute kidney failure and liver cirrhosis. The presence of diabetes with neurological manifestations and heart failure indicates a complex interplay of chronic diseases. Treatments focus on stabilizing the cardiovascular and renal systems.
+- **Second Visit:** The patient continues to battle pneumonia and kidney failure, with diabetes and heart failure remaining central to their condition. The management includes addressing dehydration and hypotension, with ongoing medication for diabetes and heart conditions.
+- **Third Visit:** The patient's condition has further complicated with hepatic encephalopathy and thrombocytopenia, alongside worsening kidney and heart failure. The presence of diabetes with renal manifestations and malnutrition indicates severe systemic deterioration, requiring intensive care and dialysis.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #29722** is the most plausible candidate for receiving N07A. This patient has a complex interplay of neurological and cardiovascular conditions, including epilepsy and severe heart failure, which may benefit from the neuroprotective and cardiovascular effects associated with N07A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #29722:
+
+First visit:
+Original diagnoses: [@Unspecified septicemia@, @Cardiogenic shock@, @Acute kidney failure with lesion of tubular necrosis@, @Pneumonia, organism unspecified@, @Cirrhosis of liver without mention of alcohol@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Congestive heart failure, unspecified@, @Acute on chronic systolic heart failure@, @Chronic kidney disease, Stage III (moderate)@, @Ulcer of calf@, @Severe sepsis@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Coronary atherosclerosis of native coronary artery@, @Polyneuropathy in diabetes@, @Other and unspecified hyperlipidemia@, @Venous (peripheral) insufficiency, unspecified@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Myasthenia gravis with (acute) exacerbation@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Extracorporeal circulation auxiliary to open heart surgery@]
+Original medications: [D06A, V03A, A04A, J01D, N03A, C01C, A10A, A07A, B05C, A12C, A06A, A02B]
+New medications: [N07A, N01A]
+
+Second visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Dehydration@, @Congestive heart failure, unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Polyneuropathy in diabetes@, @Hypotension, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Venous (peripheral) insufficiency, unspecified@, @Long-term (current) use of insulin@]
+New diagnoses: [@Congenital insufficiency of aortic valve@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Annuloplasty@]
+Original medications: [C03B, S01E, C05A, N03A, N05B, A10A, N06A, A07A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N07A, A12A]
+
+Third visit:
+Original diagnoses: [@Hepatic encephalopathy@, @Acute kidney failure, unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Other convulsions@, @Cirrhosis of liver without mention of alcohol@, @Combined systolic and diastolic heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Diabetes with other specified manifestations, type II or unspecified type, uncontrolled@, @Cellulitis and abscess of upper arm and forearm@, @Malnutrition of moderate degree@, @Ulcer of other part of lower limb@, @Coronary atherosclerosis of native coronary artery@, @Personal history of tobacco use@, @Unspecified pruritic disorder@, @Abnormal coagulation profile@, @Venous (peripheral) insufficiency, unspecified@]
+New diagnoses: [@Benign neoplasm of heart@]
+Original procedures: [@Hemodialysis@, @Venous catheterization for renal dialysis@, @Biopsy of bone marrow@, @Other immobilization, pressure, and attention to wound@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Open and other replacement of aortic valve with tissue graft@]
+Original medications: [S01E, D06A, D01A, C05A, V03A, D04A, C01B, N03A, C09A, N05B, A10A, A07A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N07A, C03C]
+---

@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01E.
+- We also have a list of medical variables possibly associated with C01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of one or more phalanges of foot@, @Closed fracture of eight or more ribs@, @Lyme Disease@, @Superficial injury of cornea@, @Assault by other and unspecified firearm@, @Closed fracture of shaft of clavicle@, @Other specified congenital anomalies of brain@, @Closed fracture of unspecified part of upper end of humerus@, @Injury to liver with open wound into cavity, laceration, unspecified@, @Accidental puncture or laceration of dura during a procedure@].
+Procedures: [@Other surgical occlusion of vessels, upper limb vessels@, @High-dose infusion interleukin-2 [IL-2]@, @Closed [percutaneous] [needle] biopsy of mediastinum@, @Other repair of nasal sinus@, @Refusion of dorsal and dorsolumbar spine, anterior column, anterior technique@, @Other incision of bone without division, other bones@, @Intravascular imaging, other specified vessel(s)@, @Intravascular imaging of intrathoracic vessels@, @Respiratory medication administered by nebulizer@, @Removal of spinal neurostimulator lead(s)@].
+Medications: [V04C, M01A, A16A, N02B, N07A, G03X, L01D, L01A, P03A, J01A, A03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #2208:
+First visit
+Diagnoses: [@Other septicemia due to gram-negative organisms@, @Acute myocardial infarction of anterolateral wall, initial episode of care@, @Septic shock@, @Blood in stool@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Ulcer of heel and midfoot@, @Pressure ulcer, lower back@, @Severe sepsis@, @Multiple sclerosis@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Bipolar disorder, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Atherosclerosis of native arteries of the extremities with ulceration@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+Medications: [J01X, J01E, H03A, J01D, C09A, A10A, R03A, C10A, A07A, C07A, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Pressure ulcer, heel@, @Pressure ulcer, lower back@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Unspecified essential hypertension@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@, @Atherosclerosis of native arteries of the extremities, unspecified@, @Presence of cerebrospinal fluid drainage device@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Hypovolemia@, @Tachycardia, unspecified@, @Anemia, unspecified@, @Gastrostomy status@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Gastroparesis@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Abnormal coagulation profile@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Insertion of other (naso-)gastric tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [C02A, J01E, A03F, H03A, A04A, J01D, C09A, A10A, N05C, R03A, C10A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Septic shock@, @Acute respiratory failure@, @Diastolic heart failure, unspecified@, @Malignant neoplasm of other parts of bronchus or lung@, @Severe sepsis@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Presence of cerebrospinal fluid drainage device@, @Bipolar disorder, unspecified@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pressure ulcer, lower back@, @Pressure ulcer, unspecified stage@, @Pressure ulcer, stage II@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Cardiopulmonary resuscitation, not otherwise specified@]
+Medications: [C02A, A03F, H03A, J01D, N05A, C09A, C01C, A10A, R03A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #32052:
+First visit
+Diagnoses: [@Unspecified condition of brain@, @Depressive disorder, not elsewhere classified@, @Personal history of malignant neoplasm of breast@, @Personal history of irradiation, presenting hazards to health@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Ventricular shunt to extracranial site NEC@, @Other repair of cerebral meninges@, @Insertion of skull plate@]
+Medications: [A04A, J01D, N05A, N06A, A07A, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Personal history of malignant neoplasm of breast@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@]
+Medications: [D04A, C02D, N05A, N02A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #9823:
+First visit
+Diagnoses: [@Benign neoplasm of cerebral meninges@, @Urinary tract infection, site not specified@, @Other convulsions@, @Unspecified essential hypertension@, @Unspecified glaucoma@, @Other musculoskeletal symptoms referable to limbs@]
+Procedures: [@Excision of lesion or tissue of cerebral meninges@, @Other repair of cerebral meninges@]
+Medications: [C02A, C09C, J01E, B03B, D04A, A04A, N03A, J01M, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other convulsions@, @Compression of brain@, @Difficulty in walking@, @Unspecified essential hypertension@, @Constipation, unspecified@, @Pain in limb@, @Disorders of bursae and tendons in shoulder region, unspecified@, @History of fall@, @Diarrhea@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Endovascular (total) embolization or occlusion of head and neck vessels@, @Arteriography of cerebral arteries@, @Transfusion of packed cells@]
+Medications: [C09C, S01E, D06A, N03A, N01A, A10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #2208:**
+This patient has a complex medical history with multiple visits to the hospital. Initially, they presented with severe infections, including septicemia and septic shock, alongside cardiovascular issues such as acute myocardial infarction and hypertension. They also have chronic conditions like Alzheimer's disease, diabetes, and multiple sclerosis. Procedures primarily involved venous catheterization and heart diagnostics. Medications included antibiotics, antihypertensives, and diabetes management drugs. In subsequent visits, the patient continued to struggle with infections, respiratory issues, and complications from diabetes, requiring invasive mechanical ventilation and blood transfusions. The consistent presence of cardiovascular and severe systemic infections suggests a potential benefit from C01E, a cardiovascular medication.
+
+**Patient #32052:**
+This patient has a history of brain-related conditions, including unspecified brain conditions and secondary malignant neoplasms. They have undergone multiple brain surgeries and have a history of breast cancer. The medications are primarily focused on managing neurological symptoms and pain. The patient's conditions are more neurological and oncological, with no direct cardiovascular issues that would warrant the prescription of C01E.
+
+**Patient #9823:**
+This patient has a history of benign brain neoplasms and convulsions, alongside hypertension and urinary tract infections. They have undergone surgical procedures related to brain lesions and cerebral meninges. Medications include antihypertensives and anticonvulsants. The patient's conditions are primarily neurological and musculoskeletal, with hypertension being the only potential link to cardiovascular treatment, but not as pronounced as in Patient #2208.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #2208** is the most plausible candidate for receiving C01E. This is due to their significant cardiovascular issues, including acute myocardial infarction, hypertension, and heart failure, which align with the therapeutic effects of C01E. The presence of severe systemic infections and multiple chronic conditions further supports the potential benefit of this cardiovascular medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #2208:
+
+First visit:
+Original diagnoses: [@Other septicemia due to gram-negative organisms@, @Acute myocardial infarction of anterolateral wall, initial episode of care@, @Septic shock@, @Blood in stool@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Ulcer of heel and midfoot@, @Pressure ulcer, lower back@, @Severe sepsis@, @Multiple sclerosis@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Bipolar disorder, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Atherosclerosis of native arteries of the extremities with ulceration@]
+New diagnoses: [@Closed fracture of one or more phalanges of foot@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+New procedures: [@Intravascular imaging of intrathoracic vessels@]
+Original medications: [J01X, J01E, H03A, J01D, C09A, A10A, R03A, C10A, A07A, C07A, A01A, A12C, B01A, A06A, A02B]
+New medications: [C01E, M01A]
+
+Second visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Pressure ulcer, heel@, @Pressure ulcer, lower back@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Unspecified essential hypertension@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@, @Atherosclerosis of native arteries of the extremities, unspecified@, @Presence of cerebrospinal fluid drainage device@, @Friedländer's bacillus infection in conditions classified elsewhere and of unspecified site@, @Hypovolemia@, @Tachycardia, unspecified@, @Anemia, unspecified@, @Gastrostomy status@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Gastroparesis@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Abnormal coagulation profile@]
+New diagnoses: [@Lyme Disease@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Insertion of other (naso-)gastric tube@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Respiratory medication administered by nebulizer@]
+Original medications: [C02A, J01E, A03F, H03A, A04A, J01D, C09A, A10A, N05C, R03A, C10A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01E, V04C]
+
+Third visit:
+Original diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Septic shock@, @Acute respiratory failure@, @Diastolic heart failure, unspecified@, @Malignant neoplasm of other parts of bronchus or lung@, @Severe sepsis@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Presence of cerebrospinal fluid drainage device@, @Bipolar disorder, unspecified@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pressure ulcer, lower back@, @Pressure ulcer, unspecified stage@, @Pressure ulcer, stage II@]
+New diagnoses: [@Superficial injury of cornea@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Cardiopulmonary resuscitation, not otherwise specified@]
+New procedures: [@Removal of spinal neurostimulator lead(s)@]
+Original medications: [C02A, A03F, H03A, J01D, N05A, C09A, C01C, A10A, R03A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01E, L01D]
+---

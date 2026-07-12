@@ -1,0 +1,135 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A10B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A10B.
+- We also have a list of medical variables possibly associated with A10B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Myasthenia gravis without (acute) exacerbation@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Cellulitis and abscess of toe, unspecified@, @Abrasion of other part of head, initial encounter@, @Thoracic aneurysm without mention of rupture@, @Other antihypertensive agents causing adverse effects in therapeutic use@, @Polycystic ovaries@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@, @Subarachnoid hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@].
+Procedures: [@Repair of perirectal fistula@, @Cricopharyngeal myotomy@, @Other repair of esophagus@, @Division of joint capsule, ligament, or cartilage, shoulder@, @Release of tarsal tunnel@, @Implantation or replacement of carotid sinus stimulation device, total system@, @Open reduction of dislocation of hand and finger@, @Suture of tendon sheath of hand@, @Percutaneous angioscopy@, @Drainage of Left Hand Skin, External Approach@].
+Medications: [C09X, H04A, N07A, B05C, C10A, C09A, G03B, A10A, C03A, C08D, C09C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10422574:
+First visit
+Diagnoses: [@Full-term premature rupture of membranes, onset of labor within 24 hours of rupture@, @Secondary uterine inertia@, @Labor and delivery complicated by cord around neck, without compression, not applicable or unspecified@, @Endocrine, nutritional and metabolic diseases complicating childbirth@, @Hypothyroidism, unspecified@, @Obesity complicating childbirth@, @Obesity, unspecified@, @Abnormality in fetal heart rate and rhythm complicating labor and delivery@, @41 weeks gestation of pregnancy@, @Single live birth@]
+Procedures: [@Extraction of Products of Conception, Low, Open Approach@]
+Medications: [M01A, A02A, A12A]
+
+Patient #10185295:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Other chronic nonalcoholic liver disease@, @Urinary tract infection, site not specified@, @Coronary atherosclerosis of native coronary artery@, @Friedländer's bacillus infection in conditions classified elsewhere and of unspecified site@, @Examination of participant in clinical trial@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Other specified cardiac dysrhythmias@, @Myalgia and myositis, unspecified@, @Polymyalgia rheumatica@, @Tobacco use disorder@, @Unspecified acquired hypothyroidism@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Coronary arteriography using two catheters@]
+Medications: [R06A, N07B, M03B, J01M, C01B, R03A, N03A, A12B, C10A, N06A, C07A, A01A, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Atherosclerotic heart disease of native coronary artery with unstable angina pectoris@, @Urinary tract infection, site not specified@, @Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere@, @Type 2 diabetes mellitus without complications@, @Essential (primary) hypertension@, @Aphasia@, @Presence of coronary angioplasty implant and graft@, @Anxiety disorder, unspecified@, @Long term (current) use of antithrombotics/antiplatelets@, @Encounter for immunization@, @Old myocardial infarction@, @Hyperlipidemia, unspecified@, @Long term (current) use of insulin@, @Personal history of nicotine dependence@, @Family history of ischemic heart disease and other diseases of the circulatory system@, @Cardiac catheterization as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Other place in hospital as the place of occurrence of the external cause@, @Dizziness and giddiness@]
+Procedures: [@Measurement of Cardiac Sampling and Pressure, Left Heart, Percutaneous Approach@, @Dilation of Coronary Artery, One Artery, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@]
+Medications: [J01C, H04A, C10A, N06A, A10A, A02A, C07A, A01A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Umbilical hernia without obstruction or gangrene@, @Laparoscopic surgical procedure converted to open procedure@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Old myocardial infarction@, @Polymyalgia rheumatica@, @Tachycardia, unspecified@, @Hyperlipidemia, unspecified@, @Personal history of nicotine dependence@, @Gastro-esophageal reflux disease without esophagitis@, @Other disorders of phosphorus metabolism@, @Anxiety disorder, unspecified@, @Irritable bowel syndrome without diarrhea@, @Personal history of malignant neoplasm of other organs and systems@, @Type 2 diabetes mellitus without complications@, @Long term (current) use of insulin@, @Hypomagnesemia@, @Fatty (change of) liver, not elsewhere classified@]
+Procedures: [@Resection of Ascending Colon, Open Approach@, @Excision of Ileum, Open Approach@, @Repair Abdominal Wall, Open Approach@, @Inspection of Peritoneal Cavity, Percutaneous Endoscopic Approach@]
+Medications: [A12A, A12C]
+
+Patient #10381595:
+First visit
+Diagnoses: [@Other cholangitis@, @Candidal stomatitis@, @Essential (primary) hypertension@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Pure hypercholesterolemia, unspecified@, @Personal history of nicotine dependence@, @Acquired absence of other specified parts of digestive tract@, @Contact with and (suspected) exposure to COVID-19@, @Hypothyroidism, unspecified@, @Emphysema, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Obstructive sleep apnea (adult) (pediatric)@, @Other specified diseases of biliary tract@, @Abnormal results of liver function studies@]
+Procedures: [@Dilation of Common Bile Duct, Via Natural or Artificial Opening Endoscopic@, @Inspection of Larynx, Via Natural or Artificial Opening Endoscopic@]
+Medications: [A12A, A01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A10B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A10B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A10B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A10B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10422574:**
+  This patient experienced a full-term pregnancy with complications such as premature rupture of membranes and labor issues like secondary uterine inertia. The patient also dealt with metabolic challenges, including obesity and hypothyroidism, which complicated childbirth. The primary procedure involved was the extraction of products of conception. The medications prescribed were primarily for pain relief and gastrointestinal issues. Given the context, prescribing A10B, typically used for diabetes management, seems unrelated to the patient's current conditions.
+
+- **Patient #10185295:**
+  Over three visits, this patient presented with a complex cardiovascular profile, including coronary artery disease, myocardial infarction, and hypertension. The patient also has a history of diabetes, managed with insulin, and hyperlipidemia. Procedures focused on coronary interventions like angioplasty and stenting. The medication regimen included antihypertensives, lipid-lowering agents, and antidiabetics. The presence of type 2 diabetes and cardiovascular comorbidities makes this patient a plausible candidate for A10B, which could aid in better glycemic control.
+
+- **Patient #10381595:**
+  This patient has a history of biliary tract issues, hypertension, and coronary artery disease without angina. Additional conditions include emphysema, hypothyroidism, and obstructive sleep apnea. The primary procedures involved endoscopic inspections and dilation of the bile duct. Medications were focused on managing gastrointestinal and oral health. While the patient has cardiovascular issues, the absence of diabetes or related metabolic disorders makes the prescription of A10B less relevant.
+
+2. Selection of the Most Suitable Patient:
+
+Patient #10185295 is the most suitable candidate for receiving A10B. The patient has type 2 diabetes, cardiovascular diseases, and is already on insulin therapy. A10B could potentially improve glycemic control and reduce cardiovascular risks associated with diabetes.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10185295:
+
+First visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Other chronic nonalcoholic liver disease@, @Urinary tract infection, site not specified@, @Coronary atherosclerosis of native coronary artery@, @Friedländer's bacillus infection in conditions classified elsewhere and of unspecified site@, @Examination of participant in clinical trial@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Other specified cardiac dysrhythmias@, @Myalgia and myositis, unspecified@, @Polymyalgia rheumatica@, @Tobacco use disorder@, @Unspecified acquired hypothyroidism@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@]
+New diagnoses: [@Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Coronary arteriography using two catheters@]
+New procedures: []
+Original medications: [R06A, N07B, M03B, J01M, C01B, R03A, N03A, A12B, C10A, N06A, C07A, A01A, A12C, B01A, A06A]
+New medications: [A10B, C09A]
+
+Second visit:
+Original diagnoses: [@Atherosclerotic heart disease of native coronary artery with unstable angina pectoris@, @Urinary tract infection, site not specified@, @Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere@, @Type 2 diabetes mellitus without complications@, @Essential (primary) hypertension@, @Aphasia@, @Presence of coronary angioplasty implant and graft@, @Anxiety disorder, unspecified@, @Long term (current) use of antithrombotics/antiplatelets@, @Encounter for immunization@, @Old myocardial infarction@, @Hyperlipidemia, unspecified@, @Long term (current) use of insulin@, @Personal history of nicotine dependence@, @Family history of ischemic heart disease and other diseases of the circulatory system@, @Cardiac catheterization as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Other place in hospital as the place of occurrence of the external cause@, @Dizziness and giddiness@]
+New diagnoses: [@Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@]
+Original procedures: [@Measurement of Cardiac Sampling and Pressure, Left Heart, Percutaneous Approach@, @Dilation of Coronary Artery, One Artery, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@]
+New procedures: []
+Original medications: [J01C, H04A, C10A, N06A, A10A, A02A, C07A, A01A, B05C, A12C, N02B, B01A, A06A]
+New medications: [A10B]
+
+Third visit:
+Original diagnoses: [@Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Umbilical hernia without obstruction or gangrene@, @Laparoscopic surgical procedure converted to open procedure@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Old myocardial infarction@, @Polymyalgia rheumatica@, @Tachycardia, unspecified@, @Hyperlipidemia, unspecified@, @Personal history of nicotine dependence@, @Gastro-esophageal reflux disease without esophagitis@, @Other disorders of phosphorus metabolism@, @Anxiety disorder, unspecified@, @Irritable bowel syndrome without diarrhea@, @Personal history of malignant neoplasm of other organs and systems@, @Type 2 diabetes mellitus without complications@, @Long term (current) use of insulin@, @Hypomagnesemia@, @Fatty (change of) liver, not elsewhere classified@]
+New diagnoses: [@Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@]
+Original procedures: [@Resection of Ascending Colon, Open Approach@, @Excision of Ileum, Open Approach@, @Repair Abdominal Wall, Open Approach@, @Inspection of Peritoneal Cavity, Percutaneous Endoscopic Approach@]
+New procedures: []
+Original medications: [A12A, A12C]
+New medications: [A10B]
+---

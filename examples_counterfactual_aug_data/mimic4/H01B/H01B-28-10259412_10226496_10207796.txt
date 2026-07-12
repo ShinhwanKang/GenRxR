@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (H01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed H01B.
+- We also have a list of medical variables possibly associated with H01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Outcome of delivery, single liveborn@, @Elderly primigravida, delivered, with or without mention of antepartum condition@, @Carrier or suspected carrier of group B streptococcus@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Transient hypertension of pregnancy, delivered , with or without mention of antepartum condition@, @Other current conditions classifiable elsewhere of mother, delivered, with or without mention of antepartum condition@, @First-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Mental disorders of mother, delivered, with or without mention of antepartum condition@, @Other and unspecified cord entanglement, without mention of compression, complicating labor and delivery, delivered, with or without mention of antepartum condition@, @Post term pregnancy, delivered, with or without mention of antepartum condition@].
+Procedures: [@Other operations assisting delivery@, @Total excision of pituitary gland, transsphenoidal approach@, @Supplement Left Sphenoid Bone with Autologous Tissue Substitute, Percutaneous Endoscopic Approach@, @Supplement Spinal Meninges with Autologous Tissue Substitute, Open Approach@, @Excision of Pituitary Gland, Percutaneous Endoscopic Approach@, @Repair Right Sphenoid Sinus, Percutaneous Endoscopic Approach@, @Repair Left Sphenoid Sinus, Percutaneous Endoscopic Approach@, @Introduction of Other Therapeutic Substance into Mouth and Pharynx, Via Natural or Artificial Opening@, @Episiotomy@, @Drainage of Spinal Canal, Percutaneous Approach@].
+Medications: [C05A, C01E, R05D, A02A, N02B, H03B, G03A, J07A, A06A, A12A, M01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10259412:
+First visit
+Diagnoses: [@Intracerebral hemorrhage@, @Delirium due to conditions classified elsewhere@, @Hemiplegia, unspecified, affecting unspecified side@, @Alcohol withdrawal@, @Physical restraints status@, @Alcohol abuse, continuous@, @Tobacco use disorder@, @Leukocytosis, unspecified@, @Depressive disorder, not elsewhere classified@, @Unspecified essential hypertension@, @Tachycardia, unspecified@, @Facial weakness@, @Dysarthria@, @Need for prophylactic vaccination and inoculation against influenza@, @Fever, unspecified@]
+Procedures: [@Other incision of brain@, @Other craniectomy@, @Other repair of cerebral meninges@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Extraction of other tooth@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A11D, C01C, J01C, N05C, B03B, C02D, C09A, N05A, N03A, A12B, J01D, C07A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Alcohol abuse, continuous@, @Tobacco use disorder@, @Other late effects of cerebrovascular disease@, @Muscle weakness (generalized)@, @Other late effects of cerebrovascular disease, facial weakness@, @Unspecified essential hypertension@, @Insomnia, unspecified@]
+Procedures: [@Other cranial osteoplasty@]
+Medications: [M03B, B03B, C02D, N03A, J01D, N06A, C07A, N02A, A12C, N02B, B01A, A06A]
+
+Patient #10226496:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of other digestive organs@, @Antineoplastic chemotherapy induced pancytopenia@, @Syndrome of inappropriate secretion of antidiuretic hormone@, @Esophageal obstruction@, @Malignant neoplasm of unspecified part of unspecified bronchus or lung@, @Hypo-osmolality and hyponatremia@, @Hypomagnesemia@, @Other specified diseases of upper respiratory tract@, @Tachycardia, unspecified@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter@, @Unspecified place or not applicable@, @Do not resuscitate@, @Benign prostatic hyperplasia with lower urinary tract symptoms@, @Other retention of urine@, @Other diseases of bronchus, not elsewhere classified@]
+Procedures: [@Dilation of Esophagus with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Dilation of Trachea with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Dilation of Left Main Bronchus with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Dilation of Right Main Bronchus with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@]
+Medications: [R05D, N05A, N05B, A12B, A04A, C07A, A12A, A02B, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Esophageal obstruction@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Malignant neoplasm of unspecified part of unspecified bronchus or lung@, @Gastro-esophageal reflux disease without esophagitis@, @Hyperlipidemia, unspecified@, @Phlebitis and thrombophlebitis of other sites@, @Personal history of other malignant neoplasm of bronchus and lung@, @Personal history of nicotine dependence@]
+Procedures: [@Inspection of Upper Intestinal Tract, Via Natural or Artificial Opening Endoscopic@]
+Medications: [D04A, A02A, A12A, A12C, N02B, B01A, A06A]
+
+Patient #10207796:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Chronic total occlusion of coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Obstructive sleep apnea (adult)(pediatric)@, @Chronic airway obstruction, not elsewhere classified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of urinary calculi@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Coronary arteriography using two catheters@]
+Medications: [G04C, A03B, C03D, C03A, C01D, D07A, D04A, R03A, A12B, C10A, A01A, A02B, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Type 2 diabetes mellitus with other specified complication@, @Urinary tract infection, site not specified@, @Bacteremia@, @Chronic diastolic (congestive) heart failure@, @Hypertensive heart disease with heart failure@, @Enterococcus as the cause of diseases classified elsewhere@, @Benign prostatic hyperplasia with lower urinary tract symptoms@, @Other retention of urine@, @Iron deficiency anemia, unspecified@, @Contact with and (suspected) exposure to COVID-19@, @Obstructive sleep apnea (adult) (pediatric)@, @Spinal stenosis, lumbar region without neurogenic claudication@, @Atherosclerosis of aorta@, @Personal history of nicotine dependence@, @Chronic obstructive pulmonary disease, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Pure hypercholesterolemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Gout, unspecified@, @Solitary pulmonary nodule@, @Unspecified hearing loss, bilateral@, @Nonrheumatic mitral (valve) insufficiency@, @Presence of coronary angioplasty implant and graft@, @Malignant neoplasm of prostate@, @Calculus of kidney@, @Unilateral primary osteoarthritis, left knee@, @Unilateral primary osteoarthritis, left hip@]
+Procedures: [@Excision of Lumbar Vertebra, Percutaneous Approach, Diagnostic@, @Ultrasonography of Heart with Aorta, Transesophageal@]
+Medications: [J01C, C03C, A12A, N02A, B05C, A12C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing H01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving H01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received H01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [H01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10259412:**
+- **First Visit:** This patient presents with a complex neurological and substance use profile, including a history of intracerebral hemorrhage and delirium linked to other conditions. They also exhibit symptoms of alcohol withdrawal and continuous alcohol abuse, alongside tobacco use disorder. Neurological deficits such as hemiplegia and facial weakness are noted, likely related to cerebrovascular events. The patient has undergone significant neurological procedures, including brain incisions and craniectomy, and requires mechanical ventilation. The medication regimen is extensive, addressing cardiovascular issues, mental health, and pain management.
+- **Second Visit:** The patient's condition has evolved to focus more on the chronic effects of cerebrovascular disease, with ongoing alcohol and tobacco use. Muscle weakness and insomnia are new concerns, and the treatment plan continues to address cardiovascular and mental health needs.
+
+**Patient #10226496:**
+- **First Visit:** This patient is dealing with complex oncological and respiratory issues, including secondary malignant neoplasms and chemotherapy-induced complications. They have esophageal obstruction and respiratory challenges, including a malignant lung neoplasm. The patient has been treated with endoscopic procedures to alleviate obstructions and is on a medication regimen that includes treatments for respiratory and cardiovascular conditions.
+- **Second Visit:** The focus remains on managing cancer-related complications and respiratory issues. The patient's history of nicotine dependence is noted, and the treatment plan includes managing hyperlipidemia and gastro-esophageal reflux.
+
+**Patient #10207796:**
+- **First Visit:** This patient has significant cardiovascular issues, including coronary artery disease and hypertension, alongside metabolic concerns like hyperlipidemia. They have undergone coronary interventions, including angioplasty and stent insertion. The patient also deals with respiratory issues such as sleep apnea and chronic airway obstruction, and a history of urinary calculi.
+- **Second Visit:** The patient's condition now includes diabetes-related complications and a urinary tract infection. Cardiovascular issues persist, with heart failure and hypertension being prominent. The patient also has a history of prostate issues and is managing anemia and potential COVID-19 exposure. The treatment plan continues to address cardiovascular, respiratory, and metabolic health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10259412** is the most plausible candidate for receiving H01B. This decision is based on the patient's complex neurological and cardiovascular profile, which may benefit from the anticoagulant properties of H01B, particularly given the history of cerebrovascular events and the need for comprehensive management of cardiovascular risk factors.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10259412:
+First visit:
+Original diagnoses: [@Intracerebral hemorrhage@, @Delirium due to conditions classified elsewhere@, @Hemiplegia, unspecified, affecting unspecified side@, @Alcohol withdrawal@, @Physical restraints status@, @Alcohol abuse, continuous@, @Tobacco use disorder@, @Leukocytosis, unspecified@, @Depressive disorder, not elsewhere classified@, @Unspecified essential hypertension@, @Tachycardia, unspecified@, @Facial weakness@, @Dysarthria@, @Need for prophylactic vaccination and inoculation against influenza@, @Fever, unspecified@]
+New diagnoses: [@Carrier or suspected carrier of group B streptococcus@, @Transient hypertension of pregnancy, delivered, with or without mention of antepartum condition@]
+Original procedures: [@Other incision of brain@, @Other craniectomy@, @Other repair of cerebral meninges@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Extraction of other tooth@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Other operations assisting delivery@]
+Original medications: [A11D, C01C, J01C, N05C, B03B, C02D, C09A, N05A, N03A, A12B, J01D, C07A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [H01B, C05A]
+
+Second visit:
+Original diagnoses: [@Alcohol abuse, continuous@, @Tobacco use disorder@, @Other late effects of cerebrovascular disease@, @Muscle weakness (generalized)@, @Other late effects of cerebrovascular disease, facial weakness@, @Unspecified essential hypertension@, @Insomnia, unspecified@]
+New diagnoses: [@Mental disorders of mother, delivered, with or without mention of antepartum condition@]
+Original procedures: [@Other cranial osteoplasty@]
+New procedures: [@Episiotomy@]
+Original medications: [M03B, B03B, C02D, N03A, J01D, N06A, C07A, N02A, A12C, N02B, B01A, A06A]
+New medications: [H01B, G03A]
+---

@@ -1,0 +1,131 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N01B.
+- We also have a list of medical variables possibly associated with N01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Fever@, @Anoxic brain damage, not elsewhere classified@, @Other acute pain@, @Abscess of intestine@, @Drug withdrawal@, @Malignant neoplasm of lower lobe, bronchus or lung@, @Ulcer of calf@, @Pulmonary insufficiency following trauma and surgery@, @Other acute postoperative pain@, @Defibrination syndrome@].
+Procedures: [@Abd-perineal rect resect@, @Injection of other agent, except neurolytic@, @Vesicostomy@, @Excision or destruction of lesion of chest wall@, @Excision of lesion or tissue of diaphragm@, @Tot intra-abd colectomy@, @Anastomosis to anus@, @Truncal vagotomy@, @Manual rupture of joint adhesions@, @Partial gastrectomy with anastomosis to jejunum@].
+Medications: [J01G, G03C, P01B, N02A, N02B, N06B, B03A, M01A, H01C, A03F, G04C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10071944:
+First visit
+Diagnoses: [@Hemorrhagic disorder due to extrinsic circulating anticoagulants@, @Other fall from one level to another, initial encounter@, @Unspecified place or not applicable@, @Unspecified atrial fibrillation@, @Long term (current) use of anticoagulants@, @Essential (primary) hypertension@, @Adverse effect of anticoagulants, initial encounter@, @Obstructive sleep apnea (adult) (pediatric)@]
+Procedures: [@Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Approach@]
+Medications: [C03D, C03C]
+
+Patient #10384160:
+First visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Hepatic encephalopathy@, @Hepatorenal syndrome@, @Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Unspecified vascular insufficiency of intestine@, @Spontaneous bacterial peritonitis@, @Acquired coagulation factor deficiency@, @Paralytic ileus@, @Acidosis@, @Unspecified protein-calorie malnutrition@, @Mechanical complication of other vascular device, implant, and graft@, @Acute posthemorrhagic anemia@, @Other ascites@, @Portal hypertension@, @Alcoholic cirrhosis of liver@, @Chronic obstructive asthma, unspecified@, @Personal history of tobacco use@, @Esophageal reflux@, @Other and unspecified alcohol dependence, in remission@, @Encounter for palliative care@, @Other fluid overload@, @Hypovolemia@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in residential institution@, @Sepsis@, @Anemia of other chronic disease@, @Other secondary thrombocytopenia@, @Dysphagia, unspecified@, @Do not resuscitate status@, @Hypoxemia@, @Atrial fibrillation@, @Other specified disorders of stomach and duodenum@]
+Procedures: [@Central venous catheter placement with guidance@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous abdominal drainage@, @Other endoscopy of small intestine@]
+Medications: [J01X, B02B, R01A, B03B, C01B, R03A, H04A, A12B, C03C, A04A, J01D, A10A, A07A, A01A, A02B, B05C, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Unspecified protein-calorie malnutrition@, @Acute kidney failure, unspecified@, @Other ascites@, @Chronic obstructive asthma, unspecified@, @Hyposmolality and/or hyponatremia@, @Esophageal varices without mention of bleeding@, @Other specified disorders of biliary tract@, @Adult failure to thrive@, @Esophageal reflux@, @Other specified anemias@, @Abnormal coagulation profile@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Alcohol abuse, in remission@, @Personal history of tobacco use@, @Body Mass Index between 19-24, adult@]
+Procedures: [@Percutaneous abdominal drainage@, @Endoscopic insertion of stent (tube) into bile duct@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J01C, B03B, A12B, C03C, N06A, A02B, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Nutritional marasmus@, @Acute kidney failure, unspecified@, @Cholangitis@, @Other ascites@, @Portal hypertension@, @Chronic obstructive asthma, unspecified@, @Calculus of bile duct without mention of cholecystitis, with obstruction@, @Other and unspecified alcohol dependence, in remission@, @Esophageal reflux@, @Personal history of tobacco use@, @Leukocytosis, unspecified@, @Chronic kidney disease, unspecified@, @Adult failure to thrive@, @Other specified disorders of stomach and duodenum@]
+Procedures: [@Percutaneous abdominal drainage@, @Other endoscopy of small intestine@, @Enteral infusion of concentrated nutritional substances@, @Other gastroscopy@, @Endoscopic excision or destruction of lesion or tissue of esophagus@]
+Medications: [B02B, J01C, B03B, C01B, N05A, R03A, A12B, C03C, N06A, C07A, A02B, N02A, B05C, A12C, N02B, B01A]
+
+Patient #10427193:
+First visit
+Diagnoses: [@Malignant neoplasm of upper lobe, bronchus or lung@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Alcohol abuse, unspecified@, @Esophageal reflux@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Other vitamin B12 deficiency anemia@, @Chronic airway obstruction, not elsewhere classified@, @Hip joint replacement@]
+Procedures: [@Thoracoscopic lobectomy of lung@]
+Medications: [C01A, C05A, N05B, A04A, N06A, A02A, C07A, A12A, A02B, N02A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Urinary tract infection, site not specified@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@, @Diverticulosis of colon (without mention of hemorrhage)@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Benign neoplasm of colon@, @Atrial fibrillation@, @Other and unspecified alcohol dependence, continuous@, @Unspecified essential hypertension@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Hip joint replacement@, @Tobacco use disorder@, @Chronic airway obstruction, not elsewhere classified@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Endoscopic destruction of other lesion or tissue of large intestine@, @Arteriography of other intra-abdominal arteries@]
+Medications: [C01A, A11D, N07B, R05D, R05C, R01A, N05C, B03B, D04A, C01B, N05B, A12B, J01D, N06A, C07A, A12A, A02B, B05C, A12C, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10071944:**
+This patient has a history of bleeding disorders linked to anticoagulant use, along with hypertension and atrial fibrillation. They experienced a fall and have obstructive sleep apnea. The primary treatment involved managing pleural effusion through drainage. Given the bleeding risks and anticoagulant use, prescribing N01B, which could potentially alter pain perception or consciousness, might not be immediately suitable without further context.
+
+**Patient #10384160:**
+This patient presents with severe liver disease, including alcoholic cirrhosis, and complications such as ascites, malnutrition, and acute kidney failure. They have undergone multiple procedures for nutritional support and drainage of abdominal fluid. Across visits, the patient's condition remains critical with ongoing liver and kidney issues. The complexity and severity of their conditions, along with palliative care, suggest a cautious approach to introducing N01B, which may affect neurological status or pain management.
+
+**Patient #10427193:**
+Initially, this patient was treated for lung cancer with surgical intervention and has a history of atrial fibrillation, hypertension, and alcohol use. In subsequent visits, complications included anemia, infections, and gastrointestinal issues, with ongoing management of chronic conditions like osteoarthritis. The patient's history of cancer and pain management needs, alongside cardiovascular issues, could make them a candidate for N01B if pain control or sedation is required.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10427193** is the most plausible candidate for receiving N01B. This patient has a history of cancer and associated pain, along with cardiovascular conditions that may benefit from the analgesic or sedative properties of N01B. The need for managing pain and potential sedation during procedures aligns with the potential uses of N01B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10427193:
+First visit:
+Original diagnoses: [@Malignant neoplasm of upper lobe, bronchus or lung@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Alcohol abuse, unspecified@, @Esophageal reflux@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Other vitamin B12 deficiency anemia@, @Chronic airway obstruction, not elsewhere classified@, @Hip joint replacement@]
+New diagnoses: [@Other acute pain@]
+Original procedures: [@Thoracoscopic lobectomy of lung@]
+New procedures: [@Injection of other agent, except neurolytic@]
+Original medications: [C01A, C05A, N05B, A04A, N06A, A02A, C07A, A12A, A02B, N02A, N02B, B01A, A06A]
+New medications: [N01B, N02A]
+
+Second visit:
+Original diagnoses: [@Acute posthemorrhagic anemia@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Urinary tract infection, site not specified@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@, @Diverticulosis of colon (without mention of hemorrhage)@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Benign neoplasm of colon@, @Atrial fibrillation@, @Other and unspecified alcohol dependence, continuous@, @Unspecified essential hypertension@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Hip joint replacement@, @Tobacco use disorder@, @Chronic airway obstruction, not elsewhere classified@]
+New diagnoses: [@Other acute postoperative pain@]
+Original procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Endoscopic destruction of other lesion or tissue of large intestine@, @Arteriography of other intra-abdominal arteries@]
+New procedures: [@Manual rupture of joint adhesions@]
+Original medications: [C01A, A11D, N07B, R05D, R05C, R01A, N05C, B03B, D04A, C01B, N05B, A12B, J01D, N06A, C07A, A12A, A02B, B05C, A12C, A06A]
+New medications: [N01B, N02B]
+
+---

@@ -1,0 +1,144 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A02B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A02B.
+- We also have a list of medical variables possibly associated with A02B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Other specified disorders of stomach and duodenum@, @Other specified disorders of pancreatic internal secretion@, @Hepatorenal syndrome@, @Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Ventilator associated pneumonia@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Gastroesophageal laceration-hemorrhage syndrome@].
+Procedures: [@Extracorporeal circulation auxiliary to open heart surgery@, @Single internal mammary-coronary artery bypass@, @Open and other replacement of aortic valve with tissue graft@, @(Aorto)coronary bypass of two coronary arteries@, @Endoscopic control of gastric or duodenal bleeding@, @(Aorto)coronary bypass of three coronary arteries@, @(Aorto)coronary bypass of one coronary artery@, @Other enterostomy@, @Endoscopic excision or destruction of lesion or tissue of esophagus@, @Other transplant of liver@].
+Medications: [A12C, A06A, B05C, N01A, A12A, L01A, R01B, A16A, M01C, V04C, N07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #21235:
+First visit
+Diagnoses: [@Single liveborn, born in hospital, delivered without mention of cesarean section@, @Other respiratory problems after birth@, @Need for prophylactic vaccination and inoculation against viral hepatitis@]
+Procedures: [@Prophylactic administration of vaccine against other diseases@, @Laryngoscopy and other tracheoscopy@]
+Medications: [A12B]
+
+Patient #26737:
+First visit
+Diagnoses: [@Atrial fibrillation@, @Acute on chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Chronic obstructive asthma, unspecified@, @Unspecified essential hypertension@, @Other iatrogenic hypotension@, @Cardiac rhythm regulators causing adverse effects in therapeutic use@, @Syncope and collapse@, @Anxiety state, unspecified@]
+Procedures: [@Other electric countershock of heart@, @Diagnostic ultrasound of heart@]
+Medications: [R05D, D07A, A04A, C01B, N05B, R01A, R03A, C03C, C07A, B05C, A01A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Atrial fibrillation@, @Acute on chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Hypotension, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified essential hypertension@, @Anxiety state, unspecified@, @Anemia, unspecified@]
+Procedures: [@Other electric countershock of heart@, @Diagnostic ultrasound of heart@]
+Medications: [R05D, C09C, C05A, N05B, R01A, C03C, C07A, B05C, A01A, B01A, A06A]
+Third visit
+Diagnoses: [@Atrial fibrillation@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Cardiomegaly@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Anxiety state, unspecified@, @Other chest pain@, @Long-term (current) use of other medications@]
+Procedures: [@Other electric countershock of heart@, @Diagnostic ultrasound of heart@]
+Medications: [R05D, C01B, N05B, R01A, C03C, C07A, A01A, N02B, B01A, A06A]
+
+Patient #25297:
+First visit
+Diagnoses: [@Subdural hemorrhage@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anxiety state, unspecified@]
+Procedures: [@Incision of cerebral meninges@]
+Medications: [R05D, C02D, N03A, C09A, N05B, N06A, N05C, C10A, C07A, B05C, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Unspecified fall@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+Procedures: [@Incision of cerebral meninges@]
+Medications: [C05A, B02B, D04A, C02D, N03A, N05C, A12B, C07A, B05C, N02B, A12C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A02B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A02B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A02B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A02B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #21235:**
+This newborn patient was admitted for the first time with conditions related to birth, including respiratory issues and the need for vaccinations against viral hepatitis. The treatments involved routine newborn care, including vaccination and respiratory examination procedures. Given the patient's age and conditions, there is no indication that A02B, typically used for gastrointestinal issues, would be relevant.
+
+**Patient #26737:**
+This patient has a complex cardiac history, with recurrent atrial fibrillation and heart failure across multiple visits. The patient also deals with hypertension, anxiety, and respiratory issues like asthma. Treatments have included heart rhythm management and blood pressure control. The patient's conditions do not directly suggest a need for A02B, which is more relevant for gastrointestinal disorders, unless there is an underlying gastrointestinal issue not currently documented.
+
+- **Second Visit:** The focus remained on cardiac and respiratory management, with additional attention to coronary artery disease and anemia.
+- **Third Visit:** Continued management of heart failure and hypertension, with new attention to sleep apnea and chest pain.
+
+**Patient #25297:**
+This patient has a history of subdural hemorrhage, atrial fibrillation, and hypertension, with a focus on managing cholesterol and anxiety. The patient experienced a fall leading to another subdural hemorrhage, requiring surgical intervention. The primary concerns are neurological and cardiovascular, with no direct indication for A02B, unless gastrointestinal issues arise due to medication side effects or other factors.
+
+- **Second Visit:** The focus was on managing the aftermath of the fall and hemorrhage, along with ongoing cardiovascular and cholesterol management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #26737** is the most plausible candidate for receiving A02B. Although the primary issues are cardiac and respiratory, the presence of chronic medication use and potential for gastrointestinal side effects from heart medications could justify the introduction of A02B to manage or prevent gastrointestinal complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #26737:
+
+First visit:
+Original diagnoses: [@Atrial fibrillation@, @Acute on chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Chronic obstructive asthma, unspecified@, @Unspecified essential hypertension@, @Other iatrogenic hypotension@, @Cardiac rhythm regulators causing adverse effects in therapeutic use@, @Syncope and collapse@, @Anxiety state, unspecified@]
+New diagnoses: [@Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@]
+Original procedures: [@Other electric countershock of heart@, @Diagnostic ultrasound of heart@]
+New procedures: []
+Original medications: [R05D, D07A, A04A, C01B, N05B, R01A, R03A, C03C, C07A, B05C, A01A, N02B, B01A, A06A]
+New medications: [A02B]
+
+Second visit:
+Original diagnoses: [@Atrial fibrillation@, @Acute on chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Hypotension, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified essential hypertension@, @Anxiety state, unspecified@, @Anemia, unspecified@]
+New diagnoses: [@Other specified disorders of stomach and duodenum@]
+Original procedures: [@Other electric countershock of heart@, @Diagnostic ultrasound of heart@]
+New procedures: []
+Original medications: [R05D, C09C, C05A, N05B, R01A, C03C, C07A, B05C, A01A, B01A, A06A]
+New medications: [A02B]
+
+Third visit:
+Original diagnoses: [@Atrial fibrillation@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Cardiomegaly@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Anxiety state, unspecified@, @Other chest pain@, @Long-term (current) use of other medications@]
+New diagnoses: [@Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@]
+Original procedures: [@Other electric countershock of heart@, @Diagnostic ultrasound of heart@]
+New procedures: []
+Original medications: [R05D, C01B, N05B, R01A, C03C, C07A, A01A, N02B, B01A, A06A]
+New medications: [A02B]
+---

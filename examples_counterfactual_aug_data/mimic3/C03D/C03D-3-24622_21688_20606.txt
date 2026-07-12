@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03D.
+- We also have a list of medical variables possibly associated with C03D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Family history of stroke (cerebrovascular)@, @Rheumatic aortic stenosis@, @Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Incomplete bladder emptying@, @Acute cystitis@, @Unspecified viral hepatitis C with hepatic coma@, @Esophageal varices with bleeding@, @Other specified intestinal malabsorption@, @Hepatic encephalopathy@, @Brachial neuritis or radiculitis NOS@].
+Procedures: [@Replacement of automatic cardioverter/defibrillator pulse generator only@, @Other partial cholecystectomy@, @Removal of ocular contents with synchronous implant into scleral shell@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Implantation or replacement of cardiac resynchronization defibrillator pulse generator only [CRT-D]@, @Injection of other agent, except neurolytic@, @Other urethroscopy@].
+Medications: [C03X, C03C, P02B, M01C, C01A, C03B, B02A, G03X, B02B, R01B, C03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #24622:
+First visit
+Diagnoses: [@Chronic cholecystitis@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Bacteremia@, @Constipation, unspecified@, @Other specified disorders of intestine@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Infection with microorganisms resistant to penicillins@, @Unspecified intellectual disabilities@, @Polyneuropathy due to drugs@, @Hydantoin derivatives causing adverse effects in therapeutic use@]
+Procedures: [@Cholecystectomy@, @Incision of large intestine@, @Incision of abdominal wall@, @Other enterostomy@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N05A, N03A, N05B, N01A, N06A, A07A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Urinary tract infection, site not specified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Infection with microorganisms without mention of resistance to multiple drugs@, @Iron deficiency anemia, unspecified@, @Unspecified intellectual disabilities@, @Generalized convulsive epilepsy, without mention of intractable epilepsy@, @Polyneuropathy due to drugs@, @Hydantoin derivatives causing adverse effects in therapeutic use@, @Esophageal reflux@, @Barrett's esophagus@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@]
+Procedures: [@Spinal tap@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [C01B, J01C, J01D, N03A, N06A, A07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Intestinal infection due to Clostridium difficile@, @Pneumonitis due to inhalation of food or vomitus@, @Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Hemorrhage of gastrointestinal tract, unspecified@, @Acute vascular insufficiency of intestine@, @Acute respiratory failure@, @Hyposmolality and/or hyponatremia@, @Generalized convulsive epilepsy, without mention of intractable epilepsy@, @Unspecified intellectual disabilities@, @Hypovolemia@, @Anemia, unspecified@, @Esophageal reflux@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Osteoporosis, unspecified@, @Ileostomy status@]
+Procedures: [@Other partial resection of small intestine@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Percutaneous (endoscopic) jejunostomy [PEJ]@]
+Medications: [A04A, J01D, N03A, N05B, J01M, N01A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #21688:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Pulmonary collapse@, @Peripheral vascular complications, not elsewhere classified@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Hemodialysis@]
+Medications: [V03A, B03B, C01B, J01C, A10A, N06A, N05C, C10A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Vascular dementia, with delirium@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrioventricular block, complete@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Peripheral vascular disease, unspecified@, @Personal history of other diseases of circulatory system@]
+Procedures: [@Hemodialysis@]
+Medications: [A03B, H04A, C05A, V03A, C08C, N06A, N05C, C10A, A12A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+
+Patient #20606:
+First visit
+Diagnoses: [@Hemorrhage of rectum and anus@, @Ulceration of intestine@, @Anemia, unspecified@, @Regional enteritis of small intestine@]
+Procedures: [@Transfusion of packed cells@, @Colonoscopy@]
+Medications: [A07E, N05B, N05C, A12A, A12B, B05C, A01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Paralytic ileus@, @Ulceration of intestine@, @Regional enteritis of unspecified site@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Other partial resection of small intestine@, @Revision of anastomosis of large intestine@, @Transabdominal endoscopy of small intestine@, @Endoscopic destruction of other lesion or tissue of large intestine@]
+Medications: [N01B, A07E, A04A, N05A, N05B, N05C, A12A, N02A, A12B, B05C, A01A, N02B, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #24622:**
+- **First Visit:** This patient presents with chronic cholecystitis and a history of infections, including pneumonia and bacteremia. They have experienced anemia due to chronic blood loss and exhibit polyneuropathy linked to drug use. The treatment involved surgical intervention for gallbladder issues and nutritional support.
+- **Second Visit:** The patient has developed a urinary tract infection and continues to struggle with drug-resistant infections. They have ongoing intellectual disabilities and epilepsy. Gastroesophageal issues like reflux and Barrett's esophagus are also present. Diagnostic procedures include a spinal tap and endoscopic examination.
+- **Third Visit:** The patient faces severe gastrointestinal and respiratory conditions, including C. difficile infection and acute respiratory failure. They also have electrolyte imbalances and anemia. Treatment included mechanical ventilation and nutritional support via enteral feeding.
+
+**Patient #21688:**
+- **First Visit:** This patient suffers from acute and chronic kidney failure, complicated by hypertension and diabetes. They have experienced pulmonary collapse and vascular complications. Treatment includes hemodialysis and management of diabetes-related eye conditions.
+- **Second Visit:** The patient has vascular dementia and complete heart block, alongside ongoing kidney disease. They have a history of circulatory system diseases and peripheral vascular disease. Hemodialysis continues to be a critical part of their treatment.
+
+**Patient #20606:**
+- **First Visit:** The patient presents with gastrointestinal bleeding and anemia, likely due to intestinal ulceration and regional enteritis. They have undergone blood transfusions and colonoscopy for diagnosis and management.
+- **Second Visit:** The patient continues to experience gastrointestinal bleeding and complications from intestinal surgeries. They have a history of paralytic ileus and regional enteritis. Surgical interventions include partial resection and endoscopic procedures to manage intestinal lesions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #21688** is the most plausible candidate for receiving C03D. This patient has chronic kidney disease and hypertension, conditions that could benefit from diuretics like those in the C03D class. The presence of vascular complications and heart block further supports the potential benefit of managing fluid balance and blood pressure.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #21688:
+First visit:
+Original diagnoses: [@Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Pulmonary collapse@, @Peripheral vascular complications, not elsewhere classified@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+New diagnoses: [@Incomplete bladder emptying@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Hemodialysis@]
+New procedures: [@Replacement of automatic cardioverter/defibrillator pulse generator only@]
+Original medications: [V03A, B03B, C01B, J01C, A10A, N06A, N05C, C10A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03D, C03X]
+
+Second visit:
+Original diagnoses: [@Vascular dementia, with delirium@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrioventricular block, complete@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Peripheral vascular disease, unspecified@, @Personal history of other diseases of circulatory system@]
+New diagnoses: [@Family history of stroke (cerebrovascular)@]
+Original procedures: [@Hemodialysis@]
+New procedures: [@Implantation or replacement of cardiac resynchronization defibrillator pulse generator only [CRT-D]@]
+Original medications: [A03B, H04A, C05A, V03A, C08C, N06A, N05C, C10A, A12A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+New medications: [C03D, C03C]
+---

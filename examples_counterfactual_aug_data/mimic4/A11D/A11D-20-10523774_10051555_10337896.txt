@@ -1,0 +1,136 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A11D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A11D.
+- We also have a list of medical variables possibly associated with A11D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Alcohol dependence with intoxication, unspecified@, @Antisocial personality disorder@, @Bipolar I disorder, most recent episode (or current) manic, unspecified@, @Acute alcoholic intoxication in alcoholism, unspecified@, @Alcohol dependence with withdrawal, unspecified@, @Alcohol withdrawal@, @Alcohol abuse with intoxication, unspecified@, @Auditory hallucinations@, @Major depressive disorder, recurrent, unspecified@, @Other stimulant abuse, uncomplicated@].
+Procedures: [@Detoxification Services for Substance Abuse Treatment@, @Excision of Trachea, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Insertion of Infusion Device into Left Basilic Vein, Percutaneous Approach@, @Bypass Stomach to Jejunum, Percutaneous Endoscopic Approach@, @Fusion of Cervicothoracic Vertebral Joint with Autologous Tissue Substitute, Posterior Approach, Anterior Column, Open Approach@, @Reposition Cervical Vertebral Joint, Open Approach@, @Drainage of Pancreas, Percutaneous Endoscopic Approach@, @Occlusion of Left Vertebral Artery with Intraluminal Device, Percutaneous Approach@, @Excision of Neck, Percutaneous Approach, Diagnostic@, @Infusion of drotrecogin alfa (activated)@].
+Medications: [P03A, B03B, A12C, M03A, N01A, B02B, H01C, J02A, C03X, G03B, C02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10523774:
+First visit
+Diagnoses: [@Maternal care for low transverse scar from previous cesarean delivery@, @Body mass index [BMI] 40.0-44.9, adult@, @Other specified noninflammatory disorders of uterus@, @36 weeks gestation of pregnancy@, @Single live birth@, @Personal history of nicotine dependence@, @Obesity complicating childbirth@, @Maternal care for benign tumor of corpus uteri, third trimester@, @Encounter for examination for normal comparison and control in clinical research program@]
+Procedures: [@Extraction of Products of Conception, Low, Open Approach@]
+Medications: [M01A, C01E, A02A, A12A, N02B, A06A]
+Second visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Single live birth@, @Other specified noninflammatory disorders of uterus@, @Maternal care for breech presentation, not applicable or unspecified@, @Contact with and (suspected) exposure to COVID-19@, @Personal history of COVID-19@]
+Procedures: [@Extraction of Products of Conception, High, Open Approach@, @Resection of Bilateral Fallopian Tubes, Open Approach@, @Resection of Uterus, Open Approach@]
+Medications: [A02A, A12A, N02A, A12C]
+Third visit
+Diagnoses: [@Morbid (severe) obesity due to excess calories@, @Body mass index [BMI] 40.0-44.9, adult@, @Personal history of nicotine dependence@]
+Procedures: [@Excision of Stomach, Percutaneous Endoscopic Approach, Vertical@, @Removal of Extraluminal Device from Stomach, Percutaneous Endoscopic Approach@]
+Medications: [D04A, A12A, A02B, N02B, B01A]
+
+Patient #10051555:
+First visit
+Diagnoses: [@Atherosclerotic heart disease of native coronary artery with unstable angina pectoris@, @Stenosis of coronary artery stent, initial encounter@, @Essential (primary) hypertension@, @Unspecified asthma, uncomplicated@, @Hyperlipidemia, unspecified@, @Raynaud's syndrome without gangrene@, @Pure hypercholesterolemia, unspecified@, @Ventricular premature depolarization@, @Hypotension, unspecified@, @Personal history of other infectious and parasitic diseases@, @Personal history of nicotine dependence@, @Contact with and (suspected) exposure to COVID-19@]
+Procedures: [@Dilation of Coronary Artery, One Artery, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Low Osmolar Contrast@]
+Medications: [C01D, A12A, B05C, A12C, B01A]
+
+Patient #10337896:
+First visit
+Diagnoses: [@Septic shock@, @Acute vascular insufficiency of intestine@, @Pneumonitis due to inhalation of food or vomitus@, @Toxic encephalopathy@, @Acute respiratory failure@, @Severe sepsis@, @Body Mass Index 45.0-49.9, adult@, @Unspecified protein-calorie malnutrition@, @Glucocorticoid deficiency@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Acute kidney failure, unspecified@, @Acidosis@, @Other digestive system complications@, @Paralytic ileus@, @Jaundice, unspecified, not of newborn@, @Ulcer of heel and midfoot@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Personal history of pulmonary embolism@, @Unspecified acquired hypothyroidism@, @Anxiety state, unspecified@, @Depressive disorder, not elsewhere classified@, @Morbid obesity@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other specified disorders of biliary tract@, @Thrombocytopenia, unspecified@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Dermatitis due to drugs and medicines taken internally@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@]
+Procedures: [@Repair of other hernia of anterior abdominal wall@, @Other partial resection of small intestine@, @Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Delayed closure of granulating abdominal wound@, @Other and open repair of other hernia of anterior abdominal wall with graft or prosthesis@, @Fiber-optic bronchoscopy@, @Insertion of endotracheal tube@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Nonexcisional debridement of wound, infection or burn@, @Other lavage of bronchus and trachea@, @Bronchoscopy through artificial stoma@]
+Medications: [H02A, C01A, D10A, C01C, R01A, N05C, D07A, H03A, J01M, C01B, N05A, R03A, N05B, H04A, A12B, C03C, J01D, A10A, A07A, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Hyperosmolality and/or hypernatremia@, @Tracheostomy status@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Helicobacter pylori [H. pylori]@, @Non-healing surgical wound@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Urinary tract infection, site not specified@, @Hypovolemia@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@, @Coronary atherosclerosis of native coronary artery@, @Long-term (current) use of anticoagulants@, @Long-term (current) use of aspirin@, @Long-term (current) use of steroids@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of pulmonary embolism@, @Other lymphedema@, @Ventral, unspecified, hernia without mention of obstruction or gangrene@, @Unspecified acquired hypothyroidism@, @Chronic airway obstruction, not elsewhere classified@, @Anxiety state, unspecified@, @Depressive disorder, not elsewhere classified@, @Hypoxemia@, @Venous (peripheral) insufficiency, unspecified@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+Procedures: [@Other endoscopy of small intestine@]
+Medications: [J01F, D10A, H03A, A12B, A07A, A12A, A01A, A02B, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A11D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A11D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A11D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A11D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10523774:**
+  - **First Visit:** This patient, who is in the late stages of pregnancy, is dealing with obesity and a history of nicotine dependence. The primary focus is on managing childbirth complications due to obesity and a previous cesarean delivery. The patient is involved in clinical research, which may influence treatment choices.
+  - **Second Visit:** Postpartum, the patient experiences acute anemia and has a history of COVID-19 exposure. Surgical interventions include procedures related to childbirth and reproductive health.
+  - **Third Visit:** The patient continues to manage severe obesity and nicotine dependence. Surgical procedures focus on addressing obesity through stomach excision.
+
+- **Patient #10051555:**
+  - **First Visit:** This patient has a complex cardiovascular profile, including coronary artery disease, hypertension, and hyperlipidemia. They have a history of nicotine dependence and potential COVID-19 exposure. Treatment focuses on managing heart disease and associated risk factors, including asthma and Raynaud's syndrome.
+
+- **Patient #10337896:**
+  - **First Visit:** The patient presents with severe systemic conditions, including septic shock, respiratory failure, and acute kidney failure. They also have chronic conditions like obesity and heart failure. The treatment involves intensive care procedures such as mechanical ventilation and nutritional support.
+  - **Second Visit:** The patient continues to deal with chronic heart failure and diabetes, alongside complications from previous surgeries. Long-term medication use includes anticoagulants and steroids, with ongoing management of infections and hypertension.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #10337896
+- **Reasoning:** This patient presents with severe systemic and chronic conditions, including anxiety and depressive disorders, which align with the potential benefits of A11D. The presence of multiple comorbidities and the use of long-term medications suggest that A11D could be considered to address associated mental health conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10337896:
+
+First visit:
+Original diagnoses: [@Septic shock@, @Acute vascular insufficiency of intestine@, @Pneumonitis due to inhalation of food or vomitus@, @Toxic encephalopathy@, @Acute respiratory failure@, @Severe sepsis@, @Body Mass Index 45.0-49.9, adult@, @Unspecified protein-calorie malnutrition@, @Glucocorticoid deficiency@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Acute kidney failure, unspecified@, @Acidosis@, @Other digestive system complications@, @Paralytic ileus@, @Jaundice, unspecified, not of newborn@, @Ulcer of heel and midfoot@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Personal history of pulmonary embolism@, @Unspecified acquired hypothyroidism@, @Anxiety state, unspecified@, @Depressive disorder, not elsewhere classified@, @Morbid obesity@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other specified disorders of biliary tract@, @Thrombocytopenia, unspecified@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Dermatitis due to drugs and medicines taken internally@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@]
+New diagnoses: [@Bipolar I disorder, most recent episode (or current) manic, unspecified@, @Major depressive disorder, recurrent, unspecified@]
+Original procedures: [@Repair of other hernia of anterior abdominal wall@, @Other partial resection of small intestine@, @Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Delayed closure of granulating abdominal wound@, @Other and open repair of other hernia of anterior abdominal wall with graft or prosthesis@, @Fiber-optic bronchoscopy@, @Insertion of endotracheal tube@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Nonexcisional debridement of wound, infection or burn@, @Other lavage of bronchus and trachea@, @Bronchoscopy through artificial stoma@]
+New procedures: [@Detoxification Services for Substance Abuse Treatment@]
+Original medications: [H02A, C01A, D10A, C01C, R01A, N05C, D07A, H03A, J01M, C01B, N05A, R03A, N05B, H04A, A12B, C03C, J01D, A10A, A07A, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+New medications: [A11D, N01A]
+
+Second visit:
+Original diagnoses: [@Hyperosmolality and/or hypernatremia@, @Tracheostomy status@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Helicobacter pylori [H. pylori]@, @Non-healing surgical wound@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Urinary tract infection, site not specified@, @Hypovolemia@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@, @Coronary atherosclerosis of native coronary artery@, @Long-term (current) use of anticoagulants@, @Long-term (current) use of aspirin@, @Long-term (current) use of steroids@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of pulmonary embolism@, @Other lymphedema@, @Ventral, unspecified, hernia without mention of obstruction or gangrene@, @Unspecified acquired hypothyroidism@, @Chronic airway obstruction, not elsewhere classified@, @Anxiety state, unspecified@, @Depressive disorder, not elsewhere classified@, @Hypoxemia@, @Venous (peripheral) insufficiency, unspecified@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+New diagnoses: [@Alcohol dependence with withdrawal, unspecified@]
+Original procedures: [@Other endoscopy of small intestine@]
+New procedures: [@Insertion of Infusion Device into Left Basilic Vein, Percutaneous Approach@]
+Original medications: [J01F, D10A, H03A, A12B, A07A, A12A, A01A, A02B, A12C, B01A, A06A]
+New medications: [A11D, P03A]
+
+---

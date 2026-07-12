@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A11C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A11C.
+- We also have a list of medical variables possibly associated with A11C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic kidney disease, Stage V@, @Systemic lupus erythematosus, unspecified@, @Body mass index [BMI] 60.0-69.9, adult@, @Family history of stroke (cerebrovascular)@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Encounter for therapeutic drug monitoring@, @Auditory hallucinations@, @Malignant neoplasm of thyroid gland@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Above knee amputation status@].
+Procedures: [@Excision of Left Sphenoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Right Maxillary Sinus, Percutaneous Endoscopic Approach@, @Excision of Left Ethmoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Right Ethmoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Left Maxillary Sinus, Percutaneous Endoscopic Approach@, @Excision of Right Sphenoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Nasal Turbinate, Percutaneous Endoscopic Approach, Diagnostic@, @Systemic Nuclear Medicine Therapy of Thyroid using Iodine 131 (I-131)@, @Other surgical occlusion of vessels, upper limb vessels@, @Extirpation of Matter from Upper Artery, Open Approach@].
+Medications: [V03A, P01B, L04A, D06A, H05B, B03A, C08C, C07A, A07E, C01B, H04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10418018:
+First visit
+Diagnoses: [@Sinoatrial node dysfunction@, @Atrial fibrillation@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Other chronic pulmonary heart diseases@, @Obesity, unspecified@, @Legal blindness, as defined in U.S.A.@]
+Procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@]
+Medications: [C09C, C03A, C08C, C01E, A12B, C10A, J01D, N06A, A02A, A01A, A02B, N02B]
+Second visit
+Diagnoses: [@Atrial fibrillation@, @Atrial flutter@, @Fitting and adjustment of cardiac pacemaker@, @History of fall@, @Legal blindness, as defined in U.S.A.@, @Shortness of breath@, @Unspecified essential hypertension@, @Long-term (current) use of anticoagulants@, @Other and unspecified hyperlipidemia@, @Obesity, unspecified@, @Urinary incontinence, unspecified@, @Insomnia, unspecified@, @Osteoporosis, unspecified@, @Macular degeneration (senile), unspecified@]
+Procedures: [@Atrial cardioversion@, @Diagnostic ultrasound of heart@]
+Medications: [C05A, A12B, C03C, C10A, C07A, A01A, A02B, B05C, B01A, A06A]
+
+Patient #10127346:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Impotence of organic origin@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Coronary arteriography using two catheters@]
+Medications: [A03B, A10B, N05C, C08C, C09A, N05B, H04A, C10A, A02A, C07A, A01A, A02B, B05C, N02B, B01A]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Chronic total occlusion of coronary artery@, @Other and unspecified hyperlipidemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of two vascular stents@, @Procedure on two vessels@]
+Medications: [A03B, A10B, N05C, C01D, C08C, C09A, N05B, H04A, C10A, A02A, C07A, A01A, A02B, B05C, N02B, B01A]
+
+Patient #10494218:
+First visit
+Diagnoses: [@Malignant pleural effusion@, @Pneumonia, organism unspecified@, @Secondary malignant neoplasm of lung@, @Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Malignant neoplasm of kidney, except pelvis@, @Anemia, unspecified@, @Dysphagia, unspecified@, @Other dependence on machines, supplemental oxygen@, @Personal history of tobacco use@]
+Procedures: [@Thoracentesis@]
+Medications: [D07A, J01M, N05A, A04A, N02A, N02B, A06A]
+Second visit
+Diagnoses: [@Malignant pleural effusion@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of kidney, except pelvis@, @Personal history of antineoplastic chemotherapy@, @Hyperpotassemia@, @Personal history of tobacco use@]
+Procedures: [@Thoracoscopic drainage of pleural cavity@, @Injection into thoracic cavity@]
+Medications: [D07A, N05A, N02A, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Secondary malignant neoplasm of pleura@, @Acute on chronic systolic heart failure@, @Secondary malignant neoplasm of lung@, @Secondary malignant neoplasm of brain and spinal cord@, @Malignant pleural effusion@, @Other disorders of plasma protein metabolism@, @Secondary malignant neoplasm of other specified sites@, @Malignant neoplasm of kidney, except pelvis@, @Other pulmonary insufficiency, not elsewhere classified@, @Anemia in neoplastic disease@, @Encounter for palliative care@, @Congestive heart failure, unspecified@]
+Procedures: [@Thoracentesis@, @Injection or infusion of cancer chemotherapeutic substance@]
+Medications: [R05D, R05C, R01A, D07A, C01B, N05A, A12B, C03C, N02A, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A11C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A11C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A11C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A11C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10418018:**
+- **First Visit:** This patient presents with a combination of heart-related issues, including sinoatrial node dysfunction and atrial fibrillation, alongside hypertension and obesity. The patient underwent procedures to insert a dual-chamber pacemaker. Medications include those for heart conditions, hypertension, and hyperlipidemia.
+- **Second Visit:** The patient's heart conditions persist, with atrial flutter added to the list. There is a history of falls, and the patient is on long-term anticoagulants. Additional diagnoses include urinary incontinence and insomnia. Procedures focus on heart diagnostics and treatments, while medications continue to address cardiovascular and related conditions.
+
+**Patient #10127346:**
+- **First Visit:** This patient has coronary artery disease, hypertension, and type II diabetes, with a history of coronary angioplasty. The treatment includes medications for heart disease, hypertension, and diabetes.
+- **Second Visit:** The patient's coronary artery disease has progressed to chronic total occlusion, and there is evidence of chronic kidney disease. Procedures include further coronary interventions. The medication regimen remains focused on managing heart disease, diabetes, and hypertension.
+
+**Patient #10494218:**
+- **First Visit:** The patient is dealing with multiple malignancies, including those affecting the lung and kidney, and requires supplemental oxygen. Treatment involves thoracentesis for pleural effusion and medications for cancer-related symptoms.
+- **Second Visit:** The focus remains on managing malignant neoplasms and associated complications, with procedures for pleural drainage and medications for cancer and its complications.
+- **Third Visit:** The patient's condition has worsened, with heart failure and additional metastases. Palliative care is emphasized, and medications address heart failure, cancer, and symptom management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10127346** is the most suitable candidate for receiving A11C. This decision is based on the presence of coronary artery disease with chronic kidney disease, conditions that could potentially benefit from the effects of A11C, especially considering the associated medical variables related to kidney and cardiovascular conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10127346:
+
+First visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Impotence of organic origin@, @Percutaneous transluminal coronary angioplasty status@]
+New diagnoses: [@Chronic kidney disease, Stage V@]
+Original procedures: [@Coronary arteriography using two catheters@]
+New procedures: []
+Original medications: [A03B, A10B, N05C, C08C, C09A, N05B, H04A, C10A, A02A, C07A, A01A, A02B, B05C, N02B, B01A]
+New medications: [A11C]
+
+Second visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Chronic total occlusion of coronary artery@, @Other and unspecified hyperlipidemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+New diagnoses: [@Diabetes with renal manifestations, type I [juvenile type], uncontrolled@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of two vascular stents@, @Procedure on two vessels@]
+New procedures: []
+Original medications: [A03B, A10B, N05C, C01D, C08C, C09A, N05B, H04A, C10A, A02A, C07A, A01A, A02B, B05C, N02B, B01A]
+New medications: [A11C]
+---

@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A03B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A03B.
+- We also have a list of medical variables possibly associated with A03B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Glaucoma stage, unspecified@, @True posterior wall infarction, initial episode of care@, @Accidental cut, puncture, perforation or hemorrhage during heart catheterization@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Other agents affecting blood constituents causing adverse effects in therapeutic use@, @Aneurysm of heart (wall)@, @Acute myocardial infarction of inferoposterior wall, initial episode of care@, @Acute myocardial infarction of other inferior wall, initial episode of care@, @Other complications due to other cardiac device, implant, and graft@].
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Thoracoplasty@, @Other enucleation of eyeball@, @Removal of ocular contents with synchronous implant into scleral shell@, @Creation of conduit between left ventricle and aorta@, @Cisternal puncture@, @Repair of retinal tear by laser photocoagulation@, @Cervical esophagostomy@, @Monitoring of coronary blood flow@, @Repair and plastic operations on spleen@].
+Medications: [M01C, A01A, A03A, C10A, B01A, C01D, N07A, C07A, C09A, C03B, R05C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #14114:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Pneumonia, organism unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Other diseases of pharynx, not elsewhere classified@, @Unspecified sleep apnea@, @Intervertebral disc disorder with myelopathy, cervical region@, @Unspecified acquired hypothyroidism@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@, @Anemia of other chronic disease@, @Constipation, unspecified@, @Delirium due to conditions classified elsewhere@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Non-invasive mechanical ventilation@, @Insertion of endotracheal tube@]
+Medications: [J01F, A10B, H03A, N05A, N03A, R01A, J01M, N01A, N06A, N05C, R03A, A07A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Cardiac arrest@, @Acute diastolic heart failure@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Pressure ulcer, lower back@, @Chronic airway obstruction, not elsewhere classified@, @Severe sepsis@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other persistent mental disorders due to conditions classified elsewhere@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Other disorders of plasma protein metabolism@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Transfusion of packed cells@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Cardiopulmonary resuscitation, not otherwise specified@]
+Medications: [C01A, D01A, C05A, B03B, H03A, N05A, C01C, R01A, J01M, A07A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Intervertebral disc disorder with myelopathy, cervical region@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Mixed acid-base balance disorder@, @Unspecified essential hypertension@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Atlas-axis spinal fusion@, @Other cervical fusion of the posterior column, posterior technique@, @Fusion or refusion of 4-8 vertebrae@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [A10B, H03A, N05A, R01A, N05C, R03A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #13564:
+First visit
+Diagnoses: [@Cellulitis and abscess of other specified sites@, @Diabetes with ketoacidosis, type II or unspecified type, uncontrolled@, @Dehydration@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Long-term (current) use of insulin@, @Morbid obesity@, @Essential thrombocythemia@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Other incision with drainage of skin and subcutaneous tissue@]
+Medications: [A03F, C01B, J01D, N03A, A10A, A07A, A12A, N02A, A12B, B05C, N02B, A12C, B01A, A06A]
+
+Patient #15716:
+First visit
+Diagnoses: [@Pneumonia due to Pseudomonas@, @Unspecified peritonitis@, @Other convulsions@, @Unspecified pleural effusion@, @Urinary tract infection, site not specified@, @Dependence on respirator, status@, @Acidosis@, @Chronic respiratory failure@, @Thrombocytopenia, unspecified@, @Mitral valve disorders@, @Myelodysplastic syndrome, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypotension, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Unspecified disorder of kidney and ureter@, @Unspecified cataract@, @Other specified cardiac dysrhythmias@, @Other diseases of spleen@, @Asthma, unspecified type, unspecified@, @Late effects of cerebrovascular disease, hemiplegia affecting nondominant side@, @Late effects of cerebrovascular disease, aphasia@, @Tracheostomy status@, @Anemia, unspecified@, @Long-term (current) use of insulin@, @Chronic pulmonary heart disease, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@, @Replacement of gastrostomy tube@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@]
+Medications: [J04A, J01G, A11D, M03A, J01X, D01A, V03A, B02B, J01D, C01C, R01A, A10A, N05C, R03A, A07A, A12A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute respiratory failure@, @Mechanical complication of tracheostomy@, @Pneumonia due to Pseudomonas@, @Septic shock@, @Acute kidney failure, unspecified@, @Iatrogenic pneumothorax@, @Hyperosmolality and/or hypernatremia@, @Acidosis@, @Severe sepsis@, @Hypovolemia@, @Other and unspecified complications of medical care, not elsewhere classified@, @Myelodysplastic syndrome, unspecified@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Obstructive sleep apnea (adult)(pediatric)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Sickle-cell trait@, @Asthma, unspecified type, unspecified@, @Gastrostomy status@, @Anticoagulants causing adverse effects in therapeutic use@]
+Procedures: [@Local excision or destruction of lesion or tissue of trachea@, @Replacement of tracheostomy tube@, @Tracheoscopy through artificial stoma@, @Bronchoscopy through artificial stoma@, @Transfusion of packed cells@, @Arterial catheterization@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J04A, J01G, J01D, C01C, N05B, R01A, J01M, N01A, A10A, N05C, R03A, C10A, A07A, A12A, C03C, A12B, B05C, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Acute respiratory failure@, @Cerebral embolism with cerebral infarction@, @Occlusion and stenosis of carotid artery with cerebral infarction@, @Acute kidney failure, unspecified@, @Other shock without mention of trauma@, @Congestive heart failure, unspecified@, @Paralytic ileus@, @Myelodysplastic syndrome, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obstructive sleep apnea (adult)(pediatric)@, @Unspecified essential hypertension@]
+Procedures: [@Other local excision or destruction of lesion or tissue of lung@, @Temporary tracheostomy@, @Biopsy of lymphatic structure@, @Diagnostic ultrasound of heart@, @Biopsy of bone marrow@, @Closed (percutaneous) [needle] biopsy of liver@, @Thoracentesis@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Fiber-optic bronchoscopy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@]
+Medications: [J04A, J01F, D10A, R05C, A03F, D04A, J01C, J01D, C01C, R01A, J01M, N01A, A10A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A03B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A03B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A03B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A03B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #14114:**
+- **First Visit:** This patient presents with severe respiratory issues, including acute respiratory failure and pneumonia, alongside chronic conditions such as obstructive bronchitis and sleep apnea. They also have a history of hypertension and anemia, with mental health considerations due to noncompliance with medical treatment. The treatment involved extensive mechanical ventilation and nutritional support.
+- **Second Visit:** The patient experienced a critical episode involving septicemia, septic shock, and cardiac arrest, alongside heart failure and atrial fibrillation. They also had a urinary tract infection and pressure ulcers. The treatment was intensive, involving debridement, transfusions, and vasopressor infusions.
+- **Third Visit:** The focus shifted to spinal issues, with cervical intervertebral disc disorders and atrial fibrillation persisting. Hypertension and mental health disorders remained, with additional heart failure management. Surgical interventions included spinal fusions and continued ventilation support.
+
+**Patient #13564:**
+- **First Visit:** This patient dealt with skin infections and diabetes complications, including ketoacidosis and dehydration. They also had obesity and anemia, with a history of insulin use. Treatment was primarily focused on managing infections and diabetes, with incision and drainage procedures.
+
+**Patient #15716:**
+- **First Visit:** The patient had severe respiratory and systemic issues, including pneumonia, peritonitis, and chronic respiratory failure. They also had cardiac and metabolic disorders, such as mitral valve issues and acidosis. Treatment was intensive, involving mechanical ventilation, drainage procedures, and transfusions.
+- **Second Visit:** The patient faced acute respiratory failure and septic shock, with complications from tracheostomy and kidney failure. They also had metabolic imbalances and ongoing cardiac issues. The treatment included tracheal interventions and nutritional support.
+- **Third Visit:** The patient experienced cerebral and cardiac complications, including cerebral embolism and heart failure, alongside acute kidney failure. They also had diabetes and hypertension. Treatment involved various biopsies, tracheostomy, and ventilation support.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #15716** is the most plausible candidate for receiving A03B. This patient has a complex history of gastrointestinal issues, including peritonitis and paralytic ileus, alongside respiratory and cardiac conditions. The use of A03B, which is often prescribed for gastrointestinal disorders, could potentially benefit this patient by addressing digestive system complications and improving overall management of their condition.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #15716:
+First visit:
+Original diagnoses: [@Pneumonia due to Pseudomonas@, @Unspecified peritonitis@, @Other convulsions@, @Unspecified pleural effusion@, @Urinary tract infection, site not specified@, @Dependence on respirator, status@, @Acidosis@, @Chronic respiratory failure@, @Thrombocytopenia, unspecified@, @Mitral valve disorders@, @Myelodysplastic syndrome, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypotension, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Unspecified disorder of kidney and ureter@, @Unspecified cataract@, @Other specified cardiac dysrhythmias@, @Other diseases of spleen@, @Asthma, unspecified type, unspecified@, @Late effects of cerebrovascular disease, hemiplegia affecting nondominant side@, @Late effects of cerebrovascular disease, aphasia@, @Tracheostomy status@, @Anemia, unspecified@, @Long-term (current) use of insulin@, @Chronic pulmonary heart disease, unspecified@]
+New diagnoses: [@Aneurysm of heart (wall)@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@, @Replacement of gastrostomy tube@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@]
+New procedures: [@Repair of retinal tear by laser photocoagulation@]
+Original medications: [J04A, J01G, A11D, M03A, J01X, D01A, V03A, B02B, J01D, C01C, R01A, A10A, N05C, R03A, A07A, A12A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [A03B, C10A]
+
+Second visit:
+Original diagnoses: [@Unspecified septicemia@, @Acute respiratory failure@, @Mechanical complication of tracheostomy@, @Pneumonia due to Pseudomonas@, @Septic shock@, @Acute kidney failure, unspecified@, @Iatrogenic pneumothorax@, @Hyperosmolality and/or hypernatremia@, @Acidosis@, @Severe sepsis@, @Hypovolemia@, @Other and unspecified complications of medical care, not elsewhere classified@, @Myelodysplastic syndrome, unspecified@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Obstructive sleep apnea (adult)(pediatric)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Sickle-cell trait@, @Asthma, unspecified type, unspecified@, @Gastrostomy status@, @Anticoagulants causing adverse effects in therapeutic use@]
+New diagnoses: [@True posterior wall infarction, initial episode of care@]
+Original procedures: [@Local excision or destruction of lesion or tissue of trachea@, @Replacement of tracheostomy tube@, @Tracheoscopy through artificial stoma@, @Bronchoscopy through artificial stoma@, @Transfusion of packed cells@, @Arterial catheterization@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Monitoring of coronary blood flow@]
+Original medications: [J04A, J01G, J01D, C01C, N05B, R01A, J01M, N01A, A10A, N05C, R03A, C10A, A07A, A12A, C03C, A12B, B05C, N02B, A12C, A06A, A02B]
+New medications: [A03B, M01C]
+
+Third visit:
+Original diagnoses: [@Acute respiratory failure@, @Cerebral embolism with cerebral infarction@, @Occlusion and stenosis of carotid artery with cerebral infarction@, @Acute kidney failure, unspecified@, @Other shock without mention of trauma@, @Congestive heart failure, unspecified@, @Paralytic ileus@, @Myelodysplastic syndrome, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obstructive sleep apnea (adult)(pediatric)@, @Unspecified essential hypertension@]
+New diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@]
+Original procedures: [@Other local excision or destruction of lesion or tissue of lung@, @Temporary tracheostomy@, @Biopsy of lymphatic structure@, @Diagnostic ultrasound of heart@, @Biopsy of bone marrow@, @Closed (percutaneous) [needle] biopsy of liver@, @Thoracentesis@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Fiber-optic bronchoscopy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@]
+New procedures: [@Cisternal puncture@]
+Original medications: [J04A, J01F, D10A, R05C, A03F, D04A, J01C, J01D, C01C, R01A, J01M, N01A, A10A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A03B, C09A]
+---

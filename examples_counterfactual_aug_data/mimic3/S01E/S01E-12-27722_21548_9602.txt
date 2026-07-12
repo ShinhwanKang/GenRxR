@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (S01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed S01E.
+- We also have a list of medical variables possibly associated with S01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Superficial injury of cornea@, @Open wound of knee, leg [except thigh], and ankle, without mention of complication@, @Fracture of medial malleolus, closed@, @Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Asthma, unspecified type, with status asthmaticus@, @Injury to kidney without mention of open wound into cavity, laceration@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Thoracic aneurysm, ruptured@, @Flatulence, eructation, and gas pain@, @Urinary frequency@].
+Procedures: [@Closed reduction of dislocation of shoulder@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Radical excision of other lymph nodes@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Excision of cyst of epididymis@, @Other repair of nasal sinus@].
+Medications: [M01C, M03A, C03C, P03A, A02B, C03B, R03A, N01A, J01G, A06A, C01C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #27722:
+First visit
+Diagnoses: [@Abscess of lung@, @Emphysematous bleb@]
+Procedures: [@Other local excision or destruction of lesion or tissue of lung@, @Mediastinoscopy@, @Simple excision of other lymphatic structure@, @Fiber-optic bronchoscopy@]
+Medications: [N01B, M01A, D10A, D04A, C01C, R01A, R03A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Unspecified fall@, @Anemia, unspecified@, @Other emphysema@]
+Procedures: [@Open reduction of fracture with internal fixation, femur@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [A04A, A02A, J01D, C01C, N01A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #21548:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Unspecified pleural effusion@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Esophageal reflux@, @Other B-complex deficiencies@, @Chronic airway obstruction, not elsewhere classified@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Wheelchair dependence@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Do not resuscitate status@, @Peripheral vascular disease, unspecified@]
+Procedures: [@Thoracentesis@]
+Medications: [G04C, J05A, H04A, R05C, C08C, J01D, R01A, J01M, A10A, R03A, C03C, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Mitral valve insufficiency and aortic valve insufficiency@, @Atrial fibrillation@, @Peripheral vascular disease, unspecified@, @Unspecified essential hypertension@, @Syncope and collapse@, @Other vitamin B12 deficiency anemia@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [G04C, D10A, N07A, C08C, A02A, J01C, C02D, N05A, C09A, C01C, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #9602:
+First visit
+Diagnoses: [@Mitral valve disorders@, @Acute on chronic systolic heart failure@, @Atrial flutter@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other specified forms of chronic ischemic heart disease@, @Atrial fibrillation@]
+Procedures: [@Open heart valvuloplasty of mitral valve without replacement@, @(Aorto)coronary bypass of three coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Atrial cardioversion@]
+Medications: [M01A, N07A, A03F, C01D, J01D, C09A, C01C, N01A, A10A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Ventricular fibrillation@, @Cardiogenic shock@, @Acute respiratory failure@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of autologous vein bypass graft@, @Cardiac arrest@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Other specified forms of chronic ischemic heart disease@]
+Procedures: [@Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@, @Percutaneous transluminal coronary angioplasty [PTCA]@, @Combined right and left heart cardiac catheterization@, @Insertion of endotracheal tube@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Coronary arteriography using two catheters@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Venous catheterization, not elsewhere classified@]
+Medications: [A03B, R05C, C01B, J01D, C09A, C01C, N05C, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing S01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving S01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received S01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [S01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #27722:**
+During the first visit, this patient presented with lung-related issues, including an abscess and emphysematous bleb, which led to procedures like bronchoscopy and lymphatic excision. The medication regimen included pain management, respiratory support, and cardiovascular medications. In the second visit, the patient faced acute respiratory failure and anemia, necessitating invasive procedures such as mechanical ventilation and blood transfusion. The medication list was adjusted to include antibiotics and cardiovascular agents. Given the respiratory focus, the potential for eye-related medication like S01E seems less relevant.
+
+**Patient #21548:**
+This patient’s first visit was characterized by respiratory and cardiovascular issues, including pneumonia, pleural effusion, and coronary artery disease, along with chronic kidney disease and diabetes. Procedures were limited to thoracentesis, while medications addressed cardiovascular, respiratory, and metabolic needs. The second visit focused on coronary artery disease with complications like atrial fibrillation and valve insufficiencies, leading to coronary bypass surgeries. The medication regimen was comprehensive, targeting cardiovascular and metabolic conditions. The presence of respiratory issues and cardiovascular comorbidities might make S01E relevant if eye conditions were present.
+
+**Patient #9602:**
+The first visit involved severe cardiac conditions such as heart failure and coronary artery disease, necessitating complex heart surgeries and interventions. Medications were primarily cardiovascular-focused. In the second visit, the patient experienced life-threatening cardiac events, including ventricular fibrillation and cardiogenic shock, requiring advanced cardiac procedures like defibrillator implantation and angioplasty. The medication regimen was extensive, addressing cardiovascular stability. The focus on severe cardiac issues suggests limited relevance for S01E unless eye-related conditions were involved.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #21548** is the most plausible candidate for receiving S01E. This patient has a history of respiratory issues and cardiovascular conditions, which could potentially be associated with eye-related complications that S01E might address. The presence of chronic conditions and a comprehensive medication regimen suggests a higher likelihood of developing conditions where S01E could be beneficial.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #21548:
+First visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Unspecified pleural effusion@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Esophageal reflux@, @Other B-complex deficiencies@, @Chronic airway obstruction, not elsewhere classified@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Wheelchair dependence@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Do not resuscitate status@, @Peripheral vascular disease, unspecified@]
+New diagnoses: [@Superficial injury of cornea@]
+Original procedures: [@Thoracentesis@]
+New procedures: [@Phacoemulsification and aspiration of cataract@]
+Original medications: [G04C, J05A, H04A, R05C, C08C, J01D, R01A, J01M, A10A, R03A, C03C, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [S01E, M01C]
+
+Second visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Mitral valve insufficiency and aortic valve insufficiency@, @Atrial fibrillation@, @Peripheral vascular disease, unspecified@, @Unspecified essential hypertension@, @Syncope and collapse@, @Other vitamin B12 deficiency anemia@]
+New diagnoses: [@Urinary frequency@]
+Original procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+New procedures: [@Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@]
+Original medications: [G04C, D10A, N07A, C08C, A02A, J01C, C02D, N05A, C09A, C01C, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [S01E, C03B]
+---

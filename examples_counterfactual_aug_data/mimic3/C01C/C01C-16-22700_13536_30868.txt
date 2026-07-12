@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01C.
+- We also have a list of medical variables possibly associated with C01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Benign neoplasm of heart@, @Flail chest@, @Takotsubo syndrome@, @Toxic shock syndrome@, @Alcoholic fatty liver@, @Other specified disorders of the teeth and supporting structures@, @Closed fracture of scapula, unspecified part@, @Atrioventricular block, unspecified@, @Injury to diaphragm, without mention of open wound into cavity@, @Suicide and self-inflicted injury by hanging@].
+Procedures: [@Operations on other structures adjacent to valves of heart@, @Other repair of heart and pericardium@, @Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Open and other replacement of tricuspid valve with tissue graft@, @Other nonoperative replacements@, @Repair of fistula involving bladder and intestine@, @Other repair of esophagus@, @Other arthrotomy, shoulder@, @Repair of atrial septal defect with prosthesis, open technique@, @Other excision of pleura@].
+Medications: [B05C, A12C, C03X, V04C, A12A, A01A, N07A, N01A, M03A, J01A, A07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #22700:
+First visit
+Diagnoses: [@Acute kidney failure with lesion of tubular necrosis@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acquired hemolytic anemia, unspecified@, @Umbilical hernia without mention of obstruction or gangrene@, @Raynaud's syndrome@, @Other specified cardiac dysrhythmias@, @Contact dermatitis and other eczema, unspecified cause@]
+Procedures: [@Creation of cutaneoperitoneal fistula@, @Other open umbilical herniorrhaphy@, @Therapeutic plasmapheresis@, @Venous catheterization, not elsewhere classified@, @Hemodialysis@, @Closed biopsy of skin and subcutaneous tissue@, @Venous catheterization for renal dialysis@]
+Medications: [C09C, C05A, V03A, C08C, D07A, B03B, D04A, A02A, C09A, R01A, R03A, A12A, C03C, N02A, C07A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@End stage renal disease@, @Systemic sclerosis@, @Unspecified essential hypertension@, @Anemia in chronic kidney disease@, @Personal history of other malignant neoplasm of skin@]
+Procedures: [@Other kidney transplantation@, @Transplant from live non-related donor@, @Transfusion of packed cells@]
+Medications: [L04A, J05A, D11A, D07A, D04A, A04A, C09A, A07A, A12A, N02A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #13536:
+First visit
+Diagnoses: [@Unspecified causes of encephalitis, myelitis, and encephalomyelitis@, @Other convulsions@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Complications of transplanted kidney@, @Acute kidney failure, unspecified@, @Malignant neoplasm of liver, primary@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other chronic pulmonary heart diseases@, @Chronic glomerulonephritis with unspecified pathological lesion in kidney@]
+Procedures: [@Spinal tap@]
+Medications: [C02C, A11C, L04A, C09C, J01E, C08C, A07E, J01C, C02D, N03A, C09A, A10A, C10A, C03C, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of liver, primary@, @Kidney replaced by transplant@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified sleep apnea@]
+Procedures: [@Partial hepatectomy@, @Total splenectomy@, @Transfusion of packed cells@]
+Medications: [C02C, A11C, J01E, C08C, C01D, A07E, J01M, A10A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Complications of transplanted kidney@, @Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Acidosis@, @Unspecified essential hypertension@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Anemia, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [J05A, D11A, J01E, C08C, C01D, A07E, C02D, J01M, A10A, A07A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #30868:
+First visit
+Diagnoses: [@Malignant neoplasm of frontal lobe@, @Cerebral edema@, @Pure hypercholesterolemia@, @Elevated prostate specific antigen [PSA]@, @Abnormality of gait@, @Memory loss@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@]
+Medications: [C01D, C02D, J01D, N03A, A10A, C10A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #22700:**
+- **First Visit:** This patient presents with severe kidney issues, including acute kidney failure and end-stage renal disease, alongside heart complications like congestive heart failure. They also have hypertension-related kidney disease and various blood disorders such as thrombocytopenia and anemia. The treatment includes hemodialysis and plasmapheresis, indicating significant renal and hematologic management needs. The presence of cardiac dysrhythmias suggests potential cardiovascular instability.
+- **Second Visit:** The focus shifts to systemic sclerosis and hypertension, with ongoing end-stage renal disease. The patient has undergone a kidney transplant, indicating a critical need for renal function restoration. Anemia persists, likely related to chronic kidney disease, and there's a history of skin cancer.
+
+**Patient #13536:**
+- **First Visit:** This patient is dealing with complex renal issues, including end-stage renal disease and complications from a kidney transplant. They also have diabetes with renal manifestations and a primary liver malignancy. Neurological symptoms like encephalitis and convulsions are present, suggesting a multifaceted medical profile. Cardiovascular and pulmonary conditions are also noted, indicating a broad spectrum of chronic health issues.
+- **Second Visit:** The patient continues to manage a primary liver malignancy and end-stage renal disease, now with a transplanted kidney. Diabetes and sleep apnea are additional concerns, highlighting ongoing metabolic and respiratory challenges.
+- **Third Visit:** The patient experiences a subendocardial infarction and congestive heart failure, alongside septicemia and urinary tract infections, indicating acute cardiovascular and infectious complications. Diabetes and hypertension remain persistent issues, with anemia complicating the clinical picture.
+
+**Patient #30868:**
+- **First Visit:** This patient has a primary diagnosis of a malignant neoplasm in the frontal lobe, accompanied by cerebral edema and hypercholesterolemia. Neurological symptoms such as memory loss and gait abnormalities are present, alongside depressive disorder. The treatment includes neurosurgical intervention, reflecting the severity of the brain condition.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: Patient #13536**
+
+**Reasoning:** Patient #13536 is the most suitable candidate for C01C due to their complex cardiovascular profile, including congestive heart failure and a recent subendocardial infarction. The presence of diabetes and hypertension further supports the potential benefit of C01C, which is often used in managing heart failure and related cardiovascular conditions.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+
+Counterfactual Data for Patient #13536:
+
+First visit:
+Original diagnoses: [@Unspecified causes of encephalitis, myelitis, and encephalomyelitis@, @Other convulsions@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Complications of transplanted kidney@, @Acute kidney failure, unspecified@, @Malignant neoplasm of liver, primary@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other chronic pulmonary heart diseases@, @Chronic glomerulonephritis with unspecified pathological lesion in kidney@]
+New diagnoses: [@Atrioventricular block, unspecified@]
+Original procedures: [@Spinal tap@]
+New procedures: [@Operations on other structures adjacent to valves of heart@]
+Original medications: [C02C, A11C, L04A, C09C, J01E, C08C, A07E, J01C, C02D, N03A, C09A, A10A, C10A, C03C, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01C, B05C]
+
+Second visit:
+Original diagnoses: [@Malignant neoplasm of liver, primary@, @Kidney replaced by transplant@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified sleep apnea@]
+New diagnoses: [@Takotsubo syndrome@]
+Original procedures: [@Partial hepatectomy@, @Total splenectomy@, @Transfusion of packed cells@]
+New procedures: [@Other repair of heart and pericardium@]
+Original medications: [C02C, A11C, J01E, C08C, C01D, A07E, J01M, A10A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01C, A12A]
+
+Third visit:
+Original diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Complications of transplanted kidney@, @Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Acidosis@, @Unspecified essential hypertension@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Anemia, unspecified@]
+New diagnoses: [@Benign neoplasm of heart@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+New procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@]
+Original medications: [J05A, D11A, J01E, C08C, C01D, A07E, C02D, J01M, A10A, A07A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [C01C, A01A]
+
+---

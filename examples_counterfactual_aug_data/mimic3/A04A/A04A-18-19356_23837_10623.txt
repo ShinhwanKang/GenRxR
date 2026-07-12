@@ -1,0 +1,136 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A04A.
+- We also have a list of medical variables possibly associated with A04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other digestive system complications@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Tumor lysis syndrome@, @Acute pain due to trauma@, @Other and unspecified alcohol dependence, episodic@, @Assault by other and unspecified firearm@, @Malignant ascites@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Other specified congenital anomalies of brain@].
+Procedures: [@Injection of other agent into spinal canal@, @Endovascular embolization or occlusion of vessel(s) of head or neck using bare coils@, @Suture of laceration of diaphragm@, @Insertion of skull plate@, @Autologous hematopoietic stem cell transplant without purging@, @Biopsy of bone, tibia and fibula@, @Other computerized axial tomography@, @Blepharorrhaphy@, @Removal of (cement) spacer@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@].
+Medications: [L01D, C03X, V04C, L01C, C09X, J01A, L01B, L01A, H04A, A06A, P02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #19356:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Chronic obstructive asthma, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Esophageal reflux@]
+Procedures: [@Other repair and plastic operations on trachea@, @Other repair and plastic operations on bronchus@, @Fiber-optic bronchoscopy@, @Other lavage of bronchus and trachea@]
+Medications: [G03X, N01B, M01A, M04A, C03D, D04A, A02A, C01C, N05B, J01M, N06A, N05C, C10A, A12A, C03C, N02A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Obstructive chronic bronchitis with acute bronchitis@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@]
+Procedures: [@Fiber-optic bronchoscopy@, @Removal of intraluminal foreign body from trachea and bronchus without incision@]
+Medications: [R05D, J01F, M04A, C03D, A03B, R01A, J01M, N06A, R03A, C10A, A01A, A12C, A02B]
+Third visit
+Diagnoses: [@Esophageal reflux@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Chronic airway obstruction, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@]
+Procedures: [@Partial gastrectomy with anastomosis to jejunum@, @Other gastrostomy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [M01A, M04A, C03D, D04A, R01A, N06A, R03A, C10A, A12A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #23837:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Multiple sclerosis@, @Severe sepsis@, @Anemia, unspecified@, @Leukocytosis, unspecified@, @Hypovolemia@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01C, A07A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Urinary tract infection, site not specified@, @Multiple sclerosis@, @Hypopotassemia@, @Severe sepsis@, @Anemia, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01C, J01M, A12A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #10623:
+First visit
+Diagnoses: [@Other postoperative infection@, @Peritoneal abscess@, @Hemorrhage complicating a procedure@, @Regional enteritis of unspecified site@, @Abscess of anal and rectal regions@, @Hematoma complicating a procedure@, @Other specified cardiac dysrhythmias@, @Hypotension, unspecified@, @Anemia, unspecified@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Anxiety state, unspecified@]
+Procedures: [@Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@]
+Medications: [C01E, J01D, N03A, A07A, A12A, N02A, A01A, N02B, A12C, B01A]
+Second visit
+Diagnoses: [@Regional enteritis of large intestine@, @Perforation of intestine@, @Unspecified peritonitis@, @Acidosis@, @Other B-complex deficiencies@, @Anemia, unspecified@]
+Procedures: [@Open and other resection of transverse colon@, @Temporary ileostomy@]
+Medications: [A07D, A03B, D06A, B02B, A07E, D04A, J01C, N01A, N05C, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #19356:**
+This patient presents with a complex cardiovascular and respiratory profile, including congestive heart failure, cardiomyopathy, and chronic obstructive pulmonary conditions. They also manage diabetes and hypertension, with esophageal reflux being a notable gastrointestinal issue. Across visits, the patient undergoes various respiratory procedures, such as bronchoscopy and tracheal repairs, and gastrointestinal interventions like partial gastrectomy. Their medication regimen reflects management of cardiovascular, respiratory, and metabolic conditions, with agents for hypertension, diabetes, and asthma. The presence of esophageal reflux and gastrointestinal procedures suggests a potential benefit from A04A, which is often used for gastrointestinal symptoms.
+
+**Patient #23837:**
+This patient has a critical care profile with recurrent septicemia and septic shock, alongside multiple sclerosis and anemia. They experience severe sepsis and hypovolemia, requiring venous catheterization. The medication list includes antibiotics and supportive care agents, reflecting the need for infection control and stabilization. The presence of gastrointestinal medications indicates some management of digestive symptoms, but the primary focus is on infection and systemic support. A04A might be considered if gastrointestinal symptoms were more prominent, but the primary issues are systemic infections and neurological conditions.
+
+**Patient #10623:**
+This patient deals with complex postoperative and gastrointestinal issues, including infections, abscesses, and complications from procedures. They have a history of cardiac dysrhythmias and anemia, with anxiety and thyroid issues also present. Surgical interventions include abdominal drainage and bowel resections, indicating significant gastrointestinal involvement. The medication regimen supports infection control, pain management, and gastrointestinal stabilization. Given the extensive gastrointestinal procedures and potential for nausea or digestive complications, A04A could be beneficial in managing such symptoms.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10623** is the most plausible candidate for receiving A04A. This decision is based on their extensive gastrointestinal issues, including postoperative infections and abscesses, which could lead to nausea or other digestive symptoms that A04A can help manage. The presence of gastrointestinal surgeries further supports the potential benefit of A04A for symptom relief.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10623:
+
+First visit:
+Original diagnoses: [@Other postoperative infection@, @Peritoneal abscess@, @Hemorrhage complicating a procedure@, @Regional enteritis of unspecified site@, @Abscess of anal and rectal regions@, @Hematoma complicating a procedure@, @Other specified cardiac dysrhythmias@, @Hypotension, unspecified@, @Anemia, unspecified@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Anxiety state, unspecified@]
+New diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Biopsy of bone, tibia and fibula@]
+Original medications: [C01E, J01D, N03A, A07A, A12A, N02A, A01A, N02B, A12C, B01A]
+New medications: [A04A, L01D]
+
+Second visit:
+Original diagnoses: [@Regional enteritis of large intestine@, @Perforation of intestine@, @Unspecified peritonitis@, @Acidosis@, @Other B-complex deficiencies@, @Anemia, unspecified@]
+New diagnoses: [@Other digestive system complications@]
+Original procedures: [@Open and other resection of transverse colon@, @Temporary ileostomy@]
+New procedures: [@Other computerized axial tomography@]
+Original medications: [A07D, A03B, D06A, B02B, A07E, D04A, J01C, N01A, N05C, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [A04A, L01C]
+
+---

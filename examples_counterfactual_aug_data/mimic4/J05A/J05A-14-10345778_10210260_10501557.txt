@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J05A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J05A.
+- We also have a list of medical variables possibly associated with J05A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Human immunodeficiency virus [HIV] disease@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Influenza due to unidentified influenza virus with other respiratory manifestations@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Influenza with other respiratory manifestations@, @Liver replaced by transplant@, @Herpes zoster without mention of complication@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other stimulant abuse, uncomplicated@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@].
+Procedures: [@Other kidney transplantation@, @Transplant from cadaver@, @Total hepatectomy@, @Infusion of immunosuppressive antibody therapy@, @Inspection of Liver, Open Approach@, @Homotransplant of pancreas@, @Transplantation of Pancreas, Allogeneic, Open Approach@, @Dilation of Jejunum with Intraluminal Device, Percutaneous Approach@, @Other repair of the cruciate ligaments@, @Infusion of drotrecogin alfa (activated)@].
+Medications: [J01A, L04A, P01A, D11A, G03B, D01A, J01E, L01D, J01F, H02A, N02C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10345778:
+First visit
+Diagnoses: [@Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Heart valve replaced by other means@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Transurethral (ultrasound) guided laser induced prostatectomy (TULIP)@]
+Medications: [G04B, C03A, J01E, C09A, N05B, C10A, A04A, A02A, C07A, A01A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Septic shock@, @Pyelonephritis, unspecified@, @Acute kidney failure, unspecified@, @Severe sepsis@, @Long-term (current) use of anticoagulants@, @Heart valve replaced by other means@, @Unspecified essential hypertension@, @Nephritis and nephropathy, not specified as acute or chronic, with unspecified pathological lesion in kidney@, @Percutaneous transluminal coronary angioplasty status@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Gross hematuria@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [D11A, C03A, C09A, N05B, A12B, C10A, J01D, A07A, C07A, A12A, A01A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Gross hematuria@, @Other specified disorders of bladder@, @Obesity, unspecified@, @Retention of urine, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Pure hypercholesterolemia, unspecified@, @Presence of prosthetic heart valve@, @Long term (current) use of anticoagulants@, @Obstructive sleep apnea (adult) (pediatric)@, @Coronary angioplasty status@, @Body mass index [BMI] 32.0-32.9, adult@]
+Procedures: [@Control Bleeding in Genitourinary Tract, Via Natural or Artificial Opening Endoscopic@]
+Medications: [A12B, C07A, N02B, B01A, A06A]
+
+Patient #10210260:
+First visit
+Diagnoses: [@Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Essential (primary) hypertension@, @Acute posthemorrhagic anemia@, @Hyperlipidemia, unspecified@, @Type 2 diabetes mellitus without complications@, @Solitary pulmonary nodule@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place in hospital as the place of occurrence of the external cause@]
+Procedures: [@Bypass Coronary Artery, One Artery from Left Internal Mammary, Open Approach@, @Bypass Coronary Artery, Four or More Arteries from Aorta with Autologous Venous Tissue, Open Approach@, @Excision of Left Saphenous Vein, Percutaneous Endoscopic Approach@, @Control Bleeding in Mediastinum, Open Approach@, @Performance of Cardiac Output, Continuous@]
+Medications: [A03F, C01D, N01A, C02D, H04A, C03C, C10A, J01D, A10A, A02A, C07A, A01A, N02A, B05C, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Non-ST elevation (NSTEMI) myocardial infarction@, @Chronic total occlusion of coronary artery@, @Atherosclerosis of coronary artery bypass graft(s) without angina pectoris@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of aortocoronary bypass graft@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Personal history of nicotine dependence@]
+Procedures: [@Dilation of Coronary Artery, One Artery with Drug-eluting Intraluminal Device, Percutaneous Approach@, @Dilation of Coronary Artery, One Artery, Percutaneous Approach@, @Fluoroscopy of Left Internal Mammary Bypass Graft using Other Contrast@, @Fluoroscopy of Thoracic Aorta using Other Contrast@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@]
+Medications: [C02D, A01A, A12C, B01A, A06A]
+
+Patient #10501557:
+First visit
+Diagnoses: [@Cirrhosis of liver without mention of alcohol@, @Other ascites@, @Portal hypertension@, @Other fluid overload@, @Hyposmolality and/or hyponatremia@, @Autoimmune hepatitis@, @Personal history of tobacco use@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Depressive disorder, not elsewhere classified@, @Anemia, unspecified@, @Unspecified deficiency anemia@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@]
+Procedures: [@Percutaneous abdominal drainage@]
+Medications: [L04A, C03C, N06A, A07A, N02B, B01A]
+Second visit
+Diagnoses: [@Hepatorenal syndrome@, @Acute kidney failure with lesion of tubular necrosis@, @Other ascites@, @Hyposmolality and/or hyponatremia@, @Acquired coagulation factor deficiency@, @Other secondary thrombocytopenia@, @Portal hypertension@, @Autoimmune hepatitis@, @Other chronic nonalcoholic liver disease@, @Old myocardial infarction@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of tobacco use@]
+Procedures: [@Percutaneous abdominal drainage@, @Transjugular liver biopsy@, @Other endoscopy of small intestine@]
+Medications: [H01C, L04A, J01M, C03C, A07A, A12C, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J05A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J05A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J05A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J05A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10345778:**
+- **First Visit:** This patient presents with benign prostate hypertrophy causing urinary issues, essential hypertension, and coronary artery disease, with a history of heart valve replacement and anticoagulant use. The primary procedure was a prostatectomy.
+- **Second Visit:** The patient experienced a severe systemic infection, leading to septic shock and acute kidney failure, alongside ongoing coronary and hypertensive issues. A venous catheterization was performed.
+- **Third Visit:** The patient continues to deal with urinary retention and bladder disorders, alongside obesity and obstructive sleep apnea. Cardiovascular issues persist, with a history of coronary interventions.
+
+**Patient #10210260:**
+- **First Visit:** This patient has coronary artery disease, hypertension, and diabetes, with a history of anemia and hyperlipidemia. They underwent multiple coronary bypass surgeries and other cardiac-related procedures.
+- **Second Visit:** The patient suffered a non-ST elevation myocardial infarction and has chronic coronary artery occlusion. They have a history of coronary artery bypass grafts and continue to manage hypertension and hyperlipidemia.
+
+**Patient #10501557:**
+- **First Visit:** The patient has significant liver issues, including cirrhosis and portal hypertension, alongside autoimmune hepatitis and fluid overload. They have a history of coronary artery disease and depression, with adverse effects from immunosuppressive drugs.
+- **Second Visit:** The patient developed hepatorenal syndrome and acute kidney failure, with ongoing liver disease and portal hypertension. They continue to manage coronary artery disease and have undergone liver-related procedures.
+
+2. Selection of the Most Suitable Patient:
+- **Selected Patient:** Patient #10501557
+- **Reasoning:** This patient has significant liver disease and autoimmune hepatitis, conditions that could potentially benefit from the antiviral properties of J05A. The presence of immunosuppressive drugs and liver-related complications aligns with the potential use of J05A, which is often associated with managing viral infections and related complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10501557:
+First visit:
+Original diagnoses: [@Cirrhosis of liver without mention of alcohol@, @Other ascites@, @Portal hypertension@, @Other fluid overload@, @Hyposmolality and/or hyponatremia@, @Autoimmune hepatitis@, @Personal history of tobacco use@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Depressive disorder, not elsewhere classified@, @Anemia, unspecified@, @Unspecified deficiency anemia@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@]
+New diagnoses: [@Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@]
+Original procedures: [@Percutaneous abdominal drainage@]
+New procedures: [@Infusion of immunosuppressive antibody therapy@]
+Original medications: [L04A, C03C, N06A, A07A, N02B, B01A]
+New medications: [J05A, L04A, C03C, N06A, A07A, N02B, B01A]
+
+Second visit:
+Original diagnoses: [@Hepatorenal syndrome@, @Acute kidney failure with lesion of tubular necrosis@, @Other ascites@, @Hyposmolality and/or hyponatremia@, @Acquired coagulation factor deficiency@, @Other secondary thrombocytopenia@, @Portal hypertension@, @Autoimmune hepatitis@, @Other chronic nonalcoholic liver disease@, @Old myocardial infarction@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of tobacco use@]
+New diagnoses: [@Asymptomatic human immunodeficiency virus [HIV] infection status@]
+Original procedures: [@Percutaneous abdominal drainage@, @Transjugular liver biopsy@, @Other endoscopy of small intestine@]
+New procedures: [@Inspection of Liver, Open Approach@]
+Original medications: [H01C, L04A, J01M, C03C, A07A, A12C, B01A]
+New medications: [J05A, H01C, L04A, J01M, C03C, A07A, A12C, B01A]
+---

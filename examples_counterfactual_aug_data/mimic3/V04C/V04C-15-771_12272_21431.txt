@@ -1,0 +1,131 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (V04C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed V04C.
+- We also have a list of medical variables possibly associated with V04C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Adjustment disorder with mixed anxiety and depressed mood@, @Disorders of bursae and tendons in shoulder region, unspecified@, @Nausea alone@, @Incisional ventral hernia with obstruction@, @Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Peritoneal abscess@, @Fistula of intestine, excluding rectum and anus@, @Peritoneal adhesions (postoperative) (postinfection)@, @Other diseases of lung, not elsewhere classified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@].
+Procedures: [@Retroperitoneal fistulogram@, @Debridement of nail, nail bed, or nail fold@, @Closure of fistula of small intestine, except duodenum@, @Other open incisional hernia repair with graft or prosthesis@, @Percutaneous aspiration of gallbladder@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@, @Cholecystectomy@, @Other lysis of peritoneal adhesions@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@].
+Medications: [N01B, A07D, M01A, D06A, C01E, D04A, A04A, J01C, C02D, J01D, N05A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #771:
+First visit
+Diagnoses: [@Other pulmonary embolism and infarction@, @Acute kidney failure, unspecified@, @Pulmonary collapse@, @Cellulitis and abscess of leg, except foot@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Congestive heart failure, unspecified@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Ulcer of heel and midfoot@]
+Procedures: [@Excisional debridement of wound, infection, or burn@]
+Medications: [D10A, A03B, H04A, V03A, D07A, D04A, C09A, R01A, J01M, A10A, R03A, C03C, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #12272:
+First visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Acute diastolic heart failure@, @End stage renal disease@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Ulcer of heel and midfoot@, @Unspecified pleural effusion@, @Unspecified septicemia@, @Severe sepsis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hypotension of hemodialysis@, @Anemia in chronic kidney disease@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Hemodialysis@, @Insertion of endotracheal tube@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Transfusion of other serum@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C01B, N05A, C01C, N01A, N05C, R03A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hypotension, unspecified@, @Volume depletion, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Unspecified protein-calorie malnutrition@, @Ulcer of heel and midfoot@, @Other and unspecified coagulation defects@, @Dehydration@, @Other general symptoms@, @Depressive disorder, not elsewhere classified@, @Esophageal reflux@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Hemodialysis@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [B02B, A07E, C01B, N05A, J01M, N06A, R03A, A07A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #21431:
+First visit
+Diagnoses: [@Empyema without mention of fistula@, @Unspecified septicemia@, @Sepsis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Complications of transplanted kidney@, @Alcoholic cirrhosis of liver@, @Pulmonary collapse@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Hypothermia@, @Other and unspecified alcohol dependence, in remission@, @Chronic pancreatitis@, @Unspecified disease of pancreas@, @Polyneuropathy in diabetes@, @Long-term (current) use of insulin@, @Peripheral vascular disease, unspecified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@]
+Procedures: [@Thoracentesis@, @Insertion of intercostal catheter for drainage@, @Venous catheterization, not elsewhere classified@, @Hemodialysis@]
+Medications: [C02A, C05A, V03A, C08C, B03B, H03A, B02B, A04A, A02A, J01C, J01D, N05A, J01M, A10A, N06A, C10A, A07A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other primary cardiomyopathies@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @End stage renal disease@, @Other specified diseases of pancreas@, @Esophageal reflux@, @Insulins and antidiabetic agents causing adverse effects in therapeutic use@, @Rectal prolapse@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Peripheral vascular disease, unspecified@]
+Procedures: [@Hemodialysis@]
+Medications: [C02A, C05A, J01E, C08C, B03B, H03A, A10A, N06A, C10A, N02A, B05C, B01A, A06A]
+Third visit
+Diagnoses: [@Other chest pain@, @Hyperpotassemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Complications of transplanted kidney@, @Pneumonia, organism unspecified@, @Abnormality of gait@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Arteriovenostomy for renal dialysis@, @Venous catheterization, not elsewhere classified@, @Hemodialysis@]
+Medications: [C02A, A03F, C08C, C02D, N05A, N03A, N05B, J01M, A10A, N06A, C10A, A12A, N02A, C07A, B05C, A01A, N02B, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing V04C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving V04C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received V04C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [V04C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #771:**
+This patient presents with a complex medical history characterized by respiratory and cardiovascular issues, including pulmonary embolism, pulmonary collapse, and chronic bronchitis exacerbation. They also suffer from acute kidney failure and congestive heart failure. The presence of a bacterial infection, specifically Staphylococcus aureus septicemia, suggests a compromised immune system. Treatment has involved wound care, likely due to cellulitis and ulcers, and a range of medications targeting cardiovascular, respiratory, and infection-related conditions. The patient’s profile suggests significant systemic inflammation and infection risk, which may be relevant to the consideration of V04C.
+
+**Patient #12272:**
+This patient has a severe and chronic condition profile, including respiratory failure, heart failure, and end-stage renal disease, often requiring intensive interventions like mechanical ventilation and hemodialysis. They also experience atrial fibrillation and severe sepsis, indicating a high burden of systemic illness. The patient has been managed with anticoagulants and nutritional support, reflecting their critical care needs. During subsequent visits, issues such as dehydration, malnutrition, and infections like Clostridium difficile have been noted, alongside chronic conditions like diabetes and hypertension. The patient’s extensive comorbidities and frequent infections might make them a candidate for V04C, especially considering the potential for associated gastrointestinal and nutritional complications.
+
+**Patient #21431:**
+This patient has a history of complex medical issues, including sepsis, end-stage renal disease, and complications from a kidney transplant. They also suffer from alcoholic liver disease and diabetes with multiple complications, including neuropathy and pancreatitis. The patient has undergone procedures for fluid drainage and dialysis, indicating significant renal and respiratory challenges. In subsequent visits, the patient has experienced heart failure and gastrointestinal issues, along with complications from diabetes. The third visit highlights ongoing renal and transplant-related complications, alongside pneumonia and diabetes management issues. The patient's multifaceted health challenges, including infections and gastrointestinal complications, could make them a plausible candidate for V04C.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #12272** is the most suitable candidate for receiving V04C. This decision is based on their extensive history of severe infections, gastrointestinal complications, and nutritional challenges, which align with the potential benefits of V04C. The presence of Clostridium difficile infection and malnutrition, alongside chronic kidney disease, suggests a clinical scenario where V04C might be beneficial.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #12272:
+First visit:
+Original diagnoses: [@Acute and chronic respiratory failure@, @Acute diastolic heart failure@, @End stage renal disease@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Ulcer of heel and midfoot@, @Unspecified pleural effusion@, @Unspecified septicemia@, @Severe sepsis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hypotension of hemodialysis@, @Anemia in chronic kidney disease@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Nausea alone@, @Unspecified protein-calorie malnutrition@]
+Original procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Hemodialysis@, @Insertion of endotracheal tube@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Transfusion of other serum@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Parenteral infusion of concentrated nutritional substances@]
+Original medications: [C01B, N05A, C01C, N01A, N05C, R03A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [V04C, A04A]
+
+Second visit:
+Original diagnoses: [@Hypotension, unspecified@, @Volume depletion, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Unspecified protein-calorie malnutrition@, @Ulcer of heel and midfoot@, @Other and unspecified coagulation defects@, @Dehydration@, @Other general symptoms@, @Depressive disorder, not elsewhere classified@, @Esophageal reflux@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Adjustment disorder with mixed anxiety and depressed mood@]
+Original procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Hemodialysis@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@]
+Original medications: [B02B, A07E, C01B, N05A, J01M, N06A, R03A, A07A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [V04C, J01C]
+
+---

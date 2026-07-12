@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C07A.
+- We also have a list of medical variables possibly associated with C07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Dementia in conditions classified elsewhere with behavioral disturbance@, @Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Antisocial personality disorder@, @Acute myocardial infarction of other inferior wall, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Other specified forms of chronic ischemic heart disease@, @Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of autologous vein bypass graft@, @Acute on chronic systolic heart failure@].
+Procedures: [@Extracorporeal circulation auxiliary to open heart surgery@, @Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @(Aorto)coronary bypass of one coronary artery@, @Resection of vessel with replacement, thoracic vessels@, @(Aorto)coronary bypass of four or more coronary arteries@, @Open and other replacement of aortic valve@, @Automatic implantable cardioverter/defibrillator (AICD) check@, @Intravascular imaging of coronary vessels@, @Nonoperative removal of heart assist system@].
+Medications: [A16A, C10A, C01D, J01A, C01A, N07A, C03C, B01A, C09A, A01A, V03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10645926:
+First visit
+Diagnoses: [@Acute and subacute necrosis of liver@, @Acute kidney failure with lesion of tubular necrosis@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Urinary tract infection, site not specified@, @Regional enteritis of unspecified site@, @Acidosis@, @Friedländer's bacillus infection in conditions classified elsewhere and of unspecified site@, @Thrombocytopenia, unspecified@, @Hypopotassemia@, @Other and unspecified alcohol dependence, unspecified@, @Iron deficiency anemia, unspecified@, @Rash and other nonspecific skin eruption@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Laryngoscopy and other tracheoscopy@, @Closed [endoscopic] biopsy of large intestine@, @Closed [endoscopic] biopsy of rectum@, @Venous catheterization, not elsewhere classified@]
+Medications: [D01A, B02B, R05C, C01C, N05C, A07E, N01A, C01B, N05A, H04A, A12B, C03C, A04A, J01D, N06A, A02A, A12A, A01A, A02B, N02A, B05C, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Acute and subacute necrosis of liver@, @Cerebral edema@, @Hepatorenal syndrome@, @Acute kidney failure with lesion of tubular necrosis@, @Hepatic encephalopathy@, @Acute respiratory failure@, @Other shock without mention of trauma@, @Pneumonia, organism unspecified@, @Acquired coagulation factor deficiency@, @Gangrene@, @Ventilator associated pneumonia@, @Hyposmolality and/or hyponatremia@, @Acidosis@, @Ulcer of ankle@, @Thrombocytopenia, unspecified@, @Long-term (current) use of steroids@, @Oliguria and anuria@]
+Procedures: [@Excision of lesion of other soft tissue@, @Intracranial pressure monitoring@, @Phlebography of other specified sites using contrast material@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [D06B, V03A, R05C, C01C, J01C, N05C, N01A, J01M, N05A, R03A, N03A, H04A, A12B, A04A, J01D, N06A, A07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Regional enteritis of small intestine@, @Other specified intestinal obstruction@, @Fistula of intestine, excluding rectum and anus@, @Urinary tract infection, site not specified@, @Unspecified protein-calorie malnutrition@, @Ulcer of ankle@, @Friedländer's bacillus infection in conditions classified elsewhere and of unspecified site@, @Anemia, unspecified@, @Intestinal infection due to Clostridium difficile@]
+Procedures: [@Other partial resection of small intestine@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Closed [endoscopic] biopsy of large intestine@]
+Medications: [M01A, N05C, D07A, A07E, J01M, D04A, N05A, N03A, H04A, A12B, A04A, N06A, A12A, A01A, A02B, N02A, B05C, A12C, B01A, A06A]
+
+Patient #10557805:
+First visit
+Diagnoses: [@Post-term pregnancy@, @Second degree perineal laceration during delivery@, @40 weeks gestation of pregnancy@, @Single live birth@]
+Procedures: [@Delivery of Products of Conception, External Approach@, @Repair Perineum Muscle, Open Approach@, @Drainage of Amniotic Fluid, Therapeutic from Products of Conception, Via Natural or Artificial Opening@]
+Medications: [C01E, A02A, A12A, N02B, A06A]
+Second visit
+Diagnoses: [@Full-term premature rupture of membranes, onset of labor within 24 hours of rupture@, @Single live birth@, @38 weeks gestation of pregnancy@, @Streptococcus B carrier state complicating childbirth@, @First degree perineal laceration during delivery@]
+Procedures: [@Delivery of Products of Conception, External Approach@, @Repair Perineum Skin, External Approach@]
+Medications: [C01E, A02A, A12A]
+
+Patient #10367142:
+First visit
+Diagnoses: [@Other spondylosis with myelopathy, cervical region@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic diastolic (congestive) heart failure@, @Bifascicular block@, @Chronic kidney disease, stage 2 (mild)@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Spinal stenosis, cervical region@, @Retention of urine, unspecified@, @Fatty (change of) liver, not elsewhere classified@, @Hyperlipidemia, unspecified@, @Long term (current) use of insulin@, @Contact with and (suspected) exposure to other viral communicable diseases@]
+Procedures: [@Fusion of 2 or more Cervical Vertebral Joints with Autologous Tissue Substitute, Posterior Approach, Posterior Column, Open Approach@, @Fusion of Thoracic Vertebral Joint with Autologous Tissue Substitute, Posterior Approach, Posterior Column, Open Approach@, @Fusion of Cervicothoracic Vertebral Joint with Autologous Tissue Substitute, Posterior Approach, Posterior Column, Open Approach@, @Release Cervical Spinal Cord, Open Approach@]
+Medications: [A10B, C03C, J01D, A12A, N02A]
+Second visit
+Diagnoses: [@Disruption of internal operation (surgical) wound, not elsewhere classified, initial encounter@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic diastolic (congestive) heart failure@, @Acute posthemorrhagic anemia@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Hyperlipidemia, unspecified@, @Pressure ulcer of sacral region, stage 2@, @Unspecified right bundle-branch block@, @Chronic kidney disease, stage 2 (mild)@, @Other specified bacterial agents as the cause of diseases classified elsewhere@, @Dehydration@, @Contact with and (suspected) exposure to other viral communicable diseases@, @Long term (current) use of oral hypoglycemic drugs@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place or not applicable@]
+Procedures: [@Excision of Cervical Vertebra, Open Approach@, @Excision of Thoracic Vertebra, Open Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [C03C, J01D, A07A, A12A, N02A, A12C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10645926:**
+  - **First Visit:** This patient presents with severe liver and kidney issues, including acute necrosis of the liver and acute kidney failure. They also have a history of alcohol dependence and are on anticoagulants. The patient underwent various procedures, including mechanical ventilation and endoscopic biopsies, indicating a serious and complex medical situation.
+  - **Second Visit:** The patient's condition has worsened, now including cerebral edema and hepatorenal syndrome. They are experiencing acute respiratory failure and are on long-term steroids. The treatment includes invasive procedures like intracranial pressure monitoring and hemodialysis, reflecting critical care needs.
+  - **Third Visit:** The focus shifts to gastrointestinal issues, such as regional enteritis and intestinal obstruction, alongside infections like Clostridium difficile. Nutritional support and intestinal surgeries are part of the management plan.
+
+- **Patient #10557805:**
+  - **First Visit:** This patient experienced a post-term pregnancy with complications like a second-degree perineal laceration. The delivery was managed with standard obstetric procedures, and medications were primarily supportive.
+  - **Second Visit:** The patient had a full-term delivery complicated by premature rupture of membranes and a first-degree perineal laceration. The management remained focused on childbirth-related care, with no significant changes in the medication regimen.
+
+- **Patient #10367142:**
+  - **First Visit:** The patient has chronic conditions, including hypertensive heart disease with chronic kidney disease and chronic heart failure. They also have diabetes and hyperlipidemia, managed with medications like insulin. Surgical interventions focus on spinal issues, indicating a complex interplay of cardiovascular and musculoskeletal problems.
+  - **Second Visit:** The patient continues to struggle with chronic heart and kidney issues, now complicated by anemia and a pressure ulcer. The treatment includes surgical wound management and addressing dehydration, with a continued focus on managing chronic conditions.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #10367142
+- **Reasoning:** This patient has chronic heart failure and hypertensive heart disease, conditions that could benefit from the introduction of C07A, a beta-blocker. The presence of chronic kidney disease and diabetes further supports the potential benefit of C07A, as it can help manage cardiovascular risk factors.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10367142:
+First visit:
+Original diagnoses: [@Other spondylosis with myelopathy, cervical region@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic diastolic (congestive) heart failure@, @Bifascicular block@, @Chronic kidney disease, stage 2 (mild)@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Spinal stenosis, cervical region@, @Retention of urine, unspecified@, @Fatty (change of) liver, not elsewhere classified@, @Hyperlipidemia, unspecified@, @Long term (current) use of insulin@, @Contact with and (suspected) exposure to other viral communicable diseases@]
+New diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Chronic systolic heart failure@]
+Original procedures: [@Fusion of 2 or more Cervical Vertebral Joints with Autologous Tissue Substitute, Posterior Approach, Posterior Column, Open Approach@, @Fusion of Thoracic Vertebral Joint with Autologous Tissue Substitute, Posterior Approach, Posterior Column, Open Approach@, @Fusion of Cervicothoracic Vertebral Joint with Autologous Tissue Substitute, Posterior Approach, Posterior Column, Open Approach@, @Release Cervical Spinal Cord, Open Approach@]
+New procedures: [@Intravascular imaging of coronary vessels@]
+Original medications: [A10B, C03C, J01D, A12A, N02A]
+New medications: [C07A, C10A]
+
+Second visit:
+Original diagnoses: [@Disruption of internal operation (surgical) wound, not elsewhere classified, initial encounter@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic diastolic (congestive) heart failure@, @Acute posthemorrhagic anemia@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Hyperlipidemia, unspecified@, @Pressure ulcer of sacral region, stage 2@, @Unspecified right bundle-branch block@, @Chronic kidney disease, stage 2 (mild)@, @Other specified bacterial agents as the cause of diseases classified elsewhere@, @Dehydration@, @Contact with and (suspected) exposure to other viral communicable diseases@, @Long term (current) use of oral hypoglycemic drugs@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place or not applicable@]
+New diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Acute on chronic systolic heart failure@]
+Original procedures: [@Excision of Cervical Vertebra, Open Approach@, @Excision of Thoracic Vertebra, Open Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+New procedures: [@Automatic implantable cardioverter/defibrillator (AICD) check@]
+Original medications: [C03C, J01D, A07A, A12A, N02A, A12C]
+New medications: [C07A, C10A]
+---

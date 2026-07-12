@@ -1,0 +1,150 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (P01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed P01B.
+- We also have a list of medical variables possibly associated with P01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Congenital pigmentary anomalies of skin@, @Sicca syndrome@, @Other specified anomalies of kidney@, @Pneumocystosis@, @Retinal hemorrhage@, @Regional enteritis of small intestine@, @Chronic glomerulonephritis in diseases classified elsewhere@, @Chronic pain syndrome@, @Acquired spondylolisthesis@, @Raynaud's syndrome@].
+Procedures: [@Dilation and curettage following delivery or abortion@, @Other local excision or destruction of lesion or tissue of anus@, @Unilateral vulvectomy@, @Other cardiovascular stress test@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Subtalar fusion@, @Other fusion of foot@, @Bilateral nephrectomy@, @Ureteroscopy@].
+Medications: [P01A, G03C, J04A, L01X, L01A, B02A, R06A, L01B, D10A, J01F, G02C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7786:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Staphylococcal septicemia, unspecified@, @Hemorrhage of gastrointestinal tract, unspecified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Malignant neoplasm of bronchus and lung, unspecified@, @Cardiac arrest@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Injection or infusion of thrombolytic agent@]
+Medications: [D10A, A10B, C01A, D06A, C05A, D07A, B03B, B02B, C01B, N05A, C01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Congestive heart failure, unspecified@, @Seroma complicating a procedure@, @Malignant neoplasm of bronchus and lung, unspecified@, @Atrial fibrillation@, @Incisional hernia without mention of obstruction or gangrene@, @Peritoneal adhesions (postoperative) (postinfection)@]
+Procedures: [@Exteriorization of small intestine@, @Other anterior resection of rectum@, @Other lysis of peritoneal adhesions@, @Incisional hernia repair@, @Application or administration of an adhesion barrier substance@, @Other repair of omentum@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Transfusion of packed cells@, @Arterial catheterization@]
+Medications: [C03D, A10B, C01A, R01A, N01A, N06A, R03A, A12A, A12B, C07A, A01A, A12C, B01A, A02B]
+
+Patient #19246:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other septicemia due to gram-negative organisms@, @Acute kidney failure, unspecified@, @Septic shock@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Severe sepsis@, @Heart valve replaced by other means@, @Aortocoronary bypass status@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Infusion of vasopressor agent@]
+Medications: [C03D, J01C, C09A, C01C, N05B, J01M, N06A, C10A, C03C, A12B, C07A, B05C, A01A, B01A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Unspecified septicemia@, @Acute posthemorrhagic anemia@, @Thrombocytopenia, unspecified@, @Angiodysplasia of intestine with hemorrhage@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@]
+Procedures: [@Other endoscopy of small intestine@, @Endoscopic control of gastric or duodenal bleeding@, @Colonoscopy@, @Other electric countershock of heart@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01X, D06A, D04A, C01B, A02A, J01D, C09A, C01C, N05B, N06A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Disseminated candidiasis@, @Acute posthemorrhagic anemia@, @Diseases of tricuspid valve@, @Other specified forms of chronic ischemic heart disease@, @Aortocoronary bypass status@, @Heart valve replaced by other means@, @Unspecified osteomyelitis, ankle and foot@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Cardiac pacemaker in situ@]
+Procedures: [@Colonoscopy@, @Other endoscopy of small intestine@, @Transfusion of other serum@, @Transfusion of packed cells@, @Infusion of vasopressor agent@]
+Medications: [R06A, C03D, D01A, C01B, N05B, N06A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #7787:
+First visit
+Diagnoses: [@Accidental puncture or laceration during a procedure, not elsewhere classified@, @Retention of urine, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of prostate@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Other transurethral excision or destruction of lesion or tissue of bladder@, @Transurethral clearance of bladder@, @Transfusion of other serum@, @Transfusion of packed cells@]
+Medications: [G04B, D11A, A10B, B02B, D04A, C09A, J01M, C10A, A12A, N02A, B05C, N02B, A12C, A06A]
+Second visit
+Diagnoses: [@Other suppurative peritonitis@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Acidosis@, @Dehydration@, @Irradiation cystitis@, @Disruption of external operation (surgical) wound@, @Hemorrhage complicating a procedure@, @Orthostatic hypotension@, @Personal history of malignant neoplasm of prostate@, @Late effect of radiation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other iatrogenic hypotension@, @Other disorders of plasma protein metabolism@]
+Procedures: [@Other repair of bladder@, @Control of hemorrhage, not otherwise specified@, @Other suprapubic cystostomy@, @Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Irrigation of other indwelling urinary catheter@]
+Medications: [G04B, B02B, D04A, C09A, C01C, J01M, N01A, N05C, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Intestinal infection due to Clostridium difficile@, @Volume depletion, unspecified@, @Acute cystitis@, @Portal hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Unspecified essential hypertension@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@, @Percutaneous abdominal drainage@]
+Medications: [G04B, D10A, C03D, B02B, J01M, N06A, C10A, A07A, C03C, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing P01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving P01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received P01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [P01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #7786:**
+- **First Visit:** This patient presents with severe respiratory and cardiovascular conditions, including acute respiratory failure and cardiac arrest, alongside a malignant neoplasm of the lung. They underwent intensive procedures such as mechanical ventilation and endotracheal intubation. Their medication regimen includes treatments for cardiovascular support and infection control.
+- **Second Visit:** The patient continues to struggle with cancer, now complicated by secondary neoplasms and congestive heart failure. Surgical interventions focus on managing complications like hernias and adhesions. The medication list suggests ongoing management of heart conditions and cancer-related symptoms.
+
+**Patient #19246:**
+- **First Visit:** This patient has a complex cardiovascular profile, including heart failure and cardiomyopathy, compounded by severe sepsis and septic shock. They have undergone procedures like venous catheterization and transfusions, indicative of critical care. Medications reflect a focus on cardiovascular support and infection management.
+- **Second Visit:** The patient's condition remains critical, with ongoing infections and anemia. Procedures include endoscopic interventions and cardiac monitoring, suggesting persistent cardiovascular instability. Medications continue to address heart failure and infection.
+- **Third Visit:** The patient shows chronic heart failure and ischemic heart disease, with additional complications like candidiasis and anemia. Procedures and medications reflect ongoing management of heart disease and infections.
+
+**Patient #7787:**
+- **First Visit:** This patient has a history of prostate cancer and presents with diabetes and hypertension. They have experienced complications during procedures, leading to urinary retention and bleeding. Medications focus on managing diabetes, hypertension, and infection.
+- **Second Visit:** The patient faces acute kidney failure and anemia, with complications from previous surgeries. Procedures address urinary and abdominal issues, while medications continue to manage chronic conditions and acute complications.
+- **Third Visit:** The patient now has liver cirrhosis and portal hypertension, with complications like esophageal varices and cystitis. Procedures and medications suggest management of liver disease and its complications, alongside ongoing diabetes and hypertension treatment.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #19246** is the most plausible candidate for receiving P01B. This patient has a complex cardiovascular profile with severe infections and chronic heart failure, conditions that could potentially benefit from the introduction of P01B, given its association with conditions like chronic glomerulonephritis and pneumocystosis, which could be relevant in managing their severe sepsis and heart conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19246:
+First visit:
+Original diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other septicemia due to gram-negative organisms@, @Acute kidney failure, unspecified@, @Septic shock@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Severe sepsis@, @Heart valve replaced by other means@, @Aortocoronary bypass status@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Chronic glomerulonephritis in diseases classified elsewhere@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Infusion of vasopressor agent@]
+New procedures: [@Ureteroscopy@]
+Original medications: [C03D, J01C, C09A, C01C, N05B, J01M, N06A, C10A, C03C, A12B, C07A, B05C, A01A, B01A, A02B]
+New medications: [P01B, L01X]
+
+Second visit:
+Original diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Unspecified septicemia@, @Acute posthemorrhagic anemia@, @Thrombocytopenia, unspecified@, @Angiodysplasia of intestine with hemorrhage@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@]
+New diagnoses: [@Pneumocystosis@]
+Original procedures: [@Other endoscopy of small intestine@, @Endoscopic control of gastric or duodenal bleeding@, @Colonoscopy@, @Other electric countershock of heart@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Other cardiovascular stress test@]
+Original medications: [J01X, D06A, D04A, C01B, A02A, J01D, C09A, C01C, N05B, N06A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [P01B, L01A]
+
+Third visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Disseminated candidiasis@, @Acute posthemorrhagic anemia@, @Diseases of tricuspid valve@, @Other specified forms of chronic ischemic heart disease@, @Aortocoronary bypass status@, @Heart valve replaced by other means@, @Unspecified osteomyelitis, ankle and foot@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Cardiac pacemaker in situ@]
+New diagnoses: [@Chronic pain syndrome@]
+Original procedures: [@Colonoscopy@, @Other endoscopy of small intestine@, @Transfusion of other serum@, @Transfusion of packed cells@, @Infusion of vasopressor agent@]
+New procedures: [@Phacoemulsification and aspiration of cataract@]
+Original medications: [R06A, C03D, D01A, C01B, N05B, N06A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [P01B, L01B]
+---

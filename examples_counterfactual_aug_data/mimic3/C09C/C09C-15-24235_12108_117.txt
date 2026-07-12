@@ -1,0 +1,125 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C09C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C09C.
+- We also have a list of medical variables possibly associated with C09C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute venous embolism and thrombosis of axillary veins@, @Struck accidentally by falling object@, @Acute post-thoracotomy pain@, @Closed fracture of unspecified part of upper end of humerus@, @Other accident caused by striking against or being struck accidentally by objects or persons@, @Secondary and unspecified malignant neoplasm of intrapelvic lymph nodes@, @Glaucoma stage, unspecified@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Malignant neoplasm of corpus uteri, except isthmus@, @Lupus erythematosus@].
+Procedures: [@Other enucleation of eyeball@, @Cervical esophagostomy@, @Replacement of any type pacemaker device with single-chamber device, not specified as rate responsive@, @Other excision of vessels, abdominal arteries@, @Thymectomy, not otherwise specified@, @Other and open repair of indirect inguinal hernia with graft or prosthesis@, @Removal of spinal neurostimulator lead(s)@, @Total ureterectomy@, @Other nonoperative measurements and examinations@, @Hip bearing surface, metal-on-polyethylene@].
+Medications: [M01C, H03B, A16A, C07A, C08C, C10A, C02A, G02C, R01B, C01D, G03C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #24235:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other internal prosthetic device, implant, and graft@, @Hyposmolality and/or hyponatremia@, @Other convulsions@, @Pulmonary collapse@, @Bronchitis, not specified as acute or chronic@, @Asthma, unspecified type, unspecified@, @Iron deficiency anemia, unspecified@, @Insomnia, unspecified@]
+Procedures: [@Removal of intraluminal foreign body from trachea and bronchus without incision@, @Other lavage of bronchus and trachea@, @Other intubation of respiratory tract@, @Fiber-optic bronchoscopy@, @Other bronchoscopy@]
+Medications: [R03D, M03B, C01B, N03A, N05B, R01A, J01M, N05C, R03A, C10A, A12B, A01A, N02B, B01A, A06A, A02B]
+
+Patient #12108:
+First visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Cardiac complications, not elsewhere classified@, @Dissection of coronary artery@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Osteoporosis, unspecified@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Acute upper respiratory infections of unspecified site@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+Medications: [R05C, A02A, C09A, N05C, C10A, A12B, C07A, A01A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Hemorrhage complicating a procedure@, @Acute posthemorrhagic anemia@, @Thrombocytopenia, unspecified@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Diverticulosis of colon (without mention of hemorrhage)@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Alzheimer's disease@]
+Procedures: [@Endoscopic destruction of other lesion or tissue of large intestine@]
+Medications: [N06D, N06A, N05C, C10A, A12B, C07A, B05C, A01A, A06A, A02B]
+
+Patient #117:
+First visit
+Diagnoses: [@Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Thrombocytopenia, unspecified@, @Congestive heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Intra-abdominal venous shunt@, @Transfusion of packed cells@]
+Medications: [H03A, B02B, D04A, R01A, J01M, A10A, R03A, C03C, N02A, B05C, A01A, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Acute and subacute necrosis of liver@, @Chronic hepatitis C with hepatic coma@, @Alcoholic cirrhosis of liver@, @Acute kidney failure, unspecified@, @Hepatorenal syndrome@, @Acquired coagulation factor deficiency@, @Other pulmonary insufficiency, not elsewhere classified@, @Thrombocytopenia, unspecified@, @Unspecified septicemia@, @Pneumonia, organism unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Unspecified protein-calorie malnutrition@, @Hyposmolality and/or hyponatremia@, @Hyperpotassemia@, @Severe sepsis@, @Other and unspecified alcohol dependence, in remission@, @Unspecified essential hypertension@, @Portal hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@, @Candidiasis of other urogenital sites@]
+Procedures: [@Thoracentesis@, @Hemodialysis@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization for renal dialysis@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Parenteral infusion of concentrated nutritional substances@, @Pulmonary artery wedge monitoring@]
+Medications: [H05B, D10A, C03D, J01X, D06A, D01A, C05A, V03A, H03A, B02B, J01C, J01D, C01C, J01M, N01A, A10A, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C09C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C09C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C09C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C09C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #24235:
+This patient presented with a range of respiratory and systemic issues, including bronchitis, asthma, and pulmonary collapse. They also experienced hyponatremia and iron deficiency anemia, which could complicate their overall health status. The treatments focused on respiratory interventions, such as bronchoscopy and foreign body removal from the trachea. Medications included bronchodilators, muscle relaxants, and antipsychotics, indicating a comprehensive approach to managing both respiratory and neurological symptoms. While hypertension was not explicitly mentioned, the presence of C10A (lipid-modifying agents) suggests cardiovascular monitoring, which could justify the introduction of C09C for blood pressure management.
+
+Patient #12108:
+Initially, this patient suffered an acute myocardial infarction with subsequent cardiac complications, including coronary artery dissection. They underwent procedures like coronary stenting and catheterization, highlighting significant cardiovascular intervention. Medications included antihypertensives, lipid regulators, and antiplatelets, reflecting a focus on cardiovascular stabilization. In the second visit, the patient experienced procedural complications, anemia, and thrombocytopenia. The presence of hypertension and coronary artery disease makes this patient a strong candidate for C09C, which could aid in managing blood pressure and reducing cardiovascular risk.
+
+Patient #117:
+This patient has a complex history of liver disease, including cirrhosis and hepatitis C, alongside complications like thrombocytopenia and congestive heart failure. They have undergone procedures for venous shunting and blood transfusions, indicating severe hepatic and hematologic issues. The second visit revealed worsening liver function and renal failure, necessitating dialysis and nutritional support. Despite the presence of hypertension, the patient's critical liver and renal conditions might complicate the introduction of C09C, as it could exacerbate renal impairment.
+
+2. Selection of the Most Suitable Patient:
+Patient #12108 is the most plausible candidate for receiving C09C. The patient's history of myocardial infarction, coronary artery disease, and essential hypertension presents a clear case for the potential benefits of C09C, which could help manage blood pressure and reduce the risk of further cardiac events.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #12108:
+First visit:
+Original diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Cardiac complications, not elsewhere classified@, @Dissection of coronary artery@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Osteoporosis, unspecified@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Acute upper respiratory infections of unspecified site@]
+New diagnoses: [@Glaucoma stage, unspecified@]
+Original procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+New procedures: [@Other nonoperative measurements and examinations@]
+Original medications: [R05C, A02A, C09A, N05C, C10A, A12B, C07A, A01A, N02B, B01A, A06A]
+New medications: [C09C, M01C]
+
+Second visit:
+Original diagnoses: [@Hemorrhage complicating a procedure@, @Acute posthemorrhagic anemia@, @Thrombocytopenia, unspecified@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Diverticulosis of colon (without mention of hemorrhage)@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Alzheimer's disease@]
+New diagnoses: [@Toxic diffuse goiter without mention of thyrotoxic crisis or storm@]
+Original procedures: [@Endoscopic destruction of other lesion or tissue of large intestine@]
+New procedures: [@Thymectomy, not otherwise specified@]
+Original medications: [N06D, N06A, N05C, C10A, A12B, C07A, B05C, A01A, A06A, A02B]
+New medications: [C09C, C08C]
+---

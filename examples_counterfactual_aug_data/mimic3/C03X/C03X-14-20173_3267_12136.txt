@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03X.
+- We also have a list of medical variables possibly associated with C03X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other hemochromatosis@, @Unspecified nonpsychotic mental disorder@, @Opioid abuse, in remission@, @Other pancytopenia@, @Awaiting organ transplant status@, @Cocaine abuse, in remission@, @Hepatorenal syndrome@, @Other diuretics causing adverse effects in therapeutic use@, @Other fluid overload@, @Personal history of alcoholism@].
+Procedures: [@Transjugular liver biopsy@, @Percutaneous abdominal drainage@, @Central venous catheter placement with guidance@, @Injection or infusion of oxazolidinone class of antibiotics@, @Thoracentesis@, @Venous catheterization for renal dialysis@, @Enteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Other endoscopy of small intestine@, @Parenteral infusion of concentrated nutritional substances@].
+Medications: [C03D, A04A, H04A, D01A, C01C, J02A, G04B, L04A, A07D, R05D, M03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20173:
+First visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with prolonged [more than 24 hours] loss of consciousness without return to pre-existing conscious level@, @Compression of brain@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Acute respiratory failure@, @Other primary cardiomyopathies@, @Unspecified fall@, @Unspecified viral hepatitis C without hepatic coma@, @Alcohol abuse, continuous@, @Other, mixed, or unspecified drug abuse, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [C01C, A12A, N02A, B05C, A06A]
+
+Patient #3267:
+First visit
+Diagnoses: [@Other postoperative infection@, @End stage renal disease@, @Atherosclerosis of native arteries of the extremities with gangrene@, @Other complications due to other cardiac device, implant, and graft@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Gastroparesis@, @Personal history of malignant neoplasm of kidney@]
+Procedures: [@Other amputation below knee@, @Other myectomy@, @Revision of arteriovenous shunt for renal dialysis@, @Other skin graft to other sites@, @Venous catheterization, not elsewhere classified@, @Hemodialysis@]
+Medications: [H05B, J01X, J01E, V03A, A03F, A04A, C01B, C02D, N05A, N03A, C01C, N05B, J01M, N01A, A10A, N06A, N05C, C10A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Hematoma complicating a procedure@, @Subendocardial infarction, initial episode of care@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Other iatrogenic hypotension@, @Atherosclerosis of native arteries of the extremities, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Chronic airway obstruction, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Below knee amputation status@, @Above knee amputation status@]
+Procedures: [@Arteriovenostomy for renal dialysis@, @Revision of arteriovenous shunt for renal dialysis@, @Control of hemorrhage, not otherwise specified@, @Hemodialysis@, @Other incision with drainage of skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@]
+Medications: [J04A, H05B, V03A, A03F, D04A, A04A, N05A, N03A, C01C, N01A, N06A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@End stage renal disease@, @Pain in limb@, @Pressure ulcer, lower back@, @Other postoperative infection@, @Pressure ulcer, heel@, @Chronic airway obstruction, not elsewhere classified@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Adjustment disorder with depressed mood@, @Obstructive sleep apnea (adult)(pediatric)@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Other specified disorders of skin@, @Personal history of malignant neoplasm of kidney@, @Long-term (current) use of insulin@]
+Procedures: [@Hemodialysis@]
+Medications: [H05B, J01X, D06A, V03A, D07A, C01D, C01B, J01C, C02D, N05A, N03A, C09A, N05B, J01M, A10A, N06A, R03A, C10A, A07A, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #12136:
+First visit
+Diagnoses: [@Dissection of aorta, thoracic@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Acidosis@, @Atrial fibrillation@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Unspecified essential hypertension@, @Atherosclerosis of aorta@, @Rheumatoid arthritis@, @Other disorders of neurohypophysis@, @Other and unspecified hyperlipidemia@, @Nonspecific abnormal findings in stool contents@, @Delirium due to conditions classified elsewhere@, @Osteoporosis, unspecified@]
+Procedures: [@Spinal tap@, @Transfusion of packed cells@]
+Medications: [A11C, C09C, C08C, D04A, A02A, C02D, N05A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Thoracic aneurysm without mention of rupture@, @Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Congestive heart failure, unspecified@, @Diastolic heart failure, unspecified@, @Unspecified essential hypertension@, @Backache, unspecified@, @Abdominal aneurysm without mention of rupture@, @Aneurysm of iliac artery@, @Pure hypercholesterolemia@, @Rheumatoid arthritis@, @Osteoporosis, unspecified@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@]
+Medications: [A03F, C08C, C01D, D04A, C02D, J01M, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Dissection of aorta, thoracic@, @Congestive heart failure, unspecified@, @Diastolic heart failure, unspecified@, @Thoracic aneurysm without mention of rupture@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Rheumatoid arthritis@, @Anemia, unspecified@, @Leukocytopenia, unspecified@, @Family history of diabetes mellitus@]
+Procedures: [@Endovascular implantation of graft in thoracic aorta@, @Continuous intra-arterial blood gas monitoring@, @Aortography@]
+Medications: [A03F, C01D, J01D, A10A, A07A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #20173:**
+This patient presents with a complex medical history involving significant neurological and hepatic issues. The initial visit reveals a severe brain injury with prolonged unconsciousness, compounded by viral hepatitis B and C, and acute respiratory failure. Alcohol and drug abuse are ongoing concerns. The treatments focus on managing respiratory failure and monitoring brain function, with procedures like venous and arterial catheterization and mechanical ventilation. Given the presence of alcohol abuse and viral hepatitis, prescribing C03X, a diuretic, might be considered to manage potential fluid overload or liver-related complications.
+
+**Patient #3267:**
+This patient has a chronic and severe renal condition, evidenced by end-stage renal disease and a history of diabetes with circulatory and neurological complications. The first visit includes treatment for postoperative infections and complications from cardiac devices, with procedures like dialysis and amputations due to gangrene. Subsequent visits continue to focus on renal management, heart failure, and diabetes-related issues. The patient’s extensive medication regimen includes diuretics and treatments for heart failure. C03X could potentially aid in managing fluid overload and hypertension associated with kidney disease.
+
+**Patient #12136:**
+The patient has cardiovascular issues, including aortic dissection and heart failure, alongside hypertension and hyperlipidemia. The first visit involves managing acute heart conditions and anemia, with procedures like spinal taps and blood transfusions. Subsequent visits address aneurysms and kidney failure, with continued heart failure management. The patient’s medication regimen includes treatments for heart failure and hypertension. Given the cardiovascular focus and potential for fluid retention, C03X might be considered to manage heart failure symptoms.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #3267** is the most suitable candidate for receiving C03X. This decision is based on the patient's end-stage renal disease, hypertension, and heart failure, all of which could benefit from the fluid management properties of diuretics like C03X. The patient’s history of fluid overload and hypertension makes them a plausible candidate for this medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #3267:
+
+First visit:
+Original diagnoses: [@Other postoperative infection@, @End stage renal disease@, @Atherosclerosis of native arteries of the extremities with gangrene@, @Other complications due to other cardiac device, implant, and graft@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Gastroparesis@, @Personal history of malignant neoplasm of kidney@]
+New diagnoses: [@Other fluid overload@]
+Original procedures: [@Other amputation below knee@, @Other myectomy@, @Revision of arteriovenous shunt for renal dialysis@, @Other skin graft to other sites@, @Venous catheterization, not elsewhere classified@, @Hemodialysis@]
+New procedures: []
+Original medications: [H05B, J01X, J01E, V03A, A03F, A04A, C01B, C02D, N05A, N03A, C01C, N05B, J01M, N01A, A10A, N06A, N05C, C10A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03X]
+
+Second visit:
+Original diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Hematoma complicating a procedure@, @Subendocardial infarction, initial episode of care@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Other iatrogenic hypotension@, @Atherosclerosis of native arteries of the extremities, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Chronic airway obstruction, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Below knee amputation status@, @Above knee amputation status@]
+New diagnoses: [@Other diuretics causing adverse effects in therapeutic use@]
+Original procedures: [@Arteriovenostomy for renal dialysis@, @Revision of arteriovenous shunt for renal dialysis@, @Control of hemorrhage, not otherwise specified@, @Hemodialysis@, @Other incision with drainage of skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [J04A, H05B, V03A, A03F, D04A, A04A, N05A, N03A, C01C, N01A, N06A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03X]
+
+Third visit:
+Original diagnoses: [@End stage renal disease@, @Pain in limb@, @Pressure ulcer, lower back@, @Other postoperative infection@, @Pressure ulcer, heel@, @Chronic airway obstruction, not elsewhere classified@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Adjustment disorder with depressed mood@, @Obstructive sleep apnea (adult)(pediatric)@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Other specified disorders of skin@, @Personal history of malignant neoplasm of kidney@, @Long-term (current) use of insulin@]
+New diagnoses: []
+Original procedures: [@Hemodialysis@]
+New procedures: []
+Original medications: [H05B, J01X, D06A, V03A, D07A, C01D, C01B, J01C, C02D, N05A, N03A, C09A, N05B, J01M, A10A, N06A, R03A, C10A, A07A, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03X]
+---

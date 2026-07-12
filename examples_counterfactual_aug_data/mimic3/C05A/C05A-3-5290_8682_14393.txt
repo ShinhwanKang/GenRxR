@@ -1,0 +1,129 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C05A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C05A.
+- We also have a list of medical variables possibly associated with C05A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Takotsubo syndrome@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Fracture of medial malleolus, closed@, @Accidental fall from commode@, @Calculus of bile duct with acute cholecystitis, with obstruction@, @Unspecified circulatory system disorder@, @Unspecified adjustment reaction@, @Unspecified disease of pancreas@, @Other digestive system complications@, @Meningitis due to gram-negative bacteria, not elsewhere classified@].
+Procedures: [@Closed reduction of fracture without internal fixation, femur@, @Open biopsy of small intestine@, @Other fasciectomy@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Closure of fistula of diaphragm@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Incision of pilonidal sinus or cyst@].
+Medications: [L01D, L01A, C02C, P03A, P01A, C08D, L01C, C01A, R03A, B01A, A07E].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #5290:
+First visit
+Diagnoses: [@Primary apnea of newborn@, @Other disturbances of temperature regulation of newborn@, @Other diseases of lung, not elsewhere classified@, @Other respiratory problems after birth@, @Ileostomy status@, @Personal history of surgery to heart and great vessels, presenting hazards to health@]
+Procedures: [@Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@, @Prophylactic administration of vaccine against other diseases@]
+Medications: [D06A, A07A, N02B]
+Second visit
+Diagnoses: [@Twin birth, mate liveborn, born in hospital, delivered by cesarean section@, @Neonatal jaundice associated with preterm delivery@, @Respiratory distress syndrome in newborn@, @Septicemia [sepsis] of newborn@, @Interstitial emphysema and related conditions@, @Transient neonatal thrombocytopenia@, @Late metabolic acidosis of newborn@, @Other preterm infants, 1,000-1,249 grams@, @Patent ductus arteriosus@, @25-26 completed weeks of gestation@, @Ostium secundum type atrial septal defect@, @Cerebral cysts@]
+Procedures: [@Other surgical occlusion of vessels, thoracic vessels@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Other phototherapy@, @Spinal tap@, @Transfusion of packed cells@, @Transfusion of platelets@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [D10A, D06A, J01C, A07A, B05C]
+
+Patient #8682:
+First visit
+Diagnoses: [@Iatrogenic cerebrovascular infarction or hemorrhage@, @Intracerebral hemorrhage@, @Pneumonia, organism unspecified@, @Retention of urine, unspecified@, @Chronic obstructive asthma, unspecified@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Cerebral aneurysm, nonruptured@]
+Procedures: [@Other incision of brain@, @Temporary tracheostomy@, @Other repair of cerebral meninges@, @Endovascular (total) embolization or occlusion of head and neck vessels@, @Interruption of the vena cava@, @Arteriography of cerebral arteries@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [M03A, S01E, C02D, J01D, N03A, C01C, N05B, N01A, N06A, R03A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Chronic airway obstruction, not elsewhere classified@, @Hyperosmolality and/or hypernatremia@, @Urinary tract infection, site not specified@, @Gastrostomy status@, @Tracheostomy status@, @Major depressive affective disorder, single episode, unspecified@]
+Procedures: [@Other endoscopy of small intestine@, @Endoscopic control of gastric or duodenal bleeding@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [M01A, N03A, J01M, N05C, R03A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #14393:
+First visit
+Diagnoses: [@Acute cholecystitis@, @Cholangitis@, @Subendocardial infarction, initial episode of care@, @Hemorrhage of gastrointestinal tract, unspecified@, @Mitral valve disorders@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Infantile cerebral palsy, unspecified@]
+Procedures: [@Interruption of the vena cava@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [D04A, A10A, A12B, C07A, A01A, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Acute kidney failure with lesion of tubular necrosis@, @Cholangitis@, @Rheumatic heart failure (congestive)@, @Chronic diastolic heart failure@, @Coronary atherosclerosis of native coronary artery@, @Mitral stenosis@, @Long-term (current) use of anticoagulants@, @Old myocardial infarction@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @Open and other replacement of mitral valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Combined right and left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@]
+Medications: [N07A, C08C, C02D, N03A, J01M, N01A, A10A, N06A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C05A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C05A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C05A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C05A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #5290:
+This patient is a newborn with significant respiratory and cardiovascular challenges. During the first visit, the infant faced respiratory issues and required mechanical ventilation and nutritional support. The second visit included more severe conditions like sepsis, respiratory distress, and patent ductus arteriosus, necessitating invasive procedures such as mechanical ventilation and transfusions. Given the neonatal context, the use of C05A, typically prescribed for circulatory issues in adults, is unlikely to be appropriate.
+
+Patient #8682:
+The first visit involved severe neurological and respiratory conditions, including a cerebrovascular event and pneumonia, requiring interventions like tracheostomy and nutritional support. The second visit highlighted ongoing respiratory issues and a gastric ulcer, alongside a major depressive disorder. Despite the complexity of the conditions, the presence of chronic airway obstruction and circulatory challenges could potentially justify the introduction of C05A to manage circulatory system disorders.
+
+Patient #14393:
+This patient has a history of cardiovascular and gastrointestinal issues. The first visit included acute cholecystitis and a subendocardial infarction, with treatments focusing on nutritional support and vascular interventions. The second visit showed progression to chronic heart failure and coronary artery disease, with significant cardiac procedures performed. The presence of heart failure and coronary artery disease makes this patient a plausible candidate for C05A, which could aid in managing circulatory complications.
+
+2. Selection of the Most Suitable Patient:
+Patient #14393 is the most plausible candidate for receiving C05A. The patient's history of heart failure, coronary artery disease, and previous myocardial infarction suggests potential benefits from a medication that targets circulatory system disorders.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #14393:
+First visit:
+Original diagnoses: [@Acute cholecystitis@, @Cholangitis@, @Subendocardial infarction, initial episode of care@, @Hemorrhage of gastrointestinal tract, unspecified@, @Mitral valve disorders@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Infantile cerebral palsy, unspecified@]
+New diagnoses: [@Unspecified circulatory system disorder@]
+Original procedures: [@Interruption of the vena cava@, @Parenteral infusion of concentrated nutritional substances@]
+New procedures: [@Closed reduction of fracture without internal fixation, femur@]
+Original medications: [D04A, A10A, A12B, C07A, A01A, A12C, B01A, A02B]
+New medications: [C05A]
+
+Second visit:
+Original diagnoses: [@Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Acute kidney failure with lesion of tubular necrosis@, @Cholangitis@, @Rheumatic heart failure (congestive)@, @Chronic diastolic heart failure@, @Coronary atherosclerosis of native coronary artery@, @Mitral stenosis@, @Long-term (current) use of anticoagulants@, @Old myocardial infarction@]
+New diagnoses: [@Unspecified adjustment reaction@]
+Original procedures: [@Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @Open and other replacement of mitral valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Combined right and left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@]
+New procedures: [@Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@]
+Original medications: [N07A, C08C, C02D, N03A, J01M, N01A, A10A, N06A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C05A, L01D]
+---

@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N06B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N06B.
+- We also have a list of medical variables possibly associated with N06B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Allergic gastroenteritis and colitis@, @Persistent fetal circulation@, @Vascular disorders of male genital organs@, @Subarachnoid hemorrhage following injury without mention of open intracranial wound, with loss of consciousness of unspecified duration@, @Superficial injury of cornea@, @Contusion of orbital tissues@, @Atresia and stenosis of small intestine@, @Hypospadias@, @Other specified perinatal disorders of digestive system@, @Reaction to spinal or lumbar puncture@].
+Procedures: [@Manual rupture of joint adhesions@, @Percutaneous aspiration of prostate@, @Insertion or replacement of external ventricular drain [EVD]@, @Reopening of laminectomy site@, @Insertion of catheter(s) into cranial cavity or tissue@, @Spinal blood patch@, @Other surgical collapse of lung@, @Excision of bone for graft, tibia and fibula@, @Other local excision or destruction of lesion of joint, ankle@, @Lumbar and lumbosacral fusion of the posterior column, posterior technique@].
+Medications: [M01C, G03X, A03A, R01B, L01B, N04B, H03B, N06D, G02C, M03B, A07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #32810:
+First visit
+Diagnoses: [@Other and unspecified complications of medical care, not elsewhere classified@, @Pneumonitis due to inhalation of food or vomitus@, @Anoxic brain damage@, @Alkalosis@, @Late effect of intracranial injury without mention of skull fracture@, @Unspecified essential hypertension@, @Hypopotassemia@, @Tracheostomy status@, @Personal history of venous thrombosis and embolism@, @Gastrostomy status@, @Late effects of motor vehicle accident@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [N04B, C02A, C02D, J01D, R01A, R03A, A07A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other and unspecified cerebral laceration and contusion, without mention of open intracranial wound, with loss of consciousness of unspecified duration@, @Closed fracture of fifth cervical vertebra@, @Anoxic brain damage@, @Cerebral edema@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Unspecified protein-calorie malnutrition@, @Pulmonary collapse@, @Pressure ulcer, buttock@, @Hyposmolality and/or hyponatremia@, @Dermatitis due to drugs and medicines taken internally@, @Other specified antibiotics causing adverse effects in therapeutic use@, @Motor vehicle traffic accident due to loss of control, without collision on the highway, injuring driver of motor vehicle other than motorcycle@]
+Procedures: [@Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Intracranial pressure monitoring@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@]
+Medications: [D10A, J01X, C01E, D01A, A03F, D07A, D04A, C02D, J01D, C01C, R01A, J01M, N01A, R03A, A07A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #256:
+First visit
+Diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Subendocardial infarction, initial episode of care@, @Duodenitis, without mention of hemorrhage@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Helicobacter pylori [H. pylori]@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Chronic airway obstruction, not elsewhere classified@, @Atrial fibrillation@, @Aortocoronary bypass status@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Transfusion of packed cells@]
+Medications: [C08C, B02B, A04A, C02D, N03A, C09A, N05B, N06A, R03A, C10A, C03C, N02A, C07A, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Intestinal infection due to Clostridium difficile@, @Hematemesis@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Atrial fibrillation@, @Acidosis@, @Epistaxis@, @Abdominal aneurysm without mention of rupture@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Interruption of the vena cava@, @Transfusion of packed cells@]
+Medications: [J01E, B02B, N05A, N05B, R01A, N06A, R03A, C10A, N02A, C07A, A01A, N02B, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Abdominal aneurysm, ruptured@, @Mechanical complication of other vascular device, implant, and graft@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Urinary complications, not elsewhere classified@, @Unspecified disorder of kidney and ureter@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Anemia, unspecified@, @Personal history of venous thrombosis and embolism@, @Old myocardial infarction@]
+Procedures: [@Resection of vessel with replacement, aorta, abdominal@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [C08C, C01D, C02D, J01D, N05A, N03A, C01C, J01M, N01A, A10A, N06A, R03A, C10A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #2464:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of other digestive organs and spleen@, @Other postoperative infection@, @Unspecified septicemia@, @Septic shock@, @Congestive heart failure, unspecified@, @Severe sepsis@, @Personal history of malignant neoplasm of kidney@, @Secondary malignant neoplasm of small intestine including duodenum@, @Psychophysical visual disturbances@, @Chronic cholecystitis@, @Peritoneal adhesions (postoperative) (postinfection)@, @Unspecified essential hypertension@, @Atrial fibrillation@, @Duodenitis, without mention of hemorrhage@]
+Procedures: [@Radical pancreaticoduodenectomy@, @Cholecystectomy@, @Other lysis of peritoneal adhesions@, @Revision of anastomosis of small intestine@, @Other enterostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@, @Parenteral infusion of concentrated nutritional substances@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Transfusion of other serum@]
+Medications: [N01B, C02A, S01E, A03F, B02B, C02D, C01C, R01A, J01M, N01A, A10A, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Anemia of other chronic disease@, @Acute respiratory failure@, @Acute diastolic heart failure@, @Pneumonitis due to inhalation of food or vomitus@, @Malignant neoplasm of liver, secondary@, @Hypovolemia@, @Urinary tract infection, site not specified@, @Personal history of malignant neoplasm of kidney@, @Secondary malignant neoplasm of other digestive organs and spleen@, @Secondary malignant neoplasm of other specified sites@, @Toxic encephalopathy@, @Candidiasis of mouth@, @Urinary incontinence, unspecified@, @Hypercalcemia@, @Psychophysical visual disturbances@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Adult failure to thrive@, @Other malaise and fatigue@, @Atrial fibrillation@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [A03B, D01A, A04A, J01M, N06A, N05C, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N06B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N06B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N06B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N06B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #32810:**
+  - **First Visit:** This patient has a complex medical history, including brain damage due to lack of oxygen, hypertension, and electrolyte imbalances. They have undergone procedures like nutritional support via enteral infusion and venous catheterization. Their medication regimen includes treatments for hypertension, respiratory issues, and anticoagulation, indicating a need for comprehensive cardiovascular and respiratory management.
+  - **Second Visit:** The patient experienced a traumatic brain injury with cerebral edema and pneumonia. They required intensive care, including mechanical ventilation and monitoring of intracranial pressure. The medication list suggests ongoing management of cardiovascular and respiratory conditions, with added antibiotics for infection control.
+
+- **Patient #256:**
+  - **First Visit:** This patient has cardiovascular issues, including a history of myocardial infarction and coronary artery disease, alongside chronic kidney disease and gastrointestinal problems. They have undergone procedures to manage gastrointestinal bleeding and received blood transfusions. Medications focus on cardiovascular health, kidney protection, and gastrointestinal symptom management.
+  - **Second Visit:** The patient faced infections, such as Clostridium difficile and urinary tract infections, alongside ongoing cardiovascular and gastrointestinal issues. They underwent procedures like vena cava interruption and continued to receive transfusions. Medications suggest a focus on infection control and cardiovascular stability.
+  - **Third Visit:** The patient experienced a ruptured abdominal aneurysm and acute kidney failure, requiring surgical intervention and nutritional support. Their medication regimen continues to address cardiovascular, renal, and anemia-related issues.
+
+- **Patient #2464:**
+  - **First Visit:** This patient has a history of cancer with metastases, postoperative infections, and severe sepsis. They have undergone extensive surgeries, including pancreaticoduodenectomy and cholecystectomy, and require nutritional and respiratory support. Medications are aimed at managing infections, cardiovascular stability, and cancer-related symptoms.
+  - **Second Visit:** The patient has acute respiratory and heart failure, alongside ongoing cancer management. They required respiratory support and catheterization. Medications indicate continued management of infections, cardiovascular issues, and metabolic imbalances.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #32810
+- **Reasoning:** Patient #32810 is a plausible candidate for N06B due to their complex neurological and cardiovascular conditions, which may benefit from the cognitive and mood-enhancing effects of N06B. Their history of brain injury and ongoing neurological challenges align with potential indications for this medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #32810:
+First visit:
+Original diagnoses: [@Other and unspecified complications of medical care, not elsewhere classified@, @Pneumonitis due to inhalation of food or vomitus@, @Anoxic brain damage@, @Alkalosis@, @Late effect of intracranial injury without mention of skull fracture@, @Unspecified essential hypertension@, @Hypopotassemia@, @Tracheostomy status@, @Personal history of venous thrombosis and embolism@, @Gastrostomy status@, @Late effects of motor vehicle accident@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Allergic gastroenteritis and colitis@]
+Original procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [N04B, C02A, C02D, J01D, R01A, R03A, A07A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [N06B]
+
+Second visit:
+Original diagnoses: [@Other and unspecified cerebral laceration and contusion, without mention of open intracranial wound, with loss of consciousness of unspecified duration@, @Closed fracture of fifth cervical vertebra@, @Anoxic brain damage@, @Cerebral edema@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Unspecified protein-calorie malnutrition@, @Pulmonary collapse@, @Pressure ulcer, buttock@, @Hyposmolality and/or hyponatremia@, @Dermatitis due to drugs and medicines taken internally@, @Other specified antibiotics causing adverse effects in therapeutic use@, @Motor vehicle traffic accident due to loss of control, without collision on the highway, injuring driver of motor vehicle other than motorcycle@]
+New diagnoses: [@Reaction to spinal or lumbar puncture@]
+Original procedures: [@Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Intracranial pressure monitoring@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@]
+New procedures: [@Manual rupture of joint adhesions@]
+Original medications: [D10A, J01X, C01E, D01A, A03F, D07A, D04A, C02D, J01D, C01C, R01A, J01M, N01A, R03A, A07A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N06B]
+---

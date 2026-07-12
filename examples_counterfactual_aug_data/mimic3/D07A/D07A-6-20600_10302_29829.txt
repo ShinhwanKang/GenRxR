@@ -1,0 +1,129 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D07A.
+- We also have a list of medical variables possibly associated with D07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Stomatitis and mucositis, unspecified@, @Takotsubo syndrome@, @Accidental fall from or out of building or other structure@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Other accident caused by striking against or being struck accidentally by objects or persons@, @Asthma, unspecified type, with status asthmaticus@, @Alcohol-induced persisting amnestic disorder@, @Open fracture of unspecified part of fibula with tibia@, @Glaucoma stage, unspecified@, @Unspecified congenital anomaly of heart@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Closure of laceration of lung@, @Therapeutic photopheresis@, @Other incision of perirenal or periureteral tissue@, @Debridement of open fracture site, tarsals and metatarsals@, @Biopsy of diaphragm@, @Allogeneic bone marrow transplant without purging@, @Excision of semilunar cartilage of knee@, @Revision of total knee replacement, tibial insert (liner)@, @Reconstruction of eyelid with skin flap or graft@].
+Medications: [A07E, L01A, R03A, R01B, R03D, P02B, R01A, L01D, L01C, P01A, L01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20600:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Other specified aplastic anemias@, @Urinary tract infection, site not specified@, @Hyposmolality and/or hyponatremia@, @Acute diastolic heart failure@, @Bacterial pneumonia, unspecified@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Atrial fibrillation@, @Benign essential hypertension@, @Esophageal reflux@, @Diverticulosis of colon (without mention of hemorrhage)@, @Monoclonal paraproteinemia@, @Personal history of malignant neoplasm of large intestine@, @Tracheostomy status@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Congestive heart failure, unspecified@, @Mucositis (ulcerative) due to antineoplastic therapy@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [C02C, D11A, D01A, C05A, R05C, C08C, A04A, C01B, J01D, N05A, N03A, C09A, N05B, J01M, N01A, A07A, C03C, N02A, A12B, C07A, A12C, B01A, A06A, A02B]
+
+Patient #10302:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonitis due to inhalation of food or vomitus@, @Septic shock@, @Acute respiratory failure@, @Chronic lymphoid leukemia, without mention of having achieved remission@, @Acute kidney failure, unspecified@, @Subendocardial infarction, initial episode of care@, @Hyperosmolality and/or hypernatremia@, @Severe sepsis@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Cardiac pacemaker in situ@, @Tracheostomy status@, @Thrombocytopenia, unspecified@, @Hyperpotassemia@, @Anemia in neoplastic disease@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A11D, B03B, J01D, C01C, A10A, N05C, R03A, C10A, A07A, A12A, B05C, A01A, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Diseases of tricuspid valve@, @Atrial fibrillation@, @Chronic lymphoid leukemia, without mention of having achieved remission@, @Coronary atherosclerosis of native coronary artery@, @Ostium secundum type atrial septal defect@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+Procedures: [@Open heart valvuloplasty of tricuspid valve without replacement@, @Combined right and left heart cardiac catheterization@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Single internal mammary-coronary artery bypass@, @Other and unspecified repair of atrial septal defect@, @Diagnostic ultrasound of heart@, @Implant of pulsation balloon@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Transfusion of packed cells@]
+Medications: [N07A, B03B, A02A, C02D, C09A, C01C, N01A, A10A, N06A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #29829:
+First visit
+Diagnoses: [@Acute kidney failure with lesion of tubular necrosis@, @Metabolic encephalopathy@, @Pressure ulcer, lower back@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Chronic diastolic heart failure@, @Sinoatrial node dysfunction@, @Atrial fibrillation@, @Esophageal reflux@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Congestive heart failure, unspecified@, @Hypovolemia@, @Cardiotonic glycosides and drugs of similar action causing adverse effects in therapeutic use@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [A03B, A04A, C01B, A02A, J01C, C01C, N05C, A07A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Other specified retention of urine@, @Hypotension, unspecified@, @Other alteration of consciousness@, @Dermatophytosis of groin and perianal area@, @Congestive heart failure, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Hypopotassemia@, @Unspecified deficiency anemia@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Retention of urine, unspecified@, @Other disorders of calcium metabolism@, @Mitral valve disorders@, @Dehydration@, @Unspecified accident@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Injury to bladder and urethra, without mention of open wound into cavity@, @Pneumonitis due to inhalation of food or vomitus@, @Compression of brain@, @Hyperosmolality and/or hypernatremia@, @Pulmonary collapse@, @Chronic diastolic heart failure@, @Paralytic ileus@, @Acidosis@, @Acute respiratory failure@, @Unspecified septicemia@, @Sepsis@, @Intestinal infection due to Clostridium difficile@, @Cellulitis and abscess of leg, except foot@, @Other and unspecified coagulation defects@, @Unspecified fall@]
+Procedures: [@Incision of cerebral meninges@, @Transfusion of other serum@, @Arterial catheterization@, @Arthrocentesis@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Insertion of other (naso-)gastric tube@]
+Medications: [C02C, C09C, M04A, C01A, H04A, C01E, C05A, B02B, C01B, A02A, N05A, C01C, J01M, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #20600:**
+This patient presents with a complex medical history, including respiratory issues like pneumonitis and bacterial pneumonia, alongside cardiovascular concerns such as acute diastolic heart failure and atrial fibrillation. They also have a history of cancer treatment, indicated by mucositis due to antineoplastic therapy and a personal history of colon cancer. The patient has undergone nutritional support via enteral infusion and received blood transfusions. The presence of conditions like atrial fibrillation and heart failure suggests a delicate cardiovascular status, which might be relevant when considering medications like D07A, typically used for dermatological conditions.
+
+**Patient #10302:**
+The first visit reveals severe systemic issues, including septicemia, septic shock, and acute respiratory failure, compounded by chronic conditions such as lymphoid leukemia and chronic kidney disease. This patient has undergone extensive cardiovascular procedures, including catheterizations and mechanical ventilation, reflecting critical care needs. The second visit focuses on cardiac issues, including a subendocardial infarction and atrial fibrillation, with surgical interventions like valvuloplasty and coronary bypasses. The patient's cardiac and systemic conditions, alongside their complex medication regimen, might intersect with the use of D07A if dermatological issues arise.
+
+**Patient #29829:**
+This patient has a history of acute kidney failure and metabolic encephalopathy, alongside chronic heart failure and atrial fibrillation. They have experienced respiratory failure and pneumonia, requiring interventions like venous catheterization. The second visit highlights ongoing cardiovascular and renal issues, with additional complications like hypotension and anemia. The presence of dermatological concerns, such as cellulitis and abscesses, could make D07A relevant, especially given the patient's susceptibility to infections and skin conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #29829** is the most suitable candidate for receiving D07A. This decision is based on the presence of dermatological issues, such as cellulitis and abscesses, which align with the typical use of D07A for treating skin conditions. Additionally, their complex medical history, including cardiovascular and renal issues, suggests a need for careful management of any skin-related complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+
+Counterfactual Data for Patient #29829:
+
+First visit:
+Original diagnoses: [@Acute kidney failure with lesion of tubular necrosis@, @Metabolic encephalopathy@, @Pressure ulcer, lower back@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Chronic diastolic heart failure@, @Sinoatrial node dysfunction@, @Atrial fibrillation@, @Esophageal reflux@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Congestive heart failure, unspecified@, @Hypovolemia@, @Cardiotonic glycosides and drugs of similar action causing adverse effects in therapeutic use@]
+New diagnoses: [@Stomatitis and mucositis, unspecified@, @Glaucoma stage, unspecified@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [A03B, A04A, C01B, A02A, J01C, C01C, N05C, A07A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [D07A, L01A]
+
+Second visit:
+Original diagnoses: [@Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Other specified retention of urine@, @Hypotension, unspecified@, @Other alteration of consciousness@, @Dermatophytosis of groin and perianal area@, @Congestive heart failure, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Hypopotassemia@, @Unspecified deficiency anemia@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Retention of urine, unspecified@, @Other disorders of calcium metabolism@, @Mitral valve disorders@, @Dehydration@, @Unspecified accident@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Injury to bladder and urethra, without mention of open wound into cavity@, @Pneumonitis due to inhalation of food or vomitus@, @Compression of brain@, @Hyperosmolality and/or hypernatremia@, @Pulmonary collapse@, @Chronic diastolic heart failure@, @Paralytic ileus@, @Acidosis@, @Acute respiratory failure@, @Unspecified septicemia@, @Sepsis@, @Intestinal infection due to Clostridium difficile@, @Cellulitis and abscess of leg, except foot@, @Other and unspecified coagulation defects@, @Unspecified fall@]
+New diagnoses: [@Takotsubo syndrome@, @Alcohol-induced persisting amnestic disorder@]
+Original procedures: [@Incision of cerebral meninges@, @Transfusion of other serum@, @Arterial catheterization@, @Arthrocentesis@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Insertion of other (naso-)gastric tube@]
+New procedures: [@Biopsy of diaphragm@]
+Original medications: [C02C, C09C, M04A, C01A, H04A, C01E, C05A, B02B, C01B, A02A, N05A, C01C, J01M, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D07A, R03A]
+
+---

@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R03D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R03D.
+- We also have a list of medical variables possibly associated with R03D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Coarctation of aorta (preductal) (postductal)@, @Asthma, unspecified type, with status asthmaticus@, @Glaucoma stage, unspecified@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Swelling, mass, or lump in chest@, @Takotsubo syndrome@, @Excessive or frequent menstruation@, @Postmenopausal bleeding@, @Personal history of allergy to other specified medicinal agents@, @Open wound of knee, leg [except thigh], and ankle, complicated@].
+Procedures: [@Other bunionectomy@, @Other surgical occlusion of vessels, aorta, abdominal@, @Thymectomy, not otherwise specified@, @Other excision or destruction of lesion or tissue of cervix@, @Other excision, fusion and repair of toes@, @Repair of hammer toe@, @Esophageal manometry@, @Closed [endoscopic] biopsy of stomach@, @Biopsy of bone, radius and ulna@, @Total elbow replacement@].
+Medications: [M01C, H03B, R03A, R06A, P01A, D07A, G03X, R01A, C08D, A07E, G03C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #773:
+First visit
+Diagnoses: [@Spontaneous bacterial peritonitis@, @Acute kidney failure, unspecified@, @Alcoholic cirrhosis of liver@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Chronic lymphoid leukemia, without mention of having achieved remission@, @Anemia, unspecified@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Long-term (current) use of anticoagulants@, @Portal hypertension@, @Unspecified essential hypertension@, @Atrial fibrillation@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@, @Transfusion of packed cells@]
+Medications: [R05D, C03D, B02B, C09A, N05B, C10A, C03C, C07A, A01A, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Other septicemia due to gram-negative organisms@, @Spontaneous bacterial peritonitis@, @Alcoholic cirrhosis of liver@, @Acute respiratory failure@, @Septic shock@, @Pneumonia due to Klebsiella pneumoniae@, @Hepatic encephalopathy@, @Acute kidney failure, unspecified@, @Atrial flutter@, @Hemorrhage of gastrointestinal tract, unspecified@, @Paralytic ileus@, @Other ascites@, @Hyperosmolality and/or hypernatremia@, @Severe sepsis@, @Atrial fibrillation@, @Anemia, unspecified@, @Unspecified essential hypertension@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@, @Percutaneous abdominal drainage@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [J01G, J02A, R05D, C03D, C01A, D06A, C05A, R05C, A03F, B02B, D04A, A04A, J01D, N05A, C01C, R01A, N01A, N05C, R03A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Iron deficiency anemia secondary to blood loss (chronic)@, @Acute kidney failure, unspecified@, @Alcoholic cirrhosis of liver@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Blood in stool@, @Other and unspecified alcohol dependence, continuous@, @Atrial fibrillation@, @Portal hypertension@]
+Procedures: [@Transfusion of packed cells@, @Transfusion of other serum@]
+Medications: [C03D, C01A, C09A, N05B, C10A, C03C, C07A, B05C, B01A, A06A, A02B]
+
+Patient #30786:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Nutritional marasmus@, @Secondary malignant neoplasm of pleura@, @Secondary malignant neoplasm of lung@, @Secondary malignant neoplasm of kidney@, @Malignant neoplasm of liver, secondary@, @Acquired coagulation factor deficiency@, @Stricture and stenosis of esophagus@, @Personal history of malignant neoplasm of bronchus and lung@, @Esophageal reflux@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Insertion of permanent tube into esophagus@]
+Medications: [R05D, N05A, N03A, N01A, R03A, A07A, A12A, N02A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #29467:
+First visit
+Diagnoses: [@Pressure ulcer, lower back@, @Anoxic brain damage@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Other convulsions@, @Chronic osteomyelitis, other specified sites@, @Atrial fibrillation@, @Other specified bacterial infections in conditions classified elsewhere and of unspecified site, other gram-negative organisms@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Gastrostomy status@, @Tracheostomy status@, @Long-term (current) use of aspirin@, @Late effects of motor vehicle accident@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@]
+Medications: [B03B, N03A, A07A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cardiac arrest@, @Anoxic brain damage@, @Closed fracture of upper end of fibula with tibia@, @Closed fracture of shaft of clavicle@, @Traumatic compartment syndrome of lower extremity@, @Closed fracture of one rib@, @Traumatic pneumothorax without mention of open wound into thorax@, @Grand mal status@, @Pressure ulcer, lower back@, @Hemorrhage complicating a procedure@, @Mechanical complication of other vascular device, implant, and graft@, @Disruption of internal operation (surgical) wound@, @Pneumonia, organism unspecified@, @Urinary tract infection, site not specified@, @Other tracheostomy complications@, @Acute posthemorrhagic anemia@, @Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Hemophilus influenzae [H. influenzae] infection in conditions classified elsewhere and of unspecified site@]
+Procedures: [@Temporary tracheostomy@, @Interruption of the vena cava@, @Application of external fixator device, tibia and fibula@, @Other diagnostic procedures on brain and cerebral meninges@, @Other surgical occlusion of vessels, upper limb vessels@, @Other myectomy@, @Other neuroplasty@, @Fasciotomy@, @Attachment of pedicle or flap graft to other sites@, @Suture of artery@, @Other (peripheral) vascular shunt or bypass@, @Exploratory laparotomy@, @Suture of vein@, @Other suture of muscle or fascia@, @Other surgical occlusion of vessels, lower limb veins@, @Open reduction of fracture with internal fixation, tibia and fibula@, @Other surgical occlusion of vessels, lower limb arteries@, @Other irrigation of wound@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of intercostal catheter for drainage@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Video and radio-telemetered electroencephalographic monitoring@, @Diagnostic ultrasound of heart@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Transfusion of other substance@, @Cardiopulmonary resuscitation, not otherwise specified@, @Other immobilization, pressure, and attention to wound@]
+Medications: [M03A, S01E, C01E, B03B, B02B, J01D, N03A, C01C, N05B, J01M, N01A, N05C, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Pulmonary collapse@, @Anoxic brain damage@, @Pressure ulcer, lower back@, @Leukocytosis, unspecified@, @Acute sinusitis, unspecified@, @Other specified cardiac dysrhythmias@, @Tracheostomy status@, @Gastrostomy status@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D06A, C01E, D01A, B03B, C02D, N03A, A07A, A12A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R03D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R03D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R03D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R03D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #773:**
+- **First Visit:** This patient presents with a complex medical history, including liver cirrhosis due to alcohol use, heart failure, and hypertension. They have experienced complications such as bacterial peritonitis and anemia, requiring procedures like endoscopy and blood transfusions. The presence of atrial fibrillation and the use of anticoagulants suggest a significant cardiovascular burden.
+- **Second Visit:** The patient's condition has deteriorated, with severe infections leading to septic shock and respiratory failure. They have undergone intensive interventions, including mechanical ventilation and nutritional support. The persistence of kidney failure and atrial fibrillation indicates ongoing systemic issues.
+- **Third Visit:** The patient continues to struggle with chronic liver disease and heart failure, now complicated by gastrointestinal bleeding and anemia. The recurrent need for blood transfusions highlights ongoing blood loss, likely related to portal hypertension.
+
+**Patient #30786:**
+- **First Visit:** This patient has a history of multiple secondary malignancies affecting the lungs, pleura, and liver, along with nutritional deficiencies. They have experienced complications like esophageal stricture and reflux, reflecting significant gastrointestinal involvement. The history of venous thrombosis and coagulation issues suggests a complex interplay of cancer-related and treatment-related factors.
+
+**Patient #29467:**
+- **First Visit:** The patient has severe neurological damage due to anoxic brain injury, compounded by infections and pressure ulcers. They require nutritional support via gastrostomy and have a history of atrial fibrillation, indicating cardiovascular involvement.
+- **Second Visit:** Following a traumatic event, the patient has sustained multiple fractures and compartment syndrome, necessitating extensive surgical interventions. The presence of cardiac arrest and subsequent complications like pneumonia and anemia suggest a critical and unstable condition.
+- **Third Visit:** The patient's condition remains critical, with ongoing respiratory issues and neurological damage. They continue to require mechanical ventilation and nutritional support, with additional concerns like leukocytosis and sinusitis indicating persistent infection or inflammation.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #773** is the most plausible candidate for receiving R03D. The presence of chronic respiratory issues, such as acute respiratory failure and pneumonia, alongside heart failure and atrial fibrillation, suggests that managing respiratory symptoms could be beneficial. The potential for R03D to address respiratory complications aligns with this patient's clinical needs.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #773:
+First visit:
+Original diagnoses: [@Spontaneous bacterial peritonitis@, @Acute kidney failure, unspecified@, @Alcoholic cirrhosis of liver@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Chronic lymphoid leukemia, without mention of having achieved remission@, @Anemia, unspecified@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Long-term (current) use of anticoagulants@, @Portal hypertension@, @Unspecified essential hypertension@, @Atrial fibrillation@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [R05D, C03D, B02B, C09A, N05B, C10A, C03C, C07A, A01A, A12C, A06A, A02B]
+New medications: [R03D]
+
+Second visit:
+Original diagnoses: [@Other septicemia due to gram-negative organisms@, @Spontaneous bacterial peritonitis@, @Alcoholic cirrhosis of liver@, @Acute respiratory failure@, @Septic shock@, @Pneumonia due to Klebsiella pneumoniae@, @Hepatic encephalopathy@, @Acute kidney failure, unspecified@, @Atrial flutter@, @Hemorrhage of gastrointestinal tract, unspecified@, @Paralytic ileus@, @Other ascites@, @Hyperosmolality and/or hypernatremia@, @Severe sepsis@, @Atrial fibrillation@, @Anemia, unspecified@, @Unspecified essential hypertension@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@, @Percutaneous abdominal drainage@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [J01G, J02A, R05D, C03D, C01A, D06A, C05A, R05C, A03F, B02B, D04A, A04A, J01D, N05A, C01C, R01A, N01A, N05C, R03A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R03D]
+
+Third visit:
+Original diagnoses: [@Iron deficiency anemia secondary to blood loss (chronic)@, @Acute kidney failure, unspecified@, @Alcoholic cirrhosis of liver@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Blood in stool@, @Other and unspecified alcohol dependence, continuous@, @Atrial fibrillation@, @Portal hypertension@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Transfusion of packed cells@, @Transfusion of other serum@]
+New procedures: []
+Original medications: [C03D, C01A, C09A, N05B, C10A, C03C, C07A, B05C, B01A, A06A, A02B]
+New medications: [R03D]
+---

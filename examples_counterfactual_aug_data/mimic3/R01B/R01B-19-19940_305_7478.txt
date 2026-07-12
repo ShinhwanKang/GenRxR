@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R01B.
+- We also have a list of medical variables possibly associated with R01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Accidental fall from ladder@, @Stomatitis and mucositis, unspecified@, @Hallucinations@, @Other specified disorders of kidney and ureter@, @Elevated prostate specific antigen [PSA]@, @Swelling, mass, or lump in head and neck@, @Abrasion or friction burn of face, neck, and scalp except eye, without mention of infection@, @Stricture or kinking of ureter@, @Acute sinusitis, unspecified@, @Encounter for antineoplastic chemotherapy@].
+Procedures: [@Injection into anterior chamber@, @Cyclophotocoagulation@, @Other operations on retina, choroid, and posterior chamber@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Insertion of sternal fixation device with rigid plates@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Other mechanical vitrectomy@, @Removal of (cement) spacer@, @Contrast myelogram@].
+Medications: [J04A, N06B, A12C, L01B, R06A, R05D, D07A, C08D, J02A, A02B, N07B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #19940:
+First visit
+Diagnoses: [@Hyposmolality and/or hyponatremia@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Dermatitis due to drugs and medicines taken internally@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@, @Unspecified osteomyelitis, ankle and foot@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@, @Anemia, unspecified@, @Unspecified sleep apnea@]
+Procedures: [@Local excision of lesion or tissue of bone, other bones@, @Venous catheterization, not elsewhere classified@]
+Medications: [M03B, A10B, H03A, J01C, N05A, N03A, C09A, R01A, R03A, C10A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Ulcer of other part of foot@, @Urinary complications, not elsewhere classified@, @Acute kidney failure, unspecified@, @Other postoperative infection@, @Disruption of external operation (surgical) wound@, @Pneumonia, organism unspecified@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Arthropathy associated with neurological disorders@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Other fusion of foot@, @Venous catheterization, not elsewhere classified@, @Non-invasive mechanical ventilation@]
+Medications: [M03B, A10B, H03A, D04A, J01C, N05A, N03A, C09A, R01A, J01M, A10A, N06A, R03A, C10A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Other postoperative infection@, @Unspecified septicemia@, @Sepsis@, @Pneumonia, organism unspecified@, @Hyposmolality and/or hyponatremia@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Postinflammatory pulmonary fibrosis@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Arthropathy associated with neurological disorders@, @Unspecified osteomyelitis, ankle and foot@, @Unspecified acquired hypothyroidism@, @Unspecified sleep apnea@]
+Procedures: [@Removal of implanted devices from bone, tibia and fibula@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+Medications: [M03B, A10B, V03A, H03A, A07E, J01C, N05A, N03A, C09A, C01C, N05B, R03A, C10A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #305:
+First visit
+Diagnoses: [@Systolic heart failure, unspecified@, @Other postoperative infection@, @Pneumonitis due to inhalation of food or vomitus@, @Unspecified protein-calorie malnutrition@, @Paroxysmal ventricular tachycardia@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Other specified forms of chronic ischemic heart disease@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Unspecified essential hypertension@, @Esophageal reflux@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@]
+Medications: [N06B, C03B, C03D, S01E, R05C, B03B, D04A, A04A, A02A, N03A, C09A, R01A, J01M, N06A, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Other complications due to other cardiac device, implant, and graft@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Occlusion and stenosis of multiple and bilateral precerebral arteries without mention of cerebral infarction@, @Unspecified late effects of cerebrovascular disease@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Stricture of artery@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+Medications: [S01E, A03B, C01D, A02A, N03A, C09A, N05B, R01A, A10A, N06A, C10A, A07A, A12A, C03C, C07A, A01A, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Acute on chronic systolic heart failure@, @Septic shock@, @Acute kidney failure, unspecified@, @Metabolic encephalopathy@, @Cellulitis and abscess of leg, except foot@, @Other and unspecified coagulation defects@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Atherosclerosis of native arteries of the extremities, unspecified@, @Cardiogenic shock@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@]
+Medications: [N06B, N06D, C03B, S01E, R05C, B02B, A04A, C01B, J01D, N05A, N03A, C09A, J01M, A10A, N06A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #7478:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Other septicemia due to gram-negative organisms@, @Acute respiratory failure@, @Urinary tract infection, site not specified@, @Thrombocytopenia, unspecified@, @Unspecified protein-calorie malnutrition@, @Hemorrhage of gastrointestinal tract, unspecified@, @Atrial fibrillation@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [C05A, B02B, A04A, J01C, C07A, B05C, N02B, A12C, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Other septicemia due to gram-negative organisms@, @Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure, unspecified@, @Other shock without mention of trauma@, @Cardiac arrest@, @Pneumonia due to Klebsiella pneumoniae@, @Unspecified protein-calorie malnutrition@, @Other specified intestinal obstruction@]
+Procedures: [@Temporary tracheostomy@, @Other bronchoscopy@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [B02B, J01C, J01D, C01C, J01M, A10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #19940:
+This patient presents with a complex medical history characterized by chronic conditions such as congestive heart failure, chronic airway obstruction, and type II diabetes. The patient also experiences recurrent infections and complications like postoperative infections and pneumonia. Across multiple visits, the patient has undergone various procedures, including venous catheterization and debridement, and is on a comprehensive medication regimen addressing cardiovascular, metabolic, and respiratory issues. The presence of chronic airway obstruction and recurrent respiratory infections could make the use of R01B, typically prescribed for nasal congestion, potentially beneficial.
+
+Patient #305:
+This patient has a significant cardiac history, including systolic heart failure, coronary artery disease, and previous myocardial infarction. Diabetes and hypertension are also present, complicating the clinical picture. The patient has undergone several cardiac procedures, such as stent placement and catheterization, and is on a robust medication regimen targeting heart failure, diabetes, and hypertension. The patient's history of respiratory issues, including pneumonia and esophageal reflux, may indicate a potential benefit from R01B to manage any associated nasal congestion or sinus issues.
+
+Patient #7478:
+The clinical profile of this patient is dominated by acute respiratory failure, septicemia, and significant nutritional deficiencies. The patient has experienced severe infections and respiratory distress requiring mechanical ventilation and nutritional support. The presence of atrial fibrillation and urinary tract infections further complicates the clinical scenario. Given the acute and severe nature of the respiratory conditions, the use of R01B might be less relevant unless nasal congestion is a contributing factor to respiratory distress.
+
+2. Selection of the Most Suitable Patient:
+Patient #19940 appears to be the most plausible candidate for receiving R01B. The patient's chronic airway obstruction and recurrent respiratory infections suggest that managing nasal congestion could alleviate some symptoms and improve respiratory function. Additionally, the presence of chronic conditions that could benefit from improved airway management supports the potential use of R01B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19940:
+First visit:
+Original diagnoses: [@Hyposmolality and/or hyponatremia@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Dermatitis due to drugs and medicines taken internally@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@, @Unspecified osteomyelitis, ankle and foot@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@, @Anemia, unspecified@, @Unspecified sleep apnea@]
+New diagnoses: [@Acute sinusitis, unspecified@]
+Original procedures: [@Local excision of lesion or tissue of bone, other bones@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [M03B, A10B, H03A, J01C, N05A, N03A, C09A, R01A, R03A, C10A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R01B]
+
+Second visit:
+Original diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Ulcer of other part of foot@, @Urinary complications, not elsewhere classified@, @Acute kidney failure, unspecified@, @Other postoperative infection@, @Disruption of external operation (surgical) wound@, @Pneumonia, organism unspecified@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Arthropathy associated with neurological disorders@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+New diagnoses: []
+Original procedures: [@Excisional debridement of wound, infection, or burn@, @Other fusion of foot@, @Venous catheterization, not elsewhere classified@, @Non-invasive mechanical ventilation@]
+New procedures: []
+Original medications: [M03B, A10B, H03A, D04A, J01C, N05A, N03A, C09A, R01A, J01M, A10A, N06A, R03A, C10A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+New medications: [R01B]
+
+Third visit:
+Original diagnoses: [@Other postoperative infection@, @Unspecified septicemia@, @Sepsis@, @Pneumonia, organism unspecified@, @Hyposmolality and/or hyponatremia@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Postinflammatory pulmonary fibrosis@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Arthropathy associated with neurological disorders@, @Unspecified osteomyelitis, ankle and foot@, @Unspecified acquired hypothyroidism@, @Unspecified sleep apnea@]
+New diagnoses: [@Acute sinusitis, unspecified@]
+Original procedures: [@Removal of implanted devices from bone, tibia and fibula@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+New procedures: []
+Original medications: [M03B, A10B, V03A, H03A, A07E, J01C, N05A, N03A, C09A, C01C, N05B, R03A, C10A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R01B]
+---

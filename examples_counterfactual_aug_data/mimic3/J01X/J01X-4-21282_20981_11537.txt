@@ -1,0 +1,148 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01X.
+- We also have a list of medical variables possibly associated with J01X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Other specified congenital anomalies of brain@, @Vascular disorders of male genital organs@, @Rheumatic aortic stenosis@, @Closed fracture of shaft of humerus@, @Accidental fall from commode@, @Asthma, unspecified type, with status asthmaticus@, @Infection with microorganisms without mention of resistance to multiple drugs@, @Acute myeloid leukemia, in remission@].
+Procedures: [@Injection or infusion of oxazolidinone class of antibiotics@, @Closure of fistula of large intestine@, @Closed reduction of fracture without internal fixation, humerus@, @Removal of ocular contents with synchronous implant into scleral shell@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Excision of cyst of epididymis@, @Ureterotomy@].
+Medications: [J01A, M01C, J02A, A12C, J01G, A16A, C03X, D01A, L01B, D06B, D06A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #21282:
+First visit
+Diagnoses: [@Chronic hepatitis C without mention of hepatic coma@, @Malignant neoplasm of liver, primary@, @Cirrhosis of liver without mention of alcohol@, @Other sequelae of chronic liver disease@, @Pneumonia due to Klebsiella pneumoniae@, @Alkalosis@, @Chronic cholecystitis@, @Portal hypertension@]
+Procedures: [@Other transplant of liver@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@]
+Medications: [L04A, J05A, S01E, D01A, J01E, D07A, B02B, A07E, D04A, J01C, J01M, N01A, A10A, A07A, A12A, A12B, C07A, B05C, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage complicating a procedure@, @Other postoperative infection@, @Acute posthemorrhagic anemia@, @Liver replaced by transplant@, @Personal history of malignant neoplasm of liver@]
+Procedures: [@Other endoscopy of small intestine@, @Endoscopic control of gastric or duodenal bleeding@]
+Medications: [L04A, J05A, D01A, J01E, A07E, J01C, J01M, A12A, B05C, A01A, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Obstruction of bile duct@, @Paralytic ileus@, @Pulmonary collapse@, @Liver replaced by transplant@]
+Procedures: [@Anastomosis of hepatic duct to gastrointestinal tract@, @Other cholangiogram@]
+Medications: [L04A, J01E, D07A, J01C, N02A, A12B, B05C, A12C, B01A, A06A, A02B]
+
+Patient #20981:
+First visit
+Diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Pressure ulcer, other site@, @Paraplegia@]
+Procedures: [@Local excision of lesion or tissue of bone, femur@, @Other incision with drainage of skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [J01C, J01D, N05B, J01M, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified intestinal obstruction@, @Pressure ulcer, heel@, @Pressure ulcer, hip@, @Pressure ulcer, lower back@, @Quadriplegia, unspecified@, @Anemia, unspecified@, @Tracheostomy status@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D10A, C05A, A03F, A04A, J01C, N05C, A12A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other specified intestinal obstruction@, @Dependence on respirator, status@, @Pressure ulcer, hip@, @Pneumonia due to Pseudomonas@, @Hyposmolality and/or hyponatremia@, @Pneumonia due to Klebsiella pneumoniae@, @Urinary tract infection, site not specified@, @Attention to tracheostomy@, @Other specified disorders of intestine@, @Adjustment disorder with depressed mood@, @Other iatrogenic hypotension@, @Other malaise and fatigue@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Other partial resection of small intestine@, @Other lysis of peritoneal adhesions@, @Other hernia repair@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Other immobilization, pressure, and attention to wound@]
+Medications: [D10A, S01E, D06A, C05A, A03F, D07A, B03B, A04A, C01B, J01C, N05A, C01C, N01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #11537:
+First visit
+Diagnoses: [@Other and unspecified cerebral laceration and contusion, without mention of open intracranial wound, unspecified state of consciousness@, @Other convulsions@, @Other and unspecified alcohol dependence, continuous@, @Unspecified fall@, @Closed fracture of orbital floor (blow-out)@, @Open wound of forehead, without mention of complication@, @Lack of housing@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Closure of skin and subcutaneous tissue of other sites@]
+Medications: [A11D, N07B, D10A, C01E, B03B, C01D, N03A, N05B, N01A, N05C, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #21282:**
+- **First Visit:** This patient presents with severe liver conditions, including chronic hepatitis C, primary liver cancer, and cirrhosis. They have undergone a liver transplant and require mechanical ventilation. The presence of pneumonia due to Klebsiella pneumoniae indicates a significant bacterial infection risk, which might justify the use of antibiotics like J01X.
+- **Second Visit:** Post-transplant complications include hemorrhage and infections, with a history of liver cancer. The patient has undergone endoscopic procedures to manage bleeding, suggesting ongoing gastrointestinal issues.
+- **Third Visit:** The patient experiences bile duct obstruction and pulmonary collapse, indicating severe post-transplant complications. The focus remains on managing transplant-related issues and maintaining respiratory function.
+
+**Patient #20981:**
+- **First Visit:** This patient suffers from severe infections and pressure ulcers, complicated by paraplegia. They have undergone procedures to manage skin and bone infections and require mechanical ventilation, indicating a high risk of respiratory infections.
+- **Second Visit:** The patient's condition includes multiple pressure ulcers and quadriplegia, with nutritional support provided via parenteral and enteral routes. Anemia and tracheostomy status suggest ongoing respiratory and nutritional challenges.
+- **Third Visit:** The patient continues to struggle with respiratory dependence and multiple infections, including pneumonia due to Pseudomonas and Klebsiella. The presence of urinary tract infections and intestinal issues highlights the complexity of their medical needs.
+
+**Patient #11537:**
+- **First Visit:** This patient has experienced a traumatic brain injury with associated convulsions and alcohol dependence. They have suffered a fall resulting in facial fractures and open wounds. Mechanical ventilation and endotracheal intubation indicate acute respiratory support needs.
+
+2. Selection of the Most Suitable Patient:
+
+**Selected Patient:** Patient #20981
+
+**Reasoning:** Patient #20981 is the most suitable candidate for receiving J01X due to their multiple infections, including pneumonia caused by Klebsiella and Pseudomonas, which are serious bacterial infections that could potentially benefit from a broad-spectrum antibiotic like J01X. Their complex medical condition, involving respiratory dependence and pressure ulcers, further supports the need for robust infection management.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #20981:
+First visit:
+Original diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Pressure ulcer, other site@, @Paraplegia@]
+New diagnoses: [@Infection with microorganisms without mention of resistance to multiple drugs@]
+Original procedures: [@Local excision of lesion or tissue of bone, femur@, @Other incision with drainage of skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: [@Injection or infusion of oxazolidinone class of antibiotics@]
+Original medications: [J01C, J01D, N05B, J01M, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01X, J01A]
+
+Second visit:
+Original diagnoses: [@Unspecified intestinal obstruction@, @Pressure ulcer, heel@, @Pressure ulcer, hip@, @Pressure ulcer, lower back@, @Quadriplegia, unspecified@, @Anemia, unspecified@, @Tracheostomy status@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [D10A, C05A, A03F, A04A, J01C, N05C, A12A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [J01X]
+
+Third visit:
+Original diagnoses: [@Other specified intestinal obstruction@, @Dependence on respirator, status@, @Pressure ulcer, hip@, @Pneumonia due to Pseudomonas@, @Hyposmolality and/or hyponatremia@, @Pneumonia due to Klebsiella pneumoniae@, @Urinary tract infection, site not specified@, @Attention to tracheostomy@, @Other specified disorders of intestine@, @Adjustment disorder with depressed mood@, @Other iatrogenic hypotension@, @Other malaise and fatigue@, @Other specified cardiac dysrhythmias@]
+New diagnoses: [@Acute myeloid leukemia, in remission@]
+Original procedures: [@Other partial resection of small intestine@, @Other lysis of peritoneal adhesions@, @Other hernia repair@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Other immobilization, pressure, and attention to wound@]
+New procedures: []
+Original medications: [D10A, S01E, D06A, C05A, A03F, D07A, B03B, A04A, C01B, J01C, N05A, C01C, N01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [J01X, L01B]
+---

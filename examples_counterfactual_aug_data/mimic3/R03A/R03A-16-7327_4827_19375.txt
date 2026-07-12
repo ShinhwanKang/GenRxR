@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R03A.
+- We also have a list of medical variables possibly associated with R03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@, @Bronchiectasis with acute exacerbation@, @Thoracoscopic surgical procedure converted to open procedure@, @Other hyperalimentation@, @Influenza with other respiratory manifestations@, @Rosacea@, @Swelling, mass, or lump in chest@, @Calculus of gallbladder and bile duct without cholecystitis, with obstruction@, @Drug-induced psychotic disorder with hallucinations@, @Other motor vehicle nontraffic accident involving collision with stationary object injuring driver of motor vehicle other than motorcycle@].
+Procedures: [@Internal fixation of bone without fracture reduction, scapula, clavicle, and thorax [ribs and sternum]@, @Endoscopic removal of bronchial device(s) or substances@, @Total esophagectomy@, @Extracorporeal membrane oxygenation [ECMO]@, @Replacement of laryngeal or tracheal stent@, @Other repair of omentum@, @Reclosure of postoperative disruption of abdominal wall@, @Intrathoracic esophagogastrostomy@, @Closed [percutaneous] [needle] biopsy of thyroid gland@, @Tracheostomy toilette@].
+Medications: [R01A, C03X, P02B, M01C, R03D, D07A, A02B, J01G, M03A, R05C, B01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7327:
+First visit
+Diagnoses: [@Esophageal reflux@, @Unspecified sleep apnea@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Acute posthemorrhagic anemia@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Hemorrhage of gastrointestinal tract, unspecified@, @Hypovolemia@, @Injury to bladder and urethra, without mention of open wound into cavity@, @Syncope and collapse@]
+Procedures: [@Other endoscopy of small intestine@]
+Medications: [C09A, N06A, N05C, C10A, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Ulcer of esophagus with bleeding@, @Acute posthemorrhagic anemia@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Syncope and collapse@, @Tachycardia, unspecified@, @Fall from other slipping, tripping, or stumbling@, @Hypotension, unspecified@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Internal hemorrhoids without mention of complication@, @Other and unspecified hyperlipidemia@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Other endoscopy of small intestine@, @Endoscopic excision or destruction of lesion or tissue of esophagus@]
+Medications: [N06A, N05C, C10A, A12B, A12C, A06A, A02B]
+
+Patient #4827:
+First visit
+Diagnoses: [@Single liveborn, born in hospital, delivered by cesarean section@, @Respiratory distress syndrome in newborn@, @Persistent fetal circulation@, @Neonatal jaundice associated with preterm delivery@, @Other preterm infants, 2,000-2,499 grams@, @29-30 completed weeks of gestation@, @Neonatal bradycardia@, @Patent ductus arteriosus@, @Ostium secundum type atrial septal defect@, @Other noninfectious disorders of lymphatic channels@, @Other specified conditions originating in the perinatal period@, @Observation for suspected infectious condition@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Diagnostic ultrasound of heart@, @Percutaneous abdominal drainage@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [N06B, J01C, A01A]
+Second visit
+Diagnoses: [@Other noninfectious disorders of lymphatic channels@, @Bacteremia@, @Paralytic ileus@, @Other preterm infants, 2,000-2,499 grams@, @29-30 completed weeks of gestation@, @Patent ductus arteriosus@, @Ostium secundum type atrial septal defect@, @Other specified conditions originating in the perinatal period@, @Inguinal hernia, without mention of obstruction or gangrene, bilateral (not specified as recurrent)@, @Esophageal reflux@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in other specified places@]
+Procedures: [@Transfusion of packed cells@, @Diagnostic ultrasound of heart@]
+Medications: [C03A, D10A, D06A, A03F, A02A, A07A, A06A]
+
+Patient #19375:
+First visit
+Diagnoses: [@Diverticulitis of colon (without mention of hemorrhage)@, @Acute respiratory failure@, @Chronic diastolic heart failure@, @Abscess of intestine@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Polymyalgia rheumatica@, @Long-term (current) use of anticoagulants@, @Personal history of venous thrombosis and embolism@, @Gout, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Chronic pulmonary heart disease, unspecified@, @Other and unspecified angina pectoris@, @Chronic airway obstruction, not elsewhere classified@, @Dehydration@]
+Procedures: [@Open and other left hemicolectomy@, @Temporary colostomy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [S01E, A07E, A04A, N03A, C01C, J01M, N01A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diverticulitis of colon with hemorrhage@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Pure hypercholesterolemia@, @Unspecified sleep apnea@, @Unspecified essential hypertension@, @Osteoarthrosis, unspecified whether generalized or localized, other specified sites@, @Spinal stenosis, unspecified region@, @Gout, unspecified@, @Unspecified glaucoma@, @Mononeuritis of unspecified site@, @Internal hemorrhoids without mention of complication@]
+Procedures: [@Colonoscopy@]
+Medications: [C09C, S01E, B02B, N05A, N03A, C10A, C07A, B05C, N02B, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Urinary tract infection, site not specified@, @Chronic diastolic heart failure@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Personal history of pulmonary embolism@, @Personal history of venous thrombosis and embolism@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Do not resuscitate status@, @Sciatica@, @Polymyalgia rheumatica@, @Giant cell arteritis@, @Gout, unspecified@, @Unspecified glaucoma@, @Esophageal reflux@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Colostomy status@, @Hypovolemia@]
+Procedures: [@Central venous catheter placement with guidance@]
+Medications: [M04A, J01X, S01E, H04A, A07E, C01B, A02A, J01D, N03A, C10A, A07A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #7327:**
+During the first visit, this patient presented with a range of conditions including esophageal reflux, sleep apnea, and hypertension, alongside acute posthemorrhagic anemia and syncope. The treatment included endoscopy of the small intestine and a regimen of medications addressing hypertension, cholesterol, and gastrointestinal issues. In the second visit, the patient experienced an exacerbation of gastrointestinal issues with esophageal ulcer bleeding and continued to struggle with hypertension and sleep apnea. The treatment plan included further endoscopic procedures and medications for mental health and gastrointestinal management. The presence of respiratory issues like sleep apnea might suggest potential benefit from R03A, which is often used for respiratory conditions.
+
+**Patient #4827:**
+This newborn patient, delivered via cesarean section, faced significant neonatal challenges such as respiratory distress syndrome, persistent fetal circulation, and jaundice. The treatment involved mechanical ventilation and nutritional support. During the second visit, the patient continued to experience complications such as bacteremia and paralytic ileus, with ongoing cardiac and gastrointestinal issues. The focus remained on managing infections and supporting cardiac function. Given the neonatal context and the specific nature of respiratory distress, R03A might not be directly applicable here as it is typically used for chronic respiratory conditions in older patients.
+
+**Patient #19375:**
+The first visit for this patient involved complex chronic conditions, including diverticulitis, heart failure, diabetes, and kidney disease, with acute respiratory failure necessitating mechanical ventilation. Subsequent visits saw a continuation of cardiovascular and metabolic issues, with additional complications such as septicemia and urinary tract infections. The patient also had a history of pulmonary heart disease and chronic airway obstruction, which could potentially be alleviated by R03A, known for its use in managing chronic respiratory conditions. The third visit highlighted severe sepsis and ongoing cardiac issues, with a broad range of medications addressing cardiovascular, metabolic, and respiratory health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #19375** is the most plausible candidate for receiving R03A. This decision is based on the presence of chronic airway obstruction and a history of pulmonary heart disease, which align with the typical indications for R03A, a medication used to manage chronic respiratory conditions. The patient's complex medical history, including respiratory and cardiovascular issues, suggests potential benefits from the introduction of R03A to improve respiratory function.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19375:
+
+First visit:
+Original diagnoses: [@Diverticulitis of colon (without mention of hemorrhage)@, @Acute respiratory failure@, @Chronic diastolic heart failure@, @Abscess of intestine@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Polymyalgia rheumatica@, @Long-term (current) use of anticoagulants@, @Personal history of venous thrombosis and embolism@, @Gout, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Chronic pulmonary heart disease, unspecified@, @Other and unspecified angina pectoris@, @Chronic airway obstruction, not elsewhere classified@, @Dehydration@]
+New diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@]
+Original procedures: [@Open and other left hemicolectomy@, @Temporary colostomy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: [@Endoscopic removal of bronchial device(s) or substances@]
+Original medications: [S01E, A07E, A04A, N03A, C01C, J01M, N01A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R03A, C03X]
+
+Second visit:
+Original diagnoses: [@Diverticulitis of colon with hemorrhage@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Pure hypercholesterolemia@, @Unspecified sleep apnea@, @Unspecified essential hypertension@, @Osteoarthrosis, unspecified whether generalized or localized, other specified sites@, @Spinal stenosis, unspecified region@, @Gout, unspecified@, @Unspecified glaucoma@, @Mononeuritis of unspecified site@, @Internal hemorrhoids without mention of complication@]
+New diagnoses: [@Bronchiectasis with acute exacerbation@]
+Original procedures: [@Colonoscopy@]
+New procedures: []
+Original medications: [C09C, S01E, B02B, N05A, N03A, C10A, C07A, B05C, N02B, A12C, B01A, A02B]
+New medications: [R03A]
+
+Third visit:
+Original diagnoses: [@Unspecified septicemia@, @Urinary tract infection, site not specified@, @Chronic diastolic heart failure@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Personal history of pulmonary embolism@, @Personal history of venous thrombosis and embolism@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Do not resuscitate status@, @Sciatica@, @Polymyalgia rheumatica@, @Giant cell arteritis@, @Gout, unspecified@, @Unspecified glaucoma@, @Esophageal reflux@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Colostomy status@, @Hypovolemia@]
+New diagnoses: []
+Original procedures: [@Central venous catheter placement with guidance@]
+New procedures: []
+Original medications: [M04A, J01X, S01E, H04A, A07E, C01B, A02A, J01D, N03A, C10A, A07A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R03A]
+---

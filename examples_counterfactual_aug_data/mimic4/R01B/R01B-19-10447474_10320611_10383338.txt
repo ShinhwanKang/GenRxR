@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R01B.
+- We also have a list of medical variables possibly associated with R01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Poisoning by benzodiazepine-based tranquilizers@, @Suicide and self-inflicted poisoning by analgesics, antipyretics, and antirheumatics@, @Suicide and self-inflicted poisoning by tranquilizers and other psychotropic agents@, @Acute bronchitis@, @Influenza with other respiratory manifestations@, @Other amyloidosis@, @Family history of other specified malignant neoplasm@, @Chronic sinusitis, unspecified@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@, @Pressure ulcer, other site@].
+Procedures: [@Reposition Right Femoral Shaft, Open Approach@, @Resection of Rectum, Open Approach@, @Reposition Right Femoral Shaft with Internal Fixation Device, Open Approach@, @Drainage of Right Knee Joint, Open Approach@, @Other diagnostic procedures on nasal sinuses@, @Cord blood stem cell transplant@, @Insertion of Spacer into Right Knee Joint, Open Approach@, @Excision of Right Upper Lung Lobe, Percutaneous Approach, Diagnostic@, @Respiratory medication administered by nebulizer@, @Resection of Right Upper Lung Lobe, Percutaneous Endoscopic Approach@].
+Medications: [N06B, A03A, P01A, J02A, D06B, A05A, D07A, D01A, H02A, R05C, H05B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10447474:
+First visit
+Diagnoses: [@Other pulmonary embolism without acute cor pulmonale@, @Portal vein thrombosis@, @Disseminated intravascular coagulation [defibrination syndrome]@, @Malignant neoplasm of head of pancreas@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Secondary malignant neoplasm of unspecified lung@, @Moderate protein-calorie malnutrition@, @Hypo-osmolality and hyponatremia@, @Infarction of spleen@, @Anemia in neoplastic disease@, @Body mass index [BMI] 30.0-30.9, adult@, @Epistaxis@, @Other specified diseases of pancreas@, @Gastro-esophageal reflux disease without esophagitis@, @Essential (primary) hypertension@, @Nausea with vomiting, unspecified@, @Type 2 diabetes mellitus without complications@, @Drug-induced polyneuropathy@, @Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter@, @Neoplasm related pain (acute) (chronic)@, @Peripheral vascular disease, unspecified@, @Old myocardial infarction@, @Nonrheumatic aortic (valve) insufficiency@, @Patient's noncompliance with other medical treatment and regimen@, @Anxiety disorder, unspecified@, @Unspecified right bundle-branch block@, @Personal history of nicotine dependence@, @Contact with and (suspected) exposure to COVID-19@, @Obstructive sleep apnea (adult) (pediatric)@, @Long term (current) use of anticoagulants@]
+Procedures: [@Ultrasonography of Heart with Aorta, Transesophageal@, @Introduction of Other Antineoplastic into Peripheral Vein, Percutaneous Approach@]
+Medications: [L01B, A09A, A02A, A01A, N02A, B05C, A12C]
+Second visit
+Diagnoses: [@Non-ST elevation (NSTEMI) myocardial infarction@, @Portal vein thrombosis@, @Atrial septal defect@, @Malignant neoplasm of pancreas, unspecified@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Nonrheumatic aortic (valve) insufficiency@, @Exocrine pancreatic insufficiency@, @Personal history of pulmonary embolism@, @Long term (current) use of antithrombotics/antiplatelets@, @Thrombocytopenia, unspecified@, @Anemia in other chronic diseases classified elsewhere@, @Proteinuria, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Anxiety disorder, unspecified@, @Obstructive sleep apnea (adult) (pediatric)@, @Personal history of nicotine dependence@, @Neoplasm related pain (acute) (chronic)@]
+Procedures: [@Fluoroscopy of Multiple Coronary Arteries using Low Osmolar Contrast@]
+Medications: [A09A, A02A, C07A, N02A, A12C, B01A]
+
+Patient #10320611:
+First visit
+Diagnoses: [@Chronic kidney disease, Stage IV (severe)@, @Hypercalcemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Anemia, unspecified@, @Other constipation@, @Personal history of malignant neoplasm of thyroid@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Acquired absence of both cervix and uterus@, @Personal history of malignant neoplasm of breast@, @Other acquired absence of organ@, @Personal history of irradiation, presenting hazards to health@, @Postsurgical hypothyroidism@]
+Procedures: [@Other radiotherapeutic procedure@]
+Medications: [M04A, N05C, B03B, C08C, H03A, J01M, R03A, C03C, C10A, C07A, A12C, A06A]
+Second visit
+Diagnoses: [@Malignant neoplasm of thyroid gland@, @Urinary tract infection, site not specified@, @Chronic kidney disease, Stage IV (severe)@, @Secondary hyperparathyroidism (of renal origin)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Anemia in chronic kidney disease@, @Disorder of bone and cartilage, unspecified@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Bronchiectasis without acute exacerbation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of breast@, @Personal history of irradiation, presenting hazards to health@, @Personal history of antineoplastic chemotherapy@, @Acquired absence of both cervix and uterus@]
+Procedures: [@Complete thyroidectomy@, @Radical neck dissection, unilateral@]
+Medications: [A11C, C09C, M04A, N05C, B03B, C08C, H03A, J01M, H04A, C03C, C10A, A04A, J01D, C07A, N02A, B05C, A12C, N02B, B01A]
+Third visit
+Diagnoses: [@Chronic kidney disease, Stage IV (severe)@, @Urinary tract infection, site not specified@, @Malignant neoplasm of thyroid gland@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other iatrogenic hypotension@, @Chronic kidney disease, unspecified@, @Disorder of bone and cartilage, unspecified@, @Peripheral vascular disease, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of breast@, @Personal history of irradiation, presenting hazards to health@, @Personal history of antineoplastic chemotherapy@, @Acquired absence of both cervix and uterus@]
+Procedures: [@Regional lymph node excision@, @Complete sialoadenectomy@]
+Medications: [A11C, C09C, A10B, D06A, M04A, N05C, B03B, C08C, J01M, H04A, C03C, C10A, A04A, C07A, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10383338:
+First visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Toxic encephalopathy@, @Acute edema of lung, unspecified@, @Other shock without mention of trauma@, @Acute respiratory failure@, @Malignant neoplasm of liver, secondary@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Secondary malignant neoplasm of lung@, @Jaundice, unspecified, not of newborn@, @Acute kidney failure, unspecified@, @Acidosis@, @Drug-induced delirium@, @Alkalosis@, @Hyperosmolality and/or hypernatremia@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Other iatrogenic hypotension@, @Hypopotassemia@, @Unspecified essential hypertension@, @Disorders of phosphorus metabolism@, @Anxiety state, unspecified@, @Leukocytosis, unspecified@, @Nausea with vomiting@, @Disorder of bone and cartilage, unspecified@, @Neoplasm related pain (acute) (chronic)@, @Other secondary thrombocytopenia@, @Dermatitis due to drugs and medicines taken internally@, @Dysthymic disorder@, @Insomnia, unspecified@, @Other constipation@, @Antineoplastic chemotherapy induced anemia@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Personal history of malignant melanoma of skin@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@, @Encounter for palliative care@, @Acquired absence of both cervix and uterus@, @Personal history of irradiation, presenting hazards to health@, @Personal history of tobacco use@]
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Venous catheterization, not elsewhere classified@]
+Medications: [G02C, S01E, A03B, N07B, A07D, C01C, R01A, N05C, N01A, D04A, C01B, N05A, R03A, N05B, A12B, C03C, A04A, J01D, N06A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Cardiogenic shock@, @Toxic encephalopathy@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of other specified sites@, @Secondary malignant neoplasm of lung@, @Personal history of malignant melanoma of skin@, @Other postprocedural status@, @Acquired absence of both cervix and uterus@, @Disorder of bone and cartilage, unspecified@, @Anxiety state, unspecified@, @Other constipation@, @Unspecified essential hypertension@, @Dermatitis due to drugs and medicines taken internally@, @Hypoxemia@, @Disorders of magnesium metabolism@, @Nausea with vomiting@, @Antineoplastic chemotherapy induced anemia@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@]
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Venous catheterization, not elsewhere classified@]
+Medications: [G02C, A03B, C01C, N01A, D04A, C01B, N05A, R03A, N05B, A12B, C03C, A04A, J01D, N06A, A12A, A02B, N02A, B05C, A12C, N02B, A06A]
+Third visit
+Diagnoses: [@Other specified intestinal obstruction@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of brain and spinal cord@, @Anxiety state, unspecified@, @Personal history of irradiation, presenting hazards to health@, @Unspecified essential hypertension@, @Disorder of bone and cartilage, unspecified@, @Personal history of tobacco use@]
+Procedures: [@Exteriorization of large intestine@]
+Medications: [N01A, D04A, C01B, N03A, N05B, A04A, J01D, N06A, A12A, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10447474:**
+During the first visit, this patient presents with a complex medical history, including pancreatic cancer with liver and lung metastases, and complications such as portal vein thrombosis and disseminated intravascular coagulation. The patient also has a history of myocardial infarction, hypertension, type 2 diabetes, and obstructive sleep apnea. Treatments include antineoplastic therapies and anticoagulants. In the second visit, the focus shifts to a non-ST elevation myocardial infarction, with continued management of pancreatic cancer and its complications. The patient's history of pulmonary embolism and use of antithrombotics is noted, alongside anxiety and gastro-esophageal reflux disease.
+
+**Patient #10320611:**
+This patient has chronic kidney disease at stage IV, complicated by hypertension and anemia, and a history of thyroid and breast cancer. They have undergone significant surgical procedures, including thyroidectomy and neck dissection. Across visits, the patient continues to manage kidney disease and secondary hyperparathyroidism, with a history of chemotherapy and radiation. Medications include antihypertensives, thyroid hormone replacements, and treatments for anemia and hypercalcemia.
+
+**Patient #10383338:**
+The primary concern for this patient is the management of secondary liver and lung cancer, with complications such as acute respiratory failure and toxic encephalopathy. The patient has a history of chemotherapy and radiation, with ongoing palliative care. Across visits, they experience cardiogenic shock and other systemic issues like hypertension and anxiety. Treatments include antineoplastic therapies and supportive care for symptoms like nausea and anemia.
+
+2. Selection of the Most Suitable Patient:
+Patient #10383338 is the most plausible candidate for receiving R01B. This patient has a complex oncological history with respiratory complications, which aligns with the potential respiratory-related indications for R01B. Additionally, the presence of anxiety and hypertension could potentially benefit from the therapeutic effects of R01B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10383338:
+
+First visit:
+Original diagnoses: [@Encounter for antineoplastic chemotherapy@, @Toxic encephalopathy@, @Acute edema of lung, unspecified@, @Other shock without mention of trauma@, @Acute respiratory failure@, @Malignant neoplasm of liver, secondary@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Secondary malignant neoplasm of lung@, @Jaundice, unspecified, not of newborn@, @Acute kidney failure, unspecified@, @Acidosis@, @Drug-induced delirium@, @Alkalosis@, @Hyperosmolality and/or hypernatremia@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Other iatrogenic hypotension@, @Hypopotassemia@, @Unspecified essential hypertension@, @Disorders of phosphorus metabolism@, @Anxiety state, unspecified@, @Leukocytosis, unspecified@, @Nausea with vomiting@, @Disorder of bone and cartilage, unspecified@, @Neoplasm related pain (acute) (chronic)@, @Other secondary thrombocytopenia@, @Dermatitis due to drugs and medicines taken internally@, @Dysthymic disorder@, @Insomnia, unspecified@, @Other constipation@, @Antineoplastic chemotherapy induced anemia@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Personal history of malignant melanoma of skin@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@, @Encounter for palliative care@, @Acquired absence of both cervix and uterus@, @Personal history of irradiation, presenting hazards to health@, @Personal history of tobacco use@]
+New diagnoses: [@Chronic sinusitis, unspecified@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@]
+Original procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Respiratory medication administered by nebulizer@]
+Original medications: [G02C, S01E, A03B, N07B, A07D, C01C, R01A, N05C, N01A, D04A, C01B, N05A, R03A, N05B, A12B, C03C, A04A, J01D, N06A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [R01B, N06B]
+
+Second visit:
+Original diagnoses: [@Encounter for antineoplastic chemotherapy@, @Cardiogenic shock@, @Toxic encephalopathy@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of other specified sites@, @Secondary malignant neoplasm of lung@, @Personal history of malignant melanoma of skin@, @Other postprocedural status@, @Acquired absence of both cervix and uterus@, @Disorder of bone and cartilage, unspecified@, @Anxiety state, unspecified@, @Other constipation@, @Unspecified essential hypertension@, @Dermatitis due to drugs and medicines taken internally@, @Hypoxemia@, @Disorders of magnesium metabolism@, @Nausea with vomiting@, @Antineoplastic chemotherapy induced anemia@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@]
+New diagnoses: [@Influenza with other respiratory manifestations@]
+Original procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Other diagnostic procedures on nasal sinuses@]
+Original medications: [G02C, A03B, C01C, N01A, D04A, C01B, N05A, R03A, N05B, A12B, C03C, A04A, J01D, N06A, A12A, A02B, N02A, B05C, A12C, N02B, A06A]
+New medications: [R01B, A03A]
+
+Third visit:
+Original diagnoses: [@Other specified intestinal obstruction@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of brain and spinal cord@, @Anxiety state, unspecified@, @Personal history of irradiation, presenting hazards to health@, @Unspecified essential hypertension@, @Disorder of bone and cartilage, unspecified@, @Personal history of tobacco use@]
+New diagnoses: [@Chronic sinusitis, unspecified@]
+Original procedures: [@Exteriorization of large intestine@]
+New procedures: []
+Original medications: [N01A, D04A, C01B, N03A, N05B, A04A, J01D, N06A, A12A, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [R01B, H02A]
+---

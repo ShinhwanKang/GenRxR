@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N06D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N06D.
+- We also have a list of medical variables possibly associated with N06D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Other disorders of bone and cartilage@, @Contusion of orbital tissues@, @Contusion of knee@, @Dementia with lewy bodies@, @Senile dementia, uncomplicated@, @Other persistent mental disorders due to conditions classified elsewhere@, @Dementia in conditions classified elsewhere with behavioral disturbance@, @Macroglobulinemia@].
+Procedures: [@Suprapubic prostatectomy@, @Bilateral repair of femoral hernia with graft or prosthesis@, @Revision of hip replacement, femoral component@, @Other reconstruction of other facial bone@, @Other operations on lacrimal system@, @Other eyelid repair@, @Percutaneous aspiration of prostate@, @Other destruction of lesion of small intestine, except duodenum@, @Closed reduction of fracture without internal fixation, femur@, @Other transurethral prostatectomy@].
+Medications: [G03X, N06B, L01A, L02B, R03D, N04B, N05A, C03A, N06A, B01A, A06A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #16745:
+First visit
+Diagnoses: [@Mitral valve disorders@, @Congestive heart failure, unspecified@, @Ulcer of other part of foot@, @Other convulsions@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Anemia, unspecified@, @Unspecified late effects of cerebrovascular disease@, @Heart valve replaced by other means@]
+Procedures: [@Open and other replacement of mitral valve@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Aortography@, @Arteriography of femoral and other lower extremity arteries@, @Arteriography of renal arteries@, @Venous catheterization, not elsewhere classified@]
+Medications: [D06B, N07B, C01E, D01A, N07A, C05A, B03B, C01D, B02B, C02D, N03A, C09A, C01C, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Other and unspecified coagulation defects@, @Unspecified viral hepatitis C without hepatic coma@, @Ulcer of other part of foot@, @Congestive heart failure, unspecified@, @Opioid type dependence, continuous@, @Other convulsions@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Unspecified essential hypertension@, @Heart valve replaced by other means@]
+Procedures: [@Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [N07B, D06A, B03B, D04A, A02A, N03A, C09A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Congestive heart failure, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Other convulsions@, @Chronic hepatitis C without mention of hepatic coma@, @Ulcer of other part of lower limb@, @Thrombocytopenia, unspecified@, @Cachexia@, @Benign neoplasm of colon@]
+Procedures: [@Other endoscopy of small intestine@, @Colonoscopy@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [N07B, D06A, D01A, B02B, N03A, C09A, A12A, C03C, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #8995:
+First visit
+Diagnoses: [@Other convulsions@, @Tracheostomy status@, @Gastrostomy status@, @Personal history of surgery to heart and great vessels, presenting hazards to health@, @Encounter for therapeutic drug monitoring@, @Unspecified essential hypertension@, @Long-term (current) use of anticoagulants@, @Anxiety state, unspecified@, @Personal history of other diseases of circulatory system@, @Osteoporosis, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A10B, C08C, C01B, N05A, N03A, C09A, N06A, C10A, C03C, A12B, C07A, B05C, A01A, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Thoracic aneurysm without mention of rupture@, @Aortic valve disorders@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Acute and subacute necrosis of liver@, @Acute kidney failure with lesion of tubular necrosis@, @Hemorrhage complicating a procedure@, @Anticoagulants causing adverse effects in therapeutic use@, @Pneumonia due to Hemophilus influenzae [H. influenzae]@, @Urinary tract infection, site not specified@, @Other convulsions@, @Acute posthemorrhagic anemia@, @Hypovolemia@, @Ventricular fibrillation@, @Unspecified pleural effusion@, @Arteritis, unspecified@, @Hemiplegia, unspecified, affecting unspecified side@, @Hypotension, unspecified@, @Unspecified essential hypertension@, @Precipitous drop in hematocrit@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Temporary tracheostomy@, @Operations on other structures adjacent to valves of heart@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Other conversion of cardiac rhythm@, @Insertion of intercostal catheter for drainage@, @Transfusion of packed cells@, @Transfusion of other serum@, @Transfusion of platelets@]
+Medications: [S01E, N07A, C08C, C01D, B02B, C01B, J01C, C02D, J01D, N03A, C09A, C01C, N05B, N01A, A10A, N05C, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #29304:
+First visit
+Diagnoses: [@Streptococcal septicemia@, @Acute and subacute bacterial endocarditis@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Pathologic fracture of vertebrae@, @Sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Abdominal pain, unspecified site@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [R03D, C03D, D06A, B03B, H03A, C01B, A02A, J01C, N05A, N03A, N05B, R01A, N06A, R03A, C03C, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Chronic airway obstruction, not elsewhere classified@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Endoscopic insertion of stent (tube) into bile duct@, @Venous catheterization, not elsewhere classified@]
+Medications: [N01B, D07A, H03A, A04A, R01A, R03A, A07A, N02A, A12B, A01A, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N06D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N06D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N06D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N06D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #16745:**
+This patient has a complex cardiovascular history, including mitral valve disorders and congestive heart failure, which have necessitated multiple cardiac procedures such as mitral valve replacement and cardiac catheterizations. The patient also deals with peripheral artery disease with ulceration, anemia, and convulsions. Over the visits, gastrointestinal bleeding and chronic hepatitis C have emerged as significant concerns, alongside opioid dependence. The patient's medication regimen is extensive, addressing cardiovascular, neurological, and pain management needs.
+
+**Patient #8995:**
+This patient presents with a history of cardiovascular and respiratory complications, including hypertension and a history of heart surgery. They have experienced severe conditions such as thoracic aneurysm and cerebrovascular incidents, requiring invasive procedures like mechanical ventilation and heart surgery. The patient also suffers from anxiety and osteoporosis. Their medication list includes treatments for cardiovascular issues, anxiety, and anticoagulation, reflecting their complex medical needs.
+
+**Patient #29304:**
+This patient has a history of severe infections, including septicemia and bacterial endocarditis, alongside chronic respiratory issues like obstructive bronchitis. They also manage diabetes and a history of thrombosis. The patient has undergone procedures for vascular access and bile duct stenting. Their medication regimen includes treatments for respiratory conditions, diabetes, and anticoagulation, indicating a focus on managing infections and chronic conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #16745** is the most plausible candidate for receiving N06D. This decision is based on the presence of neurological conditions such as convulsions and potential cognitive impacts from cerebrovascular disease, which could benefit from the cognitive-enhancing effects of N06D. Additionally, the patient's opioid dependence and complex cardiovascular history suggest a need for comprehensive neurological support.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #16745:
+
+First visit:
+Original diagnoses: [@Mitral valve disorders@, @Congestive heart failure, unspecified@, @Ulcer of other part of foot@, @Other convulsions@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Anemia, unspecified@, @Unspecified late effects of cerebrovascular disease@, @Heart valve replaced by other means@]
+New diagnoses: [@Dementia in conditions classified elsewhere without behavioral disturbance@]
+Original procedures: [@Open and other replacement of mitral valve@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Aortography@, @Arteriography of femoral and other lower extremity arteries@, @Arteriography of renal arteries@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Other eyelid repair@]
+Original medications: [D06B, N07B, C01E, D01A, N07A, C05A, B03B, C01D, B02B, C02D, N03A, C09A, C01C, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N06D, N06B]
+
+Second visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Other and unspecified coagulation defects@, @Unspecified viral hepatitis C without hepatic coma@, @Ulcer of other part of foot@, @Congestive heart failure, unspecified@, @Opioid type dependence, continuous@, @Other convulsions@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Unspecified essential hypertension@, @Heart valve replaced by other means@]
+New diagnoses: [@Senile dementia, uncomplicated@]
+Original procedures: [@Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: [@Percutaneous aspiration of prostate@]
+Original medications: [N07B, D06A, B03B, D04A, A02A, N03A, C09A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N06D, N05A]
+
+Third visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Congestive heart failure, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Other convulsions@, @Chronic hepatitis C without mention of hepatic coma@, @Ulcer of other part of lower limb@, @Thrombocytopenia, unspecified@, @Cachexia@, @Benign neoplasm of colon@]
+New diagnoses: [@Dementia with lewy bodies@]
+Original procedures: [@Other endoscopy of small intestine@, @Colonoscopy@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: [@Other transurethral prostatectomy@]
+Original medications: [N07B, D06A, D01A, B02B, N03A, C09A, A12A, C03C, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [N06D, L01A]
+---

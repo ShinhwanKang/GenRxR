@@ -1,0 +1,119 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D06B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D06B.
+- We also have a list of medical variables possibly associated with D06B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute lymphoid leukemia, without mention of having achieved remission@, @Tumor lysis syndrome@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Open wound of chest (wall), without mention of complication@, @Rheumatic aortic stenosis@, @Herpetic gingivostomatitis@, @Complications of transplanted bone marrow@, @Chronic graft-versus-host disease@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Therapeutic photopheresis@, @Allogeneic bone marrow transplant without purging@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Ventricular shunt to thoracic cavity@, @Insertion of vessel-to-vessel cannula@, @Lysis of adhesions of trachea or larynx@, @Perineal prostatectomy@, @Other repair and reconstruction of skin and subcutaneous tissue@, @Biopsy of uvula and soft palate@].
+Medications: [L01D, L01A, L01B, J02A, P01A, L01C, B02A, L01X, J01E, J01G, J05A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10560:
+First visit
+Diagnoses: [@Cellulitis and abscess of trunk@, @Gangrene@, @Diabetes with ketoacidosis, type II or unspecified type, not stated as uncontrolled@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Anemia, unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, other streptococcus@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Other specified disease of white blood cells@, @Long-term (current) use of insulin@, @Personal history of colonic polyps@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Other incision of vulva and perineum@, @Other incision of soft tissue@, @Other incision with drainage of skin and subcutaneous tissue@, @Gynecological examination@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [D10A, N03A, A10A, N06A, N05C, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #16298:
+First visit
+Diagnoses: [@Urinary complications, not elsewhere classified@, @Acidosis@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Aortocoronary bypass status@, @Arthrodesis status@]
+Procedures: [@Radical cystectomy@, @Regional lymph node excision@, @Urinary diversion to intestine@, @Pulmonary artery wedge monitoring@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Ileal conduitogram@, @Venous catheterization, not elsewhere classified@]
+Medications: [N01B, C09C, C01E, C02D, N05B, N01A, A10A, A12A, N02A, C07A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Atrioventricular block, complete@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Other respiratory abnormalities@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Arthrodesis status@, @Personal history of malignant neoplasm of bladder@, @Personal history, urinary (tract) infection@]
+Procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Central venous catheter placement with guidance@, @Other conversion of cardiac rhythm@, @Artificial pacemaker rate check@]
+Medications: [C09C, A03B, H04A, J01D, A10A, N06A, C10A, A07A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #18648:
+First visit
+Diagnoses: [@Acute vascular insufficiency of intestine@, @Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Old myocardial infarction@, @Percutaneous transluminal coronary angioplasty status@, @Pure hypercholesterolemia@, @Arthropathy, unspecified, site unspecified@]
+Procedures: [@Other partial resection of small intestine@, @Insertion of other (naso-)gastric tube@, @Small-to-small intestinal anastomosis@, @Other lysis of peritoneal adhesions@]
+Medications: [R01A, N01A, N06A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Alzheimer's disease@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Other lysis of peritoneal adhesions@, @Bilateral repair of femoral hernia with graft or prosthesis@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [N06D, A03F, A04A, N06A, R03A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D06B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D06B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D06B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D06B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10560:**
+This patient presents with a complex medical history primarily characterized by diabetes and its complications, including ketoacidosis, peripheral circulatory disorders, neurological and ophthalmic manifestations, and polyneuropathy. The patient also has a history of cellulitis, abscesses, and various infections, including streptococcus and staphylococcus. The procedures performed include wound debridement and transfusions, indicating ongoing management of infections and possibly anemia. The medication regimen includes insulin and a variety of drugs for diabetes management, pain relief, and infection control. The presence of diabetes-related complications and infections might make this patient a candidate for D06B if it addresses any of these conditions.
+
+**Patient #16298:**
+This patient has a history of cardiovascular and renal issues, including hypertension, coronary artery disease, and chronic kidney disease. The patient has undergone significant procedures like a radical cystectomy and cardiac device insertions, indicating severe underlying conditions. Medications include antihypertensives and insulin, suggesting management of both cardiovascular and diabetic conditions. The second visit highlights further complications with atrioventricular block and acute kidney failure. Given the complexity of cardiac and renal issues, D06B could be considered if it offers benefits for these conditions.
+
+**Patient #18648:**
+This patient has gastrointestinal and cardiovascular conditions, including intestinal vascular insufficiency and coronary artery disease. The patient has undergone procedures like intestinal resections and lysis of adhesions, indicating serious gastrointestinal issues. The second visit shows a shift towards respiratory and cognitive concerns, with pneumonia and Alzheimer's disease being noted. The medication regimen includes treatments for cardiovascular health and mental health support. The combination of gastrointestinal and cardiovascular issues might make this patient a candidate for D06B if it targets these areas.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10560** is the most suitable candidate for receiving D06B. This decision is based on the presence of multiple infections and diabetes-related complications, which align with the potential benefits of D06B, especially if it targets infection control or diabetic complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10560:
+First visit:
+Original diagnoses: [@Cellulitis and abscess of trunk@, @Gangrene@, @Diabetes with ketoacidosis, type II or unspecified type, not stated as uncontrolled@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Anemia, unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, other streptococcus@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Other specified disease of white blood cells@, @Long-term (current) use of insulin@, @Personal history of colonic polyps@]
+New diagnoses: [@Acute lymphoid leukemia, without mention of having achieved remission@, @Chronic graft-versus-host disease@]
+Original procedures: [@Excisional debridement of wound, infection, or burn@, @Other incision of vulva and perineum@, @Other incision of soft tissue@, @Other incision with drainage of skin and subcutaneous tissue@, @Gynecological examination@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Autologous hematopoietic stem cell transplant without purging@]
+Original medications: [D10A, N03A, A10A, N06A, N05C, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D06B, L01D, L01A]
+
+---

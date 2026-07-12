@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (H05B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed H05B.
+- We also have a list of medical variables possibly associated with H05B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@End stage renal disease@, @Other and unspecified disc disorder, cervical region@, @Closed fracture of patella@, @Encounter for antineoplastic immunotherapy@, @Other finger(s) amputation status@, @Primary hyperparathyroidism@, @Other psychotropic agents causing adverse effects in therapeutic use@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Accidental poisoning by central nervous system stimulants@, @Poisoning by other sedatives and hypnotics@].
+Procedures: [@Amputation and disarticulation of finger@, @Local excision of lesion or tissue of bone, unspecified site@, @Incision of pilonidal sinus or cyst@, @Replacement of other device for musculoskeletal immobilization@, @Cardiovascular and hematopoietic scan and radioisotope function study@, @Local excision of lesion or tissue of bone, radius and ulna@, @Biopsy of bone, tarsals and metatarsals@, @Removal of peritoneal drainage device@, @Removal of external immobilization device@, @Excision or destruction of lesion or tissue of scrotum@].
+Medications: [M01C, V03A, R01B, A11C, J02A, D06A, H03B, A04A, C08C, J04A, C02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #6214:
+First visit
+Diagnoses: [@Septicemia due to anaerobes@, @Acute respiratory failure@, @Intestinal infection due to Clostridium difficile@, @Septic shock@, @Acute kidney failure, unspecified@, @Acute vascular insufficiency of intestine@, @Acute posthemorrhagic anemia@, @Disruption of internal operation (surgical) wound@, @Candidiasis of mouth@, @Persistent postoperative fistula@, @Chronic airway obstruction, not elsewhere classified@, @Severe sepsis@, @Unspecified essential hypertension@, @Personal history of tobacco use@, @Atrial fibrillation@, @Other specified cardiac dysrhythmias@, @Surgical operation with formation of external stoma causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Retention of urine, unspecified@, @Edema@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Peritoneal adhesions (postoperative) (postinfection)@]
+Procedures: [@Open total intra-abdominal colectomy@, @Ileostomy, not otherwise specified@, @Other lysis of peritoneal adhesions@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [G04C, D01A, A07E, C01B, J01D, C01C, N05B, R01A, J01M, N01A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@, @Diverticulitis of colon (without mention of hemorrhage)@, @Atrial fibrillation@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [S01E, D01A, D04A, J01C, C02D, J01D, N05A, C09A, N05B, R01A, N01A, N05C, R03A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #7514:
+First visit
+Diagnoses: [@Hepatorenal syndrome@, @Acute kidney failure, unspecified@, @Other sequelae of chronic liver disease@, @Cirrhosis of liver without mention of alcohol@, @Acute hepatitis C without mention of hepatic coma@, @Other specified intestinal obstruction@, @Thrombocytopenia, unspecified@, @Intestinal infection due to Clostridium difficile@]
+Procedures: [@Other transplant of liver@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Other lysis of peritoneal adhesions@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Perioperative autologous transfusion of whole blood or blood components@, @Percutaneous abdominal drainage@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [L04A, J05A, C03D, D01A, J01E, C01D, A07E, J01C, C02D, N05A, C01C, N05B, J01M, N01A, N06A, N05C, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Other diuretics causing adverse effects in therapeutic use@, @Bacteremia@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@, @Hyperpotassemia@, @Cirrhosis of liver without mention of alcohol@, @Other sequelae of chronic liver disease@, @Chronic hepatitis C without mention of hepatic coma@]
+Procedures: [@Percutaneous abdominal drainage@, @Transfusion of packed cells@, @Transfusion of other serum@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@, @Gastric lavage@]
+Medications: [D06B, A11D, D01A, V03A, A03F, B03B, D04A, C01B, J01C, J01D, C01C, N05B, J01M, N06A, N05C, A07A, N02A, C07A, B05C, A01A, A12C, A06A, A02B]
+
+Patient #236:
+First visit
+Diagnoses: [@Acute and subacute necrosis of liver@, @Malignant neoplasm of liver, not specified as primary or secondary@, @Unspecified viral hepatitis C without hepatic coma@, @Other specified disorders of biliary tract@, @Unspecified essential hypertension@, @Other paraproteinemias@, @Tobacco use disorder@, @Personal history of venous thrombosis and embolism@, @Personal history of urinary calculi@]
+Procedures: [@Other transplant of liver@, @Anastomosis of hepatic duct to gastrointestinal tract@, @Transplant from cadaver@, @Closed (percutaneous) [needle] biopsy of liver@, @Other cholangiogram@, @Phlebography of the portal venous system using contrast material@, @Injection or infusion of other therapeutic or prophylactic substance@, @Venous catheterization, not elsewhere classified@, @Transfusion of platelets@]
+Medications: [J05A, D11A, S01E, D01A, J01E, D07A, A07E, J01C, C02D, N01A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Anemia, unspecified@, @Chronic hepatitis C without mention of hepatic coma@, @Liver replaced by transplant@, @Personal history of venous thrombosis and embolism@, @Other paraproteinemias@, @Other iatrogenic hypotension@]
+Procedures: [@Closed (percutaneous) [needle] biopsy of liver@, @Transfusion of packed cells@]
+Medications: [L04A, J05A, J01E, A07E, A02A, N02A, C07A, A12C, A02B]
+Third visit
+Diagnoses: [@Pneumonia due to Hemophilus influenzae [H. influenzae]@, @Acute diastolic heart failure@, @Complications of transplanted liver@, @Acute kidney failure, unspecified@, @Hydronephrosis@, @Immune thrombocytopenic purpura@, @Hemorrhage of gastrointestinal tract, unspecified@, @Hyposmolality and/or hyponatremia@, @Epistaxis@, @Unspecified viral hepatitis C without hepatic coma@, @Pneumonia due to Klebsiella pneumoniae@, @Personal history of malignant neoplasm of liver@, @Unspecified essential hypertension@, @Hyperpotassemia@, @Personal history of venous thrombosis and embolism@, @Personal history of tobacco use@, @Other acquired absence of organ@, @Leukocytosis, unspecified@, @Lumbago@, @Other chronic pain@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Angiodysplasia of stomach and duodenum without mention of hemorrhage@, @Retention of urine, unspecified@, @Other specified disorders of rectum and anus@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Insertion of two vascular stents@, @Procedure on single vessel@, @Endoscopic control of gastric or duodenal bleeding@, @Closed [endoscopic] biopsy of bronchus@, @Control of epistaxis by anterior nasal packing@, @Colonoscopy@]
+Medications: [P01B, C03A, G04C, J05A, D11A, J01F, D10A, A03B, C01E, R05C, D07A, B02B, A07E, C01B, A02A, J01D, N03A, C09A, R01A, J01M, R03A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing H05B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving H05B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received H05B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [H05B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #6214:**
+During the first visit, this patient presented with severe systemic infections, including septicemia and severe sepsis, leading to acute respiratory failure and septic shock. The patient also experienced acute kidney failure and complications from surgical interventions, such as postoperative fistula and peritoneal adhesions. Treatment involved extensive surgical procedures, including a colectomy and ileostomy, and intensive care measures like mechanical ventilation and nutritional support. In the second visit, the patient's condition included recurrent infections and respiratory failure, alongside heart failure and atrial fibrillation. The treatment continued with invasive ventilation and nutritional support, indicating ongoing critical care needs.
+
+**Patient #7514:**
+This patient initially suffered from severe liver and kidney complications, including hepatorenal syndrome and cirrhosis, alongside acute hepatitis C. The treatment involved a liver transplant and hemodialysis, reflecting the severity of organ failure. The patient also experienced intestinal obstruction and infections, requiring multiple transfusions and nutritional support. In the second visit, the patient continued to face kidney failure and liver disease complications, with additional issues like hyperpotassemia and bacteremia. The treatment included further transfusions and diagnostic procedures, indicating persistent systemic challenges.
+
+**Patient #236:**
+The first visit revealed severe liver conditions, including necrosis and a malignant neoplasm, alongside viral hepatitis and hypertension. The patient underwent a liver transplant and related procedures, reflecting the critical nature of liver failure. In the second visit, post-transplant complications and chronic hepatitis persisted, requiring ongoing monitoring and transfusions. The third visit showed further complications, including pneumonia, heart failure, and acute kidney failure, alongside electrolyte imbalances and gastrointestinal issues. The patient underwent cardiac procedures and endoscopic interventions, highlighting the complexity of their medical condition.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #7514** is the most plausible candidate for receiving H05B due to their severe kidney and liver conditions, including hepatorenal syndrome and cirrhosis. H05B, often related to managing parathyroid disorders, could potentially benefit this patient by addressing complications associated with renal and metabolic imbalances.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #7514:
+First visit:
+Original diagnoses: [@Hepatorenal syndrome@, @Acute kidney failure, unspecified@, @Other sequelae of chronic liver disease@, @Cirrhosis of liver without mention of alcohol@, @Acute hepatitis C without mention of hepatic coma@, @Other specified intestinal obstruction@, @Thrombocytopenia, unspecified@, @Intestinal infection due to Clostridium difficile@]
+New diagnoses: [@Primary hyperparathyroidism@]
+Original procedures: [@Other transplant of liver@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Other lysis of peritoneal adhesions@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Perioperative autologous transfusion of whole blood or blood components@, @Percutaneous abdominal drainage@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Cardiovascular and hematopoietic scan and radioisotope function study@]
+Original medications: [L04A, J05A, C03D, D01A, J01E, C01D, A07E, J01C, C02D, N05A, C01C, N05B, J01M, N01A, N06A, N05C, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [H05B, V03A]
+
+Second visit:
+Original diagnoses: [@Acute kidney failure, unspecified@, @Other diuretics causing adverse effects in therapeutic use@, @Bacteremia@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@, @Hyperpotassemia@, @Cirrhosis of liver without mention of alcohol@, @Other sequelae of chronic liver disease@, @Chronic hepatitis C without mention of hepatic coma@]
+New diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@]
+Original procedures: [@Percutaneous abdominal drainage@, @Transfusion of packed cells@, @Transfusion of other serum@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@, @Gastric lavage@]
+New procedures: [@Removal of peritoneal drainage device@]
+Original medications: [D06B, A11D, D01A, V03A, A03F, B03B, D04A, C01B, J01C, J01D, C01C, N05B, J01M, N06A, N05C, A07A, N02A, C07A, B05C, A01A, A12C, A06A, A02B]
+New medications: [H05B, M01C]
+---

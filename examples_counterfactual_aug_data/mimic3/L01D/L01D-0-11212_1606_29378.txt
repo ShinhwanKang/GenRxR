@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01D.
+- We also have a list of medical variables possibly associated with L01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Acute myeloid leukemia, without mention of having achieved remission@, @Fever presenting with conditions classified elsewhere@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Regional enteritis of small intestine@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Ankylosing spondylitis@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Stomatitis and mucositis, unspecified@, @Neutropenia, unspecified@].
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Biopsy of uvula and soft palate@, @Closed [percutaneous] [needle] biopsy of adrenal gland@, @Injection of tranquilizer@, @Biopsy of bone marrow@, @Endoscopic retrograde pancreatography [ERP]@, @Allogeneic hematopoietic stem cell transpant without purging@, @Closed biopsy of skin and subcutaneous tissue@, @Transplant from live non-related donor@].
+Medications: [M04A, L01B, A04A, L01C, L01X, J02A, B02A, D06B, L01A, P01A, A07E].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #11212:
+First visit
+Diagnoses: [@Malignant neoplasm of other parts of bronchus or lung@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Other pulmonary embolism and infarction@, @Postinflammatory pulmonary fibrosis@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Ulcer of heel and midfoot@, @Chronic kidney disease, unspecified@, @Other and unspecified coagulation defects@, @Other chronic pulmonary heart diseases@, @Other iatrogenic hypotension@, @Anemia of other chronic disease@]
+Procedures: [@Closed endoscopic biopsy of lung@, @Other endovascular procedures on other vessels@, @Biopsy of lymphatic structure@, @Arteriography of pulmonary arteries@, @Other radiotherapeutic procedure@, @Endoscopic excision or destruction of lesion or tissue of bronchus@, @Transfusion of packed cells@, @Transfusion of other serum@, @Closed [endoscopic] biopsy of bronchus@, @Other diagnostic ultrasound@]
+Medications: [H03B, G04C, R05D, M04A, C01A, C01E, R05C, B02B, A07E, N01A, N06A, N05C, R03A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute on chronic systolic heart failure@, @Atrial fibrillation@, @Acute kidney failure, unspecified@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Atrial flutter@, @Chronic kidney disease, unspecified@, @Postinflammatory pulmonary fibrosis@, @Thyrotoxicosis without mention of goiter or other cause, and without mention of thyrotoxic crisis or storm@, @Congestive heart failure, unspecified@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Esophageal reflux@, @Personal history of malignant neoplasm of bladder@, @Personal history of malignant neoplasm of kidney@, @Other and unspecified hyperlipidemia@, @Other specified forms of chronic ischemic heart disease@, @Automatic implantable cardiac defibrillator in situ@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Pulmonary artery wedge monitoring@, @Infusion of vasopressor agent@]
+Medications: [H03B, C09C, C01A, C01E, B02B, C01B, N06A, R03A, C10A, A07A, C03C, C07A, B05C, A01A, N02B, B01A]
+
+Patient #1606:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Urinary tract infection, site not specified@, @Pneumonitis due to inhalation of food or vomitus@, @Hyperosmolality and/or hypernatremia@, @Pressure ulcer, lower back@, @Intestinal infection due to Clostridium difficile@, @Congestive heart failure, unspecified@, @Hypovolemia@, @Acute kidney failure, unspecified@, @Chronic kidney disease, unspecified@, @Late effects of cerebrovascular disease, aphasia@, @Anemia of other chronic disease@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Gastrostomy status@]
+Procedures: [@Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J01C, N03A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Septicemia due to anaerobes@, @Pneumonitis due to inhalation of food or vomitus@, @Pressure ulcer, lower back@, @Dehydration@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Retention of urine, unspecified@, @Electrolyte and fluid disorders not elsewhere classified@, @Severe sepsis@, @Candidiasis of other urogenital sites@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Gastrostomy status@, @Late effects of cerebrovascular disease, aphasia@, @Unspecified essential hypertension@, @Anemia of other chronic disease@, @Other specified forms of chronic ischemic heart disease@, @Vascular dementia, uncomplicated@, @Cerebral atherosclerosis@, @Intestinal infection due to Clostridium difficile@]
+Procedures: [@Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [D01A, J01C, N03A, J01M, N06A, A07A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #29378:
+First visit
+Diagnoses: [@Encephalopathy, unspecified@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Chronic diastolic heart failure@, @Schizoaffective disorder, chronic@, @Congestive heart failure, unspecified@, @Other antipsychotics, neuroleptics, and major tranquilizers causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Other specified cardiac dysrhythmias@, @Schizoaffective disorder, unspecified@, @Other diseases of lung, not elsewhere classified@, @Vascular dementia, uncomplicated@, @Cerebral atherosclerosis@, @Pure hypercholesterolemia@, @Pain in limb@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Retention of urine, unspecified@, @Lupus erythematosus@, @Old myocardial infarction@, @Edema@, @Other nonspecific abnormal serum enzyme levels@]
+Procedures: [@Central venous catheter placement with guidance@]
+Medications: [C02A, C09C, H04A, C08C, A02A, C02D, J01D, N05A, N05B, R01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Removal of other organ (partial) (total) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other diseases of lung, not elsewhere classified@, @Congestive heart failure, unspecified@, @Depressive disorder, not elsewhere classified@, @Chronic airway obstruction, not elsewhere classified@, @Benign essential hypertension@, @Hypovolemia@, @Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Toxic encephalopathy@, @Hemorrhage of gastrointestinal tract, unspecified@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Other postoperative infection@, @Urinary tract infection, site not specified@, @Chronic diastolic heart failure@, @Schizoaffective disorder, chronic@, @Hyperosmolality and/or hypernatremia@, @Acidosis@, @Other specified cardiac dysrhythmias@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Dyspepsia and other specified disorders of function of stomach@, @Lupus erythematosus@, @Obstructive sleep apnea (adult)(pediatric)@, @Esophageal reflux@, @Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@]
+Procedures: [@Other partial resection of small intestine@, @Other lysis of peritoneal adhesions@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [C02A, A10B, C05A, J01E, A03F, D07A, A04A, C01B, A02A, J01C, C02D, N05A, N06A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other encephalopathy@, @Alkalosis@, @Chronic diastolic heart failure@, @Acute kidney failure, unspecified@, @Acute venous embolism and thrombosis of internal jugular veins@, @Schizoaffective disorder, chronic@, @Chronic airway obstruction, not elsewhere classified@, @Other persistent mental disorders due to conditions classified elsewhere@, @Old myocardial infarction@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Congestive heart failure, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C02A, C09C, H04A, C08C, A02A, C02D, N05B, R01A, R03A, C03C, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #11212:**
+  During the initial visit, this patient presented with a complex array of respiratory and cardiac conditions, including lung cancer and heart failure, alongside chronic kidney disease and anemia. The procedures performed were primarily diagnostic and therapeutic, targeting the lungs and heart. Medications were diverse, addressing heart and lung issues, as well as managing symptoms like anemia and thyroid dysfunction. In the second visit, the focus shifted to acute heart and kidney issues, with a history of cancer in remission. Procedures were more invasive, reflecting the severity of cardiac conditions. The medication regimen continued to support cardiac and renal health, with adjustments for acute episodes.
+
+- **Patient #1606:**
+  The first visit highlighted acute respiratory and renal failures, compounded by infections and electrolyte imbalances. Procedures were supportive, focusing on nutritional and blood volume management. Medications targeted infections, seizures, and chronic conditions like hypertension and diabetes. In the second visit, the patient's condition deteriorated with severe sepsis and respiratory failure, necessitating intensive care interventions. The medication list expanded to include antifungals and additional antibiotics, reflecting the complexity of the infections.
+
+- **Patient #29378:**
+  This patient had a history of mental health disorders, cardiovascular issues, and diabetes, with complications like encephalopathy and hypertension. The first visit involved managing these chronic conditions with a range of medications, including antipsychotics and antihypertensives. Procedures were minimal, focusing on vascular access. In the second visit, the patient faced gastrointestinal and respiratory challenges, with interventions addressing these acute issues. The third visit saw a return to managing chronic heart and mental health conditions, with adjustments in medications to stabilize cardiovascular health.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #11212** is the most plausible candidate for receiving L01D. This decision is based on their history of lung cancer and other malignancies, which aligns with the use of L01D, a chemotherapeutic agent. The patient's ongoing cardiac and renal issues suggest a need for careful management, but the potential benefits of addressing cancer recurrence or progression justify considering L01D.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #11212:
+First visit:
+Original diagnoses: [@Malignant neoplasm of other parts of bronchus or lung@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Other pulmonary embolism and infarction@, @Postinflammatory pulmonary fibrosis@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Ulcer of heel and midfoot@, @Chronic kidney disease, unspecified@, @Other and unspecified coagulation defects@, @Other chronic pulmonary heart diseases@, @Other iatrogenic hypotension@, @Anemia of other chronic disease@]
+New diagnoses: [@Tumor lysis syndrome@, @Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Closed endoscopic biopsy of lung@, @Other endovascular procedures on other vessels@, @Biopsy of lymphatic structure@, @Arteriography of pulmonary arteries@, @Other radiotherapeutic procedure@, @Endoscopic excision or destruction of lesion or tissue of bronchus@, @Transfusion of packed cells@, @Transfusion of other serum@, @Closed [endoscopic] biopsy of bronchus@, @Other diagnostic ultrasound@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [H03B, G04C, R05D, M04A, C01A, C01E, R05C, B02B, A07E, N01A, N06A, N05C, R03A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01D, L01B]
+
+Second visit:
+Original diagnoses: [@Acute on chronic systolic heart failure@, @Atrial fibrillation@, @Acute kidney failure, unspecified@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Atrial flutter@, @Chronic kidney disease, unspecified@, @Postinflammatory pulmonary fibrosis@, @Thyrotoxicosis without mention of goiter or other cause, and without mention of thyrotoxic crisis or storm@, @Congestive heart failure, unspecified@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Esophageal reflux@, @Personal history of malignant neoplasm of bladder@, @Personal history of malignant neoplasm of kidney@, @Other and unspecified hyperlipidemia@, @Other specified forms of chronic ischemic heart disease@, @Automatic implantable cardiac defibrillator in situ@]
+New diagnoses: [@Neutropenia, unspecified@]
+Original procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Pulmonary artery wedge monitoring@, @Infusion of vasopressor agent@]
+New procedures: [@Biopsy of bone marrow@]
+Original medications: [H03B, C09C, C01A, C01E, B02B, C01B, N06A, R03A, C10A, A07A, C03C, C07A, B05C, A01A, N02B, B01A]
+New medications: [L01D, L01X]
+---

@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R05C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R05C.
+- We also have a list of medical variables possibly associated with R05C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@, @Tracheoesophageal fistula@, @Family history of stroke (cerebrovascular)@, @Head injury, unspecified@, @Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Asthma, unspecified type, with status asthmaticus@, @Other stomatitis and mucositis (ulcerative)@, @Poisoning by antiallergic and antiemetic drugs@, @Unspecified congenital anomaly of heart@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@].
+Procedures: [@Closure of gastrostomy@, @Upper GI series@, @Biopsy of joint structure, other specified sites@, @Allogeneic bone marrow transplant without purging@, @Closed reduction of fracture without internal fixation, femur@, @Subtalar fusion@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@].
+Medications: [M01C, L01A, R05D, L01C, R01A, R03A, P01A, C03X, C03B, A06A, C03C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #12149:
+First visit
+Diagnoses: [@Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Old myocardial infarction@, @Atrial fibrillation@, @Myelodysplastic syndrome, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Peripheral vascular disease, unspecified@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Gout, unspecified@, @Dementia, unspecified, without behavioral disturbance@, @Depressive disorder, not elsewhere classified@, @Anxiety state, unspecified@, @Personal history of tobacco use@, @Long-term (current) use of insulin@, @Aortic valve disorders@, @Acute on chronic diastolic heart failure@, @Urinary tract infection, site not specified@, @Acidosis@, @Acute kidney failure, unspecified@, @Cellulitis and abscess of leg, except foot@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@]
+Procedures: [@Endovascular replacement of aortic valve@]
+Medications: [H04A, B03B, J01D, N05A, N03A, N05B, R01A, J01M, A10A, N06A, R03A, C10A, A07A, C03C, C07A, B05C, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Atrial fibrillation@, @Pneumonia, organism unspecified@, @Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@, @Chronic kidney disease, unspecified@, @Other specified cardiac dysrhythmias@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Long-term (current) use of steroids@, @Old myocardial infarction@, @Arteritis, unspecified@, @Gout, unspecified@]
+Procedures: [@Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+Medications: [M04A, C05A, B03B, C01D, A07E, N05A, N03A, C09A, J01M, N06A, C10A, C03C, A12B, C07A, N02B, A12C, B01A, A06A]
+
+Patient #20086:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Multiple involvement of mitral and aortic valves@, @Urinary tract infection, site not specified@, @Occlusion and stenosis of carotid artery with cerebral infarction@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other intubation of respiratory tract@, @Venous catheterization, not elsewhere classified@, @Injection of antibiotic@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N06B, J01F, D01A, D07A, J01C, N05B, R01A, J01M, N01A, N06A, R03A, C07A, N02B, B01A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute and chronic respiratory failure@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Chronic airway obstruction, not elsewhere classified@, @Mitral valve disorders@, @Severe sepsis@, @Tracheostomy status@, @Candidiasis of other urogenital sites@, @Unspecified essential hypertension@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [N06B, J01C, R01A, N06A, R03A, A07A, A12B, C07A, A01A, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute and chronic respiratory failure@, @Acute kidney failure, unspecified@, @Unspecified septicemia@, @Hypotension, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Bronchial dilation@, @Other operations on trachea@, @Other intubation of respiratory tract@, @Other bronchoscopy@, @Fiber-optic bronchoscopy@, @Non-invasive mechanical ventilation@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [D01A, D07A, C01B, C01C, N05B, R01A, N01A, A10A, R03A, A07A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11470:
+First visit
+Diagnoses: [@Other complications due to other internal prosthetic device, implant, and graft@, @Other colostomy and enterostomy complication@, @Alcoholic cirrhosis of liver@, @Other and unspecified alcohol dependence, continuous@, @Unspecified pleural effusion@, @Pulmonary collapse@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other specified gastritis, without mention of hemorrhage@, @Personal history of tobacco use@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in other specified places@]
+Procedures: [@Colonoscopy@, @Transfusion of packed cells@, @Other endoscopy of small intestine@]
+Medications: [B02B, N05C, A12B, A12C, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R05C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R05C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R05C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R05C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #12149:**
+During the first visit, this patient presented with a complex history of cardiovascular issues, including atrial fibrillation, myocardial infarction, and heart failure. They also have chronic conditions such as diabetes, hyperlipidemia, and chronic kidney disease. The patient underwent an endovascular aortic valve replacement, indicating significant cardiovascular intervention. Medications included insulin and various cardiovascular drugs. In the second visit, the patient continued to experience atrial fibrillation and heart failure, with additional complications like pneumonia and acute kidney failure. The treatment involved vasopressors and venous catheterization, suggesting acute management of cardiovascular and renal issues. The patient's history of steroid use and gout was also noted.
+
+**Patient #20086:**
+This patient has a recurring pattern of respiratory and infectious complications across three visits. Initially, they presented with pneumonia and mitral and aortic valve issues, requiring mechanical ventilation and antibiotic treatment. The second visit was marked by severe infections, including septicemia and respiratory failure, necessitating continued mechanical ventilation and transfusions. During the third visit, the patient experienced pneumonitis and hypotension, with extensive respiratory support and nutritional interventions. The consistent use of respiratory and cardiovascular medications highlights ongoing management of severe respiratory and cardiac conditions.
+
+**Patient #11470:**
+The primary concerns for this patient include complications from internal prosthetic devices and alcohol-related liver cirrhosis. They also have diabetes and a history of alcohol dependence. Procedures involved endoscopic evaluations and blood transfusions, likely addressing gastrointestinal and hematological issues. The patient's medication profile includes treatments for bleeding disorders and gastrointestinal protection, reflecting management of liver and digestive complications.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #20086** is the most plausible candidate for receiving R05C. This patient has a significant history of respiratory issues, including pneumonia, respiratory failure, and chronic airway obstruction, which are relevant to the use of R05C, a medication often prescribed for respiratory conditions. The potential benefits of R05C in managing respiratory symptoms and improving airway function make this patient a suitable candidate.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #20086:
+
+First visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Multiple involvement of mitral and aortic valves@, @Urinary tract infection, site not specified@, @Occlusion and stenosis of carotid artery with cerebral infarction@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other intubation of respiratory tract@, @Venous catheterization, not elsewhere classified@, @Injection of antibiotic@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Upper GI series@]
+Original medications: [N06B, J01F, D01A, D07A, J01C, N05B, R01A, J01M, N01A, N06A, R03A, C07A, N02B, B01A, A02B]
+New medications: [R05C, M01C]
+
+Second visit:
+Original diagnoses: [@Unspecified septicemia@, @Acute and chronic respiratory failure@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Chronic airway obstruction, not elsewhere classified@, @Mitral valve disorders@, @Severe sepsis@, @Tracheostomy status@, @Candidiasis of other urogenital sites@, @Unspecified essential hypertension@]
+New diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: [@Excision of lesion of adrenal gland@]
+Original medications: [N06B, J01C, R01A, N06A, R03A, A07A, A12B, C07A, A01A, A12C, B01A, A02B]
+New medications: [R05C, L01A]
+
+Third visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute and chronic respiratory failure@, @Acute kidney failure, unspecified@, @Unspecified septicemia@, @Hypotension, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Tracheoesophageal fistula@]
+Original procedures: [@Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Bronchial dilation@, @Other operations on trachea@, @Other intubation of respiratory tract@, @Other bronchoscopy@, @Fiber-optic bronchoscopy@, @Non-invasive mechanical ventilation@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+New procedures: [@Closure of gastrostomy@]
+Original medications: [D01A, D07A, C01B, C01C, N05B, R01A, N01A, A10A, R03A, A07A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R05C, L01C]
+---

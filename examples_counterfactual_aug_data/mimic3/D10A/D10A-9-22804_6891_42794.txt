@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D10A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D10A.
+- We also have a list of medical variables possibly associated with D10A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of orbital floor (blow-out)@, @Open wound of nose, unspecified site, without mention of complication@, @Other transitory neonatal electrolyte disturbances@, @Laceration of skin of eyelid and periocular area@, @Toxic shock syndrome@, @Lyme Disease@, @Superficial injury of cornea@, @Open wound of cheek, without mention of complication@, @Assault by striking by blunt or thrown object@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@].
+Procedures: [@Other open reduction of facial fracture@, @Open reduction of malar and zygomatic fracture@, @Insertion of synthetic implant in facial bone@, @Other mechanical vitrectomy@, @Other local excision or destruction of lesion of joint, wrist@, @Closed reduction of fracture with internal fixation, tarsals and metatarsals@, @Allogeneic bone marrow transplant without purging@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Injection of hemorrhoids@].
+Medications: [M01C, L01A, P01A, P01B, L01C, J01G, A16A, D06A, J01F, B02A, J04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #22804:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Sarcoidosis@, @Lung involvement in other diseases classified elsewhere@, @Pulmonary collapse@, @Diastolic heart failure, unspecified@, @Polyneuropathy in diabetes@, @Long-term (current) use of insulin@, @Pure hypercholesterolemia@, @Anemia in chronic kidney disease@, @Raynaud's syndrome@, @Postsurgical hypothyroidism@]
+Procedures: [@Aquapheresis@, @Venous catheterization, not elsewhere classified@, @Non-invasive mechanical ventilation@]
+Medications: [A11C, A10B, C08C, H03A, C01D, C02D, N03A, N06A, C10A, C07A, B05C, A01A, B01A, A06A]
+Second visit
+Diagnoses: [@Acute on chronic diastolic heart failure@, @Lung involvement in other diseases classified elsewhere@, @Primary pulmonary hypertension@, @Sarcoidosis@, @Ulcer of calf@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Atrial fibrillation@, @Unspecified sleep apnea@, @Cardiac pacemaker in situ@]
+Procedures: [@Right heart cardiac catheterization@, @Biopsy of heart@, @Injection or infusion of nesiritide@]
+Medications: [C03A, H03A, C01D, J01C, N03A, A10A, N06A, C10A, C03C, C07A, B05C, A01A, A06A]
+Third visit
+Diagnoses: [@Sinoatrial node dysfunction@, @Acute kidney failure with lesion of tubular necrosis@, @Other primary cardiomyopathies@, @Sarcoidosis@, @Hyperpotassemia@, @Syncope and collapse@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@, @Hypotension, unspecified@]
+Procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Catheter based invasive electrophysiologic testing@, @Angiocardiography of venae cavae@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [A10B, H03A, A10A, N05C, C10A, A12A, N02B, A12C]
+
+Patient #6891:
+First visit
+Diagnoses: [@Mitral valve insufficiency and aortic valve insufficiency@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Open and other replacement of mitral valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+Medications: [M01A, N07A, A02A, C02D, J01D, C01C, N01A, A10A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #42794:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Acute respiratory failure@, @Acute on chronic diastolic heart failure@, @Chronic kidney disease, Stage IV (severe)@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Aortic valve disorders@, @Anemia in chronic kidney disease@, @Other diseases of lung, not elsewhere classified@, @Personal history of malignant neoplasm of bladder@, @Personal history of malignant neoplasm of kidney@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Closed [endoscopic] biopsy of bronchus@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [G04B, A11C, D11A, J01F, B03B, J01C, J01D, N03A, C01C, N01A, N05C, C10A, A07A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Aortic valve disorders@, @Acute on chronic diastolic heart failure@, @Precipitous drop in hematocrit@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Bronchiectasis without acute exacerbation@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Iron deficiency anemia, unspecified@, @Other chronic pulmonary heart diseases@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Personal history of malignant neoplasm of kidney@]
+Procedures: [@Percutaneous balloon valvuloplasty@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [G04B, A11C, R05D, D11A, A03B, C08C, C01B, N05A, N03A, C01C, N05B, R01A, J01M, R03A, C10A, C03C, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D10A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D10A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D10A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D10A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #22804:**
+- **First Visit:** This patient presents with a complex cardiovascular and renal profile, including congestive heart failure and acute kidney failure. They also have diabetes with neurological complications and are on long-term insulin therapy. The patient undergoes procedures like aquapheresis and non-invasive mechanical ventilation, indicating severe fluid overload and respiratory support needs.
+- **Second Visit:** The patient's heart failure has progressed to acute on chronic diastolic heart failure, and they have developed pulmonary hypertension. They continue to manage diabetes and hypothyroidism, with new concerns of atrial fibrillation and sleep apnea. Procedures focus on cardiac assessment and treatment.
+- **Third Visit:** The patient experiences sinoatrial node dysfunction and acute kidney failure with tubular necrosis, suggesting worsening cardiac and renal function. Syncope and hypotension are new issues, with interventions including pacemaker insertion and mechanical ventilation.
+
+**Patient #6891:**
+- **First Visit:** This patient primarily deals with valvular heart disease, having undergone replacement of both the aortic and mitral valves. They require extracorporeal circulation during surgery, highlighting the severity of their cardiac condition. Medications include those for heart failure and hypertension management.
+
+**Patient #42794:**
+- **First Visit:** The patient presents with severe septicemia and pneumonia, leading to acute respiratory failure. They have a history of heart failure and chronic kidney disease, requiring mechanical ventilation and nutritional support. A history of malignancies in the bladder and kidney adds complexity to their clinical picture.
+- **Second Visit:** The focus shifts to cardiac issues, with aortic valve disorders and coronary atherosclerosis being prominent. The patient has chronic kidney disease and iron deficiency anemia, with procedures targeting cardiac assessment and intervention.
+
+2. Selection of the Most Suitable Patient:
+- **Selected Patient:** Patient #22804
+- **Reasoning:** This patient has a complex interplay of cardiovascular and renal issues, along with diabetes and hypothyroidism. The presence of skin-related conditions like ulcer of the calf and the need for various cardiac interventions suggest they might benefit from D10A, which is associated with dermatological conditions and could potentially aid in managing skin complications secondary to diabetes or vascular issues.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #22804:
+First visit:
+Original diagnoses: [@Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Sarcoidosis@, @Lung involvement in other diseases classified elsewhere@, @Pulmonary collapse@, @Diastolic heart failure, unspecified@, @Polyneuropathy in diabetes@, @Long-term (current) use of insulin@, @Pure hypercholesterolemia@, @Anemia in chronic kidney disease@, @Raynaud's syndrome@, @Postsurgical hypothyroidism@]
+New diagnoses: [@Laceration of skin of eyelid and periocular area@]
+Original procedures: [@Aquapheresis@, @Venous catheterization, not elsewhere classified@, @Non-invasive mechanical ventilation@]
+New procedures: [@Other open reduction of facial fracture@]
+Original medications: [A11C, A10B, C08C, H03A, C01D, C02D, N03A, N06A, C10A, C07A, B05C, A01A, B01A, A06A]
+New medications: [D10A]
+
+Second visit:
+Original diagnoses: [@Acute on chronic diastolic heart failure@, @Lung involvement in other diseases classified elsewhere@, @Primary pulmonary hypertension@, @Sarcoidosis@, @Ulcer of calf@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Atrial fibrillation@, @Unspecified sleep apnea@, @Cardiac pacemaker in situ@]
+New diagnoses: [@Superficial injury of cornea@]
+Original procedures: [@Right heart cardiac catheterization@, @Biopsy of heart@, @Injection or infusion of nesiritide@]
+New procedures: [@Phacoemulsification and aspiration of cataract@]
+Original medications: [C03A, H03A, C01D, J01C, N03A, A10A, N06A, C10A, C03C, C07A, B05C, A01A, A06A]
+New medications: [D10A]
+
+Third visit:
+Original diagnoses: [@Sinoatrial node dysfunction@, @Acute kidney failure with lesion of tubular necrosis@, @Other primary cardiomyopathies@, @Sarcoidosis@, @Hyperpotassemia@, @Syncope and collapse@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@, @Hypotension, unspecified@]
+New diagnoses: [@Closed fracture of orbital floor (blow-out)@]
+Original procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Catheter based invasive electrophysiologic testing@, @Angiocardiography of venae cavae@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: [@Insertion of synthetic implant in facial bone@]
+Original medications: [A10B, H03A, A10A, N05C, C10A, A12A, N02B, A12C]
+New medications: [D10A]
+---

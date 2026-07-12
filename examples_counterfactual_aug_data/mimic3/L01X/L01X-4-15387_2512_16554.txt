@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01X.
+- We also have a list of medical variables possibly associated with L01X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Unspecified disease of spinal cord@, @Fever presenting with conditions classified elsewhere@, @Infectious colitis, enteritis, and gastroenteritis@, @Unspecified personality disorder@, @Polycythemia vera@, @Ulcer of thigh@, @Ankylosing spondylitis@, @Occlusion and stenosis of vertebral artery without mention of cerebral infarction@, @Lichenification and lichen simplex chronicus@].
+Procedures: [@Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Removal of implanted devices from bone, carpals and metacarpals@, @Biopsy of uvula and soft palate@, @Other diagnostic procedures on rectum, rectosigmoid and perirectal tissue@, @Closed [needle] biopsy of tongue@, @Injection or infusion of cancer chemotherapeutic substance@, @Closed [percutaneous] [needle] biopsy of lung@, @Endoscopic retrograde pancreatography [ERP]@, @Repair of blood vessel with unspecified type of patch graft@, @Alveoloplasty@].
+Medications: [L01C, L01D, L01B, L01A, M04A, J02A, D06B, P01A, P01B, B02A, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #15387:
+First visit
+Diagnoses: [@Traumatic pneumohemothorax without mention of open wound into thorax@, @Alcohol abuse, unspecified@, @Suicide and self-inflicted injury by cutting and piercing instrument@]
+Procedures: [@Insertion of intercostal catheter for drainage@]
+Medications: [A11D, C01E, B03B, J01D, A12A, N02A, C07A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other acute pericarditis@, @Depressive disorder, not elsewhere classified@, @Anemia, unspecified@]
+Procedures: [@Right heart cardiac catheterization@, @Pericardiocentesis@, @Coronary arteriography using a single catheter@]
+Medications: [C01E, N02A, N02B, A12C, B01A, A06A]
+
+Patient #2512:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Other complications due to other cardiac device, implant, and graft@, @Acute respiratory failure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Diastolic heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Anemia in chronic kidney disease@, @Tobacco use disorder@, @Disorders of phosphorus metabolism@, @Family history of ischemic heart disease@, @Peripheral vascular disease, unspecified@, @Old myocardial infarction@, @Other left bundle branch block@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Injection or infusion of platelet inhibitor@, @Coronary arteriography using two catheters@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Arterial catheterization@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Transfusion of packed cells@]
+Medications: [C03B, C03A, M03A, A03B, V03A, R05C, C01D, J01C, C02D, N05C, R03A, C10A, A07A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hematoma complicating a procedure@, @Acidosis@, @Coronary atherosclerosis of native coronary artery@, @Personal history of tobacco use@, @Family history of ischemic heart disease@]
+Procedures: [@Aorta-iliac-femoral bypass@, @Arteriography of femoral and other lower extremity arteries@, @Venous catheterization, not elsewhere classified@]
+Medications: [C02A, N07B, D10A, V03A, C01D, A02A, J01C, C02D, N05B, J01M, N06A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Hematoma complicating a procedure@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Other complications due to other vascular device, implant, and graft@, @Acute posthemorrhagic anemia@, @Other specified complications of procedures not elsewhere classified@, @Cellulitis and abscess of trunk@, @Unspecified essential hypertension@, @Peripheral vascular disease, unspecified@]
+Procedures: [@Reopening of recent laparotomy site@, @Suture of artery@, @Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@]
+Medications: [C02A, A03B, D04A, J01C, C02D, J01M, N01A, N06A, N05C, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #16554:
+First visit
+Diagnoses: [@Urinary tract infection, site not specified@, @Chronic respiratory failure@, @Chronic diastolic heart failure@, @Hypotension, unspecified@, @Cellulitis and abscess of leg, except foot@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Body Mass Index 50.0-59.9, adult@, @Congestive heart failure, unspecified@, @Unspecified viral hepatitis C without hepatic coma@, @Morbid obesity@, @Abnormal coagulation profile@, @Nonspecific abnormal findings in stool contents@, @Opioid type dependence, unspecified@, @Tobacco use disorder@, @Obstructive sleep apnea (adult)(pediatric)@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Surgical or other procedure not carried out because of patient's decision@, @Dehydration@, @Venous (peripheral) insufficiency, unspecified@, @Lumbago@, @Other chronic pain@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of ovary@, @Do not resuscitate status@, @Other and unspecified Escherichia coli [E. coli]@, @Personal history of venous thrombosis and embolism@, @Chronic obstructive asthma, unspecified@, @Other malaise and fatigue@]
+Procedures: [@Injection or infusion of oxazolidinone class of antibiotics@]
+Medications: [R05D, J05A, N07B, J01X, J01E, B02B, A04A, J01D, N03A, R01A, N06A, R03A, C03C, N02A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Septic shock@, @Pneumonia, organism unspecified@, @Urinary tract infection, site not specified@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Delirium due to conditions classified elsewhere@, @Mixed acid-base balance disorder@, @Calculus of ureter@, @Hydronephrosis@, @Other candidiasis of other specified sites@, @Bacteremia@, @Severe sepsis@, @Unspecified viral hepatitis C without hepatic coma@, @Morbid obesity@, @Chronic obstructive asthma, unspecified@, @Other chronic pain@, @Diarrhea@, @Hypopotassemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Personal history of malignant neoplasm of ovary@, @Personal history of antineoplastic chemotherapy@, @Tobacco use disorder@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, staphylococcus, unspecified@, @Infection with drug-resistant microorganisms, unspecified, with multiple drug resistance@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Injection or infusion of oxazolidinone class of antibiotics@, @Diagnostic ultrasound of heart@]
+Medications: [M03B, J05A, N07B, J01X, H04A, D07A, B02B, D04A, A04A, A02A, N05A, N03A, C01C, R01A, J01M, N05C, R03A, A07A, A12A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #15387:**
+During the first visit, this patient presented with a traumatic chest injury, alcohol abuse, and self-harm, which required the insertion of a chest tube for drainage. Medications included pain relief, cardiovascular support, and antibiotics. In the second visit, the patient developed acute pericarditis and unspecified anemia, necessitating cardiac catheterization and pericardiocentesis. The treatment continued with pain management and cardiovascular medications. The patient's conditions are primarily related to trauma and mental health, with no direct indications for L01X.
+
+**Patient #2512:**
+This patient has a complex cardiac and renal history, including heart failure, coronary artery disease, and chronic kidney disease, complicated by acute respiratory failure and infections. The first visit involved coronary interventions and dialysis, while the second visit focused on vascular complications and acute kidney failure. The third visit addressed procedural complications and peripheral vascular disease. The patient's extensive cardiovascular and renal issues, along with a history of vascular procedures, make them a potential candidate for L01X, especially if cancer-related conditions were present.
+
+**Patient #16554:**
+The patient suffers from multiple chronic conditions, including heart failure, obesity, respiratory failure, and a history of viral hepatitis. The first visit addressed infections and respiratory issues, while the second visit involved severe sepsis and acute kidney failure, requiring intensive care and nutritional support. The presence of a history of malignant neoplasm and chemotherapy suggests a background that could warrant L01X, particularly if there were cancer-related complications.
+
+2. Selection of the Most Suitable Patient:
+Patient #16554 is the most plausible candidate for receiving L01X. This decision is based on their history of malignant neoplasm and chemotherapy, which aligns with the potential use of L01X in oncology settings. The patient's complex medical background, including severe infections and organ failure, suggests a scenario where cancer treatment could be relevant.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #16554:
+
+First visit:
+Original diagnoses: [@Urinary tract infection, site not specified@, @Chronic respiratory failure@, @Chronic diastolic heart failure@, @Hypotension, unspecified@, @Cellulitis and abscess of leg, except foot@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Body Mass Index 50.0-59.9, adult@, @Congestive heart failure, unspecified@, @Unspecified viral hepatitis C without hepatic coma@, @Morbid obesity@, @Abnormal coagulation profile@, @Nonspecific abnormal findings in stool contents@, @Opioid type dependence, unspecified@, @Tobacco use disorder@, @Obstructive sleep apnea (adult)(pediatric)@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Surgical or other procedure not carried out because of patient's decision@, @Dehydration@, @Venous (peripheral) insufficiency, unspecified@, @Lumbago@, @Other chronic pain@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of ovary@, @Do not resuscitate status@, @Other and unspecified Escherichia coli [E. coli]@, @Personal history of venous thrombosis and embolism@, @Chronic obstructive asthma, unspecified@, @Other malaise and fatigue@]
+New diagnoses: [@Tumor lysis syndrome@]
+Original procedures: [@Injection or infusion of oxazolidinone class of antibiotics@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [R05D, J05A, N07B, J01X, J01E, B02B, A04A, J01D, N03A, R01A, N06A, R03A, C03C, N02A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01X, L01C]
+
+Second visit:
+Original diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Septic shock@, @Pneumonia, organism unspecified@, @Urinary tract infection, site not specified@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Delirium due to conditions classified elsewhere@, @Mixed acid-base balance disorder@, @Calculus of ureter@, @Hydronephrosis@, @Other candidiasis of other specified sites@, @Bacteremia@, @Severe sepsis@, @Unspecified viral hepatitis C without hepatic coma@, @Morbid obesity@, @Chronic obstructive asthma, unspecified@, @Other chronic pain@, @Diarrhea@, @Hypopotassemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Personal history of malignant neoplasm of ovary@, @Personal history of antineoplastic chemotherapy@, @Tobacco use disorder@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, staphylococcus, unspecified@, @Infection with drug-resistant microorganisms, unspecified, with multiple drug resistance@]
+New diagnoses: [@Fever presenting with conditions classified elsewhere@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Injection or infusion of oxazolidinone class of antibiotics@, @Diagnostic ultrasound of heart@]
+New procedures: [@Closed [percutaneous] [needle] biopsy of lung@]
+Original medications: [M03B, J05A, N07B, J01X, H04A, D07A, B02B, D04A, A04A, A02A, N05A, N03A, C01C, R01A, J01M, N05C, R03A, A07A, A12A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01X, L01D]
+---

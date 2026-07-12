@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R05D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R05D.
+- We also have a list of medical variables possibly associated with R05D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other accident caused by striking against or being struck accidentally by objects or persons@, @Other stomatitis and mucositis (ulcerative)@, @Glaucoma stage, unspecified@, @Pneumonia due to Legionnaires' disease@, @Dermatophytosis of foot@, @Extrinsic asthma, unspecified@, @Takotsubo syndrome@, @Fracture of lateral malleolus, closed@, @Other specified disorders of the teeth and supporting structures@, @Mycosis fungoides, unspecified site, extranodal and solid organ sites@].
+Procedures: [@Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Thymectomy, not otherwise specified@, @Replacement of other device for musculoskeletal immobilization@, @Other soft tissue x-ray of face, head, and neck@, @Other excision or destruction of lesion or tissue of cervix@, @Open and other multiple segmental resection of large intestine@, @Other operations on joint structures@].
+Medications: [C03X, L01A, R01B, R05C, L01C, P01A, R01A, J01F, R03A, L01B, H03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #6537:
+First visit
+Diagnoses: [@Malignant neoplasm of temporal lobe@, @Cerebral edema@, @Delirium due to conditions classified elsewhere@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Other cranial osteoplasty@]
+Medications: [A03A, H04A, A04A, A02A, N05A, N03A, C09A, N05B, N06A, C10A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@]
+Medications: [A03B, A02A, C09A, N05C, C10A, A12B, C07A, B05C, A01A, B01A, A06A, A02B]
+
+Patient #8445:
+First visit
+Diagnoses: [@Grand mal status@, @Pneumonitis due to inhalation of food or vomitus@, @Giant cell arteritis@, @Thrombocytopenia, unspecified@, @Urinary tract infection, site not specified@, @Candidiasis of mouth@, @Polymyalgia rheumatica@, @Old myocardial infarction@]
+Procedures: [@Spinal tap@]
+Medications: [D10A, J01C, N03A, C09A, N05B, J01M, R03A, C10A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute kidney failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Giant cell arteritis@, @Congestive heart failure, unspecified@, @Grand mal status@, @Severe sepsis@, @Abdominal aneurysm without mention of rupture@, @Polymyalgia rheumatica@]
+Procedures: [@Spinal tap@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [D11A, C01B, N05A, N03A, C09A, C01C, N05B, J01M, N06A, N05C, C10A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #9030:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of autologous vein bypass graft@, @Acute and subacute necrosis of liver@, @Rhabdomyolysis@, @Closed supracondylar fracture of femur@, @Primary pulmonary hypertension@, @Mixed acid-base balance disorder@, @Dehydration@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Congestive heart failure, unspecified@, @Postinflammatory pulmonary fibrosis@, @Other emphysema@, @Hypotension, unspecified@, @Peripheral vascular disease, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Head injury, unspecified@, @Fall resulting in striking against other object@, @Mononeuritis of lower limb, unspecified@, @Other chronic pain@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@, @Other diseases of lung, not elsewhere classified@, @Abnormal coagulation profile@, @Effusion of joint, lower leg@, @Pure hypercholesterolemia@, @Other specified acquired hypothyroidism@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Disorder of bone and cartilage, unspecified@, @Other dependence on machines, supplemental oxygen@, @Below knee amputation status@, @Personal history of venous thrombosis and embolism@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of malignant neoplasm of thyroid@, @Other postprocedural status@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+Medications: [R05C, H03A, C01B, A02A, N03A, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Dehydration@, @Anticoagulants causing adverse effects in therapeutic use@, @Hydantoin derivatives causing adverse effects in therapeutic use@, @Hypotension, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Anemia, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Postsurgical hypothyroidism@, @History of fall@, @Below knee amputation status@, @Aortocoronary bypass status@, @Personal history of malignant neoplasm of thyroid@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01E, H03A, A02A, N03A, R01A, R03A, C10A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other complications due to other vascular device, implant, and graft@, @Other convulsions@, @Intermediate coronary syndrome@, @Coronary atherosclerosis of autologous vein bypass graft@, @Atherosclerosis of autologous vein bypass graft of the extremities@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Angioplasty of other non-coronary vessel(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of one vascular stent@, @Arteriography of femoral and other lower extremity arteries@, @Procedure on two vessels@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Injection or infusion of platelet inhibitor@, @Procedure on single vessel@, @Injection or infusion of thrombolytic agent@, @Transfusion of packed cells@]
+Medications: [D06B, A03B, B03B, H03A, N05A, N03A, R01A, J01M, N05C, C10A, A07A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R05D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R05D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R05D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R05D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #6537:**
+- **First Visit:** This patient has a history of serious cardiovascular issues, including coronary artery disease and previous myocardial infarctions. They have undergone significant procedures such as coronary angioplasty and cranial surgeries. Their medication regimen includes treatments for hypertension, cholesterol, and mental health conditions, reflecting a complex cardiovascular and neurological profile.
+- **Second Visit:** The patient experienced an acute myocardial infarction and atrial fibrillation, necessitating interventions like coronary stenting and cardiac catheterization. Their medication list continues to address cardiovascular health, with a focus on managing cholesterol and blood pressure.
+
+**Patient #8445:**
+- **First Visit:** This patient presents with a mix of autoimmune and infectious conditions, including giant cell arteritis and candidiasis, alongside cardiovascular history marked by a past myocardial infarction. They have been treated with antibiotics and medications for epilepsy and hypertension.
+- **Second Visit:** The patient's condition has escalated to severe infections and sepsis, along with acute kidney failure and heart failure. Their treatment involves intensive care measures, including nutritional support and a broad spectrum of medications targeting infections, cardiovascular health, and autoimmune conditions.
+
+**Patient #9030:**
+- **First Visit:** This patient has a complex medical history, including coronary artery disease, liver issues, and pulmonary hypertension. They have undergone cardiac catheterization and are on a wide range of medications addressing cardiovascular, respiratory, and metabolic conditions.
+- **Second Visit:** The patient continues to struggle with cardiovascular issues, anemia, and epilepsy, with a history of surgical interventions. Their treatment includes anticoagulants and medications for hypertension and cholesterol.
+- **Third Visit:** The patient's cardiovascular condition remains a primary concern, with ongoing management of coronary artery disease and complications from vascular devices. They have undergone multiple angioplasty procedures and continue to receive medications for cholesterol and blood pressure control.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #9030** is the most plausible candidate for receiving R05D. This patient has a history of respiratory issues, including pulmonary hypertension and emphysema, which could potentially benefit from medications targeting respiratory conditions. Additionally, their complex cardiovascular and metabolic profile suggests a need for comprehensive management, where R05D might play a role.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #9030:
+First visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of autologous vein bypass graft@, @Acute and subacute necrosis of liver@, @Rhabdomyolysis@, @Closed supracondylar fracture of femur@, @Primary pulmonary hypertension@, @Mixed acid-base balance disorder@, @Dehydration@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Congestive heart failure, unspecified@, @Postinflammatory pulmonary fibrosis@, @Other emphysema@, @Hypotension, unspecified@, @Peripheral vascular disease, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Head injury, unspecified@, @Fall resulting in striking against other object@, @Mononeuritis of lower limb, unspecified@, @Other chronic pain@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@, @Other diseases of lung, not elsewhere classified@, @Abnormal coagulation profile@, @Effusion of joint, lower leg@, @Pure hypercholesterolemia@, @Other specified acquired hypothyroidism@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Disorder of bone and cartilage, unspecified@, @Other dependence on machines, supplemental oxygen@, @Below knee amputation status@, @Personal history of venous thrombosis and embolism@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of malignant neoplasm of thyroid@, @Other postprocedural status@]
+New diagnoses: [@Extrinsic asthma, unspecified@]
+Original procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+New procedures: []
+Original medications: [R05C, H03A, C01B, A02A, N03A, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+New medications: [R05D]
+
+Second visit:
+Original diagnoses: [@Dehydration@, @Anticoagulants causing adverse effects in therapeutic use@, @Hydantoin derivatives causing adverse effects in therapeutic use@, @Hypotension, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Anemia, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Postsurgical hypothyroidism@, @History of fall@, @Below knee amputation status@, @Aortocoronary bypass status@, @Personal history of malignant neoplasm of thyroid@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Other stomatitis and mucositis (ulcerative)@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [C01E, H03A, A02A, N03A, R01A, R03A, C10A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R05D]
+
+Third visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other complications due to other vascular device, implant, and graft@, @Other convulsions@, @Intermediate coronary syndrome@, @Coronary atherosclerosis of autologous vein bypass graft@, @Atherosclerosis of autologous vein bypass graft of the extremities@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@]
+New diagnoses: [@Pneumonia due to Legionnaires' disease@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Angioplasty of other non-coronary vessel(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of one vascular stent@, @Arteriography of femoral and other lower extremity arteries@, @Procedure on two vessels@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Injection or infusion of platelet inhibitor@, @Procedure on single vessel@, @Injection or infusion of thrombolytic agent@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [D06B, A03B, B03B, H03A, N05A, N03A, R01A, J01M, N05C, C10A, A07A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R05D]
+---

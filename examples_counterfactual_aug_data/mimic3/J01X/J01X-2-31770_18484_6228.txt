@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01X.
+- We also have a list of medical variables possibly associated with J01X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Other specified congenital anomalies of brain@, @Vascular disorders of male genital organs@, @Rheumatic aortic stenosis@, @Closed fracture of shaft of humerus@, @Accidental fall from commode@, @Asthma, unspecified type, with status asthmaticus@, @Infection with microorganisms without mention of resistance to multiple drugs@, @Acute myeloid leukemia, in remission@].
+Procedures: [@Injection or infusion of oxazolidinone class of antibiotics@, @Closure of fistula of large intestine@, @Closed reduction of fracture without internal fixation, humerus@, @Removal of ocular contents with synchronous implant into scleral shell@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Excision of cyst of epididymis@, @Ureterotomy@].
+Medications: [J01A, M01C, J02A, A12C, J01G, A16A, C03X, D01A, L01B, D06B, D06A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #31770:
+First visit
+Diagnoses: [@Mechanical complication of nervous system device, implant, and graft@, @Intracerebral hemorrhage@, @Obstructive hydrocephalus@, @Other nervous system complications@, @Meningitis, unspecified@, @Other disorders of neurohypophysis@, @Panhypopituitarism@, @Other specified antibiotics causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Anemia, unspecified@, @Personal history of venous thrombosis and embolism@, @Unspecified acquired hypothyroidism@, @Personal history of tuberculosis@, @Backache, unspecified@, @Pain in joint, pelvic region and thigh@, @Other chronic pain@, @Epilepsy, unspecified, without mention of intractable epilepsy@]
+Procedures: [@Removal of ventricular shunt@, @Spinal tap@, @Venous catheterization, not elsewhere classified@, @Closed biopsy of skin and subcutaneous tissue@]
+Medications: [R05D, H03A, A04A, A02A, C02D, J01D, N03A, C09A, N05C, A07A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other and unspecified infection due to central venous catheter@, @Streptococcal septicemia@, @Acute kidney failure with lesion of tubular necrosis@, @Disseminated candidiasis@, @Other pulmonary embolism and infarction@, @Urinary tract infection, site not specified@, @Thrombocytopenia, unspecified@, @Obstructive hydrocephalus@, @Acute and subacute necrosis of liver@, @Unspecified protein-calorie malnutrition@, @Septic shock@, @Pressure ulcer, other site@, @Severe sepsis@, @Other disorders of neurohypophysis@, @Hematoma complicating a procedure@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Anemia, unspecified@, @Hypocalcemia@, @Delirium due to conditions classified elsewhere@, @Other specified disorders of pancreatic internal secretion@, @Dermatitis due to drugs and medicines taken internally@, @Ptosis of eyelid, unspecified@, @Hemiplegia, unspecified, affecting unspecified side@]
+Procedures: [@Interruption of the vena cava@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [D06A, D01A, V03A, A03F, D07A, H03A, A04A, A02A, J01C, J01D, N03A, J01M, A10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #18484:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to indwelling urinary catheter@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Sepsis@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Hyposmolality and/or hyponatremia@, @Cirrhosis of liver without mention of alcohol@, @Urinary tract infection, site not specified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Late effects of accidental fall@, @Late effect of spinal cord injury@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [M03B, G04B, M04A, J01C, N05B, N02A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Other staphylococcal septicemia@, @Pressure ulcer, stage IV@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Sepsis@, @Pressure ulcer, lower back@, @Late effects of other accidents@, @Accidents occurring in industrial places and premises@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Constipation, unspecified@, @Alcoholic cirrhosis of liver@, @Other and unspecified alcohol dependence, continuous@, @Anemia, unspecified@, @Thrombocytopenia, unspecified@, @Chronic airway obstruction, not elsewhere classified@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [M03B, A02A, J01D, N05A, C01C, N05B, J01M, A07A, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #6228:
+First visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Pure hypercholesterolemia@, @Esophageal reflux@, @Osteoporosis, unspecified@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Transfusion of packed cells@]
+Medications: [R06A, C09A, N06A, C10A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other and unspecified angina pectoris@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Osteoporosis, unspecified@, @Arthropathy, unspecified, site unspecified@, @Old myocardial infarction@, @Other psoriasis@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Cardioplegia@, @Coronary arteriography using two catheters@, @Transfusion of packed cells@]
+Medications: [A03B, D01A, N07A, A03F, C01D, A07E, A02A, C09A, C01C, N01A, A10A, N05C, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #31770:**
+  - **First Visit:** This patient presents with a variety of neurological and systemic issues, including complications from nervous system devices, intracerebral hemorrhage, and obstructive hydrocephalus. They also have a history of hypertension, anemia, and hypothyroidism. Procedures include removal of a ventricular shunt and spinal tap, indicating significant neurosurgical interventions. The medication regimen suggests management of neurological symptoms and hypertension.
+  - **Second Visit:** The patient's condition has worsened, with severe infections such as septicemia and candidiasis, alongside acute kidney failure and liver necrosis. The presence of septic shock and severe sepsis indicates critical care needs. Procedures include venous catheterization and transfusions, highlighting ongoing intensive treatment. The medication list reflects broad-spectrum antibiotic use and supportive care.
+
+- **Patient #18484:**
+  - **First Visit:** This patient deals with infections related to urinary catheters, alongside systemic conditions like heart failure and cirrhosis. The presence of diabetes and thrombocytopenia suggests complex metabolic and hematological issues. The single procedure of venous catheterization indicates management of fluid or medication administration. Medications focus on infection control and cardiovascular support.
+  - **Second Visit:** The patient's condition remains serious, with ongoing septicemia and heart failure. The development of pressure ulcers and chronic airway obstruction suggests prolonged immobility and respiratory issues. Alcohol dependence and cirrhosis complicate the clinical picture. The treatment plan continues to address infections, cardiovascular issues, and metabolic disturbances.
+
+- **Patient #6228:**
+  - **First Visit:** This patient has cardiovascular issues, including myocardial infarction and coronary artery disease. Procedures like angioplasty and stent insertion indicate active management of coronary blockages. Medications target cholesterol management and cardiovascular support, reflecting a focus on preventing further cardiac events.
+  - **Second Visit:** The patient continues to manage coronary artery disease and hyperlipidemia, with additional procedures like coronary bypass surgery. The presence of osteoporosis and psoriasis suggests ongoing management of chronic conditions. The medication regimen remains focused on cardiovascular health and symptom management.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #31770** is the most plausible candidate for receiving J01X. The patient has a history of severe infections, including septicemia and candidiasis, which could benefit from the broad-spectrum antibiotic properties of J01X. The presence of multiple systemic infections and the need for intensive care support suggest that introducing J01X could be a strategic choice to address resistant or complex infections.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+   ---
+   Counterfactual Data for Patient #31770:
+   First visit:
+   Original diagnoses: [@Mechanical complication of nervous system device, implant, and graft@, @Intracerebral hemorrhage@, @Obstructive hydrocephalus@, @Other nervous system complications@, @Meningitis, unspecified@, @Other disorders of neurohypophysis@, @Panhypopituitarism@, @Other specified antibiotics causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Anemia, unspecified@, @Personal history of venous thrombosis and embolism@, @Unspecified acquired hypothyroidism@, @Personal history of tuberculosis@, @Backache, unspecified@, @Pain in joint, pelvic region and thigh@, @Other chronic pain@, @Epilepsy, unspecified, without mention of intractable epilepsy@]
+   New diagnoses: [@Infection with microorganisms without mention of resistance to multiple drugs@]
+   Original procedures: [@Removal of ventricular shunt@, @Spinal tap@, @Venous catheterization, not elsewhere classified@, @Closed biopsy of skin and subcutaneous tissue@]
+   New procedures: [@Injection or infusion of oxazolidinone class of antibiotics@]
+   Original medications: [R05D, H03A, A04A, A02A, C02D, J01D, N03A, C09A, N05C, A07A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+   New medications: [J01X]
+
+   Second visit:
+   Original diagnoses: [@Other and unspecified infection due to central venous catheter@, @Streptococcal septicemia@, @Acute kidney failure with lesion of tubular necrosis@, @Disseminated candidiasis@, @Other pulmonary embolism and infarction@, @Urinary tract infection, site not specified@, @Thrombocytopenia, unspecified@, @Obstructive hydrocephalus@, @Acute and subacute necrosis of liver@, @Unspecified protein-calorie malnutrition@, @Septic shock@, @Pressure ulcer, other site@, @Severe sepsis@, @Other disorders of neurohypophysis@, @Hematoma complicating a procedure@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Anemia, unspecified@, @Hypocalcemia@, @Delirium due to conditions classified elsewhere@, @Other specified disorders of pancreatic internal secretion@, @Dermatitis due to drugs and medicines taken internally@, @Ptosis of eyelid, unspecified@, @Hemiplegia, unspecified, affecting unspecified side@]
+   New diagnoses: [@Acute myeloid leukemia, in remission@]
+   Original procedures: [@Interruption of the vena cava@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+   New procedures: [@Excision of lesion or tissue of spleen@]
+   Original medications: [D06A, D01A, V03A, A03F, D07A, H03A, A04A, A02A, J01C, J01D, N03A, J01M, A10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+   New medications: [J01X, L01B]
+   ---

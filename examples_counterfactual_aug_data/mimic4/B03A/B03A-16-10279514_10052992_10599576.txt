@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (B03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed B03A.
+- We also have a list of medical variables possibly associated with B03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Delusional disorder@, @Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Herpes zoster without mention of complication@, @Closed fracture of one rib@, @Paranoid type schizophrenia, unspecified@, @Swelling, mass, or lump in chest@, @Other specified disorders of liver@, @Sarcoidosis@, @Secondary thrombocytopenia@, @Other lymphedema@].
+Procedures: [@Hip bearing surface, metal-on-metal@, @Upper GI series@, @Barium swallow@, @Small bowel series@, @Bone graft, femur@, @Quadricepsplasty@, @Percutaneous cardiopulmonary bypass@, @Wide excision or destruction of lesion or tissue of bony palate@, @Other plastic repair of palate@, @Other excision of mouth@].
+Medications: [G02C, N01B, N02C, N06B, A05A, A11C, G04B, A02B, A06A, H03B, N06D].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10279514:
+First visit
+Diagnoses: [@Parkinson's disease@, @Bacteriuria@, @Iron deficiency anemia, unspecified@, @Adult failure to thrive@, @Major depressive disorder, single episode, unspecified@, @Benign prostatic hyperplasia with lower urinary tract symptoms@, @Other specified urinary incontinence@, @Anxiety disorder, unspecified@, @Spinal stenosis, site unspecified@, @Constipation, unspecified@, @Dependence on wheelchair@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of nicotine dependence@, @Personal history of self-harm@]
+Procedures: [@Excision of Right Upper Leg Subcutaneous Tissue and Fascia, Open Approach@]
+Medications: [D07A, C01E, N03A, N05B, C07A, A01A, B01A, A06A]
+Second visit
+Diagnoses: [@Pressure ulcer, lower back@, @Pressure ulcer, unstageable@, @Adult failure to thrive@, @Essential and other specified forms of tremor@, @Body Mass Index less than 19, adult@, @Pressure ulcer, stage I@, @Dehydration@, @Anxiety state, unspecified@, @Cervical spondylosis without myelopathy@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Lumbosacral spondylosis without myelopathy@, @Esophageal reflux@, @Depressive disorder, not elsewhere classified@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Abnormality of gait@, @Urinary incontinence, unspecified@, @Attention deficit disorder with hyperactivity@, @Diarrhea@, @Personal history of tobacco use@, @Adrenal cortical steroids causing adverse effects in therapeutic use@]
+Procedures: [@Excisional debridement of wound, infection, or burn@]
+Medications: [G04C, R05C, D11A, D04A, N03A, N05B, C07A, A01A, A12C, N02B, B01A]
+
+Patient #10052992:
+First visit
+Diagnoses: [@Portal hypertension@, @Blood in stool@, @Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Abdominal pain, right upper quadrant@, @Personal history of malignant neoplasm of liver@, @Other postprocedural status@, @Cirrhosis of liver without mention of alcohol@, @Unspecified viral hepatitis C without hepatic coma@, @Personal history of other infectious and parasitic diseases@, @Other specified disorders of stomach and duodenum@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Unspecified hearing loss@, @Tobacco use disorder@, @Solitary pulmonary nodule@]
+Procedures: [@Closed [endoscopic] biopsy of large intestine@, @Percutaneous aspiration of gallbladder@]
+Medications: [J05A, J01M, A04A, C07A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Cirrhosis of liver without mention of alcohol@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Chronic airway obstruction, not elsewhere classified@, @Laparoscopic surgical procedure converted to open procedure@, @Urinary complications, not elsewhere classified@, @Retention of urine, unspecified@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@, @Unspecified viral hepatitis C without hepatic coma@, @Tobacco use disorder@, @Unspecified essential hypertension@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Personal history of malignant neoplasm of liver@, @Unspecified hearing loss@]
+Procedures: [@Laparoscopic sigmoidectomy@, @Other partial cholecystectomy@, @Large-to-large intestinal anastomosis@, @Intraoperative cholangiogram@, @Flexible sigmoidoscopy@, @Laparoscopic robotic assisted procedure@, @Injection or tattooing of skin lesion or defect@]
+Medications: [J05A, C08C, C01B, A12B, A02A, C07A, A12A, A02B, N02A, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Encephalopathy, unspecified@, @Liver cell carcinoma@, @Unspecified viral hepatitis B without hepatic coma@, @Unspecified viral hepatitis C without hepatic coma@, @Hypokalemia@, @Nicotine dependence, cigarettes, uncomplicated@, @Essential (primary) hypertension@, @Personal history of other malignant neoplasm of large intestine@, @Unspecified cirrhosis of liver@]
+Procedures: [@Introduction of Other Antineoplastic into Peripheral Artery, Percutaneous Approach@]
+Medications: [J05A, A12C, A06A]
+
+Patient #10599576:
+First visit
+Diagnoses: [@Type 2 diabetes mellitus with diabetic peripheral angiopathy with gangrene@, @Other osteomyelitis, ankle and foot@, @Gangrene, not elsewhere classified@, @Bacteremia@, @Type 2 diabetes mellitus with hyperglycemia@, @Type 2 diabetes mellitus with other specified complication@, @Type 2 diabetes mellitus with foot ulcer@, @Non-pressure chronic ulcer of other part of left foot with unspecified severity@, @Essential (primary) hypertension@, @Acquired absence of other left toe(s)@, @Obesity, unspecified@, @Long term (current) use of insulin@, @Rash and other nonspecific skin eruption@, @Methicillin resistant Staphylococcus aureus infection as the cause of diseases classified elsewhere@]
+Procedures: [@Detachment at Right Foot, Partial 2nd Ray, Open Approach@, @Detachment at Right Foot, Partial 3rd Ray, Open Approach@, @Detachment at Right Foot, Partial 4th Ray, Open Approach@, @Detachment at Right Foot, Partial 5th Ray, Open Approach@, @Drainage of Right Foot Subcutaneous Tissue and Fascia, Open Approach@, @Excision of Right Metatarsal, Open Approach@, @Dilation of Right Peroneal Artery, Percutaneous Approach@, @Fluoroscopy of Right Lower Extremity Arteries using Low Osmolar Contrast@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [A07D, A07E, C08C, A10A, A07A, A12A, A01A, A02B, B05C, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Type 2 diabetes mellitus with foot ulcer@, @Type 2 diabetes mellitus with diabetic neuropathy, unspecified@, @Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene@, @Non-pressure chronic ulcer of other part of left foot with unspecified severity@, @Long term (current) use of insulin@, @Acquired absence of other left toe(s)@, @Essential (primary) hypertension@, @Personal history of peptic ulcer disease@, @Encounter for immunization@]
+Procedures: [@Detachment at Left Foot, Partial 1st Ray, Open Approach@, @Detachment at Left Foot, Partial 2nd Ray, Open Approach@, @Detachment at Left Foot, Partial 3rd Ray, Open Approach@, @Detachment at Left Foot, Partial 4th Ray, Open Approach@, @Detachment at Left Foot, Partial 5th Ray, Open Approach@, @Fluoroscopy of Aorta and Bilateral Lower Extremity Arteries using Other Contrast@]
+Medications: [J01E, J01M, D04A, H04A, A10A, A07A, A12A, A01A, A02B, B05C, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Type 2 diabetes mellitus with ketoacidosis without coma@, @Sepsis, unspecified organism@, @Cellulitis of left lower limb@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Body mass index [BMI] 40.0-44.9, adult@, @Toxic gastroenteritis and colitis@, @Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Do not resuscitate@, @Type 2 diabetes mellitus with hyperglycemia@, @Postprocedural hypotension@, @Obesity, unspecified@, @Streptococcus, group B, as the cause of diseases classified elsewhere@, @Other specified bacterial agents as the cause of diseases classified elsewhere@, @Hypovolemia@, @Anemia in other chronic diseases classified elsewhere@, @Iron deficiency anemia, unspecified@, @Hyperkalemia@, @Adverse effect of other opioids, initial encounter@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Diarrhea, unspecified@, @Hypoxemia@, @Candidiasis of vulva and vagina@, @Unspecified fall, initial encounter@, @Other fall on same level, initial encounter@, @Personal history of peptic ulcer disease@]
+Procedures: [@Removal of Internal Fixation Device from Left Tibia, Open Approach@, @Excision of Left Lower Leg Subcutaneous Tissue and Fascia, Open Approach@, @Excision of Left Lower Leg Muscle, Open Approach@, @Drainage of Left Knee Joint, Open Approach@, @Excision of Left Upper Leg Subcutaneous Tissue and Fascia, Open Approach@, @Excision of Left Patella, Open Approach@, @Excision of Left Tibia, Open Approach@, @Excision of Left Upper Leg Muscle, Open Approach@, @Excision of Peroneal Nerve, Open Approach@, @Replacement of Left Lower Leg Skin with Autologous Tissue Substitute, Partial Thickness, External Approach@, @Replacement of Left Upper Leg Skin with Autologous Tissue Substitute, Partial Thickness, External Approach@, @Excision of Right Upper Leg Skin, External Approach@, @Extraction of Right Upper Leg Skin, External Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [J02A, A07D, D04A, A10A, A02A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing B03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving B03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received B03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [B03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10279514:**
+This patient presents with a complex medical history, including Parkinson's disease, iron deficiency anemia, and major depressive disorder. They also experience urinary and gastrointestinal issues, such as benign prostatic hyperplasia and constipation. The patient has undergone procedures like excision of subcutaneous tissue and debridement of wounds. Medications include treatments for anxiety, depression, and cardiovascular conditions. Across visits, the patient's health challenges include pressure ulcers, dehydration, and spinal issues, reflecting a frail state with a history of self-harm and nicotine dependence. The presence of iron deficiency anemia makes this patient a potential candidate for B03A, which is often used to treat anemia.
+
+**Patient #10052992:**
+This patient has significant liver-related conditions, including cirrhosis, portal hypertension, and a history of liver cancer. They also suffer from viral hepatitis B and C, and have undergone various gastrointestinal procedures such as cholecystectomy and sigmoidoscopy. Their medication regimen includes treatments for hypertension, pain, and gastrointestinal issues. The patient's visits highlight ongoing liver complications and a history of tobacco use. Given the liver conditions, the use of B03A could be considered to address potential secondary thrombocytopenia, a condition associated with liver disorders.
+
+**Patient #10599576:**
+This patient deals with severe complications from type 2 diabetes, including peripheral angiopathy, gangrene, and chronic ulcers. They have undergone multiple amputations and procedures related to diabetic complications. The patient also experiences hypertension, obesity, and chronic kidney disease. Their medication regimen includes insulin and treatments for infections and gastrointestinal issues. The presence of anemia and chronic kidney disease suggests a potential benefit from B03A, which could help manage anemia associated with chronic diseases.
+
+2. Selection of the Most Suitable Patient:
+Patient #10599576 is the most plausible candidate for receiving B03A. This decision is based on their chronic kidney disease and anemia, which are conditions that could benefit from the administration of B03A to manage anemia and improve overall blood health.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10599576:
+
+First visit:
+Original diagnoses: [@Type 2 diabetes mellitus with diabetic peripheral angiopathy with gangrene@, @Other osteomyelitis, ankle and foot@, @Gangrene, not elsewhere classified@, @Bacteremia@, @Type 2 diabetes mellitus with hyperglycemia@, @Type 2 diabetes mellitus with other specified complication@, @Type 2 diabetes mellitus with foot ulcer@, @Non-pressure chronic ulcer of other part of left foot with unspecified severity@, @Essential (primary) hypertension@, @Acquired absence of other left toe(s)@, @Obesity, unspecified@, @Long term (current) use of insulin@, @Rash and other nonspecific skin eruption@, @Methicillin resistant Staphylococcus aureus infection as the cause of diseases classified elsewhere@]
+New diagnoses: [@Secondary thrombocytopenia@]
+Original procedures: [@Detachment at Right Foot, Partial 2nd Ray, Open Approach@, @Detachment at Right Foot, Partial 3rd Ray, Open Approach@, @Detachment at Right Foot, Partial 4th Ray, Open Approach@, @Detachment at Right Foot, Partial 5th Ray, Open Approach@, @Drainage of Right Foot Subcutaneous Tissue and Fascia, Open Approach@, @Excision of Right Metatarsal, Open Approach@, @Dilation of Right Peroneal Artery, Percutaneous Approach@, @Fluoroscopy of Right Lower Extremity Arteries using Low Osmolar Contrast@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+New procedures: []
+Original medications: [A07D, A07E, C08C, A10A, A07A, A12A, A01A, A02B, B05C, A12C, B01A, A06A]
+New medications: [B03A, A07D, A07E, C08C, A10A, A07A, A12A, A01A, A02B, B05C, A12C, B01A, A06A]
+
+Second visit:
+Original diagnoses: [@Type 2 diabetes mellitus with foot ulcer@, @Type 2 diabetes mellitus with diabetic neuropathy, unspecified@, @Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene@, @Non-pressure chronic ulcer of other part of left foot with unspecified severity@, @Long term (current) use of insulin@, @Acquired absence of other left toe(s)@, @Essential (primary) hypertension@, @Personal history of peptic ulcer disease@, @Encounter for immunization@]
+New diagnoses: [@Secondary thrombocytopenia@]
+Original procedures: [@Detachment at Left Foot, Partial 1st Ray, Open Approach@, @Detachment at Left Foot, Partial 2nd Ray, Open Approach@, @Detachment at Left Foot, Partial 3rd Ray, Open Approach@, @Detachment at Left Foot, Partial 4th Ray, Open Approach@, @Detachment at Left Foot, Partial 5th Ray, Open Approach@, @Fluoroscopy of Aorta and Bilateral Lower Extremity Arteries using Other Contrast@]
+New procedures: []
+Original medications: [J01E, J01M, D04A, H04A, A10A, A07A, A12A, A01A, A02B, B05C, A12C, B01A, A06A]
+New medications: [B03A, J01E, J01M, D04A, H04A, A10A, A07A, A12A, A01A, A02B, B05C, A12C, B01A, A06A]
+
+Third visit:
+Original diagnoses: [@Type 2 diabetes mellitus with ketoacidosis without coma@, @Sepsis, unspecified organism@, @Cellulitis of left lower limb@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Body mass index [BMI] 40.0-44.9, adult@, @Toxic gastroenteritis and colitis@, @Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Do not resuscitate@, @Type 2 diabetes mellitus with hyperglycemia@, @Postprocedural hypotension@, @Obesity, unspecified@, @Streptococcus, group B, as the cause of diseases classified elsewhere@, @Other specified bacterial agents as the cause of diseases classified elsewhere@, @Hypovolemia@, @Anemia in other chronic diseases classified elsewhere@, @Iron deficiency anemia, unspecified@, @Hyperkalemia@, @Adverse effect of other opioids, initial encounter@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Diarrhea, unspecified@, @Hypoxemia@, @Candidiasis of vulva and vagina@, @Unspecified fall, initial encounter@, @Other fall on same level, initial encounter@, @Personal history of peptic ulcer disease@]
+New diagnoses: [@Secondary thrombocytopenia@]
+Original procedures: [@Removal of Internal Fixation Device from Left Tibia, Open Approach@, @Excision of Left Lower Leg Subcutaneous Tissue and Fascia, Open Approach@, @Excision of Left Lower Leg Muscle, Open Approach@, @Drainage of Left Knee Joint, Open Approach@, @Excision of Left Upper Leg Subcutaneous Tissue and Fascia, Open Approach@, @Excision of Left Patella, Open Approach@, @Excision of Left Tibia, Open Approach@, @Excision of Left Upper Leg Muscle, Open Approach@, @Excision of Peroneal Nerve, Open Approach@, @Replacement of Left Lower Leg Skin with Autologous Tissue Substitute, Partial Thickness, External Approach@, @Replacement of Left Upper Leg Skin with Autologous Tissue Substitute, Partial Thickness, External Approach@, @Excision of Right Upper Leg Skin, External Approach@, @Extraction of Right Upper Leg Skin, External Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+New procedures: []
+Original medications: [J02A, A07D, D04A, A10A, A02A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [B03A, J02A, A07D, D04A, A10A, A02A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+---

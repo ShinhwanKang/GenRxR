@@ -1,0 +1,151 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03A.
+- We also have a list of medical variables possibly associated with C03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Motor vehicle traffic accident of unspecified nature injuring driver of motor vehicle other than motorcycle@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@, @Flail chest@, @Traumatic subcutaneous emphysema@, @Closed fracture of scapula, unspecified part@, @Accidental fall from ladder@, @Unspecified antibiotic causing adverse effects in therapeutic use@, @Dissection of other artery@, @Chronic respiratory disease arising in the perinatal period@, @Autoimmune hepatitis@].
+Procedures: [@Alcohol rehabilitation and detoxification@, @Dilation and manipulation of enterostomy stoma@, @Laparoscopic robotic assisted procedure@, @Other diagnostic procedures on spinal cord and spinal canal structures@, @Bone graft, other bones@, @Percutaneous aspiration of seminal vesicle@, @Revision of anastomosis of biliary tract@, @Insertion of totally implantable infusion pump@, @Other change in muscle or tendon length@, @Re-entry operation (aorta)@].
+Medications: [C03B, C03C, C01D, M03A, A03A, B05C, B02A, R01B, C02D, R05C, C08C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #15547:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Acute respiratory failure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Ulcer of other part of foot@, @Mitral valve insufficiency and aortic valve insufficiency@, @Chronic airway obstruction, not elsewhere classified@, @Other primary cardiomyopathies@, @Ulcer of heel and midfoot@, @Atrial fibrillation@, @Unspecified osteomyelitis, ankle and foot@, @Anemia of other chronic disease@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Other (peripheral) vascular shunt or bypass@, @Amputation of toe@, @Arteriography of femoral and other lower extremity arteries@, @Peritoneal dialysis@, @Aortography@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Pulmonary artery wedge monitoring@, @Transfusion of packed cells@]
+Medications: [H05B, M04A, S01E, A03F, C01C, N05B, J01M, N06A, N05C, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute posthemorrhagic anemia@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Ulcer of heel and midfoot@, @Other iatrogenic hypotension@, @Other alteration of consciousness@, @Depressive disorder, not elsewhere classified@, @Abnormal coagulation profile@]
+Procedures: [@Hemodialysis@, @Arteriography of cerebral arteries@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@, @Transfusion of packed cells@]
+Medications: [H05B, M04A, D04A, N05A, N06A, N05C, C10A, C07A, N02B, A12C, A02B]
+Third visit
+Diagnoses: [@Atrial fibrillation@, @Diastolic heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congestive heart failure, unspecified@, @Cardiomyopathy in other diseases classified elsewhere@, @Chronic airway obstruction, not elsewhere classified@, @Sympatholytics [antiadrenergics] causing adverse effects in therapeutic use@, @Other chronic pulmonary heart diseases@, @Hypotension, unspecified@, @Metabolic encephalopathy@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of native coronary artery@, @Personal history of tobacco use@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Peritoneal dialysis@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [C05A, V03A, N05A, R01A, C10A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #28019:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Pure hypercholesterolemia@, @Myelodysplastic syndrome, unspecified@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Esophageal reflux@, @Anemia of other chronic disease@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of three coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [A10B, N07A, A03F, B03B, C01D, A04A, C02D, J01D, C09A, C01C, N01A, A10A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Gastroesophageal laceration-hemorrhage syndrome@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Headache@, @Aortocoronary bypass status@, @Peripheral vascular disease, unspecified@, @Renal dialysis status@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Myelodysplastic syndrome, unspecified@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+Procedures: [@Hemodialysis@]
+Medications: [H04A, D06A, V03A, C08C, B03B, C01D, A04A, C09A, A10A, C10A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #29130:
+First visit
+Diagnoses: [@Acute myocardial infarction of unspecified site, initial episode of care@, @Anoxic brain damage@, @Acute kidney failure with lesion of tubular necrosis@, @Hyperpotassemia@, @Congestive heart failure, unspecified@, @Systolic heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Atrial fibrillation@, @Aortocoronary bypass status@, @Other specified forms of chronic ischemic heart disease@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Hemodialysis@, @Atrial cardioversion@]
+Medications: [C01B, C01C, A10A, A12A, B05C, A01A, B01A, A06A]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Mitral valve disorders@, @Hemorrhage complicating a procedure@, @Congestive heart failure, unspecified@, @Systolic heart failure, unspecified@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Primary pulmonary hypertension@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Unspecified disorder of kidney and ureter@, @Old myocardial infarction@, @Personal history of alcoholism@, @Personal history of tobacco use@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Annuloplasty@, @Combined right and left heart cardiac catheterization@, @(Aorto)coronary bypass of two coronary arteries@, @Reopening of recent thoracotomy site@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous intra-arterial blood gas monitoring@, @Coronary arteriography using two catheters@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of coagulation factors@, @Transfusion of other serum@]
+Medications: [C09C, C01A, A03B, N07A, R05C, A03F, D07A, C01D, C01C, N05B, R01A, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #15547:**
+- **First Visit:** This patient presents with severe cardiovascular and renal issues, including atherosclerosis with gangrene, chronic kidney disease at an advanced stage, and multiple heart valve insufficiencies. The patient also suffers from chronic respiratory problems and diabetes. Treatments include various vascular procedures, dialysis, and mechanical ventilation. The medication regimen is extensive, addressing cardiovascular, respiratory, and metabolic conditions.
+  
+- **Second Visit:** The focus shifts to complications from renal dialysis and heart failure. The patient experiences anemia and hypotension, likely related to their chronic kidney disease and dialysis. Depression and coagulation issues are also noted. Treatment includes hemodialysis and blood transfusions, with medications targeting cardiovascular and mental health.
+
+- **Third Visit:** The patient continues to struggle with heart failure and chronic kidney disease. There is a history of tobacco use, contributing to coronary artery disease and other heart conditions. The treatment plan includes cardiac catheterization and dialysis, with medications for heart and kidney health.
+
+**Patient #28019:**
+- **First Visit:** This patient has coronary artery disease and diabetes with eye complications. Kidney disease is present but less advanced than in Patient #15547. The patient also deals with high cholesterol and anemia. Surgical interventions include coronary artery bypass. Medications focus on managing heart disease, diabetes, and cholesterol levels.
+
+- **Second Visit:** The patient's condition has progressed to end-stage renal disease, with a history of coronary bypass surgery. They experience peripheral vascular disease and hyperlipidemia, with ongoing dialysis treatment. Medications continue to address heart, kidney, and metabolic health.
+
+**Patient #29130:**
+- **First Visit:** The patient suffered an acute myocardial infarction and subsequent brain damage, with acute kidney failure and heart failure. Treatments include mechanical ventilation and hemodialysis. Medications are aimed at heart failure and kidney support.
+
+- **Second Visit:** The patient has a history of coronary artery disease and heart valve issues, with complications from previous procedures. Chronic heart and lung conditions persist, alongside hypertension and high cholesterol. Surgical interventions include coronary bypass and annuloplasty. Medications target heart and respiratory health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #15547** is the most plausible candidate for receiving C03A. This patient has severe cardiovascular issues, including heart failure and chronic kidney disease, which are often managed with diuretics like C03A. The patient's complex medical history and current treatment regimen suggest potential benefits from this medication to manage fluid overload and hypertension.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #15547:
+
+First visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Acute respiratory failure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Ulcer of other part of foot@, @Mitral valve insufficiency and aortic valve insufficiency@, @Chronic airway obstruction, not elsewhere classified@, @Other primary cardiomyopathies@, @Ulcer of heel and midfoot@, @Atrial fibrillation@, @Unspecified osteomyelitis, ankle and foot@, @Anemia of other chronic disease@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Hypertensive heart and chronic kidney disease with heart failure@]
+Original procedures: [@Angioplasty of other non-coronary vessel(s)@, @Other (peripheral) vascular shunt or bypass@, @Amputation of toe@, @Arteriography of femoral and other lower extremity arteries@, @Peritoneal dialysis@, @Aortography@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Pulmonary artery wedge monitoring@, @Transfusion of packed cells@]
+New procedures: [@Insertion of totally implantable infusion pump@]
+Original medications: [H05B, M04A, S01E, A03F, C01C, N05B, J01M, N06A, N05C, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [C03A, C03B]
+
+Second visit:
+Original diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute posthemorrhagic anemia@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Ulcer of heel and midfoot@, @Other iatrogenic hypotension@, @Other alteration of consciousness@, @Depressive disorder, not elsewhere classified@, @Abnormal coagulation profile@]
+New diagnoses: [@Dissection of other artery@]
+Original procedures: [@Hemodialysis@, @Arteriography of cerebral arteries@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@, @Transfusion of packed cells@]
+New procedures: [@Alcohol rehabilitation and detoxification@]
+Original medications: [H05B, M04A, D04A, N05A, N06A, N05C, C10A, C07A, N02B, A12C, A02B]
+New medications: [C03A, C03C]
+
+Third visit:
+Original diagnoses: [@Atrial fibrillation@, @Diastolic heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congestive heart failure, unspecified@, @Cardiomyopathy in other diseases classified elsewhere@, @Chronic airway obstruction, not elsewhere classified@, @Sympatholytics [antiadrenergics] causing adverse effects in therapeutic use@, @Other chronic pulmonary heart diseases@, @Hypotension, unspecified@, @Metabolic encephalopathy@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of native coronary artery@, @Personal history of tobacco use@]
+New diagnoses: [@Autoimmune hepatitis@]
+Original procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Peritoneal dialysis@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: [@Laparoscopic robotic assisted procedure@]
+Original medications: [C05A, V03A, N05A, R01A, C10A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03A, C01D]
+---

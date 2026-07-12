@@ -1,0 +1,135 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03D.
+- We also have a list of medical variables possibly associated with C03D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic hepatitis C with hepatic coma@, @Psoriatic arthropathy@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Portal hypertension@, @Alcoholic cirrhosis of liver@, @Spontaneous bacterial peritonitis@, @Pain in left leg@, @Cirrhosis of liver without mention of alcohol@, @Other ascites@, @Awaiting organ transplant status@].
+Procedures: [@Local excision of lesion or tissue of bone, tibia and fibula@, @Assistance with Cardiac Output using Other Pump, Continuous@, @Ultrasonography of Pericardium, Transesophageal@, @Revision of hip replacement, acetabular component@, @Destruction of Liver, Percutaneous Approach@, @Repair Atrial Septum, Open Approach@, @Drainage of Stomach, Percutaneous Approach, Diagnostic@, @Hip bearing surface, metal-on-metal@, @Performance of Cardiac Output, Continuous, Automated@, @Drainage of Bilateral Fallopian Tubes, Percutaneous Approach@].
+Medications: [C09X, C03X, C03C, H01C, C01A, C03B, B02B, G03C, B03A, B03B, A07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10156269:
+First visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Headache@, @Unspecified glaucoma@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Depressive disorder, not elsewhere classified@, @Personal history of malignant neoplasm of breast@, @Personal history of antineoplastic chemotherapy@, @Personal history of irradiation, presenting hazards to health@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Injection or infusion of cancer chemotherapeutic substance@]
+Medications: [L01B, S01E, M04A, A07E, D04A, N05A, N05B, A12B, A04A, N06A, A12A, A01A, N02A, B05C, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Other cardiomyopathies@, @Stem cells transplant status@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @History of falling@, @Orthostatic hypotension@, @Unspecified atrial fibrillation@, @Major depressive disorder, single episode, unspecified@, @Spondylosis without myelopathy or radiculopathy, cervical region@, @Chronic kidney disease, unspecified@, @Heart failure, unspecified@, @Unspecified glaucoma@, @Insomnia, unspecified@, @Age-related osteoporosis without current pathological fracture@, @Personal history of other malignant neoplasm of skin@, @Hyperlipidemia, unspecified@, @Solitary pulmonary nodule@]
+Procedures: [@Drainage of Spinal Canal, Percutaneous Approach, Diagnostic@, @Inspection of Spinal Canal, Percutaneous Approach@]
+Medications: [A12C]
+Third visit
+Diagnoses: [@Abnormal involuntary movements@, @Depressive disorder, not elsewhere classified@, @Unspecified glaucoma@, @Personal history of malignant neoplasm of breast@, @Personal history of antineoplastic chemotherapy@, @Personal history of irradiation, presenting hazards to health@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Venous catheterization, not elsewhere classified@]
+Medications: [A05A, L04A, S01E, D06B, D01A, A07D, D06A, R05C, J01E, B03B, J01M, D04A, N05A, N05B, A12B, A04A, N06A, A07A, A12A, A01A, N02A, B05C, A12C, N02B, A06A]
+
+Patient #10072799:
+First visit
+Diagnoses: [@Spinal stenosis, cervical region@, @Other visual disturbances@, @Anesthesia of skin@, @Constipation, unspecified@, @Patient room in hospital as the place of occurrence of the external cause@]
+Procedures: [@Drainage of Spinal Canal, Percutaneous Approach, Diagnostic@, @Introduction of Other Therapeutic Substance into Spinal Canal, Percutaneous Approach@]
+Medications: [R06A, C01E, N06A, A12C, B01A, A06A]
+
+Patient #10637523:
+First visit
+Diagnoses: [@Malignant neoplasm of head of pancreas@, @Obstruction of bile duct@, @Secondary malignant neoplasm of other digestive organs and spleen@, @Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Secondary malignant neoplasm of other specified sites@, @Other postoperative infection@, @Delirium due to conditions classified elsewhere@, @Fistula of intestine, excluding rectum and anus@, @Diabetes with other specified manifestations, type II or unspecified type, uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Panic disorder without agoraphobia@]
+Procedures: [@Radical pancreaticoduodenectomy@, @Cholecystectomy@, @Other enterostomy@, @Closed (percutaneous) [needle] biopsy of liver@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [H01C, A10B, C03A, A03F, R01A, C02D, C09A, C01B, N05A, R03A, N03A, N05B, A04A, J01D, N06A, A10A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Obstruction of bile duct@, @Other specified diseases of pancreas@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Endoscopic sphincterotomy and papillotomy@, @Other digestive tract x-ray@, @Other puncture of vein@, @Electrocardiogram@, @Arteriography of other intra-abdominal arteries@, @Routine chest x-ray, so described@, @Other closed [endoscopic] biopsy of biliary duct or sphincter of Oddi@, @Endoscopic insertion of stent (tube) into pancreatic duct@, @Endoscopic insertion of stent (tube) into bile duct@]
+Medications: [B02B, N05C, A04A, C07A, N02A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10156269:**
+- **First Visit:** This patient has a history of cancer treatment, including chemotherapy and radiation, with adverse effects from these therapies. They also suffer from headaches, glaucoma, and depression. The primary focus is on managing cancer-related conditions and their side effects.
+- **Second Visit:** The patient presents with complex cardiovascular and renal issues, including heart failure and chronic kidney disease, alongside a history of cancer. There is also a history of falls and osteoporosis, indicating potential frailty.
+- **Third Visit:** The focus returns to managing cancer history and its side effects, with additional concerns about involuntary movements and depression. The patient's glaucoma persists.
+
+**Patient #10072799:**
+- **First Visit:** This patient deals with spinal issues, specifically cervical spinal stenosis, and related visual disturbances. They also experience skin anesthesia and constipation. The primary treatments revolve around spinal procedures and symptom management.
+
+**Patient #10637523:**
+- **First Visit:** The patient has a severe oncological profile, with pancreatic cancer and multiple secondary malignancies. They also suffer from diabetes, hypertension, and hypercholesterolemia. The treatment includes major surgeries and managing complications like infections and delirium.
+- **Second Visit:** The focus is on managing bile duct obstructions and pancreatic diseases, with ongoing concerns about hypertension and diabetes. Procedures are aimed at addressing digestive and vascular issues.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10637523** is the most suitable candidate for receiving C03D. This patient has hypertension and diabetes, conditions that could potentially benefit from a diuretic like C03D, which is often used to manage fluid retention and blood pressure. The patient's complex medical history, including cardiovascular concerns, aligns with the potential benefits of C03D.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10637523:
+
+First visit:
+Original diagnoses: [@Malignant neoplasm of head of pancreas@, @Obstruction of bile duct@, @Secondary malignant neoplasm of other digestive organs and spleen@, @Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Secondary malignant neoplasm of other specified sites@, @Other postoperative infection@, @Delirium due to conditions classified elsewhere@, @Fistula of intestine, excluding rectum and anus@, @Diabetes with other specified manifestations, type II or unspecified type, uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Panic disorder without agoraphobia@]
+New diagnoses: [@Portal hypertension@]
+Original procedures: [@Radical pancreaticoduodenectomy@, @Cholecystectomy@, @Other enterostomy@, @Closed (percutaneous) [needle] biopsy of liver@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Destruction of Liver, Percutaneous Approach@]
+Original medications: [H01C, A10B, C03A, A03F, R01A, C02D, C09A, C01B, N05A, R03A, N03A, N05B, A04A, J01D, N06A, A10A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [C03D, C03B]
+
+Second visit:
+Original diagnoses: [@Obstruction of bile duct@, @Other specified diseases of pancreas@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Cirrhosis of liver without mention of alcohol@]
+Original procedures: [@Endoscopic sphincterotomy and papillotomy@, @Other digestive tract x-ray@, @Other puncture of vein@, @Electrocardiogram@, @Arteriography of other intra-abdominal arteries@, @Routine chest x-ray, so described@, @Other closed [endoscopic] biopsy of biliary duct or sphincter of Oddi@, @Endoscopic insertion of stent (tube) into pancreatic duct@, @Endoscopic insertion of stent (tube) into bile duct@]
+New procedures: [@Ultrasonography of Pericardium, Transesophageal@]
+Original medications: [B02B, N05C, A04A, C07A, N02A]
+New medications: [C03D, C03X]
+
+---

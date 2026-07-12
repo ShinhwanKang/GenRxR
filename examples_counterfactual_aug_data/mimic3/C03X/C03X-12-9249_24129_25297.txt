@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03X.
+- We also have a list of medical variables possibly associated with C03X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other hemochromatosis@, @Unspecified nonpsychotic mental disorder@, @Opioid abuse, in remission@, @Other pancytopenia@, @Awaiting organ transplant status@, @Cocaine abuse, in remission@, @Hepatorenal syndrome@, @Other diuretics causing adverse effects in therapeutic use@, @Other fluid overload@, @Personal history of alcoholism@].
+Procedures: [@Transjugular liver biopsy@, @Percutaneous abdominal drainage@, @Central venous catheter placement with guidance@, @Injection or infusion of oxazolidinone class of antibiotics@, @Thoracentesis@, @Venous catheterization for renal dialysis@, @Enteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Other endoscopy of small intestine@, @Parenteral infusion of concentrated nutritional substances@].
+Medications: [C03D, A04A, H04A, D01A, C01C, J02A, G04B, L04A, A07D, R05D, M03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9249:
+First visit
+Diagnoses: [@Spontaneous bacterial peritonitis@, @Other specified aplastic anemias@, @Malignant neoplasm of liver, primary@, @Other ascites@, @Hyposmolality and/or hyponatremia@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Cirrhosis of liver without mention of alcohol@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Other alteration of consciousness@, @Retention of urine, unspecified@, @Bladder neck obstruction@, @Volume depletion, unspecified@, @Other specified disorders of stomach and duodenum@, @Personal history of malignant neoplasm of prostate@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Percutaneous abdominal drainage@, @Insertion of indwelling urinary catheter@, @Other urethroscopy@, @Other endoscopy of small intestine@]
+Medications: [C03D, J01D, N01A, R03A, A12B, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other specified disorders of liver@, @Acute posthemorrhagic anemia@, @Acute respiratory failure@, @Malignant neoplasm of liver, primary@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Iatrogenic pneumothorax@, @Congestive heart failure, unspecified@, @Hepatic encephalopathy@]
+Procedures: [@Other laparotomy@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Transfusion of coagulation factors@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Arteriography of other intra-abdominal arteries@, @Injection or infusion of other therapeutic or prophylactic substance@, @Open biopsy of liver@, @Delayed closure of granulating abdominal wound@, @Application of pressure dressing@]
+Medications: [G04C, C03D, S01E, J01C, N05B, N01A, A12A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #24129:
+First visit
+Diagnoses: [@Other convulsions@, @Mechanical complication of colostomy and enterostomy@, @Systemic lupus erythematosus@, @Unspecified protein-calorie malnutrition@, @Pulmonary collapse@, @Urinary tract infection, site not specified@, @Orthostatic hypotension@, @Unspecified acquired hypothyroidism@, @Asthma, unspecified type, unspecified@, @Osteoporosis, unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@]
+Procedures: [@Insertion of endotracheal tube@, @Electroencephalogram@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [P01B, N07B, H03A, A07E, N05A, N03A, N06A, A07A, A12A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage, unspecified@, @Hyposmolality and/or hyponatremia@, @Systemic lupus erythematosus@, @Unspecified protein-calorie malnutrition@, @Urinary tract infection, site not specified@, @Iatrogenic pneumothorax@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Abnormal coagulation profile@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@]
+Medications: [G04B, C01E, D07A, H03A, A07E, D04A, J01D, N03A, N05B, N06A, N05C, N02A, C07A, B05C, A01A, N02B, A06A]
+Third visit
+Diagnoses: [@Hyperpotassemia@, @Systemic lupus erythematosus@, @Acute and chronic respiratory failure@, @Chronic obstructive asthma, unspecified@, @Bacteremia@, @Unspecified protein-calorie malnutrition@, @Urinary tract infection, site not specified@, @Hyposmolality and/or hyponatremia@, @Long-term (current) use of steroids@, @Intestinal bypass or anastomosis status@, @Osteoporosis, unspecified@, @Unspecified acquired hypothyroidism@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@, @Hypovolemia@, @Benzodiazepine-based tranquilizers causing adverse effects in therapeutic use@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Infusion of vasopressor agent@]
+Medications: [P01B, M01A, N07B, J01X, C01E, C05A, B03B, H03A, A07E, C01B, A02A, N05A, N03A, R01A, A10A, N06A, R03A, A07A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #25297:
+First visit
+Diagnoses: [@Subdural hemorrhage@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anxiety state, unspecified@]
+Procedures: [@Incision of cerebral meninges@]
+Medications: [R05D, C02D, N03A, C09A, N05B, N06A, N05C, C10A, C07A, B05C, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Unspecified fall@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+Procedures: [@Incision of cerebral meninges@]
+Medications: [C05A, B02B, D04A, C02D, N03A, N05C, A12B, C07A, B05C, N02B, A12C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #9249:**
+During the first visit, this patient presented with severe liver-related issues, including liver cancer and cirrhosis, alongside complications like ascites and esophageal varices. They also experienced urinary retention and volume depletion, requiring procedures such as mechanical ventilation and abdominal drainage. Medications included diuretics and antibiotics. The second visit highlighted acute respiratory failure and anemia, with continued liver complications. Treatments involved blood transfusions and prolonged mechanical ventilation. The patient's conditions suggest significant fluid management needs, which could make them a candidate for C03X, a diuretic.
+
+**Patient #24129:**
+This patient has a history of systemic lupus erythematosus, malnutrition, and respiratory issues. The first visit involved complications from lupus and nutritional deficiencies, with mechanical ventilation required. The second visit added anemia and coagulation issues, with procedures like venous catheterization. The third visit showed worsening respiratory failure and infections, with ongoing steroid use and nutritional support. The presence of fluid imbalances and respiratory issues could potentially benefit from C03X, especially if fluid overload is a concern.
+
+**Patient #25297:**
+This patient has cardiovascular issues, including atrial fibrillation and hypertension, alongside anxiety and cholesterol problems. The first visit involved a subdural hemorrhage requiring surgical intervention. The second visit repeated the hemorrhage, linked to a fall, with ongoing cardiovascular management. The focus on cardiovascular health and hypertension management suggests potential utility for C03X, although the primary issues are more related to bleeding and heart rhythm than fluid overload.
+
+2. Selection of the Most Suitable Patient:
+Patient #9249 is the most plausible candidate for receiving C03X. This patient has significant liver-related conditions that often lead to fluid retention and ascites, making diuretics like C03X potentially beneficial for managing these symptoms.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #9249:
+First visit:
+Original diagnoses: [@Spontaneous bacterial peritonitis@, @Other specified aplastic anemias@, @Malignant neoplasm of liver, primary@, @Other ascites@, @Hyposmolality and/or hyponatremia@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Cirrhosis of liver without mention of alcohol@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Other alteration of consciousness@, @Retention of urine, unspecified@, @Bladder neck obstruction@, @Volume depletion, unspecified@, @Other specified disorders of stomach and duodenum@, @Personal history of malignant neoplasm of prostate@, @Personal history of venous thrombosis and embolism@]
+New diagnoses: [@Other fluid overload@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Percutaneous abdominal drainage@, @Insertion of indwelling urinary catheter@, @Other urethroscopy@, @Other endoscopy of small intestine@]
+New procedures: [@Transjugular liver biopsy@]
+Original medications: [C03D, J01D, N01A, R03A, A12B, A01A, A12C, B01A, A06A, A02B]
+New medications: [C03X, C03D, J01D, N01A, R03A, A12B, A01A, A12C, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Other specified disorders of liver@, @Acute posthemorrhagic anemia@, @Acute respiratory failure@, @Malignant neoplasm of liver, primary@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Iatrogenic pneumothorax@, @Congestive heart failure, unspecified@, @Hepatic encephalopathy@]
+New diagnoses: [@Other diuretics causing adverse effects in therapeutic use@]
+Original procedures: [@Other laparotomy@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Transfusion of coagulation factors@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Arteriography of other intra-abdominal arteries@, @Injection or infusion of other therapeutic or prophylactic substance@, @Open biopsy of liver@, @Delayed closure of granulating abdominal wound@, @Application of pressure dressing@]
+New procedures: [@Central venous catheter placement with guidance@]
+Original medications: [G04C, C03D, S01E, J01C, N05B, N01A, A12A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [C03X, G04C, C03D, S01E, J01C, N05B, N01A, A12A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+---

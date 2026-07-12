@@ -1,0 +1,125 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N07B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N07B.
+- We also have a list of medical variables possibly associated with N07B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Poisoning by methadone@, @Closed fracture of patella@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Open wound of other and multiple sites of face, without mention of complication@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Opioid type dependence, continuous@, @Opioid type dependence, unspecified@].
+Procedures: [@Closed reduction of fracture with internal fixation, phalanges of hand@, @Closed reduction of fracture with internal fixation, tarsals and metatarsals@, @Laparoscopic incisional hernia repair with graft or prosthesis@, @Injection of hemorrhoids@, @Open reduction of dislocation of ankle@, @Debridement of open fracture site, other specified bone@, @Control of (postoperative) hemorrhage of anus@, @Other incision of bone without division, other bones@, @Cisternal puncture@, @Alcohol rehabilitation and detoxification@].
+Medications: [M01C, A03A, R01B, P03A, G02C, M03B, A11D, L01C, N05B, N03A, J04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20240:
+First visit
+Diagnoses: [@Intracerebral hemorrhage@, @Pneumonia, organism unspecified@, @Other vascular complications of medical care, not elsewhere classified@, @Other convulsions@, @Chronic airway obstruction, not elsewhere classified@, @Hypopotassemia@, @Other musculoskeletal symptoms referable to limbs@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Other specified disease of white blood cells@, @Other specified anemias@, @Unspecified diseases of blood and blood-forming organs@, @Lumbago@, @Personal history of other diseases of circulatory system@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [M03B, C02A, C01E, C05A, C08C, B02B, C02D, N03A, C09A, N05B, N01A, N05C, A07A, A12A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Acute kidney failure with lesion of tubular necrosis@, @Cardiac arrest@, @Ventilator associated pneumonia@, @Iatrogenic pneumothorax@, @Epilepsia partialis continua, without mention of intractable epilepsy@, @Chronic diastolic heart failure@, @Foreign body in other specified parts bronchus and lung@, @Other tracheostomy complications@, @Hyperosmolality and/or hypernatremia@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in residential institution@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Depressive disorder, not elsewhere classified@, @Chronic airway obstruction, not elsewhere classified@, @Personal history of tobacco use@, @Anemia, unspecified@, @Congestive heart failure, unspecified@, @Surgical operation with formation of external stoma causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other alteration of consciousness@, @Hypotension, unspecified@, @Physical restraints status@, @Hyperpotassemia@]
+Procedures: [@Temporary tracheostomy@, @Arterial catheterization@, @Central venous catheter placement with guidance@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of bronchus@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Spinal tap@, @Replacement of tracheostomy tube@, @Other lavage of bronchus and trachea@]
+Medications: [J01G, M03A, H04A, D06A, R05C, C08C, D07A, A04A, C01B, C02D, J01D, N05A, N03A, C09A, N05B, J01M, N01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #3602:
+First visit
+Diagnoses: [@Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Local excision or destruction of lesion or tissue of trachea@, @Other repair and plastic operations on trachea@, @Regional lymph node excision@, @Incision of mediastinum@, @Fiber-optic bronchoscopy@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@]
+Medications: [N01B, D10A, D07A, H03A, J01M, N05C, R03A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of main bronchus@, @Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]@, @Streptococcal septicemia@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@, @Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of bronchus@, @Closed [endoscopic] biopsy of bronchus@, @Thoracentesis@]
+Medications: [D07A, H03A, J01C, R01A, J01M, N05C, R03A, A12A, A12B, N02B, B01A]
+
+Patient #28935:
+First visit
+Diagnoses: [@Volvulus@, @Other ascites@, @Other chronic pain@, @Other acute postoperative pain@, @Abdominal pain, unspecified site@, @Disorder of bone and cartilage, unspecified@]
+Procedures: [@Intra-abdominal manipulation of large intestine@, @Other fixation of large intestine@, @Other incidental appendectomy@]
+Medications: [A16A, G04B, C01E, D04A, A02A, N06A, R03A, A12A, N02A, B05C, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N07B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N07B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N07B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N07B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #20240:
+During the first visit, this patient presented with a range of cardiovascular and respiratory issues, including intracerebral hemorrhage and pneumonia, alongside chronic conditions like hypertension and hypercholesterolemia. The patient underwent intensive procedures such as prolonged mechanical ventilation and enteral nutrition, indicating severe health challenges. Medications included a mix of cardiovascular, neurological, and pain management drugs. In the second visit, the patient's condition worsened with acute respiratory and kidney failure, cardiac arrest, and ventilator-associated pneumonia, necessitating further invasive procedures like tracheostomy and catheter placements. The medication regimen expanded to address these acute conditions, including antibiotics and heart failure treatments.
+
+Patient #3602:
+Initially, this patient had asthma and hypothyroidism, with procedures focused on the trachea and bronchoscopy, suggesting respiratory complications. The medication list included treatments for asthma and thyroid issues. In the second visit, the patient developed a malignant neoplasm of the bronchus and pneumonia, with complications leading to acute kidney failure. Procedures were centered on bronchial interventions, and medications included antibiotics and respiratory treatments, reflecting the severity of the respiratory and infectious conditions.
+
+Patient #28935:
+This patient experienced gastrointestinal issues like volvulus and ascites, with associated abdominal pain. Procedures involved surgical manipulation and fixation of the large intestine, indicating significant digestive tract interventions. Medications included pain management and treatments for gastrointestinal discomfort. The clinical focus was on managing chronic and acute abdominal pain and related complications.
+
+2. Selection of the Most Suitable Patient:
+Patient #3602 is the most suitable candidate for receiving N07B. This patient has a history of respiratory issues, including asthma and a malignant neoplasm of the bronchus, which could potentially benefit from the neurological effects of N07B, especially if there are associated neurological symptoms or complications from the respiratory conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #3602:
+First visit:
+Original diagnoses: [@Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@]
+New diagnoses: [@Opioid type dependence, unspecified@]
+Original procedures: [@Local excision or destruction of lesion or tissue of trachea@, @Other repair and plastic operations on trachea@, @Regional lymph node excision@, @Incision of mediastinum@, @Fiber-optic bronchoscopy@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@]
+New procedures: [@Alcohol rehabilitation and detoxification@]
+Original medications: [N01B, D10A, D07A, H03A, J01M, N05C, R03A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [N07B, M01C]
+
+Second visit:
+Original diagnoses: [@Malignant neoplasm of main bronchus@, @Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]@, @Streptococcal septicemia@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@, @Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@]
+New diagnoses: [@Opioid type dependence, continuous@]
+Original procedures: [@Endoscopic excision or destruction of lesion or tissue of bronchus@, @Closed [endoscopic] biopsy of bronchus@, @Thoracentesis@]
+New procedures: [@Cisternal puncture@]
+Original medications: [D07A, H03A, J01C, R01A, J01M, N05C, R03A, A12A, A12B, N02B, B01A]
+New medications: [N07B, L01C]
+---

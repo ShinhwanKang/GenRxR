@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01B.
+- We also have a list of medical variables possibly associated with C01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute respiratory failure following trauma and surgery@, @Cardiac arrest@, @Primary hyperparathyroidism@, @Pulmonary insufficiency following trauma and surgery@, @Mixed acid-base balance disorder@, @Acute vascular insufficiency of intestine@, @Anoxic brain damage@, @Unspecified transient cerebral ischemia@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Closed fracture of pubis@].
+Procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Injection of therapeutic substance into bursa@, @Removal of gastrostomy tube@, @Contrast myelogram@, @Other repair of vessel@, @Extirpation of Matter from Right Brachial Artery, Percutaneous Approach@, @Cranial implantation or replacement of neurostimulator pulse generator@, @Open heart valvuloplasty of aortic valve without replacement@, @Aorta-subclavian-carotid bypass@, @Dilation of Left Cephalic Vein with Intraluminal Device, Percutaneous Approach@].
+Medications: [L01D, M03A, C01C, J01A, N07A, H05B, V03A, J02A, B01A, H02A, R01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10248241:
+First visit
+Diagnoses: [@Liver cell carcinoma@, @Portal hypertension@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, stage 3 (moderate)@, @Other secondary thrombocytopenia@, @Thrombocytopenia, unspecified@, @Unspecified cirrhosis of liver@, @Type 2 diabetes mellitus with unspecified diabetic retinopathy without macular edema@, @Hyperlipidemia, unspecified@, @Type 2 diabetes mellitus with hyperglycemia@, @Unspecified abnormalities of gait and mobility@, @Major depressive disorder, single episode, unspecified@, @Personal history of nicotine dependence@]
+Procedures: [@Introduction of Other Antineoplastic into Central Artery, Percutaneous Approach@, @Fluoroscopy of Hepatic Artery using Other Contrast@, @Fluoroscopy of Other Lower Arteries using Other Contrast@, @Fluoroscopy of Superior Mesenteric Artery using Other Contrast@]
+Medications: [A10B, C03A, H04A, N06A, A10A, A12A, N02A, B05C, A12C]
+
+Patient #10140467:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Insertion of two vascular stents@, @Procedure on single vessel@, @Coronary arteriography using two catheters@]
+Medications: [C03A, C01D, C09A, C10A, A02A, C07A, A01A, N02B, B01A]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Heart disease, unspecified@, @Mitral valve disorders@, @Anemia, unspecified@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Insertion of two vascular stents@, @Procedure on single vessel@]
+Medications: [C03A, C01D, C09A, A12B, C03C, C10A, N06A, C07A, A01A, N02A, N02B, B01A]
+Third visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Diverticulosis of colon with hemorrhage@, @Unspecified vascular insufficiency of intestine@, @Internal hemorrhoids without mention of complication@, @Benign essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Osteoporosis, unspecified@, @Old myocardial infarction@]
+Procedures: [@Closed [endoscopic] biopsy of large intestine@]
+Medications: [C01D, C09A, C10A, A02A, C07A, A02B, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10062203:
+First visit
+Diagnoses: [@Acute pancreatitis without necrosis or infection, unspecified@, @Obstruction of bile duct@, @Type 2 diabetes mellitus with diabetic neuropathy, unspecified@, @Acquired coagulation factor deficiency@, @Other chronic pancreatitis@, @Other specified diseases of biliary tract@, @Type 2 diabetes mellitus with unspecified diabetic retinopathy without macular edema@, @Type 2 diabetes mellitus with hypoglycemia without coma@, @Other chronic pain@, @Chronic obstructive pulmonary disease, unspecified@, @Epilepsy, unspecified, not intractable, without status epilepticus@, @Fatty (change of) liver, not elsewhere classified@, @Legal blindness, as defined in USA@, @Gastro-esophageal reflux disease without esophagitis@, @Epigastric pain@, @Long term (current) use of insulin@, @Personal history of peptic ulcer disease@, @Personal history of nicotine dependence@]
+Procedures: [@Dilation of Common Bile Duct, Via Natural or Artificial Opening Endoscopic@, @Excision of Ampulla of Vater, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Common Bile Duct, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+Medications: [N07B, J01M, R03A, N03A, H04A, C10A, A10A, A12A, N02A, B05C, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10248241:**
+  This patient presents with a complex interplay of liver and kidney conditions, including liver cell carcinoma, cirrhosis, and chronic kidney disease. The patient also has metabolic issues like diabetes and hyperlipidemia, alongside cardiovascular concerns such as hypertensive heart disease. The treatment regimen includes antineoplastic therapies and medications for diabetes and cardiovascular management. The presence of thrombocytopenia and depression adds to the complexity of their health status. Given the cardiovascular and kidney issues, careful consideration of medications affecting cardiac function is crucial.
+
+- **Patient #10140467:**
+  This patient has a history of coronary artery disease, hypertension, and hyperlipidemia, with interventions including angioplasty and stent placements. Over multiple visits, the patient has developed chronic kidney disease and anemia, and has a history of myocardial infarction. The treatment includes a range of cardiovascular medications, reflecting an ongoing management of heart disease and hypertension. The presence of vascular insufficiency and gastrointestinal bleeding in later visits suggests a need for careful monitoring of vascular health.
+
+- **Patient #10062203:**
+  This patient suffers from a combination of pancreatic and biliary tract disorders, alongside diabetes and chronic pain. The presence of chronic obstructive pulmonary disease and epilepsy adds to the complexity of their condition. The patient is on insulin and other medications for diabetes management, with a history of gastrointestinal issues. The management of chronic pain and epilepsy requires a balanced approach to medication, considering the potential interactions and side effects.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #10140467** is the most suitable candidate for receiving C01B. This decision is based on the patient's history of coronary artery disease, hypertension, and previous myocardial infarction, which are relevant to the indications for C01B. The patient's cardiovascular profile suggests potential benefits from medications targeting cardiac function, making them a plausible candidate for this treatment.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10140467:
+
+First visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Percutaneous transluminal coronary angioplasty status@]
+New diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Percutaneous transluminal coronary angioplasty status@, @Unspecified transient cerebral ischemia@]
+
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Insertion of two vascular stents@, @Procedure on single vessel@, @Coronary arteriography using two catheters@]
+New procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Insertion of two vascular stents@, @Procedure on single vessel@, @Coronary arteriography using two catheters@]
+
+Original medications: [C03A, C01D, C09A, C10A, A02A, C07A, A01A, N02B, B01A]
+New medications: [C01B, C03A, C01D, C09A, C10A, A02A, C07A, A01A, N02B, B01A]
+
+Second visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Heart disease, unspecified@, @Mitral valve disorders@, @Anemia, unspecified@, @Other and unspecified hyperlipidemia@]
+New diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Heart disease, unspecified@, @Mitral valve disorders@, @Anemia, unspecified@, @Other and unspecified hyperlipidemia@, @Mixed acid-base balance disorder@]
+
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Insertion of two vascular stents@, @Procedure on single vessel@]
+New procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Insertion of two vascular stents@, @Procedure on single vessel@]
+
+Original medications: [C03A, C01D, C09A, A12B, C03C, C10A, N06A, C07A, A01A, N02A, N02B, B01A]
+New medications: [C01B, C03A, C01D, C09A, A12B, C03C, C10A, N06A, C07A, A01A, N02A, N02B, B01A]
+
+Third visit:
+Original diagnoses: [@Acute posthemorrhagic anemia@, @Diverticulosis of colon with hemorrhage@, @Unspecified vascular insufficiency of intestine@, @Internal hemorrhoids without mention of complication@, @Benign essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Osteoporosis, unspecified@, @Old myocardial infarction@]
+New diagnoses: [@Acute posthemorrhagic anemia@, @Diverticulosis of colon with hemorrhage@, @Unspecified vascular insufficiency of intestine@, @Internal hemorrhoids without mention of complication@, @Benign essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Osteoporosis, unspecified@, @Old myocardial infarction@, @Pulmonary insufficiency following trauma and surgery@]
+
+Original procedures: [@Closed [endoscopic] biopsy of large intestine@]
+New procedures: [@Closed [endoscopic] biopsy of large intestine@, @Excision, destruction, or exclusion of left atrial appendage (LAA)@]
+
+Original medications: [C01D, C09A, C10A, A02A, C07A, A02B, B05C, A12C, N02B, B01A, A06A]
+New medications: [C01B, C01D, C09A, C10A, A02A, C07A, A02B, B05C, A12C, N02B, B01A, A06A]
+---

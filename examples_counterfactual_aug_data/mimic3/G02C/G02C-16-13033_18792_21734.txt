@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G02C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G02C.
+- We also have a list of medical variables possibly associated with G02C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Secondary and unspecified malignant neoplasm of lymph nodes of multiple sites@, @Excessive or frequent menstruation@, @Urge incontinence@, @Acute, but ill-defined, cerebrovascular disease@, @Staphylococcal meningitis@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group A@, @Osteoarthrosis, localized, not specified whether primary or secondary, pelvic region and thigh@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Celiac artery compression syndrome@, @Meningitis due to gram-negative bacteria, not elsewhere classified@].
+Procedures: [@Cisternal puncture@, @Hip bearing surface, metal-on-polyethylene@, @Other operations on joint structures@, @Arthrodesis of knee@, @Revision of hip replacement, acetabular component@, @Insertion of temporary non-implantable extracorporeal circulatory assist device@, @Other partial ostectomy, tibia and fibula@, @Removal of intracranial neurostimulator lead(s)@, @Other therapeutic apheresis@, @Biopsy of bone, tibia and fibula@].
+Medications: [H03B, A03A, G03C, M03B, J04A, R06A, L02B, N03A, P01B, R03D, N01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #13033:
+First visit
+Diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Gastroparesis@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Hemodialysis@]
+Medications: [C02A, V03A, A03F, C08C, C02D, N05A, N05B, A10A, N02A, C07A, A01A, B01A, A02B]
+Second visit
+Diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Chronic systolic heart failure@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Anemia in chronic kidney disease@, @Congestive heart failure, unspecified@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Gastroparesis@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@]
+Procedures: [@Hemodialysis@]
+Medications: [C02A, V03A, A03F, C01D, C01B, N05A, C09A, N05B, A10A, C10A, C07A, A01A, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Ulcer of other part of foot@, @Gastroparesis@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Hemodialysis@]
+Medications: [J04A, C02A, V03A, A03F, C08C, C01D, C09A, N05B, N06A, C10A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A02B]
+
+Patient #18792:
+First visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness@, @Other convulsions@, @Accidental fall from wheelchair@, @Other left bundle branch block@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Procedures: [@Other incision of brain@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C08C, C02D, C09A, N01A, A07A, A12A, A12B, C07A, B05C, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness@, @Other convulsions@, @Accidental fall from wheelchair@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of other diseases of circulatory system@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [C08C, A02A, C02D, N03A, C09A, J01M, N01A, A07A, A12A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #21734:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrial fibrillation@, @End stage renal disease@, @Chronic airway obstruction, not elsewhere classified@, @Other and unspecified hyperlipidemia@, @Cardiac pacemaker in situ@, @Unspecified acquired hypothyroidism@, @Aortocoronary bypass status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anemia in chronic kidney disease@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on four or more vessels@, @Insertion of four or more vascular stents@, @Hemodialysis@]
+Medications: [A03B, D01A, V03A, H03A, C01D, C01B, N05C, C10A, C07A, A01A, N02B, B01A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Cardiogenic shock@, @Septic shock@, @Acute respiratory failure@, @Other complications due to other cardiac device, implant, and graft@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other staphylococcal septicemia@, @Hematoma complicating a procedure@, @Pneumonia due to Klebsiella pneumoniae@, @Pneumonia due to other gram-negative bacteria@, @Unspecified acquired hypothyroidism@, @Cardiac pacemaker in situ@, @Other specified forms of chronic ischemic heart disease@, @Coronary atherosclerosis of native coronary artery@, @Anemia in chronic kidney disease@, @Nonspecific abnormal findings in stool contents@]
+Procedures: [@Implant of pulsation balloon@, @Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Other and unspecified coronary arteriography@, @Procedure on two vessels@, @Insertion of one vascular stent@, @Hemodialysis@, @Insertion of endotracheal tube@, @Nonoperative removal of heart assist system@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [D10A, D06A, V03A, D07A, H03A, C01D, B02B, C01B, J01C, J01D, N05A, C09A, C01C, N05B, R01A, A10A, N05C, R03A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrial fibrillation@, @Acute pancreatitis@, @Thrombocytopenia, unspecified@, @Urinary tract infection, site not specified@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Peritoneal dialysis@]
+Medications: [A10B, D06A, D01A, V03A, A03F, H03A, B02B, D04A, N05B, J01M, N05C, C10A, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G02C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G02C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G02C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G02C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #13033:**
+This patient has a complex medical history primarily involving end-stage renal disease and type I diabetes with complications affecting both the nervous and renal systems. The patient also suffers from chronic heart issues, including coronary artery disease and heart failure, which are managed through hemodialysis and various cardiovascular medications. Over multiple visits, the patient's diabetes control fluctuates, and they experience complications like gastroparesis and peripheral neuropathy. Given the focus on renal and cardiovascular conditions, prescribing G02C, which is often used for gynecological conditions, seems less directly applicable unless there are underlying gynecological symptoms not documented.
+
+**Patient #18792:**
+This patient has a history of neurological and cardiovascular issues, including subdural hemorrhage and hypertension, alongside type II diabetes. The patient has experienced falls and convulsions, indicating potential neurological instability. Treatments include brain surgery and nutritional support, with medications targeting hypertension and diabetes. While G02C is not typically used for neurological conditions, its potential use could be considered if there are gynecological symptoms or hormonal imbalances contributing to the patient's condition.
+
+**Patient #21734:**
+This patient presents with a mix of cardiovascular, renal, and metabolic disorders, including atrial fibrillation, end-stage renal disease, and type II diabetes. The patient has undergone various vascular procedures and experiences complications like infections and heart failure. The presence of hypothyroidism and other chronic conditions suggests a complex endocrine profile, which might make G02C relevant if hormonal regulation is needed. However, the primary focus remains on cardiovascular and renal management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #21734** is the most plausible candidate for receiving G02C. The presence of hypothyroidism and complex endocrine issues, alongside cardiovascular and renal conditions, suggests a potential benefit from hormonal regulation that G02C could provide. This patient’s profile aligns with the potential endocrine-related uses of G02C.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #21734:
+
+First visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrial fibrillation@, @End stage renal disease@, @Chronic airway obstruction, not elsewhere classified@, @Other and unspecified hyperlipidemia@, @Cardiac pacemaker in situ@, @Unspecified acquired hypothyroidism@, @Aortocoronary bypass status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anemia in chronic kidney disease@]
+New diagnoses: [@Excessive or frequent menstruation@]
+Original procedures: [@Angioplasty of other non-coronary vessel(s)@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on four or more vessels@, @Insertion of four or more vascular stents@, @Hemodialysis@]
+New procedures: []
+Original medications: [A03B, D01A, V03A, H03A, C01D, C01B, N05C, C10A, C07A, A01A, N02B, B01A, A02B]
+New medications: [G02C]
+
+Second visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Cardiogenic shock@, @Septic shock@, @Acute respiratory failure@, @Other complications due to other cardiac device, implant, and graft@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other staphylococcal septicemia@, @Hematoma complicating a procedure@, @Pneumonia due to Klebsiella pneumoniae@, @Pneumonia due to other gram-negative bacteria@, @Unspecified acquired hypothyroidism@, @Cardiac pacemaker in situ@, @Other specified forms of chronic ischemic heart disease@, @Coronary atherosclerosis of native coronary artery@, @Anemia in chronic kidney disease@, @Nonspecific abnormal findings in stool contents@]
+New diagnoses: [@Urge incontinence@]
+Original procedures: [@Implant of pulsation balloon@, @Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Other and unspecified coronary arteriography@, @Procedure on two vessels@, @Insertion of one vascular stent@, @Hemodialysis@, @Insertion of endotracheal tube@, @Nonoperative removal of heart assist system@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [D10A, D06A, V03A, D07A, H03A, C01D, B02B, C01B, J01C, J01D, N05A, C09A, C01C, N05B, R01A, A10A, N05C, R03A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G02C]
+
+Third visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrial fibrillation@, @Acute pancreatitis@, @Thrombocytopenia, unspecified@, @Urinary tract infection, site not specified@, @Coronary atherosclerosis of native coronary artery@]
+New diagnoses: []
+Original procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Peritoneal dialysis@]
+New procedures: []
+Original medications: [A10B, D06A, D01A, V03A, A03F, H03A, B02B, D04A, N05B, J01M, N05C, C10A, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G02C]
+---

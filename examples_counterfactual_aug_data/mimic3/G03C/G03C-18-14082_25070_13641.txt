@@ -1,0 +1,135 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G03C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G03C.
+- We also have a list of medical variables possibly associated with G03C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Supraventricular premature beats@, @Congenital pigmentary anomalies of skin@, @Excessive or frequent menstruation@, @Shortness of breath@, @Other lymphatic and hematopoietic tissues@, @Pedal cycle accident injuring pedal cyclist@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Psychophysical visual disturbances@, @Personal history of hodgkin's disease@, @Closed fracture of three ribs@].
+Procedures: [@Other surgical occlusion of vessels, other vessels of head and neck@, @Insertion of other vaginal pessary@, @Other destruction of lesion of large intestine@, @Pulmonary artery pressure monitoring@, @Exploratory thoracotomy@, @Bilateral nephrectomy@, @Endoscopic excision or destruction of lesion of duodenum@, @Other cystogram@, @Abdominal proctopexy@, @Endoscopic insertion of stent (tube) into pancreatic duct@].
+Medications: [L01D, L01A, P01B, G02C, R03D, H03B, R06A, N01B, H03A, L04A, C09C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #14082:
+First visit
+Diagnoses: [@Acute vascular insufficiency of intestine@, @Unspecified peritonitis@, @Hypovolemia@, @Congestive heart failure, unspecified@, @Diastolic heart failure, unspecified@, @Unspecified essential hypertension@, @Anemia of other chronic disease@, @First degree atrioventricular block@]
+Procedures: [@Open and other right hemicolectomy@, @Other small-to-large intestinal anastomosis@, @Transfusion of packed cells@]
+Medications: [C08C, C02D, J01M, N01A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #25070:
+First visit
+Diagnoses: [@Acute pericarditis, unspecified@, @Bone marrow replaced by transplant@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Pericardiotomy@, @Insertion of intercostal catheter for drainage@, @Pulmonary artery wedge monitoring@]
+Medications: [M01A, C01E, D01A, B03B, H03A, A07E, C01B, A02A, N03A, C01C, J01M, N05C, A12A, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Complications of transplanted bone marrow@, @Syncope and collapse@, @Unspecified acquired hypothyroidism@, @Headache@, @Asthma, unspecified type, unspecified@, @Myalgia and myositis, unspecified@]
+Procedures: [@Open biopsy of soft tissue@, @Other mastoidectomy@, @Other nonoperative cardiac and vascular measurements@, @Catheter based invasive electrophysiologic testing@, @Systemic arterial pressure monitoring@, @Venous catheterization, not elsewhere classified@]
+Medications: [A03A, H04A, C01E, B03B, H03A, A07E, D04A, A02A, N03A, C01C, N05B, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A]
+
+Patient #13641:
+First visit
+Diagnoses: [@Atrial fibrillation@, @Congestive heart failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Chronic airway obstruction, not elsewhere classified@, @Atrial flutter@, @Cellulitis and abscess of leg, except foot@, @Bacteremia@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [D10A, C01A, A03B, C05A, J01C, N05A, R01A, R03A, A12B, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Septic shock@, @Chronic combined systolic and diastolic heart failure@, @Unspecified pleural effusion@, @Acute kidney failure, unspecified@, @Obstructive chronic bronchitis with acute bronchitis@, @Other primary cardiomyopathies@, @Pressure ulcer, lower back@, @Pressure ulcer, other site@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Venous (peripheral) insufficiency, unspecified@, @Cardiac pacemaker in situ@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Coronary atherosclerosis of native coronary artery@, @Other persistent mental disorders due to conditions classified elsewhere@, @Eosinophilia@, @Cephalosporin group causing adverse effects in therapeutic use@, @Accidents occurring in residential institution@, @Chronic kidney disease, unspecified@, @Anemia, unspecified@, @Abnormal coagulation profile@, @Other and unspecified alcohol dependence, continuous@, @Osteoporosis, unspecified@]
+Procedures: [@Other percutaneous procedures on biliary tract@, @Venous catheterization, not elsewhere classified@]
+Medications: [N06D, R03D, A02A, J01C, J01D, N05A, C09A, C01C, R01A, N05C, R03A, A12A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Atrial fibrillation@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic kidney disease, unspecified@, @Sinoatrial node dysfunction@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Venous catheterization, not elsewhere classified@, @Cardiac mapping@, @Catheter based invasive electrophysiologic testing@]
+Medications: [N06D, R03D, J01F, C01A, A03B, C05A, B02B, A07E, N05A, C09A, R01A, R03A, A07A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G03C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G03C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G03C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G03C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #14082:**
+This patient presents with a complex cardiovascular profile, including heart failure and hypertension, alongside anemia and an atrioventricular block. The patient underwent significant gastrointestinal surgery, including a hemicolectomy and intestinal anastomosis, and received a blood transfusion. The medication regimen is extensive, focusing on cardiovascular support, blood pressure management, and pain relief. Given the patient's cardiovascular conditions, prescribing G03C, which is typically used for hormonal or gynecological issues, may not be immediately relevant unless there are underlying hormonal imbalances contributing to their condition.
+
+**Patient #25070:**
+Initially, this patient was treated for acute pericarditis and hypothyroidism, with a history of bone marrow transplantation. The procedures included pericardiotomy and drainage, indicating significant cardiac intervention. In the subsequent visit, the patient experienced complications related to the transplant, syncope, and asthma, with additional procedures for soft tissue biopsy and cardiac monitoring. The medication list includes treatments for cardiovascular, thyroid, and pain management. The presence of hypothyroidism and potential hormonal imbalances could make G03C relevant if there are associated gynecological symptoms not explicitly stated.
+
+**Patient #13641:**
+This patient has a history of atrial fibrillation and heart failure, with episodes of septicemia and kidney failure. The clinical picture is complicated by chronic respiratory issues and cellulitis. The patient has undergone various procedures, including cardiac interventions and venous catheterizations. Over multiple visits, the patient's condition has evolved to include severe sepsis, chronic kidney disease, and mental health issues. The medication regimen addresses cardiovascular, respiratory, and mental health needs. Given the absence of direct gynecological or hormonal issues, G03C may not be immediately indicated unless there are underlying hormonal factors affecting their cardiovascular health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #25070** is the most plausible candidate for receiving G03C. The presence of hypothyroidism and the potential for hormonal imbalances, along with the history of bone marrow transplantation, suggests that hormonal regulation could be beneficial. If there are underlying gynecological symptoms or hormonal disturbances contributing to their overall condition, G03C could be appropriate.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #25070:
+
+First visit:
+Original diagnoses: [@Acute pericarditis, unspecified@, @Bone marrow replaced by transplant@, @Unspecified acquired hypothyroidism@]
+New diagnoses: [@Acute pericarditis, unspecified@, @Bone marrow replaced by transplant@, @Unspecified acquired hypothyroidism@, @Excessive or frequent menstruation@]
+
+Original procedures: [@Pericardiotomy@, @Insertion of intercostal catheter for drainage@, @Pulmonary artery wedge monitoring@]
+New procedures: [@Pericardiotomy@, @Insertion of intercostal catheter for drainage@, @Pulmonary artery wedge monitoring@]
+
+Original medications: [M01A, C01E, D01A, B03B, H03A, A07E, C01B, A02A, N03A, C01C, J01M, N05C, A12A, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G03C, M01A, C01E, D01A, B03B, H03A, A07E, C01B, A02A, N03A, C01C, J01M, N05C, A12A, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Complications of transplanted bone marrow@, @Syncope and collapse@, @Unspecified acquired hypothyroidism@, @Headache@, @Asthma, unspecified type, unspecified@, @Myalgia and myositis, unspecified@]
+New diagnoses: [@Complications of transplanted bone marrow@, @Syncope and collapse@, @Unspecified acquired hypothyroidism@, @Headache@, @Asthma, unspecified type, unspecified@, @Myalgia and myositis, unspecified@, @Excessive or frequent menstruation@]
+
+Original procedures: [@Open biopsy of soft tissue@, @Other mastoidectomy@, @Other nonoperative cardiac and vascular measurements@, @Catheter based invasive electrophysiologic testing@, @Systemic arterial pressure monitoring@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Open biopsy of soft tissue@, @Other mastoidectomy@, @Other nonoperative cardiac and vascular measurements@, @Catheter based invasive electrophysiologic testing@, @Systemic arterial pressure monitoring@, @Venous catheterization, not elsewhere classified@]
+
+Original medications: [A03A, H04A, C01E, B03B, H03A, A07E, D04A, A02A, N03A, C01C, N05B, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A]
+New medications: [G03C, A03A, H04A, C01E, B03B, H03A, A07E, D04A, A02A, N03A, C01C, N05B, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A]
+---

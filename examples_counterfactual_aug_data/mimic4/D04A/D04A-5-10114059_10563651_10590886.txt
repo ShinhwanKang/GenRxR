@@ -1,0 +1,125 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D04A.
+- We also have a list of medical variables possibly associated with D04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Contusion of lung without mention of open wound into thorax@, @Homicidal ideations@, @Encounter for antineoplastic immunotherapy@, @Cephalosporin group causing adverse effects in therapeutic use@, @Left lower quadrant pain@, @Unspecified pruritic disorder@, @Dermatitis due to drugs and medicines taken internally@, @Hypogammaglobulinemia, unspecified@, @Fever@, @Other specified cardiac arrhythmias@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Allogeneic hematopoietic stem cell transpant without purging@, @Transplant from live related donor@, @Allogeneic bone marrow transplant without purging@, @Change Other Device in Trunk Subcutaneous Tissue and Fascia, External Approach@, @Immunization for allergy@, @Open reduction of fracture with internal fixation, tarsals and metatarsals@, @Other partial ostectomy, scapula, clavicle, and thorax [ribs and sternum]@, @Cord blood stem cell transplant@, @Infusion of immunosuppressive antibody therapy@].
+Medications: [L01A, G02C, L01C, N01B, L04A, L01D, J01G, J02A, P01A, D06B, N02C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10114059:
+First visit
+Diagnoses: [@Other toxic encephalopathy@, @Portal hypertension@, @Secondary esophageal varices without bleeding@, @Other ascites@, @Hypo-osmolality and hyponatremia@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Type 2 diabetes mellitus without complications@, @Nonalcoholic steatohepatitis (NASH)@, @Hepatic failure, unspecified without coma@, @Emphysema, unspecified@, @Essential (primary) hypertension@, @Gastro-esophageal reflux disease without esophagitis@, @Fibromyalgia@, @Other diseases of stomach and duodenum@, @Unspecified place in unspecified non-institutional (private) residence as the place of occurrence of the external cause@, @Other cirrhosis of liver@, @Contact with and (suspected) exposure to COVID-19@, @Anemia, unspecified@, @Thrombocytopenia, unspecified@]
+Procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@]
+Medications: [A10A, A07A, C07A, B05C, A06A]
+Second visit
+Diagnoses: [@Unspecified cirrhosis of liver@, @Portal vein thrombosis@, @Metabolic encephalopathy@, @Other pancytopenia@, @Hypo-osmolality and hyponatremia@, @Anxiety disorder, unspecified@, @Emphysema, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Celiac disease@, @Unspecified glaucoma@, @Nonalcoholic steatohepatitis (NASH)@, @Type 2 diabetes mellitus without complications@, @Rash and other nonspecific skin eruption@, @Contact with and (suspected) exposure to COVID-19@]
+Procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@, @Excision of Duodenum, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+Medications: [C03C, A07A, C07A, B05C]
+
+Patient #10563651:
+First visit
+Diagnoses: [@Cyst and pseudocyst of pancreas@, @Obstructive sleep apnea (adult)(pediatric)@, @Asthma, unspecified type, unspecified@, @Chronic pancreatitis@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Other specified diseases of pancreas@]
+Procedures: [@Anastomosis of pancreas@, @Other pancreatotomy@, @Cholecystectomy@, @Other excision or destruction of lesion or tissue of pancreas or pancreatic duct@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@]
+Medications: [A12B, N02A, N02B, B01A, A06A]
+
+Patient #10590886:
+First visit
+Diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Dysthymic disorder@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of prostate@, @Unspecified essential hypertension@]
+Procedures: [@Total knee replacement@]
+Medications: [C09C, A10B, M01A, C08C, H04A, C10A, A04A, J01D, A02A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Subendocardial infarction, initial episode of care@, @Aortic valve disorders@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Personal history of malignant neoplasm of prostate@, @Personal history of tobacco use@, @Family history of ischemic heart disease@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @Continuous intra-arterial blood gas monitoring@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+Medications: [N07A, A10B, C01C, A03F, M01A, C01D, N01A, C01E, C09A, C01B, N05B, A12B, C03C, C10A, A10A, A07A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #10114059:
+This patient has a complex medical history primarily involving liver and metabolic disorders. They suffer from cirrhosis, portal hypertension, and secondary esophageal varices, alongside metabolic issues like hypo-osmolality and hyponatremia. The presence of nonalcoholic steatohepatitis (NASH) and hepatic failure indicates significant liver dysfunction. Additionally, they have essential hypertension and type 2 diabetes, which complicates their overall health status. The procedures performed, such as peritoneal cavity drainage, suggest ongoing management of ascites, a common complication of liver disease. The medications focus on managing diabetes, hypertension, and gastrointestinal issues. The second visit shows a continuation of liver-related issues with added complications like portal vein thrombosis and pancytopenia, indicating worsening liver function.
+
+Patient #10563651:
+This patient presents with chronic pancreatic issues, including cysts and chronic pancreatitis, alongside obstructive sleep apnea and asthma. Their treatment involves surgical interventions like cholecystectomy and pancreatic procedures, indicating severe pancreatic dysfunction. The medication regimen includes analgesics and anticoagulants, likely for pain management and preventing thrombotic events. The focus on pancreatic and gallbladder conditions suggests a complex interplay of gastrointestinal disorders.
+
+Patient #10590886:
+This patient has a history of cardiovascular issues, including coronary atherosclerosis, previous myocardial infarction, and aortocoronary bypass status. They also have diabetes and hypertension, which are common comorbidities in cardiac patients. The procedures indicate significant cardiac interventions, such as aortic valve replacement and coronary artery bypass grafting. Medications include antihypertensives, statins, and anticoagulants, reflecting the need for comprehensive cardiovascular management. The second visit shows a continuation of cardiac issues with additional concerns like atrial fibrillation and hypercholesterolemia, highlighting the chronic nature of their cardiovascular disease.
+
+2. Selection of the Most Suitable Patient:
+Patient #10114059 is the most plausible candidate for receiving D04A. The presence of dermatological issues like rash and the potential for pruritic disorders, alongside their complex liver condition, suggests they might benefit from a medication like D04A, which could address skin-related symptoms potentially exacerbated by liver dysfunction.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10114059:
+First visit:
+Original diagnoses: [@Other toxic encephalopathy@, @Portal hypertension@, @Secondary esophageal varices without bleeding@, @Other ascites@, @Hypo-osmolality and hyponatremia@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Type 2 diabetes mellitus without complications@, @Nonalcoholic steatohepatitis (NASH)@, @Hepatic failure, unspecified without coma@, @Emphysema, unspecified@, @Essential (primary) hypertension@, @Gastro-esophageal reflux disease without esophagitis@, @Fibromyalgia@, @Other diseases of stomach and duodenum@, @Unspecified place in unspecified non-institutional (private) residence as the place of occurrence of the external cause@, @Other cirrhosis of liver@, @Contact with and (suspected) exposure to COVID-19@, @Anemia, unspecified@, @Thrombocytopenia, unspecified@]
+New diagnoses: [@Unspecified pruritic disorder@, @Dermatitis due to drugs and medicines taken internally@]
+Original procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@]
+New procedures: []
+Original medications: [A10A, A07A, C07A, B05C, A06A]
+New medications: [D04A]
+
+Second visit:
+Original diagnoses: [@Unspecified cirrhosis of liver@, @Portal vein thrombosis@, @Metabolic encephalopathy@, @Other pancytopenia@, @Hypo-osmolality and hyponatremia@, @Anxiety disorder, unspecified@, @Emphysema, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Celiac disease@, @Unspecified glaucoma@, @Nonalcoholic steatohepatitis (NASH)@, @Type 2 diabetes mellitus without complications@, @Rash and other nonspecific skin eruption@, @Contact with and (suspected) exposure to COVID-19@]
+New diagnoses: [@Fever@]
+Original procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@, @Excision of Duodenum, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+New procedures: []
+Original medications: [C03C, A07A, C07A, B05C]
+New medications: [D04A]
+---

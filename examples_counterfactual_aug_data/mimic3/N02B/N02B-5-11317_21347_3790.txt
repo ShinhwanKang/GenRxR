@@ -1,0 +1,136 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N02B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N02B.
+- We also have a list of medical variables possibly associated with N02B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute osteomyelitis, ankle and foot@, @Aneurysm of artery of lower extremity@, @Hemopericardium@, @Other acquired deformities of ankle and foot@, @Mechanical complication due to heart valve prosthesis@, @Gross hematuria@, @Other specified disorders of skin@, @Unspecified transient mental disorder in conditions classified elsewhere@, @Hydantoin derivatives causing adverse effects in therapeutic use@, @Acute myocardial infarction of unspecified site, subsequent episode of care@].
+Procedures: [@Extracorporeal circulation auxiliary to open heart surgery@, @Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of one coronary artery@, @Open and other replacement of aortic valve@, @Continuous intra-arterial blood gas monitoring@, @Reopening of recent thoracotomy site@, @Open heart valvuloplasty of mitral valve without replacement@, @Annuloplasty@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Open and other replacement of mitral valve@].
+Medications: [A06A, N07A, L01D, C03X, P02B, M01C, V04C, H03B, M01A, C01E, L01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #11317:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Other complications due to other cardiac device, implant, and graft@, @Dehydration@, @Acute on chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Chronic kidney disease, unspecified@, @Acidosis@, @Coronary atherosclerosis of native coronary artery@, @Anemia, unspecified@, @Peripheral vascular disease, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Diarrhea@, @Esophageal reflux@, @Unspecified essential hypertension@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Transfusion of packed cells@, @Procedure on single vessel@]
+Medications: [G04C, A03B, A02A, J01M, R03A, C10A, A12A, C03C, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Other emphysema@, @Paralytic ileus@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Aortocoronary bypass status@, @Unspecified essential hypertension@, @Esophageal reflux@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Essential and other specified forms of tremor@]
+Procedures: [@Endarterectomy, lower limb arteries@, @Transfusion of packed cells@]
+Medications: [G04C, C01D, C09A, C10A, A12A, C03C, A12B, C07A, A12C, A06A, A02B]
+
+Patient #21347:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Paralytic ileus@, @Atrial fibrillation@, @Paranoid type schizophrenia, chronic@, @Dehydration@, @Long-term (current) use of anticoagulants@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Other B-complex deficiencies@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [A02A, J01C, N05A, C09A, A07A, A12A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #3790:
+First visit
+Diagnoses: [@Cirrhosis of liver without mention of alcohol@, @Thrombocytopenia, unspecified@, @Urinary tract infection, site not specified@, @Acute posthemorrhagic anemia@, @Fall from other slipping, tripping, or stumbling@, @Unspecified essential hypertension@, @Knee joint replacement@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified sleep apnea@, @Other extrapyramidal diseases and abnormal movement disorders@, @Myalgia and myositis, unspecified@, @Ulcerative colitis, unspecified@, @Portal hypertension@]
+Procedures: [@Open reduction of fracture with internal fixation, femur@, @Transfusion of packed cells@]
+Medications: [C03D, J01E, D04A, A02A, J01D, N06A, R03A, A12A, C03C, N02A, C07A, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Severe sepsis@, @Septicemia due to escherichia coli [E. coli]@, @Acute kidney failure, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Portal hypertension@, @Thrombocytopenia, unspecified@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Acute posthemorrhagic anemia@, @Knee joint replacement@, @Other iatrogenic hypotension@, @Personal history of venous thrombosis and embolism@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obesity, unspecified@, @Esophageal reflux@, @Myalgia and myositis, unspecified@]
+Procedures: [@Excision of lesion of other soft tissue@, @Other irrigation of wound@, @Other arthrotomy, knee@, @Other immobilization, pressure, and attention to wound@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C03A, M01A, C03D, D01A, B03B, B02B, A02A, N05A, C01C, R01A, N01A, N06A, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N02B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N02B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N02B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N02B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #11317:**
+- **First Visit:** This patient presents with a complex cardiac history, including subendocardial infarction and heart failure, alongside chronic conditions such as diabetes and hypertension. Procedures like coronary angioplasty and catheterization indicate significant coronary artery disease. Medications focus on managing heart conditions, diabetes, and hypertension. The presence of dehydration and anemia suggests potential complications or comorbidities.
+- **Second Visit:** The patient's condition has evolved to include atherosclerosis with intermittent claudication and emphysema. The history of coronary bypass surgery is noted, and the patient continues to manage diabetes and hypertension. The medication regimen remains focused on cardiovascular and metabolic management.
+
+**Patient #21347:**
+- **First Visit:** This patient has acute kidney failure and chronic atrial fibrillation, with a background of schizophrenia and hypothyroidism. The use of anticoagulants and treatment for hypertension and diabetes indicates a focus on preventing cardiovascular events. The presence of dehydration and B-complex deficiencies suggests nutritional or fluid balance issues.
+
+**Patient #3790:**
+- **First Visit:** The patient has liver cirrhosis, thrombocytopenia, and a history of joint replacement. There is a mix of acute conditions like urinary tract infection and anemia, alongside chronic issues such as diabetes and hypertension. The treatment includes diuretics and antibiotics, with a focus on managing liver and cardiovascular health.
+- **Second Visit:** The patient's condition has deteriorated, with severe sepsis and acute kidney failure. The presence of congestive heart failure and respiratory failure indicates a critical state. The treatment involves intensive care procedures and medications for infection, cardiovascular support, and respiratory management.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: Patient #11317**
+
+**Reasoning:** Patient #11317 is the most plausible candidate for receiving N02B due to their complex cardiac history, including heart failure and coronary artery disease, which could potentially benefit from the analgesic properties of N02B to manage pain associated with cardiac procedures or conditions. The presence of chronic conditions like diabetes and hypertension further supports the need for comprehensive pain management.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #11317:
+
+**First visit:**
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Other complications due to other cardiac device, implant, and graft@, @Dehydration@, @Acute on chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Chronic kidney disease, unspecified@, @Acidosis@, @Coronary atherosclerosis of native coronary artery@, @Anemia, unspecified@, @Peripheral vascular disease, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Diarrhea@, @Esophageal reflux@, @Unspecified essential hypertension@]
+New diagnoses: [@Acute myocardial infarction of unspecified site, subsequent episode of care@]
+
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Transfusion of packed cells@, @Procedure on single vessel@]
+New procedures: [@Single internal mammary-coronary artery bypass@]
+
+Original medications: [G04C, A03B, A02A, J01M, R03A, C10A, A12A, C03C, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+New medications: [N02B, L01A]
+
+**Second visit:**
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Other emphysema@, @Paralytic ileus@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Aortocoronary bypass status@, @Unspecified essential hypertension@, @Esophageal reflux@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Essential and other specified forms of tremor@]
+New diagnoses: [@Other acquired deformities of ankle and foot@]
+
+Original procedures: [@Endarterectomy, lower limb arteries@, @Transfusion of packed cells@]
+New procedures: [@Open and other replacement of aortic valve@]
+
+Original medications: [G04C, C01D, C09A, C10A, A12A, C03C, A12B, C07A, A12C, A06A, A02B]
+New medications: [N02B, M01C]
+
+---

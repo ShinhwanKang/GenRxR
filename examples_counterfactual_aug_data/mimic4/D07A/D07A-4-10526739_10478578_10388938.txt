@@ -1,0 +1,137 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D07A.
+- We also have a list of medical variables possibly associated with D07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Contusion of lung without mention of open wound into thorax@, @Contusion of scalp, initial encounter@, @Obesity hypoventilation syndrome@, @Unspecified asthma with (acute) exacerbation@, @Left lower quadrant pain@, @Asthma, unspecified type, with (acute) exacerbation@, @Chronic obstructive asthma with (acute) exacerbation@, @Allergic rhinitis, cause unspecified@, @Other diuretics causing adverse effects in therapeutic use@, @Encounter for therapeutic drug monitoring@].
+Procedures: [@Transplant from live non-related donor@, @Allogeneic bone marrow transplant without purging@, @Excision of Right Neck Lymphatic, Percutaneous Approach, Diagnostic@, @Total hepatectomy@, @Cord blood stem cell transplant@, @Infusion of immunosuppressive antibody therapy@, @Skeletal x-ray of wrist and hand@, @Repair Hepatic Artery, Open Approach@, @Dilation of Stomach, Pylorus, Via Natural or Artificial Opening Endoscopic@, @Other operations on larynx@].
+Medications: [R01B, L01A, L04A, J01A, R03D, B02A, J02A, R06A, R03A, A07E, D01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10526739:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Obesity, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Accidental cut, puncture, perforation or hemorrhage during surgical operation@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Arthropathy, unspecified, site unspecified@, @Personal history of tobacco use@]
+Procedures: [@Endarterectomy, lower limb arteries@, @Procedure on three vessels@, @Procedure on vessel bifurcation@]
+Medications: [C09C, C01C, C09A, C10A, A04A, A10A, C07A, A01A, A02B, N02A, B05C, N02B, B01A]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Unspecified essential hypertension@, @Arthropathy, unspecified, site unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Coronary atherosclerosis of native coronary artery@, @Personal history of tobacco use@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on vessel bifurcation@, @Insertion of two vascular stents@, @Procedure on single vessel@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@]
+Medications: [C09C, C09A, C10A, A10A, C07A, A01A, A02B, B01A]
+
+Patient #10478578:
+First visit
+Diagnoses: [@Spinal stenosis, cervical region@, @Other spondylosis with myelopathy, cervical region@, @Cardiac arrest, cause unspecified@, @Type 2 diabetes mellitus with diabetic polyneuropathy@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Type 2 diabetes mellitus with hyperglycemia@, @Chronic kidney disease, stage 3 (moderate)@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Hyperlipidemia, unspecified@, @Anesthesia of skin@, @Long term (current) use of insulin@, @Fall (on) (from) unspecified stairs and steps, initial encounter@, @Unspecified place or not applicable@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Fusion of 2 or more Cervical Vertebral Joints with Autologous Tissue Substitute, Posterior Approach, Posterior Column, Open Approach@, @Fusion of Cervicothoracic Vertebral Joint with Autologous Tissue Substitute, Posterior Approach, Posterior Column, Open Approach@, @Release Cervical Spinal Cord, Open Approach@, @Reposition Cervical Vertebra with Internal Fixation Device, Open Approach@, @Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening Endoscopic@, @Performance of Cardiac Output, Single, Manual@]
+Medications: [A10A, B05C, A12C, A06A]
+
+Patient #10388938:
+First visit
+Diagnoses: [@Pneumonia, unspecified organism@, @Acute respiratory failure with hypoxia@, @Malignant pleural effusion@, @Acidosis@, @Acute kidney failure, unspecified@, @Atelectasis@, @Contact with and (suspected) exposure to COVID-19@, @Personal history of nicotine dependence@, @Essential (primary) hypertension@, @Chronic kidney disease, unspecified@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Other place in hospital as the place of occurrence of the external cause@, @Prediabetes@, @Obesity, unspecified@, @Gout, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Personal history of antineoplastic chemotherapy@, @Acquired absence of both cervix and uterus@, @Depression, unspecified@, @Hypomagnesemia@, @Acquired absence of other genital organ(s)@, @Enterococcus as the cause of diseases classified elsewhere@, @Nutritional anemia, unspecified@, @Other staphylococcus as the cause of diseases classified elsewhere@, @Decreased white blood cell count, unspecified@, @Hypotension, unspecified@, @Dependence on supplemental oxygen@, @Body mass index [BMI] 32.0-32.9, adult@]
+Procedures: [@Removal of Drainage Device from Pleura, External Approach@, @Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Approach@, @Introduction of Other Therapeutic Substance into Pleural Cavity, Percutaneous Approach@, @Drainage of Right Pleural Cavity with Drainage Device, Percutaneous Approach@, @Removal of Drainage Device from Right Pleural Cavity, External Approach@, @Drainage of Right Pleural Cavity, Percutaneous Approach@]
+Medications: [M04A, C03C, N02A]
+Second visit
+Diagnoses: [@Respiratory failure, unspecified with hypoxia@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Malignant pleural effusion@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Hypomagnesemia@, @Obesity, unspecified@, @Prediabetes@, @Depression, unspecified@, @Personal history of nicotine dependence@, @Personal history of malignant neoplasm of ovary@, @Contact with and (suspected) exposure to COVID-19@]
+Procedures: [@Drainage of Left Pleura with Drainage Device, Percutaneous Approach@, @Drainage of Right Pleura with Drainage Device, Percutaneous Approach@, @Introduction of Other Antineoplastic into Central Vein, Percutaneous Approach@]
+Medications: [M04A, D04A, A01A, B05C, A12C]
+Third visit
+Diagnoses: [@Pneumonia, unspecified organism@, @Malignant pleural effusion@, @Other specified pleural conditions@, @Chronic respiratory failure with hypoxia@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Essential (primary) hypertension@, @Obesity, unspecified@, @Body mass index [BMI] 31.0-31.9, adult@, @Neoplasm related pain (acute) (chronic)@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Depression, unspecified@, @Hypomagnesemia@, @Other specified bacterial agents as the cause of diseases classified elsewhere@, @Contact with and (suspected) exposure to COVID-19@, @Gout, unspecified@, @Personal history of nicotine dependence@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@]
+Procedures: [@Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Approach@]
+Medications: [M04A, C03C, N02A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #10526739:
+This patient presents with significant cardiovascular issues, including atherosclerosis and hypertension, alongside diabetes managed with insulin. Their medical history includes procedures like endarterectomy and angioplasty, targeting arterial blockages. The patient also has a history of tobacco use, which compounds their vascular conditions. Given the chronic nature of their conditions and the focus on vascular health, the introduction of D07A, a corticosteroid, might not be directly relevant unless there's an inflammatory component not currently addressed.
+
+Patient #10478578:
+This patient has complex medical needs, primarily driven by cervical spinal issues and diabetes with complications like polyneuropathy and chronic kidney disease. They have undergone spinal fusion and other related procedures. The presence of cardiac arrest history and chronic kidney disease suggests a delicate balance in managing their conditions. D07A could be considered if there's an inflammatory or immune-mediated component to their spinal or renal issues, but such indications are not immediately apparent from the current data.
+
+Patient #10388938:
+The patient suffers from respiratory and renal complications, including recurrent malignant pleural effusions and chronic respiratory failure. They have a history of cancer and obesity, which complicates their clinical picture. Procedures often involve pleural drainage, addressing fluid accumulation. Given the respiratory issues, D07A might be considered if there's an asthma or COPD component, as corticosteroids can help manage such conditions. However, the primary focus seems to be on managing malignancy-related symptoms and renal issues.
+
+2. Selection of the Most Suitable Patient:
+Patient #10388938 is the most plausible candidate for receiving D07A. The presence of chronic respiratory issues, including respiratory failure and potential asthma or COPD, aligns with the use of corticosteroids like D07A. These medications can help manage inflammation and exacerbations in respiratory conditions, which could benefit this patient's clinical picture.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10388938:
+First visit:
+Original diagnoses: [@Pneumonia, unspecified organism@, @Acute respiratory failure with hypoxia@, @Malignant pleural effusion@, @Acidosis@, @Acute kidney failure, unspecified@, @Atelectasis@, @Contact with and (suspected) exposure to COVID-19@, @Personal history of nicotine dependence@, @Essential (primary) hypertension@, @Chronic kidney disease, unspecified@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Other place in hospital as the place of occurrence of the external cause@, @Prediabetes@, @Obesity, unspecified@, @Gout, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Personal history of antineoplastic chemotherapy@, @Acquired absence of both cervix and uterus@, @Depression, unspecified@, @Hypomagnesemia@, @Acquired absence of other genital organ(s)@, @Enterococcus as the cause of diseases classified elsewhere@, @Nutritional anemia, unspecified@, @Other staphylococcus as the cause of diseases classified elsewhere@, @Decreased white blood cell count, unspecified@, @Hypotension, unspecified@, @Dependence on supplemental oxygen@, @Body mass index [BMI] 32.0-32.9, adult@]
+New diagnoses: [@Unspecified asthma with (acute) exacerbation@]
+Original procedures: [@Removal of Drainage Device from Pleura, External Approach@, @Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Approach@, @Introduction of Other Therapeutic Substance into Pleural Cavity, Percutaneous Approach@, @Drainage of Right Pleural Cavity with Drainage Device, Percutaneous Approach@, @Removal of Drainage Device from Right Pleural Cavity, External Approach@, @Drainage of Right Pleural Cavity, Percutaneous Approach@]
+New procedures: []
+Original medications: [M04A, C03C, N02A]
+New medications: [D07A]
+
+Second visit:
+Original diagnoses: [@Respiratory failure, unspecified with hypoxia@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Malignant pleural effusion@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Hypomagnesemia@, @Obesity, unspecified@, @Prediabetes@, @Depression, unspecified@, @Personal history of nicotine dependence@, @Personal history of malignant neoplasm of ovary@, @Contact with and (suspected) exposure to COVID-19@]
+New diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@]
+Original procedures: [@Drainage of Left Pleura with Drainage Device, Percutaneous Approach@, @Drainage of Right Pleura with Drainage Device, Percutaneous Approach@, @Introduction of Other Antineoplastic into Central Vein, Percutaneous Approach@]
+New procedures: []
+Original medications: [M04A, D04A, A01A, B05C, A12C]
+New medications: [D07A]
+
+Third visit:
+Original diagnoses: [@Pneumonia, unspecified organism@, @Malignant pleural effusion@, @Other specified pleural conditions@, @Chronic respiratory failure with hypoxia@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Essential (primary) hypertension@, @Obesity, unspecified@, @Body mass index [BMI] 31.0-31.9, adult@, @Neoplasm related pain (acute) (chronic)@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Depression, unspecified@, @Hypomagnesemia@, @Other specified bacterial agents as the cause of diseases classified elsewhere@, @Contact with and (suspected) exposure to COVID-19@, @Gout, unspecified@, @Personal history of nicotine dependence@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@]
+New diagnoses: [@Allergic rhinitis, cause unspecified@]
+Original procedures: [@Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Approach@]
+New procedures: []
+Original medications: [M04A, C03C, N02A]
+New medications: [D07A]
+---

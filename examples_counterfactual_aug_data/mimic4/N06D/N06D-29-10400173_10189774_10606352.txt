@@ -1,0 +1,137 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N06D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N06D.
+- We also have a list of medical variables possibly associated with N06D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Dementia with lewy bodies@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere with behavioral disturbance@, @Vascular dementia, uncomplicated@, @Other persistent mental disorders due to conditions classified elsewhere@, @Dementia, unspecified, without behavioral disturbance@, @Neurocognitive disorder with Lewy bodies@, @Cerebral atherosclerosis@, @Closed fracture of intertrochanteric section of neck of femur@].
+Procedures: [@Destruction of Right Acetabulum, Percutaneous Approach@, @Introduction of Other Therapeutic Substance into Bones, Percutaneous Approach@, @Immobilization of Right Lower Leg using Cast@, @X-ray, other and unspecified@, @Transfer Right Lower Leg Muscle with Skin and Subcutaneous Tissue, Open Approach@, @Other repair or plastic operations on bone, femur@, @Dilation of bladder neck@, @Excision of Bladder, Via Natural or Artificial Opening Endoscopic@, @Extirpation of Matter from Urethra, Via Natural or Artificial Opening Endoscopic@, @Drainage of Right Axilla, Percutaneous Approach@].
+Medications: [N04B, S01E, G04C, G04B, R06A, N06B, C01A, B03A, A10B, A06A, C10A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10400173:
+First visit
+Diagnoses: [@Acute alcoholic hepatitis@, @Obstruction of bile duct@, @Chronic diastolic heart failure@, @Atrial fibrillation@, @Other B-complex deficiencies@, @Disorders of magnesium metabolism@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Alcohol abuse, unspecified@, @Other chronic nonalcoholic liver disease@, @Esophageal reflux@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Insomnia, unspecified@, @Constipation, unspecified@, @Lumbago@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Diverticulosis of colon (without mention of hemorrhage)@, @Gout, unspecified@, @Depressive disorder, not elsewhere classified@, @Personal history of tobacco use@, @Personal history of colonic polyps@, @Long-term (current) use of aspirin@, @Knee joint replacement@]
+Procedures: [@Endoscopic sphincterotomy and papillotomy@]
+Medications: [M04A, B03B, C08C, C09A, C01B, N03A, N06A, A02A, A12A, A01A, A02B, N02A, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Unspecified essential hypertension@, @Congestive heart failure, unspecified@, @Pure hypercholesterolemia@, @Other convulsions@, @Unspecified fall@, @Alcohol abuse, unspecified@]
+Procedures: [@Closed reduction of fracture without internal fixation, humerus@]
+Medications: [N05C, B03B, C09A, N03A, C03C, N06A, A02A, C07A, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Chronic systolic heart failure@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@, @Other and unspecified alcohol dependence, in remission@, @Congestive heart failure, unspecified@, @Depressive disorder, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Obesity, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Other B-complex deficiencies@, @Oliguria and anuria@]
+Procedures: [@Total knee replacement@]
+Medications: [M04A, M01A, N05C, B03B, C08C, C09A, D04A, C01B, R03A, N03A, N05B, C03C, A04A, J01D, N06A, A07A, A02A, A12A, A01A, A02B, N02A, B05C, N02B, B01A, A06A]
+
+Patient #10189774:
+First visit
+Diagnoses: [@Early onset of delivery, delivered, with or without mention of antepartum condition@, @Previous cesarean delivery, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@]
+Procedures: [@Low cervical cesarean section@, @Other lysis of peritoneal adhesions@]
+Medications: [J07A, A03F, C05A, M01A, C01E, A04A, A02A, A12A, N02B, A06A]
+
+Patient #10606352:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of bronchus and lung@, @Depressive disorder, not elsewhere classified@, @Dehydration@, @Personal history of malignant neoplasm of breast@, @Diverticulosis of colon (without mention of hemorrhage)@, @Other B-complex deficiencies@, @Hypoxemia@]
+Procedures: [@Non-invasive mechanical ventilation@]
+Medications: [B03A, C03A, R01A, J01C, D07A, A07E, C08C, J01M, C09A, N05A, R03A, N05B, C03C, C10A, N06A, A10A, A07A, A02A, A02B, A12C, N02B, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N06D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N06D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N06D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N06D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10400173:**
+- **First Visit:** This patient presents with a complex medical history, including liver disease due to alcohol use, heart conditions such as chronic heart failure and atrial fibrillation, and metabolic issues like diabetes and hyperlipidemia. Neurological concerns include epilepsy and insomnia. The patient has undergone a procedure to address bile duct obstruction and is on a regimen of medications addressing cardiovascular, neurological, and digestive health.
+- **Second Visit:** The patient's condition includes hypertension and heart failure, with a recent fall indicating potential balance or coordination issues. Alcohol abuse remains a concern. The treatment plan includes medications for hypertension, epilepsy, and mental health.
+- **Third Visit:** The patient continues to manage heart failure and diabetes, with additional concerns of obesity and sleep apnea. Alcohol dependence is noted to be in remission. The patient has undergone knee replacement surgery, indicating joint issues. The medication list remains extensive, addressing a range of chronic conditions.
+
+**Patient #10189774:**
+- **First Visit:** This patient has a history of childbirth complications, including early delivery and previous cesarean sections. The recent medical interventions include a cesarean section and the removal of peritoneal adhesions. Medications focus on pain relief, gastrointestinal health, and circulatory support.
+
+**Patient #10606352:**
+- **First Visit:** The patient is dealing with respiratory issues, including pneumonia and chronic bronchitis, alongside acute kidney failure. There is a history of cancer affecting the lungs and breast, and current concerns include diabetes, hypertension, and depression. The treatment involves mechanical ventilation and a comprehensive medication plan targeting respiratory, cardiovascular, and mental health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10400173** is the most plausible candidate for receiving N06D. This decision is based on the presence of depressive disorder and epilepsy, which are conditions that could potentially benefit from the cognitive and mood-stabilizing effects of N06D. The patient's complex medical history, including neurological and cardiovascular conditions, aligns with the potential benefits of N06D.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10400173:
+
+First visit:
+Original diagnoses: [@Acute alcoholic hepatitis@, @Obstruction of bile duct@, @Chronic diastolic heart failure@, @Atrial fibrillation@, @Other B-complex deficiencies@, @Disorders of magnesium metabolism@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Alcohol abuse, unspecified@, @Other chronic nonalcoholic liver disease@, @Esophageal reflux@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Insomnia, unspecified@, @Constipation, unspecified@, @Lumbago@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Diverticulosis of colon (without mention of hemorrhage)@, @Gout, unspecified@, @Depressive disorder, not elsewhere classified@, @Personal history of tobacco use@, @Personal history of colonic polyps@, @Long-term (current) use of aspirin@, @Knee joint replacement@]
+New diagnoses: [@Dementia, unspecified, without behavioral disturbance@]
+Original procedures: [@Endoscopic sphincterotomy and papillotomy@]
+New procedures: []
+Original medications: [M04A, B03B, C08C, C09A, C01B, N03A, N06A, A02A, A12A, A01A, A02B, N02A, A12C, B01A, A06A]
+New medications: [N06D]
+
+Second visit:
+Original diagnoses: [@Unspecified essential hypertension@, @Congestive heart failure, unspecified@, @Pure hypercholesterolemia@, @Other convulsions@, @Unspecified fall@, @Alcohol abuse, unspecified@]
+New diagnoses: []
+Original procedures: [@Closed reduction of fracture without internal fixation, humerus@]
+New procedures: []
+Original medications: [N05C, B03B, C09A, N03A, C03C, N06A, A02A, C07A, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+New medications: [N06D]
+
+Third visit:
+Original diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Chronic systolic heart failure@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@, @Other and unspecified alcohol dependence, in remission@, @Congestive heart failure, unspecified@, @Depressive disorder, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Obesity, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Other B-complex deficiencies@, @Oliguria and anuria@]
+New diagnoses: [@Vascular dementia, uncomplicated@]
+Original procedures: [@Total knee replacement@]
+New procedures: []
+Original medications: [M04A, M01A, N05C, B03B, C08C, C09A, D04A, C01B, R03A, N03A, N05B, C03C, A04A, J01D, N06A, A07A, A02A, A12A, A01A, A02B, N02A, B05C, N02B, B01A, A06A]
+New medications: [N06D]
+---

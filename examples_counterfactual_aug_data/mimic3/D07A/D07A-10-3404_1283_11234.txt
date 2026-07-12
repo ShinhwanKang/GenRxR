@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D07A.
+- We also have a list of medical variables possibly associated with D07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Stomatitis and mucositis, unspecified@, @Takotsubo syndrome@, @Accidental fall from or out of building or other structure@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Other accident caused by striking against or being struck accidentally by objects or persons@, @Asthma, unspecified type, with status asthmaticus@, @Alcohol-induced persisting amnestic disorder@, @Open fracture of unspecified part of fibula with tibia@, @Glaucoma stage, unspecified@, @Unspecified congenital anomaly of heart@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Closure of laceration of lung@, @Therapeutic photopheresis@, @Other incision of perirenal or periureteral tissue@, @Debridement of open fracture site, tarsals and metatarsals@, @Biopsy of diaphragm@, @Allogeneic bone marrow transplant without purging@, @Excision of semilunar cartilage of knee@, @Revision of total knee replacement, tibial insert (liner)@, @Reconstruction of eyelid with skin flap or graft@].
+Medications: [A07E, L01A, R03A, R01B, R03D, P02B, R01A, L01D, L01C, P01A, L01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #3404:
+First visit
+Diagnoses: [@Acute myocardial infarction of inferolateral wall, initial episode of care@, @Acute pancreatitis@, @Acute kidney failure with lesion of tubular necrosis@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Coronary atherosclerosis of native coronary artery@, @Dissection of coronary artery@, @Chronic pancreatitis@, @Pure hyperglyceridemia@]
+Procedures: [@Implant of pulsation balloon@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Venous catheterization, not elsewhere classified@]
+Medications: [A03F, B03B, H03A, D04A, J01C, N05A, C09A, N05B, A10A, C10A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Postsurgical hypothyroidism@, @Unspecified essential hypertension@, @Old myocardial infarction@, @Peripheral vascular disease, unspecified@, @Unspecified disorder of kidney and ureter@, @Anemia of other chronic disease@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of three coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M01A, N07A, A03F, H03A, D04A, A02A, C02D, C09A, C01C, N01A, A10A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #1283:
+First visit
+Diagnoses: [@Streptococcal septicemia@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic systolic heart failure@, @Cardiac arrest@, @Ventricular fibrillation@, @Acute respiratory failure@, @Severe sepsis@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Heart valve replaced by transplant@, @Long-term (current) use of anticoagulants@, @Cardiac pacemaker in situ@, @Osteoporosis, unspecified@, @Gout, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [M04A, D06A, B03B, A07E, C01B, J01C, C02D, N05B, R01A, N01A, N05C, R03A, C10A, A07A, A12A, C03C, C07A, B05C, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Acute on chronic combined systolic and diastolic heart failure@, @Other ascites@, @Other chronic pulmonary heart diseases@, @Ostium secundum type atrial septal defect@, @Ulcer of other part of lower limb@, @Pulmonary collapse@, @Congestive heart failure, unspecified@, @Hypoxemia@, @Atrial fibrillation@, @Automatic implantable cardiac defibrillator in situ@, @Chronic kidney disease, unspecified@, @Long-term (current) use of anticoagulants@, @Heart valve replaced by transplant@, @Diseases of tricuspid valve@, @Other and unspecified hyperlipidemia@, @Depressive disorder, not elsewhere classified@, @Gout, unspecified@]
+Procedures: [@Percutaneous abdominal drainage@]
+Medications: [C03B, M04A, C03D, R05C, A02A, J01D, N05B, R01A, J01M, N06A, R03A, C10A, A07A, C03C, A12B, C07A, B05C, N02B, A12C, B01A, A06A]
+
+Patient #11234:
+First visit
+Diagnoses: [@Ventricular fibrillation@, @Other primary cardiomyopathies@, @Cardiac arrest@, @Esophageal reflux@, @Personal history of noncompliance with medical treatment, presenting hazards to health@]
+Procedures: [@Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+Medications: [A03B, C01E, J01D, C09A, A07A, C07A, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Mechanical complication of automatic implantable cardiac defibrillator@, @Other primary cardiomyopathies@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Arthrodesis status@]
+Procedures: [@Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@]
+Medications: [C08D, H04A, A04A, J01D, C09A, N06A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #3404:**
+- **First Visit:** This patient presented with significant cardiovascular issues, including an acute myocardial infarction and coronary artery disease. They also experienced acute pancreatitis and kidney failure. Procedures focused on cardiac interventions, such as balloon implants and catheterizations, to manage heart conditions. Medications included a range of cardiovascular drugs, anticoagulants, and treatments for pancreatitis and kidney issues.
+- **Second Visit:** The patient continued to manage coronary artery disease and hypertension. They underwent coronary artery bypass surgery, indicating ongoing severe heart disease. Medications remained focused on cardiovascular health, with additional treatments for hypothyroidism and anemia.
+
+**Patient #1283:**
+- **First Visit:** This patient had severe systemic issues, including septicemia, acute kidney failure, and heart failure. They experienced cardiac arrest and required mechanical ventilation. Treatments included anticoagulants and medications for heart failure and respiratory support.
+- **Second Visit:** The patient's condition evolved to chronic heart failure with additional pulmonary complications. They had an implantable cardiac defibrillator and continued anticoagulant therapy. Procedures included abdominal drainage, indicating possible fluid accumulation. Medications addressed heart failure, respiratory issues, and depression.
+
+**Patient #11234:**
+- **First Visit:** This patient had severe cardiac issues, including ventricular fibrillation and cardiomyopathy, leading to cardiac arrest. They underwent implantation of a cardioverter/defibrillator and cardiac catheterizations. Medications focused on cardiac support and managing esophageal reflux.
+- **Second Visit:** Complications arose from the implantable cardiac device, alongside ongoing cardiomyopathy and hypertension. The patient continued to manage depressive disorders and hyperlipidemia. Medications included treatments for cardiac and mental health conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #1283** is the most plausible candidate for receiving D07A. This patient has a complex medical history with severe systemic and cardiac issues, including heart failure and respiratory complications, which could potentially benefit from the anti-inflammatory and immunosuppressive properties of D07A. The presence of chronic conditions and the need for ongoing management make this patient a suitable candidate for exploring the effects of D07A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #1283:
+First visit:
+Original diagnoses: [@Streptococcal septicemia@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic systolic heart failure@, @Cardiac arrest@, @Ventricular fibrillation@, @Acute respiratory failure@, @Severe sepsis@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Heart valve replaced by transplant@, @Long-term (current) use of anticoagulants@, @Cardiac pacemaker in situ@, @Osteoporosis, unspecified@, @Gout, unspecified@]
+New diagnoses: [@Stomatitis and mucositis, unspecified@, @Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [M04A, D06A, B03B, A07E, C01B, J01C, C02D, N05B, R01A, N01A, N05C, R03A, C10A, A07A, A12A, C03C, C07A, B05C, N02B, A12C, B01A, A06A]
+New medications: [D07A, L01A]
+
+Second visit:
+Original diagnoses: [@Acute on chronic combined systolic and diastolic heart failure@, @Other ascites@, @Other chronic pulmonary heart diseases@, @Ostium secundum type atrial septal defect@, @Ulcer of other part of lower limb@, @Pulmonary collapse@, @Congestive heart failure, unspecified@, @Hypoxemia@, @Atrial fibrillation@, @Automatic implantable cardiac defibrillator in situ@, @Chronic kidney disease, unspecified@, @Long-term (current) use of anticoagulants@, @Heart valve replaced by transplant@, @Diseases of tricuspid valve@, @Other and unspecified hyperlipidemia@, @Depressive disorder, not elsewhere classified@, @Gout, unspecified@]
+New diagnoses: [@Takotsubo syndrome@]
+Original procedures: [@Percutaneous abdominal drainage@]
+New procedures: [@Biopsy of diaphragm@]
+Original medications: [C03B, M04A, C03D, R05C, A02A, J01D, N05B, R01A, J01M, N06A, R03A, C10A, A07A, C03C, A12B, C07A, B05C, N02B, A12C, B01A, A06A]
+New medications: [D07A, L01D]
+---

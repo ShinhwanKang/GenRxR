@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A12C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A12C.
+- We also have a list of medical variables possibly associated with A12C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Ventilator associated pneumonia@, @Compression of brain@, @Diffuse large B-cell lymphoma, lymph nodes of multiple sites@, @Mixed acid-base balance disorder@, @Other septicemia due to gram-negative organisms@, @Other disorders of electrolyte and fluid balance, not elsewhere classified@, @Acute embolism and thrombosis of deep veins of right upper extremity@, @Acute respiratory distress syndrome@, @Respiratory failure, unspecified, unspecified whether with hypoxia or hypercapnia@, @Morbid (severe) obesity with alveolar hypoventilation@].
+Procedures: [@Performance of Cardiac Output, Continuous@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@, @Performance of Urinary Filtration, Multiple@, @Bypass Coronary Artery, One Artery from Left Internal Mammary, Open Approach@, @Excision of Left Saphenous Vein, Percutaneous Endoscopic Approach@, @Performance of Urinary Filtration, Continuous, Greater than 18 hours Per Day@, @Open and other replacement of aortic valve with tissue graft@, @Bypass Coronary Artery, Two Arteries from Aorta with Autologous Venous Tissue, Open Approach@, @(Aorto)coronary bypass of three coronary arteries@].
+Medications: [L01C, J01A, L01D, A16A, P03A, C09X, J02A, N01A, M03A, C01C, L01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10082926:
+First visit
+Diagnoses: [@Other specified diseases of liver@, @Unspecified severe protein-calorie malnutrition@, @Acute posthemorrhagic anemia@, @Coagulation defect, unspecified@, @Atelectasis@, @Pleural effusion, not elsewhere classified@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Psoriasis, unspecified@, @Nausea@, @Postprocedural fever@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Patient room in hospital as the place of occurrence of the external cause@, @Body mass index [BMI] 25.0-25.9, adult@]
+Procedures: [@Occlusion of Hepatic Artery with Intraluminal Device, Percutaneous Approach@]
+Medications: [B02B, A07A, A01A, N02A]
+
+Patient #10556977:
+First visit
+Diagnoses: [@Other cirrhosis of liver@, @Other ascites@, @Moderate protein-calorie malnutrition@, @Secondary esophageal varices without bleeding@, @Gastro-esophageal reflux disease without esophagitis@, @Unspecified viral hepatitis C without hepatic coma@, @Nonalcoholic steatohepatitis (NASH)@, @Type 2 diabetes mellitus without complications@, @Long term (current) use of insulin@, @Essential (primary) hypertension@, @Anxiety disorder, unspecified@, @Personal history of nicotine dependence@, @Adult failure to thrive@, @Diarrhea, unspecified@, @Acute upper respiratory infection, unspecified@, @Body mass index [BMI] 25.0-25.9, adult@]
+Procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@]
+Medications: [R05C, C03D, C03C, C10A, A10A, C07A, A02B, B05C, B01A]
+Second visit
+Diagnoses: [@Other cirrhosis of liver@, @Other ascites@, @Moderate protein-calorie malnutrition@, @Secondary esophageal varices without bleeding@, @Gastro-esophageal reflux disease without esophagitis@, @Unspecified viral hepatitis C without hepatic coma@, @Nonalcoholic steatohepatitis (NASH)@, @Type 2 diabetes mellitus without complications@, @Long term (current) use of insulin@, @Essential (primary) hypertension@, @Anxiety disorder, unspecified@, @Personal history of nicotine dependence@, @Adult failure to thrive@, @Diarrhea, unspecified@, @Acute upper respiratory infection, unspecified@, @Body mass index [BMI] 25.0-25.9, adult@, @Benign prostatic hyperplasia with lower urinary tract symptoms@, @Dysuria@]
+Procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@, @Drainage of Peritoneal Cavity, Percutaneous Approach@]
+Medications: [R05C, C03D, C03C, A10A, C07A, A02B, B05C, N02B, B01A]
+Third visit
+Diagnoses: [@Liver cell carcinoma@, @Acute kidney failure, unspecified@, @Moderate protein-calorie malnutrition@, @Secondary esophageal varices without bleeding@, @Do not resuscitate@, @Portal hypertension@, @Anemia in other chronic diseases classified elsewhere@, @Type 2 diabetes mellitus without complications@, @Other ascites@, @Unspecified viral hepatitis C without hepatic coma@, @Other cirrhosis of liver@, @Nonalcoholic steatohepatitis (NASH)@, @Body mass index [BMI] 25.0-25.9, adult@, @Essential (primary) hypertension@, @Anxiety disorder, unspecified@, @Long term (current) use of oral hypoglycemic drugs@, @Personal history of nicotine dependence@, @Gastro-esophageal reflux disease without esophagitis@]
+Procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach@, @Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@]
+Medications: [C03C, C10A, A10A, B05C, B01A]
+
+Patient #10369901:
+First visit
+Diagnoses: [@Maternal care for breech presentation, not applicable or unspecified@, @Maternal care for low transverse scar from previous cesarean delivery@, @38 weeks gestation of pregnancy@, @Single live birth@]
+Procedures: [@Extraction of Products of Conception, Low, Open Approach@]
+Medications: [A02A, A12A, N02B]
+Second visit
+Diagnoses: [@Maternal care for breech presentation, not applicable or unspecified@, @Anemia, unspecified@, @Anemia complicating childbirth@, @37 weeks gestation of pregnancy@, @Single live birth@]
+Procedures: [@Extraction of Products of Conception, Low, Open Approach@]
+Medications: [J07A, M01A, C01E, A02A, N02A, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A12C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A12C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A12C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A12C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10082926:**
+This patient presents with a range of conditions including liver disease, malnutrition, anemia, and hypertension. They also have a history of psoriasis and a BMI indicating overweight status. The primary procedure involved was an occlusion of the hepatic artery, suggesting significant liver-related issues. Medications include anticoagulants and analgesics, indicating management of bleeding risks and pain. The presence of hypertension and liver conditions might suggest potential benefits from A12C, depending on its specific therapeutic effects.
+
+**Patient #10556977:**
+This patient has multiple visits, each revealing a progression of liver-related conditions, including cirrhosis, hepatitis C, and liver cancer. They also suffer from diabetes, hypertension, and anxiety, with a history of nicotine dependence. Procedures primarily involve drainage of the peritoneal cavity, indicating complications like ascites. Medications focus on managing diabetes, hypertension, and pain. The liver disease progression and associated complications could make this patient a candidate for A12C if it addresses liver function or related symptoms.
+
+**Patient #10369901:**
+This patient is primarily dealing with pregnancy-related conditions, including breech presentation and anemia complicating childbirth. The procedures are focused on childbirth, and medications include those for pain relief and gastrointestinal issues. There is no indication of chronic conditions that would typically warrant the use of A12C, making this patient less likely to benefit from such a prescription.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10556977** is the most plausible candidate for receiving A12C. The patient's complex liver conditions, including cirrhosis and liver cancer, along with complications like ascites and portal hypertension, suggest a need for comprehensive management that A12C might provide. The presence of multiple comorbidities, including diabetes and hypertension, further supports the potential benefit of a medication like A12C if it targets liver function or related systemic effects.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10556977:
+
+First visit:
+Original diagnoses: [@Other cirrhosis of liver@, @Other ascites@, @Moderate protein-calorie malnutrition@, @Secondary esophageal varices without bleeding@, @Gastro-esophageal reflux disease without esophagitis@, @Unspecified viral hepatitis C without hepatic coma@, @Nonalcoholic steatohepatitis (NASH)@, @Type 2 diabetes mellitus without complications@, @Long term (current) use of insulin@, @Essential (primary) hypertension@, @Anxiety disorder, unspecified@, @Personal history of nicotine dependence@, @Adult failure to thrive@, @Diarrhea, unspecified@, @Acute upper respiratory infection, unspecified@, @Body mass index [BMI] 25.0-25.9, adult@]
+New diagnoses: [@Other disorders of electrolyte and fluid balance, not elsewhere classified@]
+Original procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@]
+New procedures: [@Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@]
+Original medications: [R05C, C03D, C03C, C10A, A10A, C07A, A02B, B05C, B01A]
+New medications: [A12C, L01C]
+
+Second visit:
+Original diagnoses: [@Other cirrhosis of liver@, @Other ascites@, @Moderate protein-calorie malnutrition@, @Secondary esophageal varices without bleeding@, @Gastro-esophageal reflux disease without esophagitis@, @Unspecified viral hepatitis C without hepatic coma@, @Nonalcoholic steatohepatitis (NASH)@, @Type 2 diabetes mellitus without complications@, @Long term (current) use of insulin@, @Essential (primary) hypertension@, @Anxiety disorder, unspecified@, @Personal history of nicotine dependence@, @Adult failure to thrive@, @Diarrhea, unspecified@, @Acute upper respiratory infection, unspecified@, @Body mass index [BMI] 25.0-25.9, adult@, @Benign prostatic hyperplasia with lower urinary tract symptoms@, @Dysuria@]
+New diagnoses: [@Acute respiratory distress syndrome@]
+Original procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@, @Drainage of Peritoneal Cavity, Percutaneous Approach@]
+New procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Original medications: [R05C, C03D, C03C, A10A, C07A, A02B, B05C, N02B, B01A]
+New medications: [A12C, J01A]
+
+Third visit:
+Original diagnoses: [@Liver cell carcinoma@, @Acute kidney failure, unspecified@, @Moderate protein-calorie malnutrition@, @Secondary esophageal varices without bleeding@, @Do not resuscitate@, @Portal hypertension@, @Anemia in other chronic diseases classified elsewhere@, @Type 2 diabetes mellitus without complications@, @Other ascites@, @Unspecified viral hepatitis C without hepatic coma@, @Other cirrhosis of liver@, @Nonalcoholic steatohepatitis (NASH)@, @Body mass index [BMI] 25.0-25.9, adult@, @Essential (primary) hypertension@, @Anxiety disorder, unspecified@, @Long term (current) use of oral hypoglycemic drugs@, @Personal history of nicotine dependence@, @Gastro-esophageal reflux disease without esophagitis@]
+New diagnoses: [@Respiratory failure, unspecified, unspecified whether with hypoxia or hypercapnia@]
+Original procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach@, @Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@]
+New procedures: [@Performance of Cardiac Output, Continuous@]
+Original medications: [C03C, C10A, A10A, B05C, B01A]
+New medications: [A12C, L01D]
+---

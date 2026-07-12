@@ -1,0 +1,156 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01G).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01G.
+- We also have a list of medical variables possibly associated with J01G (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Acute alcoholic intoxication in alcoholism, unspecified@, @Family history of other mental and behavioral disorders@, @Family history of alcohol abuse and dependence@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Type 1 diabetes mellitus with ketoacidosis without coma@, @Subdural hemorrhage@, @Closed fracture of pubis@, @Unemployment@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@].
+Procedures: [@Other diagnostic procedures on lung or bronchus@, @Debridement of open fracture site, radius and ulna@, @Excision of Right Lower Femur, Open Approach@, @Drainage of Right Vitreous, Percutaneous Approach@, @Introduction of Other Anti-infective into Eye, Percutaneous Approach@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Intracranial pressure monitoring@, @Application of external fixator device, monoplanar system@, @Removal of Internal Fixation Device from Right Lower Femur, Open Approach@].
+Medications: [G03C, N01B, S01E, N04A, D01A, R05C, M03A, R01A, A01A, J01C, D10A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10554954:
+First visit
+Diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Chronic systolic heart failure@, @Pure hypercholesterolemia@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@]
+Procedures: [@Other kidney transplantation@, @Transplant from cadaver@]
+Medications: [C08D, L04A, C02A, J05A, D11A, J01E, C01D, D07A, C08C, C02D, D04A, N03A, N05B, A12B, C03C, A04A, A07A, C07A, A02B, N02A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Intestinal infection due to Clostridium difficile@, @Unspecified protein-calorie malnutrition@, @Kidney replaced by transplant@, @Body Mass Index less than 19, adult@, @Adult failure to thrive@, @Unspecified acquired hypothyroidism@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Cirrhosis of liver without mention of alcohol@, @Tobacco use disorder@, @Anemia, unspecified@, @Neutropenia, unspecified@, @Dehydration@, @Hypopotassemia@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [A11C, L04A, J05A, N07B, R05C, D11A, J01E, R01A, H03A, J01M, N05A, R03A, N03A, N05B, H04A, A12B, A04A, A07A, A02A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Abdominal pain, epigastric@, @Pneumonia, organism unspecified@, @Acute vascular insufficiency of intestine@, @Complications of transplanted kidney@, @Paralytic ileus@, @Nausea with vomiting@, @Pure hypercholesterolemia@, @Adult failure to thrive@, @Dehydration@, @Unspecified essential hypertension@, @Esophageal reflux@, @Restless legs syndrome (RLS)@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Tobacco use disorder@, @Anemia, unspecified@]
+Procedures: [@Transfusion of packed cells@, @Percutaneous aspiration of kidney (pelvis)@, @Insertion of rectal tube@]
+Medications: [L04A, J05A, R05C, D11A, J01E, A03F, C01D, A07E, H03A, J01M, C01B, N03A, N05B, A12B, A04A, A07A, A02A, C07A, A01A, A02B, N02A, B05C, A12C, A06A]
+
+Patient #10012055:
+First visit
+Diagnoses: [@Calculus of bile duct without mention of cholecystitis, with obstruction@, @Ventral, unspecified, hernia without mention of obstruction or gangrene@, @Personal history of tobacco use@]
+Procedures: [@Endoscopic sphincterotomy and papillotomy@, @Endoscopic removal of stone(s) from biliary tract@]
+Medications: [J01C, N05A, A04A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Hemorrhage complicating a procedure@, @Precipitous drop in hematocrit@, @Other pulmonary insufficiency, not elsewhere classified@, @Incisional hernia without mention of obstruction or gangrene@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other iatrogenic hypotension@, @Altered mental status@, @Esophageal reflux@, @Gout, unspecified@]
+Procedures: [@Cholecystectomy@, @Other open incisional hernia repair with graft or prosthesis@, @Other incision with drainage of skin and subcutaneous tissue@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [M01A, N05C, N05B, H04A, A04A, J01D, A02A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10307096:
+First visit
+Diagnoses: [@Pseudocyst of pancreas@, @Essential (primary) hypertension@, @Gastro-esophageal reflux disease without esophagitis@, @Insomnia, unspecified@]
+Procedures: [@Drainage of Pancreas with Drainage Device, Percutaneous Approach@]
+Medications: [N05C, J01M, A12A, A06A]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Pulmonary hypertension, unspecified@, @Essential (primary) hypertension@, @Dehydration@, @Benign prostatic hyperplasia without lower urinary tract symptoms@, @Gastro-esophageal reflux disease without esophagitis@, @Orthostatic hypotension@, @Hyperlipidemia, unspecified@, @Contact with and (suspected) exposure to COVID-19@]
+Procedures: [@Excision of Small Intestine, Open Approach@, @Supplement Right Inguinal Region with Nonautologous Tissue Substitute, Open Approach@]
+Medications: [A12A, A01A, N02A, B05C, A12C]
+Third visit
+Diagnoses: [@Mitral valve disorders@, @Other chronic pulmonary heart diseases@, @Congestive heart failure, unspecified@, @Pulmonary collapse@, @Other chronic pain@, @Esophageal reflux@, @Unspecified essential hypertension@, @Diseases of tricuspid valve@, @Lumbago@, @Anemia, unspecified@]
+Procedures: [@Open heart valvuloplasty of mitral valve without replacement@, @Coronary arteriography using two catheters@, @Combined right and left heart cardiac catheterization@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [N07A, R05C, C01C, N05C, C01D, C08C, H04A, A12B, C03C, J01D, A10A, A02A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01G, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01G.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01G.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01G, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #10554954:**
+- **First Visit:** This patient has severe renal issues, including end-stage renal disease, and has undergone a kidney transplant. They also suffer from chronic heart failure and hypertension, with a history of hypercholesterolemia. The treatments focus on managing these conditions and preventing transplant rejection.
+- **Second Visit:** Post-transplant complications are evident, with a Clostridium difficile infection and malnutrition. The patient also faces anemia, dehydration, and liver cirrhosis, indicating a complex medical profile requiring careful management.
+- **Third Visit:** The patient experiences gastrointestinal and vascular complications, likely related to their transplant. Conditions like pneumonia and hypertension persist, alongside issues like anemia and restless legs syndrome, suggesting ongoing systemic challenges.
+
+**Patient #10012055:**
+- **First Visit:** This patient presents with biliary tract issues, including bile duct stones and a ventral hernia. They have a history of tobacco use, which may complicate their condition. Procedures focus on removing obstructions in the biliary tract.
+- **Second Visit:** The patient undergoes a cholecystectomy and hernia repair, with complications like hemorrhage and pulmonary insufficiency. They also experience altered mental status and esophageal reflux, indicating a complex post-surgical recovery.
+
+**Patient #10307096:**
+- **First Visit:** The patient has pancreatic pseudocysts and hypertension, with gastro-esophageal reflux and insomnia. Treatment involves drainage procedures and managing hypertension.
+- **Second Visit:** Acute kidney failure and pulmonary hypertension emerge, alongside dehydration and benign prostatic hyperplasia. The patient is also monitored for COVID-19 exposure, complicating their clinical picture.
+- **Third Visit:** The patient faces cardiac issues, including mitral valve disorders and congestive heart failure. Pulmonary collapse and chronic pain are present, with ongoing hypertension and anemia, indicating significant cardiovascular and respiratory challenges.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: Patient #10554954**
+
+**Reasoning:** This patient has a history of infections, including Clostridium difficile, and complex post-transplant complications, making them a plausible candidate for J01G, which is an antibiotic. The presence of infections and the need for infection control in a transplant patient justify the potential use of J01G.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+
+Counterfactual Data for Patient #10554954:
+
+**First visit:**
+- Original diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Chronic systolic heart failure@, @Pure hypercholesterolemia@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@]
+- New diagnoses: [@Infection and inflammatory reaction due to indwelling urinary catheter@]
+- Original procedures: [@Other kidney transplantation@, @Transplant from cadaver@]
+- New procedures: []
+- Original medications: [C08D, L04A, C02A, J05A, D11A, J01E, C01D, D07A, C08C, C02D, D04A, N03A, N05B, A12B, C03C, A04A, A07A, C07A, A02B, N02A, A12C, N02B, B01A, A06A]
+- New medications: [J01G]
+
+**Second visit:**
+- Original diagnoses: [@Intestinal infection due to Clostridium difficile@, @Unspecified protein-calorie malnutrition@, @Kidney replaced by transplant@, @Body Mass Index less than 19, adult@, @Adult failure to thrive@, @Unspecified acquired hypothyroidism@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Cirrhosis of liver without mention of alcohol@, @Tobacco use disorder@, @Anemia, unspecified@, @Neutropenia, unspecified@, @Dehydration@, @Hypopotassemia@]
+- New diagnoses: [@Type 1 diabetes mellitus with ketoacidosis without coma@]
+- Original procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+- New procedures: []
+- Original medications: [A11C, L04A, J05A, N07B, R05C, D11A, J01E, R01A, H03A, J01M, N05A, R03A, N03A, N05B, H04A, A12B, A04A, A07A, A02A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+- New medications: [J01G]
+
+**Third visit:**
+- Original diagnoses: [@Abdominal pain, epigastric@, @Pneumonia, organism unspecified@, @Acute vascular insufficiency of intestine@, @Complications of transplanted kidney@, @Paralytic ileus@, @Nausea with vomiting@, @Pure hypercholesterolemia@, @Adult failure to thrive@, @Dehydration@, @Unspecified essential hypertension@, @Esophageal reflux@, @Restless legs syndrome (RLS)@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Tobacco use disorder@, @Anemia, unspecified@]
+- New diagnoses: [@Subdural hemorrhage@]
+- Original procedures: [@Transfusion of packed cells@, @Percutaneous aspiration of kidney (pelvis)@, @Insertion of rectal tube@]
+- New procedures: [@Intracranial pressure monitoring@]
+- Original medications: [L04A, J05A, R05C, D11A, J01E, A03F, C01D, A07E, H03A, J01M, C01B, N03A, N05B, A12B, A04A, A07A, A02A, C07A, A01A, A02B, N02A, B05C, A12C, A06A]
+- New medications: [J01G]
+
+---

@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N05A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N05A.
+- We also have a list of medical variables possibly associated with N05A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Paranoid type schizophrenia, chronic@, @Other forms of epilepsy and recurrent seizures, without mention of intractable epilepsy@, @Alcoholic liver damage, unspecified@, @Butyrophenone-based tranquilizers causing adverse effects in therapeutic use@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Closed fracture of base of skull with subarachnoid, subdural, and extradural hemorrhage, with no loss of consciousness@, @Toxic shock syndrome@, @Unspecified condition of brain@, @Closed fracture of acromial end of clavicle@, @Amphetamine or related acting sympathomimetic abuse, unspecified@].
+Procedures: [@Other suture of abdominal wall@, @Closed reduction of fracture without internal fixation, radius and ulna@, @Other psychiatric drug therapy@, @Biopsy of bone, tibia and fibula@, @Frontal sinusectomy@, @Anastomosis of small intestine to rectal stump@, @Common duct exploration for removal of calculus@, @Biopsy of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Revision of hip replacement, acetabular component@, @Intrathoracic esophageal anastomosis with interposition of colon@].
+Medications: [V04C, L01C, C03X, L01A, L01D, B02A, P03A, P02B, A06A, L01B, A03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #5944:
+First visit
+Diagnoses: [@Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Personal history of urinary calculi@, @Unspecified essential hypertension@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Arteriography of cerebral arteries@]
+Medications: [N03A, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subarachnoid hemorrhage@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Other and unspecified hyperlipidemia@, @Personal history of urinary calculi@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Clipping of aneurysm@, @Arteriography of cerebral arteries@, @Transfusion of other serum@]
+Medications: [A02A, C02D, N03A, C01C, A12A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #14983:
+First visit
+Diagnoses: [@Unspecified fracture of ankle, closed@, @Unspecified fall@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Pure hypercholesterolemia@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Open reduction of fracture with internal fixation, tibia and fibula@]
+Medications: [M01A, C09A, N05B, N06A, C10A, N02A, C07A, B05C, N02B, B01A, A02B]
+Second visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Old myocardial infarction@, @Aortocoronary bypass status@]
+Procedures: [@Clipping of aneurysm@, @Sphenoidectomy@, @Arteriography of cerebral arteries@]
+Medications: [C02D, C09A, N05B, N06A, C10A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #5205:
+First visit
+Diagnoses: [@Pathologic fracture of vertebrae@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Unspecified pleural effusion@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Cellulitis and abscess of neck@, @Acute posthemorrhagic anemia@, @Stenosis of larynx@]
+Procedures: [@Temporary tracheostomy@, @Fiber-optic bronchoscopy@, @Replacement of tracheostomy tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Thoracentesis@, @Percutaneous [endoscopic] gastrostomy [PEG]@]
+Medications: [C01E, H03A, C01D, B02B, C01B, A02A, C02D, C09A, N05B, R01A, J01M, N01A, N06A, R03A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Infection of tracheostomy@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Hyposmolality and/or hyponatremia@, @Chronic respiratory failure@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Removal of tracheostomy tube@, @Bronchoscopy through artificial stoma@, @Other endoscopy of small intestine@, @Replacement of tracheostomy tube@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [G04B, J01F, J01X, J01E, A03F, B03B, H03A, C01D, B02B, D04A, A02A, C02D, C01C, R01A, J01M, N06A, N05C, R03A, C10A, C03C, C07A, B05C, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Atrial fibrillation@, @Hyperpotassemia@, @Anemia, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Tracheostomy status@, @Aortocoronary bypass status@, @Old myocardial infarction@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Laryngoscopy and other tracheoscopy@]
+Medications: [B03B, H03A, C01D, C09A, N05B, R01A, N06A, R03A, C10A, C07A, A01A, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N05A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N05A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N05A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N05A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #5944:**
+During the first visit, this patient presented with cardiovascular issues, including carotid artery stenosis and atrial fibrillation, alongside a history of urinary stones and hypertension. They underwent non-coronary angioplasty and cerebral arteriography, and were treated with a mix of antiepileptics, beta-blockers, and anticoagulants. In the second visit, the patient experienced a subarachnoid hemorrhage and cardiac complications, maintaining previous cardiovascular conditions. They underwent aneurysm clipping and received a transfusion, with medications adjusted to include antihypertensives and lipid-lowering agents. The focus on cardiovascular health and absence of psychiatric conditions makes prescribing N05A less relevant.
+
+**Patient #14983:**
+Initially, this patient dealt with a closed ankle fracture from a fall, hypertension, coronary artery disease, and depression. They had an open reduction surgery and were on medications for pain, hypertension, cholesterol, and depression. In the second visit, the focus shifted to a cerebral aneurysm, with procedures like aneurysm clipping and sphenoidectomy performed. The patient's medication regimen remained consistent with cardiovascular and mental health management. The presence of depressive disorder could justify considering N05A, but current management with N05B suggests stability.
+
+**Patient #5205:**
+This patient faced complex respiratory and cardiac issues, including acute respiratory failure and congestive heart failure, compounded by infections and anemia. They required intensive respiratory support and various procedures like tracheostomy and bronchoscopy. The medication regimen was extensive, addressing heart failure, infections, and respiratory conditions. Subsequent visits showed ongoing cardiac and respiratory challenges, with additional complications like kidney failure and diabetes. The presence of mental health medications (N05B) indicates some psychiatric management, but the primary focus remains on severe systemic conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #14983** is the most plausible candidate for receiving N05A. This decision is based on their existing depressive disorder, which aligns with the psychiatric indications for N05A. While currently managed with N05B, the introduction of N05A could potentially offer additional therapeutic benefits.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #14983:
+First visit:
+Original diagnoses: [@Unspecified fracture of ankle, closed@, @Unspecified fall@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Pure hypercholesterolemia@, @Depressive disorder, not elsewhere classified@]
+New diagnoses: [@Unspecified fracture of ankle, closed@, @Unspecified fall@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Pure hypercholesterolemia@, @Depressive disorder, not elsewhere classified@, @Paranoid type schizophrenia, chronic@]
+Original procedures: [@Open reduction of fracture with internal fixation, tibia and fibula@]
+New procedures: [@Open reduction of fracture with internal fixation, tibia and fibula@, @Other psychiatric drug therapy@]
+Original medications: [M01A, C09A, N05B, N06A, C10A, N02A, C07A, B05C, N02B, B01A, A02B]
+New medications: [N05A, C09A, N06A, C10A, N02A, C07A, B05C, N02B, B01A, A02B]
+
+Second visit:
+Original diagnoses: [@Cerebral aneurysm, nonruptured@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Old myocardial infarction@, @Aortocoronary bypass status@]
+New diagnoses: [@Cerebral aneurysm, nonruptured@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Old myocardial infarction@, @Aortocoronary bypass status@, @Paranoid type schizophrenia, chronic@]
+Original procedures: [@Clipping of aneurysm@, @Sphenoidectomy@, @Arteriography of cerebral arteries@]
+New procedures: [@Clipping of aneurysm@, @Sphenoidectomy@, @Arteriography of cerebral arteries@, @Other psychiatric drug therapy@]
+Original medications: [C02D, C09A, N05B, N06A, C10A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [N05A, C09A, N06A, C10A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+---

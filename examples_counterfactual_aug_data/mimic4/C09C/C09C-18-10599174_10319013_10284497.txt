@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C09C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C09C.
+- We also have a list of medical variables possibly associated with C09C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with other specified manifestations, type I [juvenile type], not stated as uncontrolled@, @Mitral valve insufficiency and aortic valve insufficiency@, @Peripheral angiopathy in diseases classified elsewhere@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Other artificial opening of urinary tract status@, @Tricuspid valve disorders, specified as nonrheumatic@, @Systolic heart failure, unspecified@].
+Procedures: [@Contrast myelogram@, @Division of joint capsule, ligament, or cartilage, foot and toe@, @Other vaginotomy@, @Percutaneous angioscopy@, @Intravascular pressure measurement of peripheral arteries@, @Repair of rupture of eyeball@, @Excision of aneurysm of heart@, @Replacement of automatic cardioverter/defibrillator pulse generator only@, @Replacement of Right Hip Joint with Metal on Polyethylene Synthetic Substitute, Uncemented, Open Approach@, @Total pancreatectomy@].
+Medications: [G03X, C10A, C03A, C08C, C07A, A03B, R03D, A10B, C01D, A01A, C01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10599174:
+First visit
+Diagnoses: [@Sepsis due to Escherichia coli [E. coli]@, @Severe sepsis with septic shock@, @Paranoid schizophrenia@, @Urinary tract infection, site not specified@, @Fall on same level from slipping, tripping and stumbling without subsequent striking against object, initial encounter@, @Unspecified place in nursing home as the place of occurrence of the external cause@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Tremor, unspecified@, @Anemia, unspecified@]
+Procedures: [@Replacement of Right Hip Joint, Femoral Surface with Synthetic Substitute, Uncemented, Open Approach@]
+Medications: [J01C, C02D, J01M, N05A, C10A, J01D, A02A, C07A, A12A, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Toxic encephalopathy@, @Unspecified severe protein-calorie malnutrition@, @Hyperosmolality and hypernatremia@, @Body mass index [BMI] 19.9 or less, adult@, @Paranoid schizophrenia@, @Urinary tract infection, site not specified@, @Dehydration@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Essential (primary) hypertension@, @Adult failure to thrive@, @Hypokalemia@, @Other disorders of phosphorus metabolism@, @Dysphagia, oropharyngeal phase@, @Anemia, unspecified@, @Hypomagnesemia@, @Other disorders of electrolyte and fluid balance, not elsewhere classified@, @Hypovolemia@, @Do not resuscitate@, @Encounter for palliative care@, @Hypotension, unspecified@]
+Procedures: [@Excision of Lower Esophagus, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Dilation of Lower Esophagus with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Insertion of Infusion Device into Left Basilic Vein, Percutaneous Approach@, @Insertion of Infusion Device into Right Basilic Vein, Percutaneous Approach@]
+Medications: [N04B, A11D, N06A, A02A, A12A, A02B, B05C, A12C, B01A, A06A]
+
+Patient #10319013:
+First visit
+Diagnoses: [@Displacement of lumbar intervertebral disc without myelopathy@, @Other chronic nonalcoholic liver disease@]
+Procedures: [@Lumbar and lumbosacral fusion of the posterior column, posterior technique@, @Excision of intervertebral disc@, @Fusion or refusion of 2-3 vertebrae@]
+Medications: [M03B, C02D, A12B, A04A, J01D, A02A, N02A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Displacement of lumbar intervertebral disc without myelopathy@, @Other specified retention of urine@, @Obstructive sleep apnea (adult)(pediatric)@]
+Procedures: [@Excision of intervertebral disc@]
+Medications: [M03B, A03F, N05B, A12C, N02B, B01A, A06A]
+
+Patient #10284497:
+First visit
+Diagnoses: [@Other ascites@, @Portal vein thrombosis@, @Portal hypertension@, @Secondary esophageal varices without bleeding@, @Other chronic pancreatitis@, @Pseudocyst of pancreas@, @Unspecified protein-calorie malnutrition@, @Body mass index [BMI] 24.0-24.9, adult@, @Long term (current) use of anticoagulants@]
+Procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach@]
+Medications: [C03D, C03C, A02B, B01A]
+Second visit
+Diagnoses: [@Calculus of bile duct without cholangitis or cholecystitis without obstruction@, @Portal vein thrombosis@, @Other cholangitis@, @Other chronic pancreatitis@, @Other ascites@, @Secondary esophageal varices without bleeding@, @Other cirrhosis of liver@, @Alcohol abuse, in remission@]
+Procedures: [@Inspection of Hepatobiliary Duct, Via Natural or Artificial Opening Endoscopic@, @Drainage of Peritoneal Cavity, Percutaneous Approach@]
+Medications: [C03D, C03C, C07A, A12A, A02B, A06A]
+Third visit
+Diagnoses: [@Cyst of pancreas@, @Portal vein thrombosis@, @Other pancytopenia@, @Portal hypertension@, @Infarction of spleen@, @Hepatic failure, unspecified without coma@, @Other diseases of stomach and duodenum@, @Gastritis, unspecified, without bleeding@, @Long term (current) use of anticoagulants@]
+Procedures: [@Drainage of Aortic Lymphatic, Percutaneous Endoscopic Approach, Diagnostic@, @Occlusion of Esophageal Vein with Extraluminal Device, Percutaneous Endoscopic Approach@, @Ultrasonography of Hepatobiliary System, All@]
+Medications: [A12A, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C09C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C09C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C09C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C09C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10599174:**
+During the first visit, this patient presented with a complex medical history, including severe infections like E. coli-induced sepsis and septic shock, alongside chronic conditions such as paranoid schizophrenia and essential hypertension. The presence of hyperlipidemia and dementia suggests a multifaceted health profile requiring careful management. Procedures included hip joint replacement, indicating mobility issues. The second visit highlighted worsening nutritional and electrolyte imbalances, with conditions like toxic encephalopathy and severe malnutrition. Despite these challenges, hypertension remains a consistent issue, potentially making this patient a candidate for medications targeting blood pressure management.
+
+**Patient #10319013:**
+This patient primarily deals with musculoskeletal and respiratory issues. The initial visit focused on lumbar disc displacement, treated through spinal fusion and disc excision, while chronic liver disease was also noted. In the second visit, the patient continued to struggle with lumbar disc issues and developed urinary retention and sleep apnea. The absence of cardiovascular conditions suggests that prescribing C09C might not directly address the patient's primary health concerns.
+
+**Patient #10284497:**
+The first visit revealed significant gastrointestinal and liver-related conditions, including portal hypertension and chronic pancreatitis, alongside nutritional deficiencies. The second visit continued to focus on liver and biliary issues, with the addition of cirrhosis and a history of alcohol abuse. The third visit introduced complications like pancytopenia and splenic infarction, indicating progressive liver dysfunction. The presence of portal hypertension and other cardiovascular-related symptoms might make this patient a potential candidate for C09C, which could help manage blood pressure-related complications.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10284497** is the most suitable candidate for receiving C09C. This decision is based on the presence of portal hypertension and other cardiovascular-related symptoms, which could benefit from the blood pressure-lowering effects of C09C. The patient's complex liver and gastrointestinal conditions also suggest a need for careful management of hemodynamic stability, which C09C could support.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10284497:
+
+First visit:
+Original diagnoses: [@Other ascites@, @Portal vein thrombosis@, @Portal hypertension@, @Secondary esophageal varices without bleeding@, @Other chronic pancreatitis@, @Pseudocyst of pancreas@, @Unspecified protein-calorie malnutrition@, @Body mass index [BMI] 24.0-24.9, adult@, @Long term (current) use of anticoagulants@]
+New diagnoses: [@Peripheral angiopathy in diseases classified elsewhere@]
+Original procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach@]
+New procedures: []
+Original medications: [C03D, C03C, A02B, B01A]
+New medications: [C09C, C03D, C03C, A02B, B01A]
+
+Second visit:
+Original diagnoses: [@Calculus of bile duct without cholangitis or cholecystitis without obstruction@, @Portal vein thrombosis@, @Other cholangitis@, @Other chronic pancreatitis@, @Other ascites@, @Secondary esophageal varices without bleeding@, @Other cirrhosis of liver@, @Alcohol abuse, in remission@]
+New diagnoses: [@Mitral valve insufficiency and aortic valve insufficiency@]
+Original procedures: [@Inspection of Hepatobiliary Duct, Via Natural or Artificial Opening Endoscopic@, @Drainage of Peritoneal Cavity, Percutaneous Approach@]
+New procedures: []
+Original medications: [C03D, C03C, C07A, A12A, A02B, A06A]
+New medications: [C09C, C03D, C03C, C07A, A12A, A02B, A06A]
+
+Third visit:
+Original diagnoses: [@Cyst of pancreas@, @Portal vein thrombosis@, @Other pancytopenia@, @Portal hypertension@, @Infarction of spleen@, @Hepatic failure, unspecified without coma@, @Other diseases of stomach and duodenum@, @Gastritis, unspecified, without bleeding@, @Long term (current) use of anticoagulants@]
+New diagnoses: [@Systolic heart failure, unspecified@]
+Original procedures: [@Drainage of Aortic Lymphatic, Percutaneous Endoscopic Approach, Diagnostic@, @Occlusion of Esophageal Vein with Extraluminal Device, Percutaneous Endoscopic Approach@, @Ultrasonography of Hepatobiliary System, All@]
+New procedures: []
+Original medications: [A12A, B01A]
+New medications: [C09C, A12A, B01A]
+---

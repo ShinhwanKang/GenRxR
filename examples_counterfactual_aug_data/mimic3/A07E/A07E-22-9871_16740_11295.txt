@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A07E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A07E.
+- We also have a list of medical variables possibly associated with A07E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Pneumocystosis@, @Polymyositis@, @Viral pneumonia, unspecified@, @Other adrenal hypofunction@, @Cellulitis and abscess of buttock@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Open wound of knee, leg [except thigh], and ankle, without mention of complication@, @Late effects of cerebrovascular disease, dysarthria@, @Open wound of chest (wall), without mention of complication@, @Vascular disorders of male genital organs@].
+Procedures: [@Other transplant of liver@, @Total hepatectomy@, @Other mechanical vitrectomy@, @Therapeutic photopheresis@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Biopsy of blood vessel@, @Excision of semilunar cartilage of knee@, @Removal of intraluminal foreign body from larynx without incision@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@].
+Medications: [M01C, C09X, L04A, L01D, P01A, D07A, J01E, J05A, L01B, L01A, H03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9871:
+First visit
+Diagnoses: [@Angiodysplasia of intestine with hemorrhage@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Cirrhosis of liver without mention of alcohol@, @Autoimmune hepatitis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Nontoxic uninodular goiter@, @Unspecified essential hypertension@, @Internal hemorrhoids without mention of complication@, @Other specified disorders of stomach and duodenum@, @Unspecified disorder of kidney and ureter@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Endoscopic destruction of other lesion or tissue of large intestine@, @Other endoscopy of small intestine@]
+Medications: [C03A, A04A, C02D, C09A, N05B, A10A, N06A, N05C, C07A, B05C, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Biliary cirrhosis@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Acute posthemorrhagic anemia@, @Other and unspecified coagulation defects@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Portal hypertension@]
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Other endoscopy of small intestine@, @Transfusion of packed cells@]
+Medications: [C09C, A10B, D04A, C09A, J01M, A10A, N05C, N02A, A12B, C07A, B05C, N02B, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified vascular insufficiency of intestine@, @Chronic diastolic heart failure@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Acute posthemorrhagic anemia@, @Unspecified hemorrhoids with other complication@, @Cirrhosis of liver without mention of alcohol@, @Hypotension, unspecified@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Autoimmune hepatitis@, @Congestive heart failure, unspecified@, @Benign essential hypertension@, @Nontoxic uninodular goiter@, @Depressive disorder, not elsewhere classified@, @Long-term (current) use of insulin@]
+Procedures: [@Flexible sigmoidoscopy@]
+Medications: [C03A, H04A, D06A, C08C, A04A, J01D, C09A, N05B, J01M, A10A, N06A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #16740:
+First visit
+Diagnoses: [@Thoracic aneurysm without mention of rupture@, @Hemorrhage complicating a procedure@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Hematemesis@, @Surgical or other procedure not carried out because of contraindication@, @Atherosclerosis of aorta@, @Unspecified essential hypertension@]
+Procedures: [@Other endoscopy of small intestine@, @Aortography@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Diagnostic ultrasound of heart@, @Injection or infusion of other therapeutic or prophylactic substance@]
+Medications: [N07A, D04A, C02D, J01M, N05C, N02A, A12B, C07A, A01A, N02B, A12C, A02B]
+Second visit
+Diagnoses: [@Thoracic aneurysm without mention of rupture@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Other and unspecified coagulation defects@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Urinary tract infection, site not specified@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Resection of vessel with replacement, aorta, abdominal@, @Aorta-subclavian-carotid bypass@, @Other intrathoracic vascular shunt or bypass@, @Suture of vein@, @Extracorporeal circulation auxiliary to open heart surgery@, @Other intubation of respiratory tract@, @Injection or infusion of nesiritide@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Non-invasive mechanical ventilation@, @Insertion of endotracheal tube@, @Transfusion of platelets@, @Transfusion of other serum@]
+Medications: [N07B, S01E, N07A, C01D, A02A, C02D, C01C, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+
+Patient #11295:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of genital organs@, @Human immunodeficiency virus [HIV] disease@, @Secondary malignant neoplasm of large intestine and rectum@, @Paralytic ileus@, @Acute kidney failure with lesion of tubular necrosis@, @Hyperosmolality and/or hypernatremia@, @Cirrhosis of liver without mention of alcohol@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of irradiation, presenting hazards to health@, @Other iatrogenic hypotension@]
+Procedures: [@Perineal prostatectomy@, @Ureteral catheterization@, @Attachment of pedicle or flap graft to other sites@, @Other repair and reconstruction of skin and subcutaneous tissue@, @Dermal regenerative graft@, @Insertion of other (naso-)gastric tube@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [D06B, J05A, S01E, D06A, J01E, A03F, C01B, J01C, R01A, A10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Human immunodeficiency virus [HIV] disease@, @Pneumonia, organism unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Pressure ulcer, lower back@, @Urinary tract infection, site not specified@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Cachexia@, @Paralytic ileus@, @Personal history of irradiation, presenting hazards to health@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@, @Attention to colostomy@]
+Procedures: [@Suture of laceration of small intestine, except duodenum@, @Other lysis of peritoneal adhesions@, @Open biopsy of small intestine@, @Other small-to-large intestinal anastomosis@, @Transurethral clearance of bladder@, @Insertion of other (naso-)gastric tube@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [D06B, G04C, J05A, M04A, A10B, S01E, C05A, J01E, D04A, C01B, J01C, J01D, C01C, A10A, N05C, R03A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A07E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A07E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A07E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A07E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #9871:
+This patient has a complex history of liver-related issues, including cirrhosis and biliary cirrhosis, along with complications like esophageal varices and portal hypertension. They also manage type II diabetes and hypertension, with treatments involving insulin and various antihypertensives. Across visits, the patient has experienced anemia and heart failure. Procedures have focused on endoscopic interventions for gastrointestinal issues. The chronic liver conditions and gastrointestinal complications might make this patient a candidate for A07E, especially if they develop conditions like pneumocystosis or viral pneumonia.
+
+Patient #16740:
+This patient primarily deals with cardiovascular issues, including a thoracic aneurysm and atherosclerosis, alongside complications from surgical procedures. They have experienced heart failure and atrial fibrillation, with treatments involving cardiovascular medications. Procedures have included vascular surgeries and transfusions. The presence of pneumonia and coagulation defects could potentially justify the use of A07E if they develop further complications like viral pneumonia or adrenal hypofunction.
+
+Patient #11295:
+This patient has a significant history of HIV, secondary malignancies, and liver cirrhosis. They have experienced acute kidney failure and metabolic imbalances. Treatments have included antiretrovirals and antibiotics. Procedures have focused on managing complications from malignancies and nutritional support. The presence of HIV and pneumonia could make this patient a candidate for A07E, particularly if they develop opportunistic infections like pneumocystosis.
+
+2. Selection of the Most Suitable Patient:
+Patient #11295 is the most plausible candidate for receiving A07E. This decision is based on their history of HIV, which increases the risk of opportunistic infections such as pneumocystosis, a condition potentially associated with A07E. The presence of pneumonia and the need for comprehensive infection management further support this choice.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #11295:
+First visit:
+Original diagnoses: [@Secondary malignant neoplasm of genital organs@, @Human immunodeficiency virus [HIV] disease@, @Secondary malignant neoplasm of large intestine and rectum@, @Paralytic ileus@, @Acute kidney failure with lesion of tubular necrosis@, @Hyperosmolality and/or hypernatremia@, @Cirrhosis of liver without mention of alcohol@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of irradiation, presenting hazards to health@, @Other iatrogenic hypotension@]
+New diagnoses: [@Pneumocystosis@]
+Original procedures: [@Perineal prostatectomy@, @Ureteral catheterization@, @Attachment of pedicle or flap graft to other sites@, @Other repair and reconstruction of skin and subcutaneous tissue@, @Dermal regenerative graft@, @Insertion of other (naso-)gastric tube@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Diagnostic ultrasound of abdomen and retroperitoneum@]
+Original medications: [D06B, J05A, S01E, D06A, J01E, A03F, C01B, J01C, R01A, A10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A07E]
+
+Second visit:
+Original diagnoses: [@Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Human immunodeficiency virus [HIV] disease@, @Pneumonia, organism unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Pressure ulcer, lower back@, @Urinary tract infection, site not specified@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Cachexia@, @Paralytic ileus@, @Personal history of irradiation, presenting hazards to health@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@, @Attention to colostomy@]
+New diagnoses: [@Viral pneumonia, unspecified@]
+Original procedures: [@Suture of laceration of small intestine, except duodenum@, @Other lysis of peritoneal adhesions@, @Open biopsy of small intestine@, @Other small-to-large intestinal anastomosis@, @Transurethral clearance of bladder@, @Insertion of other (naso-)gastric tube@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [D06B, G04C, J05A, M04A, A10B, S01E, C05A, J01E, D04A, C01B, J01C, J01D, C01C, A10A, N05C, R03A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A07E]
+---

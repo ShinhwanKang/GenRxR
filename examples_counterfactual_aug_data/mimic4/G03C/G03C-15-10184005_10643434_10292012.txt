@@ -1,0 +1,154 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G03C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G03C.
+- We also have a list of medical variables possibly associated with G03C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic graft-versus-host disease@, @Sicca syndrome@, @Other disorders of plasma protein metabolism@, @Bipolar I disorder, most recent episode (or current) depressed, unspecified@, @Closed fracture of nasal bones@, @Fever@, @Other lymphedema@, @Malignant neoplasm of pancreas, part unspecified@, @Fall from bed, initial encounter@, @Other disorders of bilirubin metabolism@].
+Procedures: [@Occlusion of Vagina, Via Natural or Artificial Opening@, @Removal of Neurostimulator Lead from Spinal Cord, Open Approach@, @Replacement of tube or enterostomy device of large intestine@, @Intravascular pressure measurement, other specified and unspecified vessels@, @Excision of Vulva, External Approach, Diagnostic@, @Other repair of intestine@, @Partial shoulder replacement@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Other cholecystostomy@, @Suture of laceration of nose@].
+Medications: [L01D, G03A, J01G, N01B, M03A, A03A, J02A, C03B, P01B, J01X, S01E].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10184005:
+First visit
+Diagnoses: [@Diverticulitis of colon (without mention of hemorrhage)@, @Abscess of intestine@, @Postinflammatory pulmonary fibrosis@, @Atrial fibrillation@]
+Procedures: [@Open and other sigmoidectomy@, @Colostomy, not otherwise specified@]
+Medications: [M01A, J01M, D04A, C07A, A12A, A01A, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Peritoneal abscess@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@, @Atrial fibrillation@, @Rheumatoid arthritis@, @Other postprocedural status@, @Colostomy status@, @Postinflammatory pulmonary fibrosis@]
+Procedures: [@Percutaneous abdominal drainage@]
+Medications: [D11A, M01A, A07E, A07A, C07A, A12A, N02A, B05C, N02B, B01A, A06A]
+
+Patient #10643434:
+First visit
+Diagnoses: [@Malignant neoplasm of kidney, except pelvis@, @Acute kidney failure, unspecified@, @Other primary cardiomyopathies@, @Other postoperative infection@, @Chronic systolic heart failure@, @Umbilical hernia without mention of obstruction or gangrene@, @Gout, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Mitral valve disorders@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@]
+Procedures: [@Nephroureterectomy@, @Other open umbilical herniorrhaphy@]
+Medications: [R03D, D10A, N05C, D04A, C01B, A12B, C03C, A04A, A02A, A12A, A02B, N02B, A06A]
+Second visit
+Diagnoses: [@Acute on chronic systolic heart failure@, @Chronic kidney disease, Stage IV (severe)@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Mitral valve disorders@, @Chronic airway obstruction, not elsewhere classified@, @Morbid obesity@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Gout, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Acquired absence of kidney@, @Personal history of malignant neoplasm of kidney@]
+Procedures: [@Insertion or replacement of epicardial lead [electrode] into epicardium@, @Revision or relocation of cardiac device pocket@, @Diagnostic ultrasound of heart@]
+Medications: [R03D, N07A, C09C, C01C, M04A, A03F, R01A, C01D, D07A, N01A, C02D, J01M, C01B, R03A, H04A, A12B, C03C, A10A, A07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Other primary cardiomyopathies@, @Chronic systolic heart failure@, @Chronic kidney disease, Stage IV (severe)@, @Ulcer of heel and midfoot@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Morbid obesity@]
+Procedures: [@Revision or relocation of cardiac device pocket@, @Removal of lead(s) [electrode] without replacement@]
+Medications: [R03D, N05C, C01D, D07A, C08C, C02D, C01B, A12B, C03C, J01D, A01A, N02B]
+
+Patient #10292012:
+First visit
+Diagnoses: [@Other pulmonary embolism and infarction@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Acute venous embolism and thrombosis of deep vessels of distal lower extremity@, @Blood in stool@, @Acute posthemorrhagic anemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obesity, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@, @Leukocytosis, unspecified@, @Hyperpotassemia@, @Abnormal coagulation profile@, @Anxiety state, unspecified@, @Arthropathy, unspecified, site unspecified@, @Adrenal cortical steroids causing adverse effects in therapeutic use@]
+Procedures: [@Interruption of the vena cava@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of thrombolytic agent@, @Other endoscopy of small intestine@, @Colonoscopy@, @Insertion of other (naso-)gastric tube@]
+Medications: [R05C, N05C, A07E, N01A, C09A, N05B, A12B, A10A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Blood in stool@, @Diverticulosis of colon (without mention of hemorrhage)@, @Unspecified essential hypertension@, @Orthostatic hypotension@, @Tachycardia, unspecified@, @Hypovolemia@, @Fever, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pain in limb@, @Edema@, @Arthropathy, unspecified, site unspecified@, @Long-term (current) use of insulin@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@, @Adrenal cortical steroids causing adverse effects in therapeutic use@]
+Procedures: [@Colonoscopy@, @Venous catheterization, not elsewhere classified@]
+Medications: [R05C, N05C, D07A, A07E, J01M, A12B, A10A, A07A, A01A, A02B, N02A, B05C, A12C, N02B]
+Third visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obesity, unspecified@, @Benign essential hypertension@, @Depressive disorder, not elsewhere classified@, @Arthropathy, unspecified, site unspecified@, @Personal history of venous thrombosis and embolism@, @Anticoagulants causing adverse effects in therapeutic use@]
+Procedures: [@Closed [endoscopic] biopsy of large intestine@, @Venous catheterization, not elsewhere classified@]
+Medications: [A07E, C09A, N05B, A12B, N06A, A10A, A02B, N02A, A12C, N02B, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G03C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G03C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G03C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G03C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #10184005:**
+- **First Visit:** This patient initially presented with diverticulitis and an intestinal abscess, requiring a sigmoidectomy and colostomy. They also have atrial fibrillation and pulmonary fibrosis, managed with a variety of medications including anti-inflammatory and cardiovascular agents.
+- **Second Visit:** The patient returned with complications such as a postoperative infection and peritoneal abscess. They continue to have atrial fibrillation and rheumatoid arthritis, indicating chronic inflammatory issues. Management included percutaneous drainage and a continuation of previous medications.
+
+**Patient #10643434:**
+- **First Visit:** This patient has a complex history of kidney cancer, heart failure, and chronic kidney disease, alongside obesity and gout. They underwent nephroureterectomy and hernia repair, with medications targeting respiratory, cardiovascular, and metabolic conditions.
+- **Second Visit:** The patient's heart failure worsened, and they experienced complications from a surgical implant. They have a history of coronary artery disease and obesity, requiring cardiac procedures and an extensive medication regimen.
+- **Third Visit:** The patient continues to struggle with heart failure and severe kidney disease. They have a history of obesity and require ongoing cardiac device management, with medications addressing cardiovascular and respiratory health.
+
+**Patient #10292012:**
+- **First Visit:** This patient experienced acute respiratory and kidney failure, alongside a venous embolism and diabetes. They required intensive care interventions such as mechanical ventilation and thrombolytic therapy, with medications for respiratory and metabolic stabilization.
+- **Second Visit:** The patient returned with unresolved kidney issues and hypertension, experiencing fever and orthostatic hypotension. They continue to manage diabetes and require colonoscopy and catheterization, with medications for blood pressure and diabetes.
+- **Third Visit:** The patient now has posthemorrhagic anemia and continues to manage diabetes and hypertension. They have a history of venous thrombosis and are on anticoagulants, with procedures focused on gastrointestinal and vascular access.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: #10292012**
+
+**Reasoning:** Patient #10292012 is the most plausible candidate for G03C due to their history of endocrine and metabolic issues, including diabetes and obesity. G03C, often used in hormonal therapies, could potentially benefit this patient by addressing underlying hormonal imbalances that may contribute to their metabolic conditions.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #10292012:
+
+**First visit:**
+Original diagnoses: [@Other pulmonary embolism and infarction@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Acute venous embolism and thrombosis of deep vessels of distal lower extremity@, @Blood in stool@, @Acute posthemorrhagic anemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obesity, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@, @Leukocytosis, unspecified@, @Hyperpotassemia@, @Abnormal coagulation profile@, @Anxiety state, unspecified@, @Arthropathy, unspecified, site unspecified@, @Adrenal cortical steroids causing adverse effects in therapeutic use@]
+New diagnoses: [@Sicca syndrome@]
+Original procedures: [@Interruption of the vena cava@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of thrombolytic agent@, @Other endoscopy of small intestine@, @Colonoscopy@, @Insertion of other (naso-)gastric tube@]
+New procedures: [@Occlusion of Vagina, Via Natural or Artificial Opening@]
+Original medications: [R05C, N05C, A07E, N01A, C09A, N05B, A12B, A10A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [G03C]
+
+**Second visit:**
+Original diagnoses: [@Acute kidney failure, unspecified@, @Blood in stool@, @Diverticulosis of colon (without mention of hemorrhage)@, @Unspecified essential hypertension@, @Orthostatic hypotension@, @Tachycardia, unspecified@, @Hypovolemia@, @Fever, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pain in limb@, @Edema@, @Arthropathy, unspecified, site unspecified@, @Long-term (current) use of insulin@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@, @Adrenal cortical steroids causing adverse effects in therapeutic use@]
+New diagnoses: [@Chronic graft-versus-host disease@]
+Original procedures: [@Colonoscopy@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Excision of Vulva, External Approach, Diagnostic@]
+Original medications: [R05C, N05C, D07A, A07E, J01M, A12B, A10A, A07A, A01A, A02B, N02A, B05C, A12C, N02B]
+New medications: [G03C]
+
+**Third visit:**
+Original diagnoses: [@Acute posthemorrhagic anemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obesity, unspecified@, @Benign essential hypertension@, @Depressive disorder, not elsewhere classified@, @Arthropathy, unspecified, site unspecified@, @Personal history of venous thrombosis and embolism@, @Anticoagulants causing adverse effects in therapeutic use@]
+New diagnoses: [@Bipolar I disorder, most recent episode (or current) depressed, unspecified@]
+Original procedures: [@Closed [endoscopic] biopsy of large intestine@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Partial shoulder replacement@]
+Original medications: [A07E, C09A, N05B, A12B, N06A, A10A, A02B, N02A, A12C, N02B, B01A]
+New medications: [G03C]
+---

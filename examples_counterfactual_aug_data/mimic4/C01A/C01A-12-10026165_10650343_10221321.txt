@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01A.
+- We also have a list of medical variables possibly associated with C01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tricuspid valve disorders, specified as nonrheumatic@, @Atrial fibrillation@, @Automatic implantable cardiac defibrillator in situ@, @Subdural hemorrhage@, @Malignant neoplasm of pancreas, part unspecified@, @Paranoid type schizophrenia, unspecified@, @Cardiac arrest@, @Acute on chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Ulcer of other part of lower limb@].
+Procedures: [@Hip bearing surface, metal-on-metal@, @Resection of Ampulla of Vater, Open Approach@, @Phlebography of other intrathoracic veins using contrast material@, @Other and unspecified repair of ventricular septal defect@, @Resection of Left Lower Lung Lobe, Open Approach@, @Extraction of Left Pleura, Open Approach@, @Excision of Left Atrium, Open Approach@, @Resection of Lingula Bronchus, Open Approach@, @Excision of Lingula Bronchus, Open Approach@, @Excision of Pericardium, Open Approach@].
+Medications: [C07A, C03X, C01C, C03C, S01E, B02B, M03A, A12B, R01A, L01D, B01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10026165:
+First visit
+Diagnoses: [@Open wound of forehead, without mention of complication@, @Hyposmolality and/or hyponatremia@, @Open wound of scalp, without mention of complication@, @Unspecified essential hypertension@, @Insomnia, unspecified@, @Unspecified deficiency anemia@, @Acquired absence of both cervix and uterus@, @Acquired absence of intestine (large) (small)@, @Personal history of malignant melanoma of skin@, @Fall from other slipping, tripping, or stumbling@]
+Procedures: [@Closure of skin and subcutaneous tissue of other sites@]
+Medications: [C08C, N06A, A02A, C07A, A01A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Unspecified essential hypertension@, @Insomnia, unspecified@, @Acquired absence of intestine (large) (small)@, @Personal history of malignant melanoma of skin@, @Acquired absence of both cervix and uterus@, @Orthostatic hypotension@, @Hypovolemia@, @Fall resulting in striking against other object@, @Abdominal pain, unspecified site@]
+Procedures: [@Other surgical occlusion of vessels, other vessels of head and neck@]
+Medications: [C08C, N06A, A02A, C07A, A01A, N02A, A12C, N02B, B01A]
+
+Patient #10650343:
+First visit
+Diagnoses: [@Sepsis, unspecified organism@, @COVID-19@, @Pneumonia due to coronavirus disease 2019@, @Immunodeficiency due to drugs@, @Acidosis@, @Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter@, @Hypovolemia@, @Irritable bowel syndrome with constipation@, @Migraine, unspecified, not intractable, without status migrainosus@, @Residual hemorrhoidal skin tags@, @Anxiety disorder, unspecified@, @Encounter for examination for normal comparison and control in clinical research program@]
+Procedures: [@Introduction of Remdesivir Anti-infective into Peripheral Vein, Percutaneous Approach, New Technology Group 5@]
+Medications: [A07E, A07A, A02A, A01A, A12C]
+Second visit
+Diagnoses: [@COVID-19@, @Pneumonia due to coronavirus disease 2019@, @Pneumonia, unspecified organism@, @Hypo-osmolality and hyponatremia@, @Candidal stomatitis@, @Irritable bowel syndrome with constipation@, @Anxiety disorder, unspecified@, @Hypokalemia@, @Other disorders of phosphorus metabolism@, @Anemia, unspecified@, @Residual hemorrhoidal skin tags@, @Migraine, unspecified, not intractable, without status migrainosus@]
+Procedures: [@Drainage of Right Middle Lung Lobe, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Drainage of Right Upper Lung Lobe, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Introduction of Remdesivir Anti-infective into Peripheral Vein, Percutaneous Approach, New Technology Group 5@, @Introduction of Anti-inflammatory into Peripheral Vein, Percutaneous Approach@]
+Medications: [A07A, A12A, A01A, A12C]
+
+Patient #10221321:
+First visit
+Diagnoses: [@Acute and chronic respiratory failure with hypercapnia@, @Acute on chronic diastolic (congestive) heart failure@, @Acute respiratory failure with hypoxia@, @Rheumatoid arthritis, unspecified@, @Autoimmune thyroiditis@, @Nonrheumatic aortic (valve) stenosis@, @Presence of artificial knee joint, bilateral@, @Personal history of irradiation@, @Personal history of nicotine dependence@, @Obesity, unspecified@, @Body mass index [BMI] 36.0-36.9, adult@, @Hypertensive heart disease with heart failure@, @Dependence on supplemental oxygen@, @Iron deficiency anemia, unspecified@, @Other chronic pain@, @Anxiety disorder, unspecified@, @Bacteriuria@]
+Procedures: [@Insertion of Infusion Device into Upper Vein, Percutaneous Approach@]
+Medications: [J01F, M03B, J01E, A07E, R03A, C03C, A10A, A07A, A02A, A02B, B05C, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Rheumatoid arthritis@]
+Procedures: [@Total knee replacement@, @Other local excision or destruction of lesion of joint, knee@]
+Medications: [N07B, M01A, D07A, H03A, D04A, N05B, C03C, A04A, J01D, N06A, C07A, A12A, A01A, A02B, N02A, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Acute on chronic diastolic (congestive) heart failure@, @Acute respiratory failure with hypercapnia@, @Acute respiratory failure with hypoxia@, @Alkalosis@, @Chronic obstructive pulmonary disease with (acute) exacerbation@, @Morbid (severe) obesity due to excess calories@, @Opioid dependence, uncomplicated@, @Body mass index [BMI] 40.0-44.9, adult@, @Autoimmune thyroiditis@, @Hypertensive heart disease with heart failure@, @Nicotine dependence, cigarettes, uncomplicated@, @Rheumatoid arthritis, unspecified@, @Fibromyalgia@, @Age-related osteoporosis without current pathological fracture@, @Presence of artificial knee joint, bilateral@, @Long term (current) use of systemic steroids@, @Anxiety disorder, unspecified@, @Nonrheumatic aortic (valve) stenosis@, @Obstructive sleep apnea (adult) (pediatric)@, @Gastro-esophageal reflux disease without esophagitis@]
+Procedures: [@Respiratory Ventilation, Less than 24 Consecutive Hours@]
+Medications: [R05C, A07E, C08C, H03A, D04A, C03C, J01D, N06A, A10A, A02A, C07A, A02B, B05C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10026165:**
+During the first visit, this patient presented with hypertension, insomnia, and anemia, alongside a history of melanoma and surgical removal of the cervix, uterus, and intestines. The patient also experienced falls and open wounds. Treatment included hypertension and anemia management. In the second visit, the patient continued to deal with hypertension and insomnia, with additional issues of anemia and hypotension, likely related to blood volume loss. The patient also experienced abdominal pain and another fall. The focus remained on managing blood pressure and anemia.
+
+**Patient #10650343:**
+Initially, this patient was treated for COVID-19-related pneumonia and sepsis, with complications from immunosuppressive drugs leading to acidosis and hypovolemia. Anxiety and IBS were also noted. Treatment included antiviral and supportive care. In the second visit, the patient continued to battle COVID-19 pneumonia, with added electrolyte imbalances and anemia. Anxiety and IBS persisted, and treatment focused on managing these conditions alongside the primary infection.
+
+**Patient #10221321:**
+This patient has a complex history of heart failure, respiratory failure, and rheumatoid arthritis, compounded by obesity and autoimmune thyroiditis. The first visit involved managing respiratory and heart failure, with supplemental oxygen dependency. In the second visit, the focus shifted to rheumatoid arthritis, necessitating knee surgery. By the third visit, the patient faced exacerbated heart and respiratory failure, obesity-related issues, and opioid dependence. The treatment plan included respiratory support and managing heart failure.
+
+2. Selection of the Most Suitable Patient:
+Patient #10221321 is the most plausible candidate for receiving C01A, which is typically used for heart-related conditions. This patient has multiple heart-related diagnoses, including heart failure and hypertensive heart disease, making them a suitable candidate for C01A, which could potentially benefit their cardiac conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10221321:
+
+First visit:
+Original diagnoses: [@Acute and chronic respiratory failure with hypercapnia@, @Acute on chronic diastolic (congestive) heart failure@, @Acute respiratory failure with hypoxia@, @Rheumatoid arthritis, unspecified@, @Autoimmune thyroiditis@, @Nonrheumatic aortic (valve) stenosis@, @Presence of artificial knee joint, bilateral@, @Personal history of irradiation@, @Personal history of nicotine dependence@, @Obesity, unspecified@, @Body mass index [BMI] 36.0-36.9, adult@, @Hypertensive heart disease with heart failure@, @Dependence on supplemental oxygen@, @Iron deficiency anemia, unspecified@, @Other chronic pain@, @Anxiety disorder, unspecified@, @Bacteriuria@]
+New diagnoses: [@Acute on chronic systolic heart failure@, @Congestive heart failure, unspecified@]
+Original procedures: [@Insertion of Infusion Device into Upper Vein, Percutaneous Approach@]
+New procedures: []
+Original medications: [J01F, M03B, J01E, A07E, R03A, C03C, A10A, A07A, A02A, A02B, B05C, A12C, B01A, A06A]
+New medications: [C01A, C01C]
+
+Second visit:
+Original diagnoses: [@Rheumatoid arthritis@]
+New diagnoses: []
+Original procedures: [@Total knee replacement@, @Other local excision or destruction of lesion of joint, knee@]
+New procedures: []
+Original medications: [N07B, M01A, D07A, H03A, D04A, N05B, C03C, A04A, J01D, N06A, C07A, A12A, A01A, A02B, N02A, A12C, B01A, A06A]
+New medications: [C01A]
+
+Third visit:
+Original diagnoses: [@Acute on chronic diastolic (congestive) heart failure@, @Acute respiratory failure with hypercapnia@, @Acute respiratory failure with hypoxia@, @Alkalosis@, @Chronic obstructive pulmonary disease with (acute) exacerbation@, @Morbid (severe) obesity due to excess calories@, @Opioid dependence, uncomplicated@, @Body mass index [BMI] 40.0-44.9, adult@, @Autoimmune thyroiditis@, @Hypertensive heart disease with heart failure@, @Nicotine dependence, cigarettes, uncomplicated@, @Rheumatoid arthritis, unspecified@, @Fibromyalgia@, @Age-related osteoporosis without current pathological fracture@, @Presence of artificial knee joint, bilateral@, @Long term (current) use of systemic steroids@, @Anxiety disorder, unspecified@, @Nonrheumatic aortic (valve) stenosis@, @Obstructive sleep apnea (adult) (pediatric)@, @Gastro-esophageal reflux disease without esophagitis@]
+New diagnoses: [@Atrial fibrillation@, @Congestive heart failure, unspecified@]
+Original procedures: [@Respiratory Ventilation, Less than 24 Consecutive Hours@]
+New procedures: []
+Original medications: [R05C, A07E, C08C, H03A, D04A, C03C, J01D, N06A, A10A, A02A, C07A, A02B, B05C, N02B, B01A, A06A]
+New medications: [C01A, C01C]
+---

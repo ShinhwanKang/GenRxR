@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C09A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C09A.
+- We also have a list of medical variables possibly associated with C09A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Unspecified viral meningitis@, @Secondary and unspecified malignant neoplasm of lymph nodes of inguinal region and lower limb@, @Bimalleolar fracture, closed@, @Solitary pulmonary nodule@, @Takotsubo syndrome@, @Traumatic subcutaneous emphysema@, @Cannabis abuse, continuous@, @Encounter for antineoplastic immunotherapy@, @Closed fracture of C5-C7 level with other specified spinal cord injury@, @Excessive or frequent menstruation@].
+Procedures: [@Biopsy of bone, tarsals and metatarsals@, @Revision or removal of pacemaker device@, @Other local excision or destruction of lesion of joint, ankle@, @Implantation or replacement of transvenous lead [electrode] into left ventricular coronary venous system@, @Partial nephrectomy@, @Re-entry operation (aorta)@, @Ligation of thoracic duct@, @Other arthrotomy, hand and finger@, @Resection of vessel with replacement, upper limb vessels@, @Aspiration of bursa@].
+Medications: [V04C, C07A, C10A, C01D, A10B, B01A, A16A, P02B, M01C, A03B, C08C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #18468:
+First visit
+Diagnoses: [@Other postoperative infection@, @Hyperpotassemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Local excision of lesion or tissue of bone, other bones@, @Venous catheterization, not elsewhere classified@]
+Medications: [N07B, C09C, C01E, J01C, J01M, C10A, N02A, C07A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Other colostomy and enterostomy complication@, @Hepatic encephalopathy@, @Alcoholic cirrhosis of liver@, @Esophageal varices with bleeding@, @Other septicemia due to gram-negative organisms@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Unspecified protein-calorie malnutrition@, @Pneumonia, organism unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Hyperosmolality and/or hypernatremia@, @Portal vein thrombosis@, @Alcohol withdrawal@, @Portal hypertension@, @Anemia, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Other and unspecified alcohol dependence, continuous@]
+Procedures: [@Intra-abdominal venous shunt@, @Other endovascular procedures on other vessels@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D10A, C03D, C05A, B02B, A04A, A02A, J01C, N05A, C01C, N05B, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #20373:
+First visit
+Diagnoses: [@Other injury into spleen without mention of open wound into cavity@, @Pneumonitis due to inhalation of food or vomitus@, @Closed fracture of one rib@, @Unspecified fall@, @Anemia, unspecified@, @Unspecified acquired hypothyroidism@, @Constipation, unspecified@]
+Procedures: [@Total splenectomy@, @Transfusion of packed cells@]
+Medications: [H03A, A02A, N05B, J01M, N02A, A12B, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Other specified complications of procedures not elsewhere classified@, @Unspecified acquired hypothyroidism@, @Other restorative surgery causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Other lysis of peritoneal adhesions@]
+Medications: [H03A, A02A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #13214:
+First visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Kidney replaced by transplant@, @Insulin pump status@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Restless legs syndrome (RLS)@, @Depressive disorder, not elsewhere classified@, @Long-term (current) use of insulin@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Mononeuritis of unspecified site@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [N04B, R03D, L04A, H04A, J01E, A04A, C01B, R01A, A10A, N06A, R03A, N02A, B05C, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Contact dermatitis and other eczema, unspecified cause@, @Acute kidney failure, unspecified@, @Chronic kidney disease, unspecified@, @Hyperpotassemia@, @Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Polyneuropathy in diabetes@, @Long-term (current) use of insulin@, @Hypogammaglobulinemia, unspecified@, @Anemia of other chronic disease@, @Unspecified acquired hypothyroidism@, @Vaginitis and vulvovaginitis, unspecified@]
+Procedures: [@Closed biopsy of skin and subcutaneous tissue@]
+Medications: [N07B, D06A, D01A, D07A, H03A, A07E, D04A, A02A, N05B, A10A, N06A, N05C, C10A, A12A, N02A, A12B, B05C, A01A, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C09A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C09A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C09A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C09A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #18468:**
+
+- **First Visit:** This patient has a history of cardiovascular issues, including coronary artery disease, hypertension, and a past myocardial infarction. They have undergone coronary angioplasty and have a history of prostate cancer. The presence of hyperpotassemia and diabetes indicates a complex metabolic profile. The procedures performed suggest ongoing management of cardiovascular and potential renal complications.
+  
+- **Second Visit:** The patient's condition has deteriorated, with complications such as hepatic encephalopathy and acute kidney failure, likely related to alcoholic cirrhosis and portal hypertension. The presence of esophageal varices and anemia suggests significant liver dysfunction. The patient also exhibits signs of severe infection and respiratory failure, requiring intensive interventions like mechanical ventilation and nutritional support.
+
+**Patient #20373:**
+
+- **First Visit:** This patient experienced trauma-related conditions, including a splenic injury and rib fracture, accompanied by anemia and hypothyroidism. The treatment involved a splenectomy and blood transfusions, indicating significant blood loss or anemia management.
+  
+- **Second Visit:** Postoperative complications have arisen, including intestinal adhesions causing obstruction. The patient continues to manage hypothyroidism, and the procedures suggest efforts to address surgical complications.
+
+**Patient #13214:**
+
+- **First Visit:** This patient has type I diabetes with complications such as ketoacidosis and renal issues, managed with an insulin pump. They also have hypertension and hypothyroidism, with additional neurological symptoms like restless legs syndrome and depression. The patient's kidney transplant status indicates a history of severe renal disease.
+  
+- **Second Visit:** The patient's condition includes acute and chronic kidney issues, with diabetes-related neurological manifestations. Anemia and hypothyroidism persist, and the presence of hyperpotassemia suggests ongoing metabolic challenges. The procedures and medications indicate continued management of these complex conditions.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: Patient #13214**
+
+**Reasoning:** Patient #13214 is the most suitable candidate for C09A, an antihypertensive medication, due to their history of hypertension and complex metabolic conditions, including diabetes and renal issues. The management of hypertension is crucial in preventing further renal deterioration and managing cardiovascular risk, making C09A a potentially beneficial addition to their treatment plan.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #13214:
+
+First visit:
+Original diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Kidney replaced by transplant@, @Insulin pump status@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Restless legs syndrome (RLS)@, @Depressive disorder, not elsewhere classified@, @Long-term (current) use of insulin@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Mononeuritis of unspecified site@]
+New diagnoses: [@Solitary pulmonary nodule@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Biopsy of bone, tarsals and metatarsals@]
+Original medications: [N04B, R03D, L04A, H04A, J01E, A04A, C01B, R01A, A10A, N06A, R03A, N02A, B05C, N02B, A12C, B01A, A06A]
+New medications: [C09A, C08C]
+
+Second visit:
+Original diagnoses: [@Contact dermatitis and other eczema, unspecified cause@, @Acute kidney failure, unspecified@, @Chronic kidney disease, unspecified@, @Hyperpotassemia@, @Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Polyneuropathy in diabetes@, @Long-term (current) use of insulin@, @Hypogammaglobulinemia, unspecified@, @Anemia of other chronic disease@, @Unspecified acquired hypothyroidism@, @Vaginitis and vulvovaginitis, unspecified@]
+New diagnoses: [@Takotsubo syndrome@]
+Original procedures: [@Closed biopsy of skin and subcutaneous tissue@]
+New procedures: [@Aspiration of bursa@]
+Original medications: [N07B, D06A, D01A, D07A, H03A, A07E, D04A, A02A, N05B, A10A, N06A, N05C, C10A, A12A, N02A, A12B, B05C, A01A, A12C, B01A, A02B]
+New medications: [C09A, C07A]
+
+---

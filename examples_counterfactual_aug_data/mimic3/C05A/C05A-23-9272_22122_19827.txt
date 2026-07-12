@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C05A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C05A.
+- We also have a list of medical variables possibly associated with C05A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Takotsubo syndrome@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Fracture of medial malleolus, closed@, @Accidental fall from commode@, @Calculus of bile duct with acute cholecystitis, with obstruction@, @Unspecified circulatory system disorder@, @Unspecified adjustment reaction@, @Unspecified disease of pancreas@, @Other digestive system complications@, @Meningitis due to gram-negative bacteria, not elsewhere classified@].
+Procedures: [@Closed reduction of fracture without internal fixation, femur@, @Open biopsy of small intestine@, @Other fasciectomy@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Closure of fistula of diaphragm@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Incision of pilonidal sinus or cyst@].
+Medications: [L01D, L01A, C02C, P03A, P01A, C08D, L01C, C01A, R03A, B01A, A07E].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9272:
+First visit
+Diagnoses: [@Aspergillosis@, @Pneumonia in aspergillosis@, @Alkalosis@, @Acidosis@, @Unspecified septicemia@, @Sepsis@, @Multiple myeloma, without mention of having achieved remission@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of platelets@]
+Medications: [D06B, J02A, J01F, B02B, J01M, A07A, A12B, B05C, N02B, A12C, A06A]
+Second visit
+Diagnoses: [@Multiple myeloma, without mention of having achieved remission@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Severe sepsis@, @Aspergillosis@, @Septic shock@, @Acute kidney failure, unspecified@, @Acidosis@, @Alkalosis@, @Hyposmolality and/or hyponatremia@, @Open wound of chest (wall), without mention of complication@, @Infection with microorganisms resistant to penicillins@, @Hypercalcemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Person awaiting admission to adequate facility elsewhere@, @Abnormal coagulation profile@]
+Procedures: [@Spinal tap@, @Incision with removal of foreign body or device from skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@, @Transfusion of packed cells@, @Transfusion of platelets@]
+Medications: [B02A, D06B, M04A, B02B, A07E, C01B, R01A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #22122:
+First visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Malignant neoplasm of other specified sites of pancreas@, @Secondary malignant neoplasm of other digestive organs and spleen@, @Other and unspecified coagulation defects@, @Secondary malignant neoplasm of skin@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Varices of other sites@, @Chronic kidney disease, unspecified@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Other and unspecified hyperlipidemia@, @Aortocoronary bypass status@, @Long-term (current) use of aspirin@, @Long-term (current) use of insulin@]
+Procedures: [@Other endoscopy of small intestine@, @Closed biopsy of skin and subcutaneous tissue@]
+Medications: [A11C, B02B, A10A, C10A, C03C, C07A, A01A, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Ostium secundum type atrial septal defect@, @Acute kidney failure, unspecified@, @Pneumonia, organism unspecified@, @Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Congestive heart failure, unspecified@, @Paroxysmal ventricular tachycardia@, @Other specified forms of chronic ischemic heart disease@]
+Procedures: [@Other and unspecified repair of atrial septal defect@, @(Aorto)coronary bypass of two coronary arteries@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Injection or infusion of nesiritide@, @Closed [percutaneous] [needle] biopsy of kidney@, @Diagnostic ultrasound of heart@]
+Medications: [C03A, J01F, N07A, C08C, C01D, D04A, C02D, R01A, J01M, N01A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #19827:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute respiratory failure@, @Paraplegia@, @Pressure ulcer, lower back@, @Acute kidney failure, unspecified@, @Chronic systolic heart failure@, @Unspecified septicemia@, @Severe sepsis@, @Acidosis@, @Septic shock@, @Pressure ulcer, buttock@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@, @Congestive heart failure, unspecified@, @Cardiac arrest@, @Other specified forms of chronic ischemic heart disease@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J01G, M03B, A03B, A03F, B03B, A04A, A02A, J01D, N03A, C01C, N05B, R01A, N06A, N05C, R03A, A07A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Cellulitis and abscess of upper arm and forearm@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Coronary atherosclerosis of native coronary artery@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Asthma, unspecified type, unspecified@, @Degeneration of lumbar or lumbosacral intervertebral disc@]
+Procedures: [@(Aorto)coronary bypass of one coronary artery@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of platelet inhibitor@, @Other incision with drainage of skin and subcutaneous tissue@]
+Medications: [A03B, C01E, C02D, J01D, N05B, A10A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Paraplegia@, @Pressure ulcer, lower back@, @Pressure ulcer, hip@, @Chronic systolic heart failure@, @Severe sepsis@, @Esophageal reflux@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Neurogenic bladder NOS@, @Asthma, unspecified type, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Aortocoronary bypass status@, @Unspecified accident@]
+Procedures: [@Nonexcisional debridement of wound, infection or burn@]
+Medications: [J01G, M03B, R05C, B03B, A02A, N03A, R01A, N06A, R03A, C10A, A07A, N02A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C05A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C05A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C05A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C05A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #9272:**
+During the first visit, this patient presented with multiple infections, including aspergillosis and septicemia, alongside metabolic imbalances like alkalosis and acidosis. They also have chronic conditions such as hypertension and type II diabetes. Treatments included transfusions and venous catheterization, with a medication regimen targeting infections and metabolic support. The second visit showed a progression to severe sepsis and septic shock, with complications such as acute kidney failure and hypercalcemia. The patient continued to receive intensive care, including spinal tap and transfusions, with an expanded medication list addressing both acute and chronic conditions.
+
+**Patient #22122:**
+Initially, this patient had severe gastrointestinal bleeding leading to anemia, compounded by pancreatic cancer and its metastases. Chronic conditions included kidney disease and diabetes with eye complications. Procedures focused on diagnostic endoscopy and biopsy, while medications managed hypertension, diabetes, and hyperlipidemia. In the second visit, the patient developed heart complications, including atrial septal defect and heart failure, requiring cardiac surgeries and catheterization. Medications were adjusted to address heart failure and ischemic heart disease.
+
+**Patient #19827:**
+The first visit involved respiratory failure due to aspiration, alongside paraplegia and pressure ulcers. The patient also experienced severe sepsis and septic shock, with chronic heart failure and a history of thrombosis. Treatments included mechanical ventilation and nutritional support, with medications for infection control and heart failure. The second visit focused on coronary artery disease, requiring bypass surgery, and infections related to vascular devices. The third visit saw recurring septicemia and urinary tract infection, with ongoing paraplegia and pressure ulcers. The patient continued to manage chronic heart failure and neurogenic bladder.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #19827** is the most suitable candidate for receiving C05A. This patient has a complex cardiovascular history, including chronic heart failure and coronary artery disease, which could potentially benefit from C05A, a medication typically used for circulatory system disorders. The presence of chronic ischemic heart disease and recurrent infections further supports the potential benefit of this medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19827:
+
+First visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute respiratory failure@, @Paraplegia@, @Pressure ulcer, lower back@, @Acute kidney failure, unspecified@, @Chronic systolic heart failure@, @Unspecified septicemia@, @Severe sepsis@, @Acidosis@, @Septic shock@, @Pressure ulcer, buttock@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@, @Congestive heart failure, unspecified@, @Cardiac arrest@, @Other specified forms of chronic ischemic heart disease@]
+New diagnoses: [@Unspecified circulatory system disorder@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@]
+Original medications: [J01G, M03B, A03B, A03F, B03B, A04A, A02A, J01D, N03A, C01C, N05B, R01A, N06A, N05C, R03A, A07A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C05A, L01D]
+
+Second visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Cellulitis and abscess of upper arm and forearm@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Coronary atherosclerosis of native coronary artery@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Asthma, unspecified type, unspecified@, @Degeneration of lumbar or lumbosacral intervertebral disc@]
+New diagnoses: [@Unspecified adjustment reaction@]
+Original procedures: [@(Aorto)coronary bypass of one coronary artery@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of platelet inhibitor@, @Other incision with drainage of skin and subcutaneous tissue@]
+New procedures: [@Other sympathectomy and ganglionectomy@]
+Original medications: [A03B, C01E, C02D, J01D, N05B, A10A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C05A, C02C]
+
+Third visit:
+Original diagnoses: [@Unspecified septicemia@, @Septic shock@, @Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Paraplegia@, @Pressure ulcer, lower back@, @Pressure ulcer, hip@, @Chronic systolic heart failure@, @Severe sepsis@, @Esophageal reflux@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Neurogenic bladder NOS@, @Asthma, unspecified type, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Aortocoronary bypass status@, @Unspecified accident@]
+New diagnoses: [@Other digestive system complications@]
+Original procedures: [@Nonexcisional debridement of wound, infection or burn@]
+New procedures: [@Excision of lesion of adrenal gland@]
+Original medications: [J01G, M03B, R05C, B03B, A02A, N03A, R01A, N06A, R03A, C10A, A07A, N02A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [C05A, P03A]
+---

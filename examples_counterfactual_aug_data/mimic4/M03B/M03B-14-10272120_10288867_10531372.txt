@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (M03B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed M03B.
+- We also have a list of medical variables possibly associated with M03B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Head injury, unspecified@, @Displacement of lumbar intervertebral disc without myelopathy@, @Other acute pain@, @Acquired spondylolisthesis@, @Unspecified osteomyelitis, other specified sites@, @Anorexia nervosa@, @Closed fracture of other facial bones@, @Poisoning by benzodiazepine-based tranquilizers@, @Paraplegia@, @Other malignant neoplasm without specification of site@].
+Procedures: [@Excision or destruction of intervertebral disc, unspecified@, @Insertion of biological graft@, @Dilation of Stomach, Pylorus, Via Natural or Artificial Opening Endoscopic@, @Incision of prostate@, @Fusion of Lumbosacral Joint with Autologous Tissue Substitute, Anterior Approach, Anterior Column, Open Approach@, @Detachment at Left Lower Arm, Mid, Open Approach@, @Detachment at Right Lower Arm, Mid, Open Approach@, @Reposition Ulnar Nerve, Open Approach@, @Reposition Median Nerve, Open Approach@, @Reposition Radial Nerve, Open Approach@].
+Medications: [G03B, N07X, N04A, P01B, N06B, N01B, A03A, N07B, N03A, N02C, L01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10272120:
+First visit
+Diagnoses: [@Other chest pain@, @Hyposmolality and/or hyponatremia@, @Anemia, unspecified@, @Postinflammatory pulmonary fibrosis@, @Unspecified essential hypertension@, @Osteoporosis, unspecified@, @Other and unspecified hyperlipidemia@, @Unspecified glaucoma@, @Macular degeneration (senile), unspecified@]
+Procedures: [@Electrocardiogram@, @Other puncture of vein@, @Other nonoperative respiratory measurements@, @Routine chest x-ray, so described@]
+Medications: [S01E, A10B, C03A, C09A, C10A, A02A, C07A, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Other disorders of neurohypophysis@, @Pneumonia, organism unspecified@, @Toxic encephalopathy@, @Benign essential hypertension@, @Postinflammatory pulmonary fibrosis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hyperpotassemia@, @Leukocytosis, unspecified@, @Macular degeneration (senile), unspecified@, @Osteoporosis, unspecified@, @Dementia, unspecified, without behavioral disturbance@, @Unspecified glaucoma@, @Other and unspecified hyperlipidemia@, @Personal history of traumatic fracture@]
+Procedures: [@Central venous catheter placement with guidance@]
+Medications: [J01F, S01E, C08C, J01M, C09A, C01B, N05A, H04A, A12B, J01D, A07A, A02A, C07A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Other encephalopathy@, @Hematoma complicating a procedure@, @Acute posthemorrhagic anemia@, @Fall from other slipping, tripping, or stumbling@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Postinflammatory pulmonary fibrosis@, @Osteoporosis, unspecified@, @Other and unspecified hyperlipidemia@, @Scoliosis [and kyphoscoliosis], idiopathic@]
+Procedures: [@Closed reduction of fracture with internal fixation, femur@]
+Medications: [S01E, A10B, C08C, C09A, N05A, H04A, J01D, C07A, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10288867:
+First visit
+Diagnoses: [@Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Personal history of malignant neoplasm of bronchus and lung@, @Unspecified essential hypertension@, @Chronic obstructive asthma, unspecified@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Accidental cut, puncture, perforation or hemorrhage during surgical operation@, @Accidents occurring in residential institution@, @Other iatrogenic hypotension@, @Tachycardia, unspecified@, @Esophageal reflux@]
+Procedures: [@Exteriorization of small intestine@, @Other anterior resection of rectum@, @Implantation or insertion of radioactive elements@, @Transabdominal proctosigmoidoscopy@, @Repair and plastic operations on spleen@]
+Medications: [G04C, A07D, A03F, R03A, A12B, C03C, A04A, C07A, A12A, A02B, N02A, B05C, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Secondary malignant neoplasm of bone and bone marrow@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@, @Ileostomy status@, @Personal history of malignant neoplasm of bronchus and lung@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Chronic airway obstruction, not elsewhere classified@, @Hyperpotassemia@]
+Procedures: [@Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@]
+Medications: [G04C, N07B, C01B, R03A, N03A, H04A, A02A, C07A, A01A, A02B, N02A, B05C, B01A, A06A]
+Third visit
+Diagnoses: [@Secondary malignant neoplasm of bone and bone marrow@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@, @Antineoplastic chemotherapy induced anemia@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Personal history of malignant neoplasm of bronchus and lung@, @Dysthymic disorder@, @Chronic obstructive asthma, unspecified@]
+Procedures: [@Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Excision of bone for graft, other bones@, @Excision or destruction of lesion of spinal cord or spinal meninges@, @Other cervical fusion of the posterior column, posterior technique@, @Fusion or refusion of 2-3 vertebrae@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D10A, G04C, R05D, N05C, N01A, C01B, N05A, R03A, N03A, N05B, H04A, A04A, N06A, A02A, C07A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10531372:
+First visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Compression of brain@, @Acute on chronic systolic heart failure@, @Cerebral artery occlusion, unspecified with cerebral infarction@, @Unspecified protein-calorie malnutrition@, @Hyperosmolality and/or hypernatremia@, @Unspecified fall@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Incision of cerebral meninges@, @Other repair of cerebral meninges@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [C01A, J01E, C05A, N05C, N01A, C08C, C02D, N03A, H04A, A12B, C03C, J01D, A02A, C07A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing M03B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving M03B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received M03B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [M03B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10272120:**
+This patient has a history of essential hypertension, osteoporosis, and pulmonary fibrosis, with additional complications such as anemia and glaucoma. Over multiple visits, they experienced neurohypophysis disorders, pneumonia, and encephalopathy. Their treatments have included cardiovascular medications, antibiotics, and treatments for osteoporosis and glaucoma. The patient also experienced a fall and surgical complications, indicating a complex medical history with potential for pain management needs.
+
+**Patient #10288867:**
+This patient has a significant history of multiple malignant neoplasms, including those affecting the lymph nodes, brain, and bone marrow. They also have a history of hypertension, asthma, and prostate hypertrophy. Their treatment history includes surgical interventions for cancer, chemotherapy, and medications for respiratory and cardiovascular conditions. The presence of chronic pain and potential nerve involvement due to cancer history could make them a candidate for M03B.
+
+**Patient #10531372:**
+This patient has a history of subdural hemorrhage, brain compression, and heart failure, alongside chronic conditions like atrial fibrillation and coronary artery disease. They have undergone invasive procedures such as cerebral meninges repair and gastrostomy, indicating severe neurological and nutritional issues. The patient is on anticoagulants and has a history of breast cancer. The neurological and cardiovascular conditions suggest a complex medical profile with potential for pain management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10288867** is the most suitable candidate for receiving M03B. This decision is based on their history of multiple malignant neoplasms and chronic pain conditions, which could benefit from muscle relaxants like M03B. The presence of nerve involvement and chronic pain due to cancer history aligns with the potential benefits of M03B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10288867:
+
+First visit:
+Original diagnoses: [@Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Personal history of malignant neoplasm of bronchus and lung@, @Unspecified essential hypertension@, @Chronic obstructive asthma, unspecified@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Accidental cut, puncture, perforation or hemorrhage during surgical operation@, @Accidents occurring in residential institution@, @Other iatrogenic hypotension@, @Tachycardia, unspecified@, @Esophageal reflux@]
+New diagnoses: [@Other acute pain@, @Displacement of lumbar intervertebral disc without myelopathy@]
+Original procedures: [@Exteriorization of small intestine@, @Other anterior resection of rectum@, @Implantation or insertion of radioactive elements@, @Transabdominal proctosigmoidoscopy@, @Repair and plastic operations on spleen@]
+New procedures: [@Excision or destruction of intervertebral disc, unspecified@]
+Original medications: [G04C, A07D, A03F, R03A, A12B, C03C, A04A, C07A, A12A, A02B, N02A, B05C, A12C, N02B, A06A]
+New medications: [M03B, N06B]
+
+Second visit:
+Original diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Secondary malignant neoplasm of bone and bone marrow@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@, @Ileostomy status@, @Personal history of malignant neoplasm of bronchus and lung@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Chronic airway obstruction, not elsewhere classified@, @Hyperpotassemia@]
+New diagnoses: [@Paraplegia@]
+Original procedures: [@Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@]
+New procedures: [@Reposition Ulnar Nerve, Open Approach@]
+Original medications: [G04C, N07B, C01B, R03A, N03A, H04A, A02A, C07A, A01A, A02B, N02A, B05C, B01A, A06A]
+New medications: [M03B, N07X]
+
+Third visit:
+Original diagnoses: [@Secondary malignant neoplasm of bone and bone marrow@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@, @Antineoplastic chemotherapy induced anemia@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Personal history of malignant neoplasm of bronchus and lung@, @Dysthymic disorder@, @Chronic obstructive asthma, unspecified@]
+New diagnoses: [@Other malignant neoplasm without specification of site@]
+Original procedures: [@Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Excision of bone for graft, other bones@, @Excision or destruction of lesion of spinal cord or spinal meninges@, @Other cervical fusion of the posterior column, posterior technique@, @Fusion or refusion of 2-3 vertebrae@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Fusion of Lumbosacral Joint with Autologous Tissue Substitute, Anterior Approach, Anterior Column, Open Approach@]
+Original medications: [D10A, G04C, R05D, N05C, N01A, C01B, N05A, R03A, N03A, N05B, H04A, A04A, N06A, A02A, C07A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [M03B, L01A]
+---

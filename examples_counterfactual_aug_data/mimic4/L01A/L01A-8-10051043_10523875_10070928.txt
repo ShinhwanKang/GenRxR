@@ -1,0 +1,155 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01A.
+- We also have a list of medical variables possibly associated with L01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Hallucinations@, @Other amyloidosis@, @Neutropenia, unspecified@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Acute myeloblastic leukemia, in remission@, @Fever@, @Multiple myeloma, without mention of having achieved remission@, @Encounter for antineoplastic immunotherapy@, @Fever presenting with conditions classified elsewhere@, @Encounter for therapeutic drug monitoring@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Transfusion of Nonautologous Hematopoietic Stem Cells into Peripheral Vein, Percutaneous Approach@, @Transfusion of Nonautologous Bone Marrow into Central Vein, Percutaneous Approach@, @Transplant from live related donor@, @Allogeneic hematopoietic stem cell transpant without purging@, @Allogeneic bone marrow transplant without purging@, @Venous cutdown@, @Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@, @Cord blood stem cell transplant@, @Fluoroscopy of Superior Vena Cava using Other Contrast, Guidance@].
+Medications: [N05B, A05A, A07D, D06B, L01B, L01C, L01D, D01A, J02A, J01M, D04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10051043:
+First visit
+Diagnoses: [@Urinary tract infection, site not specified@, @Hypo-osmolality and hyponatremia@, @Aphasia@, @Dysarthria and anarthria@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Unspecified place or not applicable@, @Hypocalcemia@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Paroxysmal atrial fibrillation@, @Coma scale, eyes open, spontaneous, at arrival to emergency department@, @Coma scale, best verbal response, oriented, at arrival to emergency department@, @Coma scale, best motor response, obeys commands, at arrival to emergency department@, @Patient's other noncompliance with medication regimen@, @Patient's intentional underdosing of medication regimen for other reason@, @Herpesviral infection, unspecified@, @Orthostatic hypotension@, @Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere@, @Major depressive disorder, single episode, unspecified@, @Adjustment disorder with depressed mood@, @Hyperkalemia@]
+Procedures: [@Restriction of Left Internal Carotid Artery with Extraluminal Device, Open Approach@, @Drainage of Spinal Canal, Percutaneous Approach, Diagnostic@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@, @Fluoroscopy of Left Vertebral Artery@, @Fluoroscopy of Bilateral Common Carotid Arteries@, @Immobilization of Head using Other Device@]
+Medications: [C02D, J01D, A10A, C07A, A01A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Chronic kidney disease, stage 4 (severe)@, @Organ-limited amyloidosis@, @Cerebral amyloid angiopathy@, @Dizziness and giddiness@, @Other abnormalities of gait and mobility@, @Diplopia@, @Unspecified symptoms and signs involving cognitive functions and awareness@, @Paroxysmal atrial fibrillation@, @Essential (primary) hypertension@, @Cerebral aneurysm, nonruptured@, @Anemia, unspecified@, @Encounter for immunization@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+Procedures: [@Drainage of Spinal Canal, Percutaneous Approach, Diagnostic@, @Excision of Abdomen Skin, External Approach, Diagnostic@]
+Medications: [C07A, A12A]
+Third visit
+Diagnoses: [@Unspecified viral hepatitis B without hepatic coma@, @Acute kidney failure, unspecified@, @Hemoptysis@, @Hyperglycemia, unspecified@, @Anemia, unspecified@, @Long term (current) use of systemic steroids@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+Procedures: [@Drainage of Right Middle Lobe Bronchus, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+Medications: [J01E, D04A, H04A, A10A, A02A, B05C, A12C, B01A, A06A]
+
+Patient #10523875:
+First visit
+Diagnoses: [@Body mass index [BMI] 45.0-49.9, adult@, @Acute posthemorrhagic anemia@, @Morbid (severe) obesity due to excess calories@, @Contact with and (suspected) exposure to COVID-19@, @Essential (primary) hypertension@, @Major depressive disorder, single episode, unspecified@, @Unspecified osteoarthritis, unspecified site@, @Overactive bladder@, @Type 2 diabetes mellitus with diabetic polyneuropathy@]
+Procedures: [@Reposition Left Acetabulum with Internal Fixation Device, Open Approach@, @Reposition Left Tibia with Internal Fixation Device, Open Approach@]
+Medications: [N06A, A02A, N02A, B05C, A12C]
+Second visit
+Diagnoses: [@Infection following a procedure, superficial incisional surgical site, initial encounter@, @Body mass index [BMI] 45.0-49.9, adult@, @Contact with and (suspected) exposure to COVID-19@, @Type 2 diabetes mellitus without complications@, @Essential (primary) hypertension@, @Unspecified osteoarthritis, unspecified site@, @Major depressive disorder, single episode, unspecified@, @Overactive bladder@, @Morbid (severe) obesity due to excess calories@, @Proteus (mirabilis) (morganii) as the cause of diseases classified elsewhere@, @Long term (current) use of insulin@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Other specified places as the place of occurrence of the external cause@]
+Procedures: [@Excision of Left Upper Leg Subcutaneous Tissue and Fascia, Open Approach@, @Drainage of Left Hip Joint, Open Approach, Diagnostic@]
+Medications: [N06A, A07A, A02A, A12A, N02A, B05C, A12C, A06A]
+
+Patient #10070928:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Cellulitis and abscess of leg, except foot@, @Acute myeloid leukemia, without mention of having achieved remission@, @Pancytopenia@, @Ulcer of other part of lower limb@, @Long-term (current) use of anticoagulants@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Anemia in neoplastic disease@, @Anorexia@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [D06B, D06A, C09A, N05B, A12B, J01D, N06A, A07A, C07A, A02B, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Ulcer of other part of lower limb@, @Acute myeloid leukemia, without mention of having achieved remission@, @Personal history of malignant neoplasm of bladder@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Macular degeneration (senile), unspecified@, @Lumbago@, @Barrett's esophagus@, @Depressive disorder, not elsewhere classified@, @Anxiety state, unspecified@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Medications: [G03A, L01B, D07A, N05B, A04A, N06A, C07A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Pneumonia, organism unspecified@, @Acute myeloid leukemia, without mention of having achieved remission@, @Ulcer of calf@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of bladder@, @Anemia in neoplastic disease@, @Thrombocytopenia, unspecified@, @Lumbago@, @Barrett's esophagus@, @Depressive disorder, not elsewhere classified@, @Anxiety state, unspecified@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Medications: [G03A, J01F, L01B, N05B, A04A, N06A, C07A, A01A, A02B, N02A, A12C, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #10051043:**
+- **First Visit:** This patient presents with a complex medical history including chronic kidney disease and paroxysmal atrial fibrillation. They also have a history of transient ischemic attacks and are experiencing electrolyte imbalances such as hypo-osmolality and hyperkalemia. Procedures during this visit focus on vascular imaging and management, possibly related to their cardiovascular issues.
+- **Second Visit:** The patient's chronic kidney disease has progressed to stage 4, and they are now dealing with amyloidosis, which could be impacting their cognitive and mobility functions. Anemia and hypertension are ongoing issues, with procedures addressing potential skin or abdominal concerns.
+- **Third Visit:** Acute kidney failure is a new concern, alongside viral hepatitis B. The patient continues to manage anemia and hyperglycemia, with a history of steroid use. Procedures are focused on respiratory diagnostics.
+
+**Patient #10523875:**
+- **First Visit:** This patient struggles with severe obesity and its complications, including hypertension and type 2 diabetes with neuropathy. They have a history of depression and osteoarthritis, and recent exposure to COVID-19. Surgical interventions are focused on orthopedic issues.
+- **Second Visit:** Post-surgical infections and complications are noted, alongside ongoing management of obesity, diabetes, and hypertension. The patient continues to deal with depression and osteoarthritis, with a new bacterial infection complicating their condition.
+
+**Patient #10070928:**
+- **First Visit:** The primary concern is acute myeloid leukemia, with associated conditions such as pancytopenia and anemia. The patient also deals with hypertension and atrial fibrillation. Treatment includes blood transfusions, likely to manage anemia.
+- **Second Visit:** The focus remains on leukemia, with chemotherapy being a central treatment. The patient has a history of bladder cancer and is experiencing other chronic conditions like hypertension and mental health issues.
+- **Third Visit:** The patient's leukemia treatment continues, with ongoing chemotherapy. They face complications such as thrombocytopenia and anemia, alongside a history of bladder cancer and persistent mental health challenges.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient:** Patient #10070928
+
+**Reasoning:** Patient #10070928 is the most suitable candidate for receiving L01A, as they are actively undergoing treatment for acute myeloid leukemia. L01A, being an antineoplastic agent, aligns with their current chemotherapy regimen. The patient's history of leukemia and associated hematological issues makes them a plausible candidate for this medication.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #10070928:
+
+**First Visit:**
+- Original diagnoses: [@Pneumonia, organism unspecified@, @Cellulitis and abscess of leg, except foot@, @Acute myeloid leukemia, without mention of having achieved remission@, @Pancytopenia@, @Ulcer of other part of lower limb@, @Long-term (current) use of anticoagulants@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Anemia in neoplastic disease@, @Anorexia@]
+- New diagnoses: [@Neutropenia, unspecified@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@]
+- Original procedures: [@Transfusion of packed cells@]
+- New procedures: [@Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@]
+- Original medications: [D06B, D06A, C09A, N05B, A12B, J01D, N06A, A07A, C07A, A02B, A12C, N02B, B01A, A06A]
+- New medications: [L01A, L01B]
+
+**Second Visit:**
+- Original diagnoses: [@Encounter for antineoplastic chemotherapy@, @Ulcer of other part of lower limb@, @Acute myeloid leukemia, without mention of having achieved remission@, @Personal history of malignant neoplasm of bladder@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Macular degeneration (senile), unspecified@, @Lumbago@, @Barrett's esophagus@, @Depressive disorder, not elsewhere classified@, @Anxiety state, unspecified@]
+- New diagnoses: [@Encounter for antineoplastic immunotherapy@]
+- Original procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+- New procedures: [@Autologous hematopoietic stem cell transplant without purging@]
+- Original medications: [G03A, L01B, D07A, N05B, A04A, N06A, C07A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+- New medications: [L01A]
+
+**Third Visit:**
+- Original diagnoses: [@Encounter for antineoplastic chemotherapy@, @Pneumonia, organism unspecified@, @Acute myeloid leukemia, without mention of having achieved remission@, @Ulcer of calf@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of bladder@, @Anemia in neoplastic disease@, @Thrombocytopenia, unspecified@, @Lumbago@, @Barrett's esophagus@, @Depressive disorder, not elsewhere classified@, @Anxiety state, unspecified@]
+- New diagnoses: [@Fever presenting with conditions classified elsewhere@]
+- Original procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+- New procedures: [@Transfusion of Nonautologous Hematopoietic Stem Cells into Peripheral Vein, Percutaneous Approach@]
+- Original medications: [G03A, J01F, L01B, N05B, A04A, N06A, C07A, A01A, A02B, N02A, A12C, A06A]
+- New medications: [L01A]
+
+---

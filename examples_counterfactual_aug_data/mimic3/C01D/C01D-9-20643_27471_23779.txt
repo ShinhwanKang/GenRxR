@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01D.
+- We also have a list of medical variables possibly associated with C01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Malignant neoplasm of bladder, part unspecified@, @Encounter for antineoplastic immunotherapy@, @Body Mass Index 45.0-49.9, adult@, @Rheumatic aortic stenosis@, @Accidents occurring in public building@, @Accidental fall from commode@, @Elevated blood pressure reading without diagnosis of hypertension@, @Open fracture of unspecified part of fibula with tibia@, @Glaucoma stage, unspecified@, @Unspecified congenital anomaly of heart@].
+Procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Revision of lead [electrode]@, @Repair of atrial septal defect with tissue graft@, @Replacement of automatic cardioverter/defibrillator lead(s) only@, @Percutaneous nephrostomy with fragmentation@, @Allogeneic bone marrow transplant without purging@, @Insertion of sternal fixation device with rigid plates@, @Aspiration of bursa@, @Heart revascularization by arterial implant@, @Phacoemulsification and aspiration of cataract@].
+Medications: [C07A, N07A, C10A, A01A, A03F, C03C, C02D, A10A, C03B, C03A, C08C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20643:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Anemia, unspecified@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Abdominal pain, epigastric@, @Pulmonary congestion and hypostasis@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [J01F, D10A, D07A, A07E, A02A, C09A, R01A, N06A, N05C, R03A, C10A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Acidosis@, @Pain in joint, shoulder region@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Other specified disorders of pancreatic internal secretion@, @Adrenal cortical steroids causing adverse effects in therapeutic use@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [D07A, A07E, C09A, N05B, R01A, J01M, N06A, R03A, C10A, A12A, C07A, A01A, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Diverticulosis of colon with hemorrhage@, @Acute posthemorrhagic anemia@, @Paroxysmal ventricular tachycardia@, @Iatrogenic pneumothorax@, @Esophageal reflux@, @Diverticulosis of colon (without mention of hemorrhage)@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Chronic airway obstruction, not elsewhere classified@, @Iron deficiency anemia, unspecified@, @Unspecified hemorrhoids without mention of complication@, @Lumbago@, @Other and unspecified hyperlipidemia@, @Other chronic pulmonary heart diseases@, @Old myocardial infarction@, @Personal history of tobacco use@, @Other dependence on machines, supplemental oxygen@, @Long-term (current) use of steroids@, @Personal history of Methicillin resistant Staphylococcus aureus@, @Personal history, urinary (tract) infection@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [R03D, J01E, A07E, A02A, N01A, N05C, R03A, C10A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #27471:
+First visit
+Diagnoses: [@Internal hemorrhoids with other complication@, @Acute posthemorrhagic anemia@, @Paroxysmal supraventricular tachycardia@, @Benign neoplasm of colon@, @Hypotension, unspecified@, @Gout, unspecified@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Alcohol abuse, continuous@, @Unspecified essential hypertension@, @Unspecified glaucoma@]
+Procedures: [@Endoscopic polypectomy of large intestine@, @Transfusion of packed cells@]
+Medications: [D11A, M04A, C05A, B03B, N05B, B05C, N02B, A06A, A02B]
+Second visit
+Diagnoses: [@Internal hemorrhoids with other complication@, @External hemorrhoids with other complication@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Other persistent mental disorders due to conditions classified elsewhere@, @Gout, unspecified@, @Unspecified glaucoma@]
+Procedures: [@Excision of hemorrhoids@, @Ligation of hemorrhoids@, @Transfusion of packed cells@]
+Medications: [D11A, M04A, R01A, N02A, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified hemorrhoids with other complication@, @Portal hypertension@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Unspecified glaucoma@, @Diverticulosis of colon (without mention of hemorrhage)@, @Gout, unspecified@, @Atherosclerosis of aorta@, @Hypotension, unspecified@, @Leukocytopenia, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Nonspecific abnormal electrocardiogram [ECG] [EKG]@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [D11A, M04A, R05C, A12A, A12B, N02B, A12C, A06A, A02B]
+
+Patient #23779:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Cardiac complications, not elsewhere classified@, @Paroxysmal ventricular tachycardia@, @Other postoperative infection@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Old myocardial infarction@, @Pure hypercholesterolemia@]
+Procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Single internal mammary-coronary artery bypass@, @Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@, @Catheter based invasive electrophysiologic testing@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [A10B, C01E, N07A, D04A, C09A, C01C, N05B, J01M, N01A, A10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute on chronic systolic heart failure@, @Acute respiratory failure@, @Unspecified septicemia@, @Severe sepsis@, @Acute and subacute necrosis of liver@, @Other complications due to other cardiac device, implant, and graft@, @Hemorrhage of gastrointestinal tract, unspecified@, @Paroxysmal ventricular tachycardia@, @Acute kidney failure, unspecified@, @Acidosis@, @Congestive heart failure, unspecified@, @Cardiac arrest@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Ventricular fibrillation@, @Peripheral vascular disease, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Long-term (current) use of insulin@, @Automatic implantable cardiac defibrillator in situ@, @Cardiogenic shock@]
+Procedures: [@Insertion of percutaneous external heart assist device@, @Left heart cardiac catheterization@, @Implant of pulsation balloon@, @Insertion of temporary transvenous pacemaker system@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of oxazolidinone class of antibiotics@]
+Medications: [M03A, D10A, A03B, H04A, C01B, J01D, A10A, N05C, R03A, C10A, A07A, A12A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #20643:**
+  - **First Visit:** This patient is dealing with acute respiratory failure and chronic bronchitis exacerbations, alongside anemia and hypertension. There is a notable presence of coronary artery disease and pulmonary issues, which required mechanical ventilation.
+  - **Second Visit:** The patient's respiratory issues persist, with added acidosis and joint pain. Hypertension and coronary artery disease remain significant. The patient also exhibits hyperlipidemia and adverse effects from steroid use.
+  - **Third Visit:** The patient experiences gastrointestinal bleeding and anemia, with a history of coronary artery disease and hypertension. There are additional concerns with pulmonary health and a history of myocardial infarction.
+
+- **Patient #27471:**
+  - **First Visit:** This patient presents with hemorrhoidal complications, anemia, and supraventricular tachycardia. Hypertension and glaucoma are also present, alongside a history of alcohol abuse and dementia.
+  - **Second Visit:** Hemorrhoidal issues continue, with chronic anemia and mental health disorders. Glaucoma remains a concern.
+  - **Third Visit:** The patient now has portal hypertension and liver cirrhosis, with ongoing anemia and glaucoma. Cardiovascular issues include aortic atherosclerosis.
+
+- **Patient #23779:**
+  - **First Visit:** The patient has coronary artery disease and cardiac complications, including ventricular tachycardia. Diabetes and hypercholesterolemia are present, and the patient has undergone significant cardiac procedures like bypass surgery.
+  - **Second Visit:** The patient experiences severe cardiac events, including heart failure and septicemia. There are additional complications with liver necrosis and kidney failure, alongside diabetes and coronary artery disease.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #23779
+- **Reasoning:** This patient has a complex cardiac history, including coronary artery disease and ventricular tachycardia, which makes them a plausible candidate for C01D, a medication typically associated with cardiovascular conditions. The presence of diabetes and hypercholesterolemia further supports the potential benefit of C01D.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #23779:
+
+First visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Cardiac complications, not elsewhere classified@, @Paroxysmal ventricular tachycardia@, @Other postoperative infection@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Old myocardial infarction@, @Pure hypercholesterolemia@]
+New diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Cardiac complications, not elsewhere classified@, @Paroxysmal ventricular tachycardia@, @Other postoperative infection@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Old myocardial infarction@, @Pure hypercholesterolemia@, @Elevated blood pressure reading without diagnosis of hypertension@]
+Original procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Single internal mammary-coronary artery bypass@, @Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@, @Catheter based invasive electrophysiologic testing@, @Extracorporeal circulation auxiliary to open heart surgery@]
+New procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Single internal mammary-coronary artery bypass@, @Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@, @Catheter based invasive electrophysiologic testing@, @Extracorporeal circulation auxiliary to open heart surgery@, @Excision, destruction, or exclusion of left atrial appendage (LAA)@]
+Original medications: [A10B, C01E, N07A, D04A, C09A, C01C, N05B, J01M, N01A, A10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [C01D, A10B, C01E, N07A, D04A, C09A, C01C, N05B, J01M, N01A, A10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute on chronic systolic heart failure@, @Acute respiratory failure@, @Unspecified septicemia@, @Severe sepsis@, @Acute and subacute necrosis of liver@, @Other complications due to other cardiac device, implant, and graft@, @Hemorrhage of gastrointestinal tract, unspecified@, @Paroxysmal ventricular tachycardia@, @Acute kidney failure, unspecified@, @Acidosis@, @Congestive heart failure, unspecified@, @Cardiac arrest@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Ventricular fibrillation@, @Peripheral vascular disease, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Long-term (current) use of insulin@, @Automatic implantable cardiac defibrillator in situ@, @Cardiogenic shock@]
+New diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute on chronic systolic heart failure@, @Acute respiratory failure@, @Unspecified septicemia@, @Severe sepsis@, @Acute and subacute necrosis of liver@, @Other complications due to other cardiac device, implant, and graft@, @Hemorrhage of gastrointestinal tract, unspecified@, @Paroxysmal ventricular tachycardia@, @Acute kidney failure, unspecified@, @Acidosis@, @Congestive heart failure, unspecified@, @Cardiac arrest@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Ventricular fibrillation@, @Peripheral vascular disease, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Long-term (current) use of insulin@, @Automatic implantable cardiac defibrillator in situ@, @Cardiogenic shock@, @Rheumatic aortic stenosis@]
+Original procedures: [@Insertion of percutaneous external heart assist device@, @Left heart cardiac catheterization@, @Implant of pulsation balloon@, @Insertion of temporary transvenous pacemaker system@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of oxazolidinone class of antibiotics@]
+New procedures: [@Insertion of percutaneous external heart assist device@, @Left heart cardiac catheterization@, @Implant of pulsation balloon@, @Insertion of temporary transvenous pacemaker system@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of oxazolidinone class of antibiotics@, @Repair of atrial septal defect with tissue graft@]
+Original medications: [M03A, D10A, A03B, H04A, C01B, J01D, A10A, N05C, R03A, C10A, A07A, A12A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [C01D, M03A, D10A, A03B, H04A, C01B, J01D, A10A, N05C, R03A, C10A, A07A, A12A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+---

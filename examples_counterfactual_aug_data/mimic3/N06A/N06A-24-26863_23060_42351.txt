@@ -1,0 +1,149 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N06A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N06A.
+- We also have a list of medical variables possibly associated with N06A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic pain syndrome@, @Other severe protein-calorie malnutrition@, @Anorexia nervosa@, @Spasm of muscle@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@, @Poisoning by other sedatives and hypnotics@, @Acute cystitis@, @Late effects of unspecified accident@, @Bimalleolar fracture, closed@, @Alcohol abuse, episodic@].
+Procedures: [@Removal of implanted devices from bone, tarsals and metatarsals@, @Other arthrotomy, knee@, @Refusion of lumbar and lumbosacral spine, anterior column, posterior technique@, @Arthrotomy for removal of prosthesis without replacement, knee@, @Other incision of bone without division, scapula, clavicle, and thorax [ribs and sternum]@, @Biopsy of bone, tarsals and metatarsals@, @Other local excision or destruction of lesion of joint, ankle@, @Biopsy of bone, tibia and fibula@, @Total ostectomy, other bones@, @Closure of laceration of lung@].
+Medications: [M01C, V04C, A03A, J01A, C09X, H03B, G03X, A16A, M03B, C03B, R01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #26863:
+First visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@]
+Procedures: [@Endovascular embolization or occlusion of vessel(s) of head or neck using bare coils@]
+Medications: [A04A, C02D, N02A, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Subarachnoid hemorrhage@, @Meningitis, unspecified@, @Urinary tract infection, site not specified@, @Hyposmolality and/or hyponatremia@, @Hypopotassemia@, @Anemia, unspecified@, @Dermatitis due to drugs and medicines taken internally@, @Cephalosporin group causing adverse effects in therapeutic use@, @Drug induced neutropenia@, @Other specified anemias@]
+Procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@, @Procedure on vessel bifurcation@, @Procedure on three vessels@, @Percutaneous insertion of intracranial vascular stent(s)@, @Arteriography of cerebral arteries@, @Insertion of one vascular stent@, @Venous catheterization, not elsewhere classified@, @Spinal tap@]
+Medications: [M03A, D01A, J01E, C08C, C02D, J01D, N03A, N01A, N05C, A07A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Personal history of venous thrombosis and embolism@, @Personal history of tobacco use@]
+Procedures: [@Endovascular embolization or occlusion of vessel(s) of head or neck using bare coils@, @Arteriography of cerebral arteries@, @Injection or infusion of platelet inhibitor@]
+Medications: [A04A, N05B, N02B, A12C, B01A, A06A]
+
+Patient #23060:
+First visit
+Diagnoses: [@Ostium secundum type atrial septal defect@, @Asthma, unspecified type, unspecified@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@]
+Procedures: [@Interatrial transposition of venous return@, @Extracorporeal circulation auxiliary to open heart surgery@, @Other and unspecified repair of atrial septal defect@]
+Medications: [M01A, N07A, D04A, A02A, C02D, N01A, A10A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified disease of pericardium@, @Unspecified pleural effusion@, @Other postprocedural status@, @Asthma, unspecified type, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Pericardiectomy@, @Pericardiotomy@, @Other incision of pleura@, @Diagnostic ultrasound of heart@, @Thoracentesis@, @Insertion of intercostal catheter for drainage@]
+Medications: [M01A, C01E, N07A, A03F, D07A, C01D, A07E, A04A, A02A, N05A, C01C, J01M, N01A, A10A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #42351:
+First visit
+Diagnoses: [@Arterial embolism and thrombosis of lower extremity@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+Procedures: [@Incision of vessel, lower limb arteries@, @Repair of blood vessel with tissue patch graft@]
+Medications: [J05A, C09A, N05B, C10A, A12A, C07A, B05C, A01A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Cardiac complications, not elsewhere classified@, @Acidosis@, @Intermediate coronary syndrome@, @Acute myocardial infarction of unspecified site, subsequent episode of care@, @Atrial fibrillation@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Chronic total occlusion of coronary artery@, @Other and unspecified hyperlipidemia@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Unspecified essential hypertension@, @Anemia, unspecified@, @Tobacco use disorder@, @Peripheral vascular disease, unspecified@, @Personal history of tuberculosis@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of three coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [J05A, M01A, H04A, N07A, A03F, C01D, A04A, C01B, A02A, J01D, C01C, N01A, A10A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N06A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N06A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N06A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N06A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #26863:**
+- **First Visit:** This patient initially presented with a nonruptured cerebral aneurysm, which was treated with an endovascular procedure. The medication regimen included treatments for nausea, hypertension, pain, and gastrointestinal issues.
+- **Second Visit:** The patient experienced a subarachnoid hemorrhage and meningitis, alongside complications such as hyponatremia and anemia. Procedures focused on further vascular interventions and diagnostic imaging. Medications expanded to include antibiotics and anticonvulsants.
+- **Third Visit:** The aneurysm persisted, with additional history of venous thrombosis and tobacco use. Treatment continued with vascular interventions and platelet inhibitors.
+
+**Patient #23060:**
+- **First Visit:** The patient had an atrial septal defect and asthma, managed with heart surgery and medications for pain, hypertension, diabetes, and asthma.
+- **Second Visit:** Postoperative complications included pericardial and pleural issues, with ongoing asthma and type II diabetes. Procedures addressed these complications, and medications included cardiovascular and respiratory treatments.
+
+**Patient #42351:**
+- **First Visit:** This patient dealt with arterial embolism, HIV, hypertension, and coronary artery disease, treated with vascular surgery and medications for cardiovascular health and HIV.
+- **Second Visit:** The patient experienced a myocardial infarction and atrial fibrillation, alongside complications from previous surgeries. Treatment included coronary bypass surgery and a comprehensive medication regimen for heart health and HIV management.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: #26863**
+
+**Reasoning:** Patient #26863 is the most suitable candidate for N06A, which is often used for psychiatric conditions such as depression. This patient has a history of severe medical events, including a subarachnoid hemorrhage and drug-induced complications, which could lead to psychological distress or depression. The presence of a personal history of tobacco use and venous thrombosis further supports the potential benefit of N06A for managing mood or anxiety disorders that may arise from these chronic conditions.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #26863:
+
+**First visit:**
+- Original diagnoses: [@Cerebral aneurysm, nonruptured@]
+- New diagnoses: [@Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@]
+- Original procedures: [@Endovascular embolization or occlusion of vessel(s) of head or neck using bare coils@]
+- New procedures: []
+- Original medications: [A04A, C02D, N02A, A01A, N02B, A12C, A06A, A02B]
+- New medications: [N06A]
+
+**Second visit:**
+- Original diagnoses: [@Subarachnoid hemorrhage@, @Meningitis, unspecified@, @Urinary tract infection, site not specified@, @Hyposmolality and/or hyponatremia@, @Hypopotassemia@, @Anemia, unspecified@, @Dermatitis due to drugs and medicines taken internally@, @Cephalosporin group causing adverse effects in therapeutic use@, @Drug induced neutropenia@, @Other specified anemias@]
+- New diagnoses: [@Chronic pain syndrome@]
+- Original procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@, @Procedure on vessel bifurcation@, @Procedure on three vessels@, @Percutaneous insertion of intracranial vascular stent(s)@, @Arteriography of cerebral arteries@, @Insertion of one vascular stent@, @Venous catheterization, not elsewhere classified@, @Spinal tap@]
+- New procedures: []
+- Original medications: [M03A, D01A, J01E, C08C, C02D, J01D, N03A, N01A, N05C, A07A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+- New medications: [N06A]
+
+**Third visit:**
+- Original diagnoses: [@Cerebral aneurysm, nonruptured@, @Personal history of venous thrombosis and embolism@, @Personal history of tobacco use@]
+- New diagnoses: []
+- Original procedures: [@Endovascular embolization or occlusion of vessel(s) of head or neck using bare coils@, @Arteriography of cerebral arteries@, @Injection or infusion of platelet inhibitor@]
+- New procedures: []
+- Original medications: [A04A, N05B, N02B, A12C, B01A, A06A]
+- New medications: [N06A]
+---

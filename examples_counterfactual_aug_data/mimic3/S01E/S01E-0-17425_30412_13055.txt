@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (S01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed S01E.
+- We also have a list of medical variables possibly associated with S01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Superficial injury of cornea@, @Open wound of knee, leg [except thigh], and ankle, without mention of complication@, @Fracture of medial malleolus, closed@, @Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Asthma, unspecified type, with status asthmaticus@, @Injury to kidney without mention of open wound into cavity, laceration@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Thoracic aneurysm, ruptured@, @Flatulence, eructation, and gas pain@, @Urinary frequency@].
+Procedures: [@Closed reduction of dislocation of shoulder@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Radical excision of other lymph nodes@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Excision of cyst of epididymis@, @Other repair of nasal sinus@].
+Medications: [M01C, M03A, C03C, P03A, A02B, C03B, R03A, N01A, J01G, A06A, C01C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #17425:
+First visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness@, @Atrial fibrillation@, @Hypoxemia@, @Pulmonary collapse@, @Hypovolemia@, @Unspecified fall@, @Unspecified essential hypertension@, @Old myocardial infarction@, @Cardiac pacemaker in situ@]
+Procedures: [@Incision of cerebral meninges@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [M04A, C01A, C05A, B03B, C02D, N03A, C09A, N01A, C10A, A12A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A02B]
+
+Patient #30412:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Acute kidney failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Septic shock@, @Urinary tract infection, site not specified@, @Defibrination syndrome@, @Hyperosmolality and/or hypernatremia@, @Hyposmolality and/or hyponatremia@, @Other postoperative infection@, @Severe sepsis@, @Abdominal aneurysm without mention of rupture@, @Unspecified essential hypertension@, @Other late effects of cerebrovascular disease, dysphagia@, @Dysphagia, unspecified@, @Late effects of cerebrovascular disease, aphasia@, @Peripheral vascular disease, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anemia, unspecified@, @Hypopotassemia@, @Chronic ulcer of other specified sites@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [B02B, R01A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Atherosclerosis of autologous vein bypass graft of the extremities@, @Acute respiratory failure@, @Acute edema of lung, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other late effects of cerebrovascular disease, dysphagia@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [C01D, B02B, A07E, J01C, N05A, R01A, N01A, A10A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Vascular dementia, with delirium@, @Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Embolism and thrombosis of other specified artery@, @Other primary cardiomyopathies@, @Abdominal aneurysm without mention of rupture@, @Malignant neoplasm of breast (female), unspecified@, @Other late effects of cerebrovascular disease, dysphagia@, @Other acute pain@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other iatrogenic hypotension@, @Cerebral atherosclerosis@, @Dysphagia, oropharyngeal phase@, @Unspecified essential hypertension@, @Gastrostomy status@, @Dermatitis due to drugs and medicines taken internally@, @Butyrophenone-based tranquilizers causing adverse effects in therapeutic use@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [D06A, B03B, C01D, N05A, A10A, N06A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #13055:
+First visit
+Diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Family history of ischemic heart disease@, @Personal history of tobacco use@]
+Procedures: [@Implant of pulsation balloon@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Left heart cardiac catheterization@]
+Medications: [R06A, D04A, A02A, N05B, N05C, C10A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other complications due to other cardiac device, implant, and graft@, @Intermediate coronary syndrome@, @Old myocardial infarction@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of two coronary arteries@, @Implant of pulsation balloon@, @Extracorporeal circulation auxiliary to open heart surgery@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@]
+Medications: [M01A, N07A, A03F, C01D, C01C, N01A, A10A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing S01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving S01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received S01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [S01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #17425:**
+This patient has a complex medical history characterized by cardiovascular and neurological issues. They have experienced a subdural hemorrhage and atrial fibrillation, necessitating procedures like cerebral meninges incision and mechanical ventilation. Their medication regimen includes treatments for hypertension, heart conditions, and pain management. The presence of a cardiac pacemaker suggests ongoing cardiac monitoring. The potential for prescribing S01E would need careful consideration due to the patient's existing cardiovascular and neurological conditions.
+
+**Patient #30412:**
+This patient has a history of severe infections and cardiovascular issues across multiple visits. The first visit involved septicemia and acute kidney failure, with interventions like venous catheterization. The second visit saw acute respiratory failure and diabetes management, requiring mechanical ventilation and nutritional support. The third visit focused on vascular issues and gastrointestinal bleeding, with procedures like vascular shunts and transfusions. The patient's medication list includes antibiotics, cardiovascular drugs, and diabetes management. The frequent vascular and respiratory complications might make them a candidate for S01E, especially considering the potential benefits in managing vascular-related symptoms.
+
+**Patient #13055:**
+This patient primarily deals with coronary artery disease and related complications. The first visit involved acute myocardial infarction and coronary interventions like stent placement and catheterization. The second visit continued with coronary artery disease management, including bypass surgery and further cardiac catheterization. Their medication regimen focuses on cardiovascular health, lipid management, and pain relief. Given the focus on coronary issues, S01E might not be directly relevant unless there are ocular complications related to their cardiovascular treatments.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #30412** is the most plausible candidate for receiving S01E. This patient has a complex history involving vascular and respiratory issues, which aligns with some of the potential benefits of S01E in managing vascular-related symptoms. The presence of multiple comorbidities that affect the vascular system suggests that S01E could be beneficial in their treatment plan.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #30412:
+First visit:
+Original diagnoses: [@Unspecified septicemia@, @Acute kidney failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Septic shock@, @Urinary tract infection, site not specified@, @Defibrination syndrome@, @Hyperosmolality and/or hypernatremia@, @Hyposmolality and/or hyponatremia@, @Other postoperative infection@, @Severe sepsis@, @Abdominal aneurysm without mention of rupture@, @Unspecified essential hypertension@, @Other late effects of cerebrovascular disease, dysphagia@, @Dysphagia, unspecified@, @Late effects of cerebrovascular disease, aphasia@, @Peripheral vascular disease, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anemia, unspecified@, @Hypopotassemia@, @Chronic ulcer of other specified sites@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@]
+New diagnoses: [@Urinary frequency@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Phacoemulsification and aspiration of cataract@]
+Original medications: [B02B, R01A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [S01E, M01C]
+
+Second visit:
+Original diagnoses: [@Atherosclerosis of autologous vein bypass graft of the extremities@, @Acute respiratory failure@, @Acute edema of lung, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other late effects of cerebrovascular disease, dysphagia@, @Personal history of malignant neoplasm of breast@]
+New diagnoses: [@Flatulence, eructation, and gas pain@]
+Original procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+New procedures: [@Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@]
+Original medications: [C01D, B02B, A07E, J01C, N05A, R01A, N01A, A10A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [S01E, C03B]
+
+Third visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Vascular dementia, with delirium@, @Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Embolism and thrombosis of other specified artery@, @Other primary cardiomyopathies@, @Abdominal aneurysm without mention of rupture@, @Malignant neoplasm of breast (female), unspecified@, @Other late effects of cerebrovascular disease, dysphagia@, @Other acute pain@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other iatrogenic hypotension@, @Cerebral atherosclerosis@, @Dysphagia, oropharyngeal phase@, @Unspecified essential hypertension@, @Gastrostomy status@, @Dermatitis due to drugs and medicines taken internally@, @Butyrophenone-based tranquilizers causing adverse effects in therapeutic use@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Other (peripheral) vascular shunt or bypass@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+New procedures: [@Excision of lesion of adrenal gland@]
+Original medications: [D06A, B03B, C01D, N05A, A10A, N06A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [S01E, P03A]
+---

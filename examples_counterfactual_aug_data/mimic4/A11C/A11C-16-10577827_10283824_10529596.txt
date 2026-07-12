@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A11C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A11C.
+- We also have a list of medical variables possibly associated with A11C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic kidney disease, Stage V@, @Systemic lupus erythematosus, unspecified@, @Body mass index [BMI] 60.0-69.9, adult@, @Family history of stroke (cerebrovascular)@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Encounter for therapeutic drug monitoring@, @Auditory hallucinations@, @Malignant neoplasm of thyroid gland@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Above knee amputation status@].
+Procedures: [@Excision of Left Sphenoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Right Maxillary Sinus, Percutaneous Endoscopic Approach@, @Excision of Left Ethmoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Right Ethmoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Left Maxillary Sinus, Percutaneous Endoscopic Approach@, @Excision of Right Sphenoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Nasal Turbinate, Percutaneous Endoscopic Approach, Diagnostic@, @Systemic Nuclear Medicine Therapy of Thyroid using Iodine 131 (I-131)@, @Other surgical occlusion of vessels, upper limb vessels@, @Extirpation of Matter from Upper Artery, Open Approach@].
+Medications: [V03A, P01B, L04A, D06A, H05B, B03A, C08C, C07A, A07E, C01B, H04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10577827:
+First visit
+Diagnoses: [@Syndrome of inappropriate secretion of antidiuretic hormone@, @Epilepsy, unspecified, not intractable, without status epilepticus@, @Hypothyroidism, unspecified@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Personal history of nicotine dependence@, @Encounter for immunization@, @Do not resuscitate@, @Physical restraint status@, @Pain in right knee@]
+Procedures: [@Drainage of Spinal Canal, Percutaneous Approach, Diagnostic@, @Introduction of Nutritional Substance into Upper GI, Via Natural or Artificial Opening@]
+Medications: [H03A, C02D, N03A, A12B, C07A, A12A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Calculus of bile duct without mention of cholecystitis, without mention of obstruction@, @Acquired absence of kidney@, @Personal history of malignant neoplasm of kidney@, @Obesity, unspecified@, @Irritable bowel syndrome@, @Unspecified essential hypertension@, @Personal history of tobacco use@, @Anemia, unspecified@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Endoscopic sphincterotomy and papillotomy@, @Endoscopic removal of stone(s) from biliary tract@, @Endoscopic dilation of ampulla and biliary duct@]
+Medications: [H03A, A12A, N02B, B01A]
+Third visit
+Diagnoses: [@Pneumonia, unspecified organism@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Hypothyroidism, unspecified@, @Other specified disorders of veins@, @Diverticulosis of intestine, part unspecified, without perforation or abscess without bleeding@, @Chronic kidney disease, stage 3 (moderate)@, @Irritable bowel syndrome without diarrhea@, @Obesity, unspecified@, @Personal history of nicotine dependence@, @Constipation, unspecified@, @Personal history of other malignant neoplasm of skin@, @Personal history of other malignant neoplasm of kidney@, @Personal history of pneumonia (recurrent)@, @Other chronic pain@, @Exposure to other specified factors, initial encounter@, @Unspecified place or not applicable@, @Body mass index [BMI] 37.0-37.9, adult@]
+Procedures: [@Extirpation of Matter from Right Lower Lobe Bronchus, Via Natural or Artificial Opening Endoscopic@]
+Medications: [R05D, N05C, H03A, J01M, N05B, A07A, A02A, C07A, A01A, A12C, B01A, A06A]
+
+Patient #10283824:
+First visit
+Diagnoses: [@Other complications due to other cardiac device, implant, and graft@, @Subendocardial infarction, initial episode of care@, @Chronic total occlusion of coronary artery@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Iron deficiency anemia, unspecified@, @Aortocoronary bypass status@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of two vascular stents@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+Medications: [A03B, C09C, H04A, C10A, J01D, N06A, C07A, A01A, A02B, B05C, B01A]
+Second visit
+Diagnoses: [@Other acute and subacute forms of ischemic heart disease, other@, @Jaundice, unspecified, not of newborn@, @Acute posthemorrhagic anemia@, @Iron deficiency anemia, unspecified@, @Helicobacter pylori [H. pylori]@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Percutaneous transluminal coronary angioplasty status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Long-term (current) use of aspirin@]
+Procedures: [@Other endoscopy of small intestine@, @Colonoscopy@]
+Medications: [J01F, C09C, J01C, N05B, C10A, A04A, A02A, C07A, A01A, A02B, N02B, B01A, A06A]
+
+Patient #10529596:
+First visit
+Diagnoses: [@Bacteremia@, @Paroxysmal atrial fibrillation@, @Long term (current) use of anticoagulants@, @Diaphragmatic hernia without obstruction or gangrene@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Hypothyroidism, unspecified@, @Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere@, @Other place in hospital as the place of occurrence of the external cause@]
+Procedures: [@Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Control Bleeding in Gastrointestinal Tract, Via Natural or Artificial Opening Endoscopic@]
+Medications: [C05A, J01C, A02A, A12A, A01A, N02A]
+Second visit
+Diagnoses: [@Severe sepsis with septic shock@, @Acute respiratory failure with hypercapnia@, @Acute respiratory failure with hypoxia@, @Pneumonia, unspecified organism@, @Toxic encephalopathy@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Coagulation defect, unspecified@, @Other cholangitis@, @Chronic pulmonary edema@, @Calculus of gallbladder without cholecystitis without obstruction@, @Unspecified atrial fibrillation@, @Hypotension due to drugs@, @Other place in hospital as the place of occurrence of the external cause@, @Hyperlipidemia, unspecified@, @Hypothyroidism, unspecified@, @Diaphragmatic hernia without obstruction or gangrene@, @Tachycardia, unspecified@, @Unspecified fall, initial encounter@, @Do not resuscitate@, @Unspecified place in unspecified non-institutional (private) residence as the place of occurrence of the external cause@, @Diarrhea, unspecified@, @Other secondary thrombocytopenia@, @Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere@, @Other chronic pain@, @Dorsalgia, unspecified@, @Essential (primary) hypertension@, @Adverse effect of other drugs, medicaments and biological substances, initial encounter@, @Unspecified place in hospital as the place of occurrence of the external cause@]
+Procedures: [@Dilation of Common Bile Duct, Via Natural or Artificial Opening Endoscopic@, @Fluoroscopy of Gallbladder and Bile Ducts using Other Contrast@, @Introduction of Vasopressor into Peripheral Vein, Percutaneous Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [C05A, N05A, C03C, A07A, A02A, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A11C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A11C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A11C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A11C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10577827:**
+  - **First Visit:** This patient presents with a mix of endocrine and renal issues, including inappropriate antidiuretic hormone secretion, epilepsy, and hypothyroidism. They have a history of hypertension and chronic kidney disease, which is not yet in the advanced stages. The patient also has a history of nicotine dependence and experiences knee pain. Procedures include spinal canal drainage and nutritional support, suggesting a complex medical history.
+  - **Second Visit:** The patient now deals with biliary tract issues, having undergone procedures to remove bile duct stones. They have a history of kidney removal due to cancer and are managing obesity and hypertension. Anemia and cardiac dysrhythmias are also present, indicating a need for careful cardiovascular management.
+  - **Third Visit:** The focus shifts to respiratory and gastrointestinal issues, including pneumonia and diverticulosis. The patient continues to manage chronic kidney disease and obesity. There is a history of recurrent pneumonia and various malignancies, suggesting a complex and ongoing health management plan.
+
+- **Patient #10283824:**
+  - **First Visit:** This patient has significant cardiovascular concerns, including coronary artery disease and a history of heart attacks. They have undergone multiple cardiac procedures, such as stent placements and angioplasty. Diabetes and hyperlipidemia are present, alongside hypertension, indicating a high cardiovascular risk profile.
+  - **Second Visit:** The patient continues to manage ischemic heart disease and anemia, with a new diagnosis of jaundice and a history of H. pylori infection. Diabetes and hyperlipidemia remain concerns, and the patient is on long-term aspirin therapy, suggesting ongoing cardiovascular risk management.
+
+- **Patient #10529596:**
+  - **First Visit:** This patient presents with infections and cardiovascular issues, including bacteremia and atrial fibrillation. They have a history of hypertension and hyperlipidemia, alongside hypothyroidism. Procedures focus on gastrointestinal interventions, indicating possible digestive complications.
+  - **Second Visit:** The patient's condition has escalated to severe sepsis and respiratory failure, requiring intensive care. They have acute kidney failure and ongoing infections, with a complex medication regimen to manage these critical conditions. The presence of chronic pulmonary edema and other chronic conditions suggests a challenging clinical picture.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #10577827** is the most suitable candidate for receiving A11C. This patient has chronic kidney disease, a condition potentially associated with A11C, and a history of various malignancies and obesity, which could benefit from the medication's effects. The presence of multiple comorbidities and the need for careful management of their kidney disease make them a plausible candidate for A11C.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10577827:
+First visit:
+Original diagnoses: [@Syndrome of inappropriate secretion of antidiuretic hormone@, @Epilepsy, unspecified, not intractable, without status epilepticus@, @Hypothyroidism, unspecified@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Personal history of nicotine dependence@, @Encounter for immunization@, @Do not resuscitate@, @Physical restraint status@, @Pain in right knee@]
+New diagnoses: [@Chronic kidney disease, Stage V@, @Peripheral autonomic neuropathy in disorders classified elsewhere@]
+Original procedures: [@Drainage of Spinal Canal, Percutaneous Approach, Diagnostic@, @Introduction of Nutritional Substance into Upper GI, Via Natural or Artificial Opening@]
+New procedures: []
+Original medications: [H03A, C02D, N03A, A12B, C07A, A12A, B05C, A12C, N02B, B01A, A06A]
+New medications: [A11C, L04A]
+
+Second visit:
+Original diagnoses: [@Calculus of bile duct without mention of cholecystitis, without mention of obstruction@, @Acquired absence of kidney@, @Personal history of malignant neoplasm of kidney@, @Obesity, unspecified@, @Irritable bowel syndrome@, @Unspecified essential hypertension@, @Personal history of tobacco use@, @Anemia, unspecified@, @Other specified cardiac dysrhythmias@]
+New diagnoses: [@Body mass index [BMI] 60.0-69.9, adult@]
+Original procedures: [@Endoscopic sphincterotomy and papillotomy@, @Endoscopic removal of stone(s) from biliary tract@, @Endoscopic dilation of ampulla and biliary duct@]
+New procedures: []
+Original medications: [H03A, A12A, N02B, B01A]
+New medications: [A11C, V03A]
+
+Third visit:
+Original diagnoses: [@Pneumonia, unspecified organism@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Hypothyroidism, unspecified@, @Other specified disorders of veins@, @Diverticulosis of intestine, part unspecified, without perforation or abscess without bleeding@, @Chronic kidney disease, stage 3 (moderate)@, @Irritable bowel syndrome without diarrhea@, @Obesity, unspecified@, @Personal history of nicotine dependence@, @Constipation, unspecified@, @Personal history of other malignant neoplasm of skin@, @Personal history of other malignant neoplasm of kidney@, @Personal history of pneumonia (recurrent)@, @Other chronic pain@, @Exposure to other specified factors, initial encounter@, @Unspecified place or not applicable@, @Body mass index [BMI] 37.0-37.9, adult@]
+New diagnoses: [@Diabetes with renal manifestations, type I [juvenile type], uncontrolled@]
+Original procedures: [@Extirpation of Matter from Right Lower Lobe Bronchus, Via Natural or Artificial Opening Endoscopic@]
+New procedures: []
+Original medications: [R05D, N05C, H03A, J01M, N05B, A07A, A02A, C07A, A01A, A12C, B01A, A06A]
+New medications: [A11C, P01B]
+---

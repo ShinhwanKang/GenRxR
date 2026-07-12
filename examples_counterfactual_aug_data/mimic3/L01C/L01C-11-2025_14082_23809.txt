@@ -1,0 +1,126 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01C.
+- We also have a list of medical variables possibly associated with L01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@, @Fever presenting with conditions classified elsewhere@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Ankylosing spondylitis@, @Other specified aplastic anemias@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Unspecified disorder of adrenal glands@, @Genital herpes, unspecified@, @Hodgkin's disease, unspecified type, unspecified site, extranodal and solid organ sites@].
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Biopsy of uvula and soft palate@, @Open biopsy of thyroid gland@, @Closed [needle] biopsy of tongue@, @Closed [percutaneous] [needle] biopsy of lung@, @Percutaneous vertebroplasty@, @Blepharorrhaphy@, @Injection of other agent into spinal canal@, @Teleradiotherapy using photons@, @Endoscopic excision or destruction of lesion or tissue of lung@].
+Medications: [L01X, L01D, L01B, P01A, M04A, A04A, D06B, B05C, A01A, J02A, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #2025:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Hyperpotassemia@, @Cardiac arrest@, @Cardiogenic shock@, @Acute respiratory failure@, @End stage renal disease@, @Subendocardial infarction, subsequent episode of care@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Anemia, unspecified@, @Malignant neoplasm of prostate@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Implant of pulsation balloon@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Peritoneal dialysis@]
+Medications: [G04C, A03F, C01D, A02A, J01C, C01C, R01A, N01A, A10A, N05C, R03A, C10A, A07A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Cardiogenic shock@, @Congestive heart failure, unspecified@, @End stage renal disease@, @Hematoma complicating a procedure@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Implant of pulsation balloon@, @Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Peritoneal dialysis@]
+Medications: [G04C, V03A, C01D, A02A, C09A, R01A, N01A, N06A, N05C, R03A, C10A, A07A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #14082:
+First visit
+Diagnoses: [@Acute vascular insufficiency of intestine@, @Unspecified peritonitis@, @Hypovolemia@, @Congestive heart failure, unspecified@, @Diastolic heart failure, unspecified@, @Unspecified essential hypertension@, @Anemia of other chronic disease@, @First degree atrioventricular block@]
+Procedures: [@Open and other right hemicolectomy@, @Other small-to-large intestinal anastomosis@, @Transfusion of packed cells@]
+Medications: [C08C, C02D, J01M, N01A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #23809:
+First visit
+Diagnoses: [@Acute gastric ulcer with hemorrhage, without mention of obstruction@, @Subendocardial infarction, initial episode of care@, @Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Duodenitis, with hemorrhage@, @Acute posthemorrhagic anemia@, @Other esophagitis@, @Asthma, unspecified type, unspecified@, @Unspecified essential hypertension@, @Postsurgical hypothyroidism@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [C01B, C09A, N06A, N05C, C10A, N02A, A12B, C07A, A01A, N02B, A12C, A02B]
+Second visit
+Diagnoses: [@Mitral valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@, @Depressive disorder, not elsewhere classified@, @Old myocardial infarction@]
+Procedures: [@Open and other replacement of mitral valve with tissue graft@, @(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M01A, D06A, N07A, A03F, H03A, C01D, J01D, C01C, N01A, A10A, N06A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #2025:**
+During the first visit, this patient presented with severe cardiovascular issues, including heart failure, cardiac arrest, and cardiogenic shock, alongside respiratory failure and end-stage renal disease. There was also a history of prostate cancer. The treatments were intensive, involving cardiac catheterization, coronary angiography, and mechanical ventilation. The medication regimen was extensive, addressing cardiac, renal, and respiratory conditions. In the second visit, the patient experienced another myocardial infarction and continued to face heart failure and renal disease. The procedures focused on cardiac interventions, including stent insertions and angioplasty. The medication list remained comprehensive, targeting cardiovascular and renal support.
+
+**Patient #14082:**
+This patient was primarily dealing with gastrointestinal and cardiovascular issues. The initial visit involved acute intestinal vascular insufficiency and peritonitis, compounded by heart failure and hypertension. Treatment included hemicolectomy and blood transfusion. Medications were directed towards managing hypertension, heart failure, and anemia. The clinical focus was on stabilizing cardiovascular health and addressing acute gastrointestinal conditions.
+
+**Patient #23809:**
+Initially, this patient had gastrointestinal bleeding issues, including gastric ulcers and esophagitis, alongside cardiovascular concerns like myocardial infarction and hypertension. The treatment involved endoscopic procedures. The medication regimen addressed cardiovascular health, depression, and thyroid function. In the second visit, the focus shifted to mitral valve disorders and coronary artery disease, necessitating heart surgery and bypass procedures. Medications continued to support cardiovascular and thyroid health, with added attention to mental health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #2025** is the most plausible candidate for receiving L01C. The presence of prostate cancer and the history of severe cardiovascular conditions make this patient a potential candidate for chemotherapy-related interventions, which L01C, an antineoplastic agent, could address. The patient's complex medical history, including cancer, aligns with the conditions potentially treated by L01C.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #2025:
+First visit:
+Original diagnoses: [@Congestive heart failure, unspecified@, @Hyperpotassemia@, @Cardiac arrest@, @Cardiogenic shock@, @Acute respiratory failure@, @End stage renal disease@, @Subendocardial infarction, subsequent episode of care@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Anemia, unspecified@, @Malignant neoplasm of prostate@, @Percutaneous transluminal coronary angioplasty status@]
+New diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@]
+Original procedures: [@Implant of pulsation balloon@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Peritoneal dialysis@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [G04C, A03F, C01D, A02A, J01C, C01C, R01A, N01A, A10A, N05C, R03A, C10A, A07A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01C, L01X]
+
+Second visit:
+Original diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Cardiogenic shock@, @Congestive heart failure, unspecified@, @End stage renal disease@, @Hematoma complicating a procedure@, @Coronary atherosclerosis of native coronary artery@]
+New diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Implant of pulsation balloon@, @Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Peritoneal dialysis@]
+New procedures: [@Teleradiotherapy using photons@]
+Original medications: [G04C, V03A, C01D, A02A, C09A, R01A, N01A, N06A, N05C, R03A, C10A, A07A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01C, L01D]
+---

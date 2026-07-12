@@ -1,0 +1,127 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D06B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D06B.
+- We also have a list of medical variables possibly associated with D06B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute lymphoid leukemia, without mention of having achieved remission@, @Tumor lysis syndrome@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Open wound of chest (wall), without mention of complication@, @Rheumatic aortic stenosis@, @Herpetic gingivostomatitis@, @Complications of transplanted bone marrow@, @Chronic graft-versus-host disease@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Therapeutic photopheresis@, @Allogeneic bone marrow transplant without purging@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Ventricular shunt to thoracic cavity@, @Insertion of vessel-to-vessel cannula@, @Lysis of adhesions of trachea or larynx@, @Perineal prostatectomy@, @Other repair and reconstruction of skin and subcutaneous tissue@, @Biopsy of uvula and soft palate@].
+Medications: [L01D, L01A, L01B, J02A, P01A, L01C, B02A, L01X, J01E, J01G, J05A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #30420:
+First visit
+Diagnoses: [@Ulcer of heel and midfoot@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Acute cholecystitis@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@]
+Procedures: [@Aorta-iliac-femoral bypass@, @Rigid proctosigmoidoscopy@]
+Medications: [N01B, C05A, C02D, C09A, N05B, R01A, J01M, N05C, R03A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute respiratory failure@, @Bacteremia@, @Cerebral artery occlusion, unspecified with cerebral infarction@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Other pulmonary embolism and infarction@, @Hemorrhage of gastrointestinal tract, unspecified@, @Congestive heart failure, unspecified@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Urinary complications, not elsewhere classified@, @Coronary atherosclerosis of native coronary artery@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Esophageal reflux@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [R05D, C05A, J01E, R05C, C01D, A07E, D04A, A04A, A02A, J01C, J01D, N05A, C01C, N05B, R01A, J01M, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #4968:
+First visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Other shock without mention of trauma@, @Systolic heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Other convulsions@, @Atrial fibrillation@, @Acquired coagulation factor deficiency@, @Acute kidney failure, unspecified@, @Hypovolemia@, @Duodenal ulcer, unspecified as acute or chronic, without hemorrhage or perforation, without mention of obstruction@, @Personal history of other lymphatic and hematopoietic neoplasms@]
+Procedures: [@Closed [endoscopic] biopsy of large intestine@, @Other endoscopy of small intestine@, @Percutaneous abdominal drainage@, @Transfusion of packed cells@, @Other irrigation of (naso-)gastric tube@, @Transfusion of other serum@]
+Medications: [R05C, B02B, C01B, A02A, N05A, N03A, R01A, N06A, A12A, C03C, A12B, B05C, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Mitral valve disorders@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Dissection of aorta, thoracic@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Other convulsions@]
+Procedures: [@Annuloplasty@, @Resection of vessel with replacement, thoracic vessels@, @(Aorto)coronary bypass of one coronary artery@, @Extracorporeal circulation auxiliary to open heart surgery@, @Implant of pulsation balloon@]
+Medications: [C02C, G04C, C01A, C01E, N07A, D04A, C02D, N03A, C01C, N05B, R01A, J01M, N01A, A10A, N05C, R03A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #4951:
+First visit
+Diagnoses: [@Paroxysmal ventricular tachycardia@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Hyperpotassemia@, @Pneumonia, organism unspecified@, @Mitral valve disorders@, @Fitting and adjustment of automatic implantable cardiac defibrillator@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Acute upper respiratory infections of unspecified site@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Catheter based invasive electrophysiologic testing@, @Cardiac mapping@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Non-invasive mechanical ventilation@]
+Medications: [R05D, C03D, R05C, D07A, A04A, C01B, A02A, J01D, N03A, C09A, R01A, J01M, N06A, N05C, R03A, C10A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D06B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D06B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D06B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D06B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #30420:**
+During the first visit, this patient presented with a range of cardiovascular issues, including heart failure, atrial fibrillation, and coronary artery disease, alongside complications like hypertension and atherosclerosis. They underwent procedures related to vascular health and received medications for cardiovascular support, pain management, and infection control. In the second visit, the patient experienced acute conditions such as a heart attack, respiratory failure, and kidney failure, with additional complications like bacteremia and gastrointestinal hemorrhage. The treatments included cardiac catheterization and mechanical ventilation, indicating severe systemic distress.
+
+**Patient #4968:**
+The first visit for this patient involved severe gastrointestinal bleeding, heart failure, and anemia, with a history of lymphatic neoplasms. Procedures included endoscopic investigations and blood transfusions, reflecting significant blood loss and potential malignancy concerns. During the second visit, the patient had coronary artery disease and aortic dissection, alongside atrial fibrillation and a Clostridium difficile infection. Surgical interventions included annuloplasty and coronary bypass, suggesting complex cardiovascular and infectious challenges.
+
+**Patient #4951:**
+This patient initially presented with ventricular tachycardia, cardiomyopathy, and heart failure, alongside respiratory issues like pneumonia and sleep apnea. They underwent cardiac procedures, including defibrillator adjustments and electrophysiological testing, indicating significant cardiac rhythm management needs. The medication regimen supported cardiovascular and respiratory health, with attention to hypertension and hyperlipidemia.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #4968** is the most plausible candidate for receiving D06B. This patient has a history of lymphatic neoplasms and complex cardiovascular issues, which align with the potential benefits of D06B, particularly if it is related to managing complications associated with hematological conditions or preventing further cardiovascular deterioration.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #4968:
+
+First visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Other shock without mention of trauma@, @Systolic heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Other convulsions@, @Atrial fibrillation@, @Acquired coagulation factor deficiency@, @Acute kidney failure, unspecified@, @Hypovolemia@, @Duodenal ulcer, unspecified as acute or chronic, without hemorrhage or perforation, without mention of obstruction@, @Personal history of other lymphatic and hematopoietic neoplasms@]
+New diagnoses: [@Chronic graft-versus-host disease@, @Complications of transplanted bone marrow@]
+Original procedures: [@Closed [endoscopic] biopsy of large intestine@, @Other endoscopy of small intestine@, @Percutaneous abdominal drainage@, @Transfusion of packed cells@, @Other irrigation of (naso-)gastric tube@, @Transfusion of other serum@]
+New procedures: [@Autologous hematopoietic stem cell transplant without purging@]
+Original medications: [R05C, B02B, C01B, A02A, N05A, N03A, R01A, N06A, A12A, C03C, A12B, B05C, N02B, A12C, A06A, A02B]
+New medications: [D06B, L01D, L01A]
+
+Second visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Mitral valve disorders@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Dissection of aorta, thoracic@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Other convulsions@]
+New diagnoses: [@Acute lymphoid leukemia, without mention of having achieved remission@]
+Original procedures: [@Annuloplasty@, @Resection of vessel with replacement, thoracic vessels@, @(Aorto)coronary bypass of one coronary artery@, @Extracorporeal circulation auxiliary to open heart surgery@, @Implant of pulsation balloon@]
+New procedures: [@Allogeneic bone marrow transplant without purging@]
+Original medications: [C02C, G04C, C01A, C01E, N07A, D04A, C02D, N03A, C01C, N05B, R01A, J01M, N01A, A10A, N05C, R03A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D06B, L01B, J02A]
+---

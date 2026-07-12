@@ -1,0 +1,152 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01A.
+- We also have a list of medical variables possibly associated with J01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of T7-T12 level with unspecified spinal cord injury@, @Infected postoperative seroma@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@, @Postmenopausal bleeding@, @Salicylates causing adverse effects in therapeutic use@, @Chronic lymphocytic thyroiditis@, @Antidepressants causing adverse effects in therapeutic use@, @Other agents affecting blood constituents causing adverse effects in therapeutic use@, @Dementia, unspecified, without behavioral disturbance@, @Malignant neoplasm of other specified sites of large intestine@].
+Procedures: [@Closure of gastrostomy@, @Ligation of thoracic duct@, @Closed reduction of dislocation of shoulder@, @Other destruction of lesion of liver@, @Refusion of dorsal and dorsolumbar spine, posterior column, posterior technique@, @Repair of pericolostomy hernia@, @Endoscopic dilation of ampulla and biliary duct@, @Other hernia repair@, @Percutaneous aspiration of liver@, @Injection of therapeutic substance into joint or ligament@].
+Medications: [J01X, A07A, J02A, J01G, B05C, J01D, A12C, C01C, D06A, A04A, H04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20236:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Quadriplegia, unspecified@, @Toxic encephalopathy@, @Epilepsy, unspecified, with intractable epilepsy@, @Hyperosmolality and/or hypernatremia@, @Late effect of spinal cord injury@, @Chronic airway obstruction, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Late effects of accidental fall@, @Other specified cardiac dysrhythmias@, @Long-term (current) use of anticoagulants@, @Depressive disorder, not elsewhere classified@, @Thrombocytopenia, unspecified@, @Anemia, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [N07B, D01A, C01B, J01C, N03A, N05B, J01M, N01A, N05C, R03A, A07A, A12A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Toxic encephalopathy@, @Quadriplegia, unspecified@, @Urinary tract infection, site not specified@, @Mixed acid-base balance disorder@, @Late effect of spinal cord injury@, @Late effects of accidental fall@, @Chronic airway obstruction, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Tobacco use disorder@, @Other specified cardiac dysrhythmias@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Other specified bacterial infections in conditions classified elsewhere and of unspecified site, other gram-negative organisms@, @Antidepressants causing adverse effects in therapeutic use@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@, @Other chronic pain@, @Unspecified disorder of autonomic nervous system@, @Other and unspecified anticonvulsants causing adverse effects in therapeutic use@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [M03B, N07B, A03B, D07A, B02B, A04A, C01B, J01C, J01D, N03A, C01C, N05B, J01M, R03A, A07A, A12B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Alcohol abuse, unspecified@, @Intervertebral disc disorder with myelopathy, cervical region@, @Paraplegia@, @Abrasion or friction burn of face, neck, and scalp except eye, without mention of infection@, @Open wound of forehead, without mention of complication@, @Cervical spondylosis with myelopathy@, @Hypotension, unspecified@, @Accidental fall from ladder@]
+Procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Other cervical fusion of the posterior column, posterior technique@, @Excision of intervertebral disc@, @Interruption of the vena cava@, @Fusion or refusion of 2-3 vertebrae@, @Venous catheterization, not elsewhere classified@]
+Medications: [R01B, A11D, N07B, D06A, B03B, D04A, C02D, J01D, C01C, R01A, N01A, R03A, A07A, A12A, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #9862:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Unspecified essential hypertension@, @Tobacco use disorder@, @Occlusion and stenosis of multiple and bilateral precerebral arteries without mention of cerebral infarction@]
+Procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+Medications: [M01A, C09C, A03B, N07A, C01D, C02D, C01C, N05B, N01A, A10A, N05C, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Occlusion and stenosis of multiple and bilateral precerebral arteries without mention of cerebral infarction@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Endarterectomy, other vessels of head and neck@, @Procedure on single vessel@]
+Medications: [H04A, C08C, C01D, C02D, N03A, C09A, N06A, C10A, C07A, B05C, A01A, N02B, A12C, B01A]
+
+Patient #20931:
+First visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Acute kidney failure, unspecified@, @Dehydration@, @Rhabdomyolysis@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@]
+Procedures: [@Spinal tap@]
+Medications: [C02D, J01D, C09A, A10A, C10A, A07A, A12A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Leukocytosis, unspecified@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Alcohol abuse, unspecified@, @Tobacco use disorder@, @Dehydration@, @Depressive disorder, not elsewhere classified@, @Unspecified essential hypertension@, @Long-term (current) use of insulin@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [C03A, H04A, B03B, C01D, C09A, N05B, A10A, C10A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Constipation, unspecified@, @Unspecified essential hypertension@]
+Procedures: [@Marsupialization of Bartholin's gland (cyst)@]
+Medications: [D10A, D01A, D04A, C01B, A02A, C02D, C09A, A10A, N06A, N05C, A12A, A12B, N02B, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #20236:**
+- **First Visit:** This patient presents with severe respiratory and neurological conditions, including acute respiratory failure and quadriplegia. They have a history of spinal cord injury and are on long-term anticoagulants. The presence of toxic encephalopathy and intractable epilepsy complicates their condition. Mechanical ventilation was necessary, indicating significant respiratory compromise.
+- **Second Visit:** The patient's condition remains complex, with ongoing quadriplegia and toxic encephalopathy. They now have a urinary tract infection and mixed acid-base disorder, suggesting possible systemic infection or metabolic imbalance. The patient continues to experience chronic airway obstruction and uses anticoagulants long-term. Antidepressants have caused adverse effects, highlighting psychiatric management challenges.
+- **Third Visit:** The patient has sustained an accidental fall, resulting in facial injuries and cervical spine issues. They have paraplegia and hypotension, which could be linked to their spinal cord injury history. Surgical interventions were performed on the cervical spine, indicating ongoing management of spinal complications.
+
+**Patient #9862:**
+- **First Visit:** This patient has significant cardiovascular issues, including coronary artery disease and hypertension. They underwent a triple coronary artery bypass and other cardiac procedures, indicating severe coronary artery disease. Tobacco use disorder is present, which may exacerbate their cardiovascular conditions.
+- **Second Visit:** The patient continues to struggle with coronary artery disease and has undergone further vascular procedures, such as endarterectomy. Asthma is noted, which could complicate their respiratory status, particularly post-surgery.
+
+**Patient #20931:**
+- **First Visit:** The patient has type I diabetes with ketoacidosis and acute kidney failure, indicating severe metabolic derangement. Dehydration and rhabdomyolysis suggest possible complications from diabetes. Coronary artery disease and hypertension are also present, adding to the cardiovascular risk profile.
+- **Second Visit:** The patient's diabetes remains problematic, with another episode of ketoacidosis. They have experienced a subendocardial infarction, indicating acute cardiac issues. Alcohol abuse and tobacco use disorder are noted, complicating their overall health management.
+- **Third Visit:** The patient continues to experience diabetes-related complications, with another episode of ketoacidosis. Constipation and hypertension are ongoing issues, and a minor surgical procedure was performed, suggesting management of a localized condition.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #20236** is the most suitable candidate for receiving J01A. The presence of a urinary tract infection and other bacterial infections during the second visit suggests a need for antibiotic therapy. J01A, being an antibacterial medication, could address these infections effectively. Additionally, the patient's complex medical history and current use of multiple medications indicate a potential benefit from targeted antibiotic therapy.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #20236:
+
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Quadriplegia, unspecified@, @Toxic encephalopathy@, @Epilepsy, unspecified, with intractable epilepsy@, @Hyperosmolality and/or hypernatremia@, @Late effect of spinal cord injury@, @Chronic airway obstruction, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Late effects of accidental fall@, @Other specified cardiac dysrhythmias@, @Long-term (current) use of anticoagulants@, @Depressive disorder, not elsewhere classified@, @Thrombocytopenia, unspecified@, @Anemia, unspecified@]
+New diagnoses: [@Infected postoperative seroma@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: []
+Original medications: [N07B, D01A, C01B, J01C, N03A, N05B, J01M, N01A, N05C, R03A, A07A, A12A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01A]
+
+Second visit:
+Original diagnoses: [@Toxic encephalopathy@, @Quadriplegia, unspecified@, @Urinary tract infection, site not specified@, @Mixed acid-base balance disorder@, @Late effect of spinal cord injury@, @Late effects of accidental fall@, @Chronic airway obstruction, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Tobacco use disorder@, @Other specified cardiac dysrhythmias@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Other specified bacterial infections in conditions classified elsewhere and of unspecified site, other gram-negative organisms@, @Antidepressants causing adverse effects in therapeutic use@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@, @Other chronic pain@, @Unspecified disorder of autonomic nervous system@, @Other and unspecified anticonvulsants causing adverse effects in therapeutic use@]
+New diagnoses: [@Closed fracture of T7-T12 level with unspecified spinal cord injury@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: [@Percutaneous aspiration of liver@]
+Original medications: [M03B, N07B, A03B, D07A, B02B, A04A, C01B, J01C, J01D, N03A, C01C, N05B, J01M, R03A, A07A, A12B, A12C, B01A, A06A, A02B]
+New medications: [J01A]
+
+Third visit:
+Original diagnoses: [@Alcohol abuse, unspecified@, @Intervertebral disc disorder with myelopathy, cervical region@, @Paraplegia@, @Abrasion or friction burn of face, neck, and scalp except eye, without mention of infection@, @Open wound of forehead, without mention of complication@, @Cervical spondylosis with myelopathy@, @Hypotension, unspecified@, @Accidental fall from ladder@]
+New diagnoses: []
+Original procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Other cervical fusion of the posterior column, posterior technique@, @Excision of intervertebral disc@, @Interruption of the vena cava@, @Fusion or refusion of 2-3 vertebrae@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [R01B, A11D, N07B, D06A, B03B, D04A, C02D, J01D, C01C, R01A, N01A, R03A, A07A, A12A, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01A]
+---

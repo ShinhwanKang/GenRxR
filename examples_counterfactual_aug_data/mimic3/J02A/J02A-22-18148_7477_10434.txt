@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J02A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J02A.
+- We also have a list of medical variables possibly associated with J02A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other stomatitis and mucositis (ulcerative)@, @Pneumonia in aspergillosis@, @Aspergillosis@, @Stomatitis and mucositis, unspecified@, @Complications of transplanted bone marrow@, @Acute myeloid leukemia, without mention of having achieved remission@, @Acute myeloid leukemia, in remission@, @Other and unspecified mycoses@, @Disseminated candidiasis@, @Tumor lysis syndrome@].
+Procedures: [@Allogeneic bone marrow transplant without purging@, @Removal of ocular contents with synchronous implant into scleral shell@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Amputation and disarticulation of finger@, @Implantation or replacement of cardiac resynchronization defibrillator pulse generator only [CRT-D]@, @Total removal of small intestine@, @Repair of pleura@, @Biopsy of uvula and soft palate@, @Release of urethral stricture@, @Other incision of other bile duct@].
+Medications: [A12C, L01D, M01C, L01A, J01A, L01B, P01A, D06B, B02A, C03X, A07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #18148:
+First visit
+Diagnoses: [@Regional enteritis of unspecified site@, @Acute posthemorrhagic anemia@, @Primary hypercoagulable state@, @Disorder of bone and cartilage, unspecified@, @Personal history of malignant neoplasm of breast@, @Long-term (current) use of anticoagulants@, @Long-term (current) use of steroids@]
+Procedures: [@Colonoscopy@, @Transfusion of packed cells@]
+Medications: [D07A, A07E, A02A, N05C, B05C, B01A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of other specified sites of female breast@, @Primary hypercoagulable state@, @Regional enteritis of unspecified site@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Other unilateral subcutaneous mammectomy@, @Other mammoplasty@]
+Medications: [D04A, J01D, A12A, B05C, N02B, B01A, A06A, A02B]
+
+Patient #7477:
+First visit
+Diagnoses: [@Malignant neoplasm of lower lobe, bronchus or lung@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Secondary malignant neoplasm of adrenal gland@, @Chronic airway obstruction, not elsewhere classified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Unspecified essential hypertension@, @Phlebitis and thrombophlebitis of superficial veins of upper extremities@]
+Procedures: [@Regional lymph node excision@]
+Medications: [N01B, M01A, C01E, C05A, D04A, C01B, J01D, C01C, R03A, A12A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Personal history of malignant neoplasm of bronchus and lung@, @Abnormal involuntary movements@, @Abnormality of gait@, @Unspecified essential hypertension@, @Disorder of bone and cartilage, unspecified@, @Personal history of tobacco use@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Other repair of cerebral meninges@, @Other immobilization, pressure, and attention to wound@]
+Medications: [H04A, C08C, A04A, A02A, C02D, J01D, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #10434:
+First visit
+Diagnoses: [@Complications of transplanted liver@, @Cholangitis@, @Unspecified pleural effusion@, @Mitral valve disorders@, @Urinary tract infection, site not specified@, @Intestinal infection due to Clostridium difficile@]
+Procedures: [@Temporary tracheostomy@, @Decortication of lung@, @Percutaneous abdominal drainage@, @Closed [percutaneous] [needle] biopsy of intra-abdominal mass@, @Closed (percutaneous) [needle] biopsy of liver@, @Thoracentesis@, @Closed [endoscopic] biopsy of bronchus@, @Right heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of venae cavae@, @Venous catheterization, not elsewhere classified@]
+Medications: [N06B, L04A, A07D, C02A, D10A, C03D, J01X, D01A, J01E, A03F, B03B, A07E, A02A, J01C, C02D, C09A, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hepatic encephalopathy@, @Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Hyposmolality and/or hyponatremia@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Mitral valve disorders@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C03D, B02B, N05B, C03C, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Complications of transplanted liver@, @Acute hepatitis C without mention of hepatic coma@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Drug-induced delirium@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [A07D, D11A, J01E, A03F, B02B, D04A, J01C, N05A, C09A, C01C, N05B, R01A, N01A, N06A, N05C, R03A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J02A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J02A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J02A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J02A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #18148:**
+During the first visit, this patient presents with a history of breast cancer and is currently managing conditions such as regional enteritis, anemia due to blood loss, and a hypercoagulable state. They are on long-term anticoagulant and steroid therapy, which suggests a complex medical regimen. Procedures include a colonoscopy and blood transfusion, indicating ongoing management of gastrointestinal and hematologic issues. In the second visit, the focus shifts to breast cancer treatment, with surgical interventions on the breast and continued anticoagulation therapy. The patient's medical history and treatments suggest a chronic management plan for cancer and related complications.
+
+**Patient #7477:**
+Initially, this patient is dealing with lung cancer and its metastasis, alongside cardiac complications including atrial fibrillation and heart failure. They also have a history of hypertension and vascular device-related infections. The treatment plan includes a variety of cardiovascular and cancer-related medications, and a lymph node excision procedure indicates ongoing cancer management. During the second visit, the patient’s condition has progressed to include brain metastases and neurological symptoms, with a continued history of lung cancer. Surgical interventions on the brain suggest aggressive treatment of metastases. This patient’s complex cancer and cardiac history make them a candidate for intensive medical management.
+
+**Patient #10434:**
+This patient has a history of liver transplantation with complications, including infections and pleural effusion. They have undergone numerous invasive procedures, such as tracheostomy and biopsies, indicating severe underlying conditions. The medication regimen is extensive, addressing liver, cardiac, and infectious issues. In the second visit, the patient experiences liver-related complications, including hepatic encephalopathy and cirrhosis, alongside kidney failure and electrolyte imbalances. The third visit reveals ongoing liver complications, severe sepsis, and septic shock, requiring critical care interventions. The patient’s complex post-transplant status and severe infections necessitate comprehensive medical management.
+
+2. Selection of the Most Suitable Patient:
+Patient #10434 is the most plausible candidate for receiving J02A. This patient has a history of liver transplantation with complications, including severe infections and septic conditions, which are relevant to the antifungal properties of J02A. The presence of complications from a transplanted organ and severe infections suggests a potential benefit from antifungal treatment to manage or prevent fungal infections, which are common in immunocompromised patients.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10434:
+First visit:
+Original diagnoses: [@Complications of transplanted liver@, @Cholangitis@, @Unspecified pleural effusion@, @Mitral valve disorders@, @Urinary tract infection, site not specified@, @Intestinal infection due to Clostridium difficile@]
+New diagnoses: [@Complications of transplanted bone marrow@, @Aspergillosis@]
+Original procedures: [@Temporary tracheostomy@, @Decortication of lung@, @Percutaneous abdominal drainage@, @Closed [percutaneous] [needle] biopsy of intra-abdominal mass@, @Closed (percutaneous) [needle] biopsy of liver@, @Thoracentesis@, @Closed [endoscopic] biopsy of bronchus@, @Right heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of venae cavae@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Allogeneic bone marrow transplant without purging@]
+Original medications: [N06B, L04A, A07D, C02A, D10A, C03D, J01X, D01A, J01E, A03F, B03B, A07E, A02A, J01C, C02D, C09A, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J02A, L01D]
+
+Second visit:
+Original diagnoses: [@Hepatic encephalopathy@, @Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Hyposmolality and/or hyponatremia@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Mitral valve disorders@]
+New diagnoses: [@Disseminated candidiasis@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [C03D, B02B, N05B, C03C, N02B, A12C, A06A, A02B]
+New medications: [J02A]
+
+Third visit:
+Original diagnoses: [@Complications of transplanted liver@, @Acute hepatitis C without mention of hepatic coma@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Drug-induced delirium@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@]
+New diagnoses: [@Pneumonia in aspergillosis@]
+Original procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [A07D, D11A, J01E, A03F, B02B, D04A, J01C, N05A, C09A, C01C, N05B, R01A, N01A, N06A, N05C, R03A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [J02A]
+---

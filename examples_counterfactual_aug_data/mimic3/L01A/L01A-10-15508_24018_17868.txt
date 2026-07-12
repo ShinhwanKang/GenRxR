@@ -1,0 +1,124 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01A.
+- We also have a list of medical variables possibly associated with L01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Wegener's granulomatosis@, @Other and unspecified intracranial hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Malignant neoplasm of other parts of brain@, @Unspecified otitis media@, @Cystitis, unspecified@, @Acute idiopathic pericarditis@, @Sialoadenitis@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Autologous bone marrow transplant without purging@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Allogeneic bone marrow transplant without purging@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Allogeneic hematopoietic stem cell transpant without purging@, @Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@, @Injection or infusion of cancer chemotherapeutic substance@, @Injection of other agent into spinal canal@].
+Medications: [L01B, L01D, P01A, D06B, J02A, A07D, G03C, L01X, B02B, J01E, D07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #15508:
+First visit
+Diagnoses: [@Twin birth, mate liveborn, born in hospital, delivered without mention of cesarean section@, @Other preterm infants, 2,000-2,499 grams@, @Neonatal jaundice associated with preterm delivery@, @33-34 completed weeks of gestation@, @Observation for suspected infectious condition@, @Routine or ritual circumcision@, @Need for prophylactic vaccination and inoculation against viral hepatitis@]
+Procedures: [@Circumcision@, @Prophylactic administration of vaccine against other diseases@, @Other phototherapy@]
+Medications: [D06A, J01C]
+
+Patient #24018:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Myasthenia gravis with (acute) exacerbation@, @Urinary tract infection, site not specified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Septic shock@, @Unspecified septicemia@, @Severe sepsis@, @Acute kidney failure, unspecified@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of steroids@, @Carrier or suspected carrier of other specified bacterial diseases@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Therapeutic plasmapheresis@, @Enteral infusion of concentrated nutritional substances@, @Infusion of vasopressor agent@, @Closed [endoscopic] biopsy of bronchus@]
+Medications: [M03A, S01E, A03B, C01E, D01A, N07A, J01E, R05C, A07E, A04A, J01C, J01D, C01C, N05B, R01A, J01M, N01A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Myasthenia gravis without (acute) exacerbation@, @Pulmonary collapse@, @Urinary tract infection, site not specified@, @Other diseases of trachea and bronchus@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anxiety state, unspecified@, @Unspecified essential hypertension@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Long-term (current) use of steroids@, @Long-term (current) use of insulin@]
+Procedures: [@Other total excision of thymus@, @Other bronchoscopy@, @Other intubation of respiratory tract@]
+Medications: [N07A, C09A, J01M, A10A, N05C, C10A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #17868:
+First visit
+Diagnoses: [@Cerebral artery occlusion, unspecified with cerebral infarction@, @Atrial fibrillation@, @Pneumonitis due to inhalation of food or vomitus@, @Mitral valve insufficiency and aortic valve insufficiency@, @Other convulsions@, @Old myocardial infarction@, @Unspecified essential hypertension@]
+Procedures: [@Percutaneous [endoscopic] gastrojejunostomy@, @Enteral infusion of concentrated nutritional substances@, @Diagnostic ultrasound of heart@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [C05A, C01D, C02D, N03A, C09A, N01A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Grand mal status@, @Pneumonitis due to inhalation of food or vomitus@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Urinary tract infection, site not specified@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Atrial fibrillation@, @Cerebral artery occlusion, unspecified without mention of cerebral infarction@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Closed biopsy of skin and subcutaneous tissue@]
+Medications: [D10A, D06A, C05A, J01E, D07A, C01D, C01B, A02A, J01D, N03A, R01A, N01A, N06A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #15508**: This newborn patient was delivered preterm and experienced conditions typical of premature birth, such as neonatal jaundice and low birth weight. The infant underwent routine procedures like circumcision and phototherapy and received vaccinations. The clinical focus here is on neonatal care, with no indication of conditions that would warrant the use of L01A, which is typically used for cancer treatment.
+
+- **Patient #24018**: Initially admitted with severe respiratory and systemic conditions, including acute respiratory failure, septic shock, and acute kidney failure. The patient required intensive interventions like mechanical ventilation and vasopressor infusion. The second visit showed stabilization with ongoing management of myasthenia gravis, diabetes, and hypertension. This patient has a complex medical history with systemic involvement but lacks a direct indication for L01A, which is primarily used for cancer treatment.
+
+- **Patient #17868**: This patient has a history of cerebrovascular disease, atrial fibrillation, and respiratory complications, including pneumonitis. The first visit involved nutritional support and respiratory interventions. The second visit focused on managing neurological and cardiovascular issues, such as grand mal status and coronary artery disease. While the patient has significant health issues, there is no direct indication for L01A, which is used for cancer therapies.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #24018** is the most plausible candidate for receiving L01A. Despite the absence of a direct cancer diagnosis, this patient has a complex medical history with systemic involvement and has undergone procedures like plasmapheresis, which could be associated with conditions treated by L01A. The presence of severe systemic conditions and the need for intensive care suggest a potential benefit from therapies that target systemic malignancies or severe autoimmune conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #24018:
+
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Myasthenia gravis with (acute) exacerbation@, @Urinary tract infection, site not specified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Septic shock@, @Unspecified septicemia@, @Severe sepsis@, @Acute kidney failure, unspecified@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of steroids@, @Carrier or suspected carrier of other specified bacterial diseases@, @Iron deficiency anemia, unspecified@]
+New diagnoses: [@Encounter for antineoplastic immunotherapy@, @Acute lymphoid leukemia, without mention of having achieved remission@]
+Original procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Therapeutic plasmapheresis@, @Enteral infusion of concentrated nutritional substances@, @Infusion of vasopressor agent@, @Closed [endoscopic] biopsy of bronchus@]
+New procedures: [@Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@, @Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [M03A, S01E, A03B, C01E, D01A, N07A, J01E, R05C, A07E, A04A, J01C, J01D, C01C, N05B, R01A, J01M, N01A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01A, L01B]
+
+Second visit:
+Original diagnoses: [@Myasthenia gravis without (acute) exacerbation@, @Pulmonary collapse@, @Urinary tract infection, site not specified@, @Other diseases of trachea and bronchus@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anxiety state, unspecified@, @Unspecified essential hypertension@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Long-term (current) use of steroids@, @Long-term (current) use of insulin@]
+New diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Other total excision of thymus@, @Other bronchoscopy@, @Other intubation of respiratory tract@]
+New procedures: [@Autologous hematopoietic stem cell transplant without purging@]
+Original medications: [N07A, C09A, J01M, A10A, N05C, C10A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01A, L01D]
+---

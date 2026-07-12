@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (H04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed H04A.
+- We also have a list of medical variables possibly associated with H04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Peripheral autonomic neuropathy in disorders classified elsewhere@, @Contusion of lung without mention of open wound into thorax@, @Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Bipolar I disorder, most recent episode (or current) manic, unspecified@, @Long-term (current) use of insulin@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Subarachnoid hemorrhage@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Insulins and antidiabetic agents causing adverse effects in therapeutic use@, @Acute respiratory failure following trauma and surgery@].
+Procedures: [@Endovascular replacement of aortic valve@, @Bypass Coronary Artery, One Artery from Left Internal Mammary with Autologous Venous Tissue, Open Approach@, @Control Bleeding in Mediastinum, Open Approach@, @Other diagnostic procedures on lung or bronchus@, @Transcatheter embolization for gastric or duodenal bleeding@, @Other partial pancreatectomy@, @Other arthrotomy, shoulder@, @Total hepatectomy@, @Incision of vessel, lower limb veins@, @Other repair of heart and pericardium@].
+Medications: [B05C, A10A, C09X, J01A, A10B, B01A, N07A, M03A, A01A, C10A, C01D].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10561909:
+First visit
+Diagnoses: [@Hypo-osmolality and hyponatremia@, @Essential (primary) hypertension@, @Type 2 diabetes mellitus without complications@, @Obstructive sleep apnea (adult) (pediatric)@, @Legal blindness, as defined in USA@, @Other constipation@, @Mild intermittent asthma, uncomplicated@, @Unspecified osteoarthritis, unspecified site@, @Other disorders of phosphorus metabolism@, @Unspecified glaucoma@, @Psoriasis, unspecified@, @Personal history of pulmonary embolism@, @Anxiety disorder, unspecified@]
+Procedures: [@Excision of Rectum, Via Natural or Artificial Opening@, @Bypass Large Intestine to Rectum, Percutaneous Endoscopic Approach@]
+Medications: [B03B, A12A]
+Second visit
+Diagnoses: [@Unspecified intestinal obstruction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Asthma, unspecified type, unspecified@, @Unspecified essential hypertension@, @Other psoriasis@, @Long-term (current) use of aspirin@, @Long-term (current) use of insulin@]
+Procedures: [@Insertion of other (naso-)gastric tube@]
+Medications: [C02A, A10B, D06A, M01A, R01A, C09A, D04A, R03A, N03A, N05B, A12B, C10A, A04A, N06A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Arthropathy, unspecified, site unspecified@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Other lysis of peritoneal adhesions@, @Exploratory laparotomy@, @Insertion of other (naso-)gastric tube@]
+Medications: [C02A, A10B, R01A, C09A, D04A, C01B, N05A, R03A, N03A, C10A, A04A, N06A, A12A, A02B, N02A, B05C, A12C, B01A, A06A]
+
+Patient #10055939:
+First visit
+Diagnoses: [@Type 2 diabetes mellitus with diabetic peripheral angiopathy with gangrene@, @Non-pressure chronic ulcer of left heel and midfoot with unspecified severity@, @Non-pressure chronic ulcer of right heel and midfoot with unspecified severity@, @Chronic systolic (congestive) heart failure@, @Chronic obstructive pulmonary disease, unspecified@, @Personal history of nicotine dependence@, @Presence of prosthetic heart valve@, @Orthostatic hypotension@, @Long term (current) use of anticoagulants@, @Hypertensive heart disease with heart failure@, @Hyperlipidemia, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Type 2 diabetes mellitus with foot ulcer@]
+Procedures: [@Bypass Left Femoral Artery to Right Femoral Artery with Synthetic Substitute, Open Approach@, @Extirpation of Matter from Left Femoral Artery, Open Approach@, @Supplement Left Femoral Artery with Synthetic Substitute, Open Approach@, @Dilation of Left External Iliac Artery with Intraluminal Device, Open Approach@, @Bypass Right Femoral Artery to Popliteal Artery with Synthetic Substitute, Open Approach@]
+Medications: [J01D, A12A, N02B, A06A]
+Second visit
+Diagnoses: [@Sepsis, unspecified organism@, @Pyothorax without fistula@, @Severe sepsis with septic shock@, @Other postprocedural shock, initial encounter@, @Acute respiratory failure with hypoxia@, @Acute kidney failure with tubular necrosis@, @Acute and subacute hepatic failure without coma@, @Myocardial infarction type 2@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Acquired coagulation factor deficiency@, @Acidosis@, @Ventricular tachycardia@, @Long term (current) use of antithrombotics/antiplatelets@, @Personal history of nicotine dependence@, @Chronic obstructive pulmonary disease, unspecified@, @Peripheral vascular disease, unspecified@, @Presence of xenogenic heart valve@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Essential (primary) hypertension@, @Presence of coronary angioplasty implant and graft@, @Hyperkalemia@]
+Procedures: [@Extirpation of Matter from Left Pleura, Percutaneous Endoscopic Approach@, @Excision of Left Pleura, Percutaneous Endoscopic Approach, Diagnostic@, @Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Endoscopic Approach@, @Drainage of Left Lower Lung Lobe, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Extirpation of Matter from Left Lower Lobe Bronchus, Via Natural or Artificial Opening Endoscopic@, @Extirpation of Matter from Left Upper Lobe Bronchus, Via Natural or Artificial Opening Endoscopic@, @Respiratory Ventilation, Greater than 96 Consecutive Hours@, @Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Approach@, @Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@, @Introduction of Nutritional Substance into Upper GI, Via Natural or Artificial Opening@, @Drainage of Left Foot Skin, External Approach@, @Drainage of Right Foot Skin, External Approach@]
+Medications: [N05C, N01A, C02D, C03C, A10A, A07A, C07A, A12A, A01A, A02B, A12C, N02B, B01A, A06A]
+
+Patient #10119910:
+First visit
+Diagnoses: [@Other pulmonary embolism without acute cor pulmonale@, @Acute respiratory failure with hypoxia@, @Pneumonitis due to inhalation of food and vomit@, @Unspecified severe protein-calorie malnutrition@, @Toxic encephalopathy@, @Acidosis@, @Acute posthemorrhagic anemia@, @Hypovolemic shock@, @Acute kidney failure, unspecified@, @Melena@, @Body mass index [BMI] 19.9 or less, adult@, @Hyperosmolality and hypernatremia@, @Alzheimer's disease, unspecified@, @Dementia in other diseases classified elsewhere, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Epilepsy, unspecified, not intractable, without status epilepticus@, @Essential (primary) hypertension@, @Type 2 diabetes mellitus without complications@, @Physical restraint status@, @Personal history of malignant neoplasm of prostate@, @Gastro-esophageal reflux disease without esophagitis@, @Major depressive disorder, single episode, unspecified@, @Anxiety disorder, unspecified@, @Unspecified viral hepatitis C without hepatic coma@, @Nicotine dependence, cigarettes, uncomplicated@]
+Procedures: [@Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening@, @Excision of Left Foot Skin, External Approach@, @Respiratory Ventilation, 24-96 Consecutive Hours@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [A11D, B03B, N01A, N03A, A10A, B05C, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Peripheral vascular disease, unspecified@, @Other specified sepsis@, @Non-ST elevation (NSTEMI) myocardial infarction@, @Severe sepsis without septic shock@, @Delirium due to known physiological condition@, @Acidosis@, @Other postprocedural complications and disorders of the circulatory system, not elsewhere classified@, @Acute kidney failure, unspecified@, @Postprocedural hematoma of skin and subcutaneous tissue following other procedure@, @Urinary tract infection, site not specified@, @Non-pressure chronic ulcer of other part of left foot with unspecified severity@, @Alzheimer's disease, unspecified@, @Dementia in other diseases classified elsewhere, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Essential (primary) hypertension@, @Tobacco use@, @Surgical operation with anastomosis, bypass or graft as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Patient room in hospital as the place of occurrence of the external cause@, @Fever, unspecified@, @Adverse effect of anticoagulants, initial encounter@, @Hyperlipidemia, unspecified@, @Personal history of malignant neoplasm of prostate@, @Gastro-esophageal reflux disease without esophagitis@, @Major depressive disorder, single episode, unspecified@, @Epilepsy, unspecified, not intractable, without status epilepticus@, @Proteus (mirabilis) (morganii) as the cause of diseases classified elsewhere@, @Anemia, unspecified@]
+Procedures: [@Bypass Left Femoral Artery to Foot Artery with Autologous Venous Tissue, Open Approach@, @Excision of Left Saphenous Vein, Open Approach@]
+Medications: [C02D, J01M, N05A, N03A, A07A, C07A, A12A, A01A, A02B, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing H04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving H04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received H04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [H04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10561909:**
+- **First Visit:** This patient presents with a combination of metabolic and respiratory conditions, including type 2 diabetes and obstructive sleep apnea. They also have hypertension and glaucoma, indicating cardiovascular and ocular concerns. The presence of psoriasis and anxiety suggests chronic inflammatory and mental health issues. Surgical interventions focus on rectal and intestinal procedures, possibly related to gastrointestinal complications.
+- **Second Visit:** The patient continues to manage diabetes and hypertension, with the addition of long-term insulin use, indicating a progression in diabetes management. Asthma and psoriasis persist, and the patient is now on a regimen of multiple medications, including those for blood pressure and mental health.
+- **Third Visit:** The patient's diabetes and hypertension remain central, with ongoing asthma and depressive disorder. Surgical procedures address intestinal adhesions, suggesting complications from previous surgeries. The medication list is extensive, reflecting management of chronic conditions.
+
+**Patient #10055939:**
+- **First Visit:** This patient has complex cardiovascular issues, including heart failure and coronary artery disease, alongside type 2 diabetes with severe complications like gangrene. Chronic obstructive pulmonary disease and a history of nicotine dependence further complicate their respiratory health. Surgical interventions focus on vascular procedures, reflecting severe peripheral vascular disease.
+- **Second Visit:** The patient experiences acute complications, including sepsis and respiratory failure, alongside acute kidney and hepatic failures. The presence of myocardial infarction and ventricular tachycardia indicates severe cardiac events. The patient remains on anticoagulants and antithrombotics, reflecting ongoing cardiovascular risk management.
+
+**Patient #10119910:**
+- **First Visit:** This patient presents with respiratory failure and embolism, alongside metabolic issues like malnutrition and acidosis. The presence of Alzheimer's and dementia suggests cognitive decline, while diabetes and hypertension indicate chronic metabolic and cardiovascular concerns. The patient undergoes respiratory support and nutritional interventions.
+- **Second Visit:** The patient faces severe sepsis and myocardial infarction, with complications like delirium and acute kidney failure. Dementia and Alzheimer's persist, alongside chronic cardiovascular issues. Surgical interventions address vascular complications, and the patient remains on a comprehensive medication regimen for various chronic conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10561909** is the most plausible candidate for receiving H04A. This patient has type 2 diabetes and long-term insulin use, which aligns with the potential benefits of H04A, typically prescribed for metabolic disorders. The presence of hypertension and other chronic conditions suggests a need for comprehensive metabolic management, making them a suitable candidate for H04A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10561909:
+
+First visit:
+Original diagnoses: [@Hypo-osmolality and hyponatremia@, @Essential (primary) hypertension@, @Type 2 diabetes mellitus without complications@, @Obstructive sleep apnea (adult) (pediatric)@, @Legal blindness, as defined in USA@, @Other constipation@, @Mild intermittent asthma, uncomplicated@, @Unspecified osteoarthritis, unspecified site@, @Other disorders of phosphorus metabolism@, @Unspecified glaucoma@, @Psoriasis, unspecified@, @Personal history of pulmonary embolism@, @Anxiety disorder, unspecified@]
+New diagnoses: [@Long-term (current) use of insulin@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@]
+Original procedures: [@Excision of Rectum, Via Natural or Artificial Opening@, @Bypass Large Intestine to Rectum, Percutaneous Endoscopic Approach@]
+New procedures: []
+Original medications: [B03B, A12A]
+New medications: [H04A]
+
+Second visit:
+Original diagnoses: [@Unspecified intestinal obstruction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Asthma, unspecified type, unspecified@, @Unspecified essential hypertension@, @Other psoriasis@, @Long-term (current) use of aspirin@, @Long-term (current) use of insulin@]
+New diagnoses: [@Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@]
+Original procedures: [@Insertion of other (naso-)gastric tube@]
+New procedures: []
+Original medications: [C02A, A10B, D06A, M01A, R01A, C09A, D04A, R03A, N03A, N05B, A12B, C10A, A04A, N06A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [H04A]
+
+Third visit:
+Original diagnoses: [@Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Arthropathy, unspecified, site unspecified@, @Depressive disorder, not elsewhere classified@]
+New diagnoses: [@Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@]
+Original procedures: [@Other lysis of peritoneal adhesions@, @Exploratory laparotomy@, @Insertion of other (naso-)gastric tube@]
+New procedures: []
+Original medications: [C02A, A10B, R01A, C09A, D04A, C01B, N05A, R03A, N03A, C10A, A04A, N06A, A12A, A02B, N02A, B05C, A12C, B01A, A06A]
+New medications: [H04A]
+---

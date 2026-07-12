@@ -1,0 +1,140 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01X.
+- We also have a list of medical variables possibly associated with J01X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Other specified congenital anomalies of brain@, @Vascular disorders of male genital organs@, @Rheumatic aortic stenosis@, @Closed fracture of shaft of humerus@, @Accidental fall from commode@, @Asthma, unspecified type, with status asthmaticus@, @Infection with microorganisms without mention of resistance to multiple drugs@, @Acute myeloid leukemia, in remission@].
+Procedures: [@Injection or infusion of oxazolidinone class of antibiotics@, @Closure of fistula of large intestine@, @Closed reduction of fracture without internal fixation, humerus@, @Removal of ocular contents with synchronous implant into scleral shell@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Excision of cyst of epididymis@, @Ureterotomy@].
+Medications: [J01A, M01C, J02A, A12C, J01G, A16A, C03X, D01A, L01B, D06B, D06A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #30606:
+First visit
+Diagnoses: [@Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@, @Chronic kidney disease, unspecified@, @Aortocoronary bypass status@, @Percutaneous transluminal coronary angioplasty status@, @Cardiac pacemaker in situ@]
+Procedures: [@Decortication of lung@, @Other excision of pleura@, @Closed [endoscopic] biopsy of bronchus@]
+Medications: [N01B, A10B, H03A, D04A, A04A, C01B, J01D, C01C, N01A, R03A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute on chronic systolic heart failure@, @Cardiogenic shock@, @Acute kidney failure, unspecified@, @Hemorrhage of gastrointestinal tract, unspecified@, @Mechanical complication due to cardiac pacemaker (electrode)@, @Atrioventricular block, complete@, @Mechanical complication due to heart valve prosthesis@, @Secondary cardiomyopathy, unspecified@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Mitral stenosis@, @Personal history of other lymphatic and hematopoietic neoplasms@, @Percutaneous transluminal coronary angioplasty status@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Unspecified acquired hypothyroidism@, @Atrial fibrillation@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in other specified places@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Mitral valve stenosis and aortic valve stenosis@, @Hypotension, unspecified@]
+Procedures: [@Implantation of cardiac resynchronization pacemaker without mention of defibrillation, total system [CRT-P]@, @Venous catheterization for renal dialysis@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Artificial pacemaker rate check@, @Hemodialysis@]
+Medications: [M04A, R05C, H03A, A04A, C01B, N03A, C01C, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #29926:
+First visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Personal history of tobacco use@]
+Procedures: [@Incision of cerebral meninges@]
+Medications: [C03A, A10B, D04A, A04A, C02D, N05A, C09A, C10A, N02A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness@, @Hypopotassemia@, @Motor vehicle traffic accident of unspecified nature injuring driver of motor vehicle other than motorcycle@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Incision of cerebral meninges@]
+Medications: [C03A, A10B, A04A, C02D, J01D, N05A, N03A, C09A, N06A, C10A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #7102:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Immune thrombocytopenic purpura@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Tobacco use disorder@, @Aortocoronary bypass status@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [A03B, C01D, C09A, N05B, C10A, N02A, C07A, A01A, B01A, A06A]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other and unspecified angina pectoris@, @Other specified complications of procedures not elsewhere classified@, @Pure hypercholesterolemia@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M01A, N07A, D04A, A02A, C02D, N01A, N05C, C10A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #30606:**
+During the first visit, this patient presented with a complex medical history including lymphoma, diabetes, hypothyroidism, and chronic kidney disease. They also had a history of heart procedures like coronary bypass and angioplasty, with a pacemaker in place. The procedures performed were focused on lung and bronchial issues. Medications covered a wide range of conditions, including diabetes, heart disease, and pain management.
+
+In the second visit, the patient's condition had worsened, with acute heart failure and kidney failure, alongside complications from a cardiac pacemaker and heart valve prosthesis. They also had a history of heart disease and hypertension. Procedures included pacemaker implantation and dialysis, indicating severe cardiac and renal issues. Medications remained comprehensive, addressing heart, kidney, and metabolic conditions.
+
+**Patient #29926:**
+The first visit involved a subdural hemorrhage due to an injury, alongside chronic conditions like hyperlipidemia, hypertension, and diabetes. The patient had a history of tobacco use, which could complicate their condition. Treatment included medications for blood pressure, cholesterol, and diabetes management.
+
+In the second visit, the patient experienced a repeat subdural hemorrhage and hypopotassemia, with a history of a motor vehicle accident. Chronic conditions persisted, and a history of prostate cancer was noted. The treatment plan remained similar, with the addition of antibiotics, possibly for infection control.
+
+**Patient #7102:**
+Initially, this patient suffered a subendocardial infarction and immune thrombocytopenic purpura, with underlying coronary artery disease and hypertension. They had a history of tobacco use and underwent cardiac catheterization and arteriography. Medications targeted heart disease and hypertension.
+
+In the second visit, the focus shifted to coronary artery disease and angina, with complications from previous procedures. The patient underwent coronary artery bypass surgery, indicating severe heart disease. Medications continued to address heart and cholesterol issues.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: #29926**
+
+**Reasoning:**
+Patient #29926 is the most suitable candidate for J01X, an antibiotic, due to their repeated subdural hemorrhages and potential risk of infection following a motor vehicle accident. The presence of hypopotassemia and chronic conditions like diabetes and hypertension also suggest a need for careful management, where J01X could play a role in preventing or treating infections.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #29926:
+
+First visit:
+Original diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Personal history of tobacco use@]
+New diagnoses: [@Infection with microorganisms without mention of resistance to multiple drugs@]
+Original procedures: [@Incision of cerebral meninges@]
+New procedures: [@Injection or infusion of oxazolidinone class of antibiotics@]
+Original medications: [C03A, A10B, D04A, A04A, C02D, N05A, C09A, C10A, N02A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01X, J01A]
+
+Second visit:
+Original diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness@, @Hypopotassemia@, @Motor vehicle traffic accident of unspecified nature injuring driver of motor vehicle other than motorcycle@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of prostate@]
+New diagnoses: [@Infection with microorganisms without mention of resistance to multiple drugs@]
+Original procedures: [@Incision of cerebral meninges@]
+New procedures: [@Injection or infusion of oxazolidinone class of antibiotics@]
+Original medications: [C03A, A10B, A04A, C02D, J01D, N05A, N03A, C09A, N06A, C10A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01X, J01A]
+---

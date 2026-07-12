@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01D.
+- We also have a list of medical variables possibly associated with L01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Acute myeloid leukemia, without mention of having achieved remission@, @Fever presenting with conditions classified elsewhere@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Regional enteritis of small intestine@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Ankylosing spondylitis@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Stomatitis and mucositis, unspecified@, @Neutropenia, unspecified@].
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Biopsy of uvula and soft palate@, @Closed [percutaneous] [needle] biopsy of adrenal gland@, @Injection of tranquilizer@, @Biopsy of bone marrow@, @Endoscopic retrograde pancreatography [ERP]@, @Allogeneic hematopoietic stem cell transpant without purging@, @Closed biopsy of skin and subcutaneous tissue@, @Transplant from live non-related donor@].
+Medications: [M04A, L01B, A04A, L01C, L01X, J02A, B02A, D06B, L01A, P01A, A07E].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #5124:
+First visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Acute kidney failure, unspecified@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Polyneuropathy in diabetes@, @Gastroparesis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Long-term (current) use of insulin@, @Pure hypercholesterolemia@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Background diabetic retinopathy@, @Depressive disorder, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C03B, C02A, J01F, H04A, C05A, A03F, A04A, C01B, A02A, C02D, J01D, A10A, N06A, C10A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute osteomyelitis, other specified sites@, @Bacteremia@, @Intraspinal abscess@, @Acute posthemorrhagic anemia@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Chronic osteomyelitis, other specified sites@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@]
+Procedures: [@Dorsal and dorsolumbar fusion of the anterior column, anterior technique@, @Fusion or refusion of 2-3 vertebrae@, @Excision of intervertebral disc@, @Insertion of interbody spinal fusion device@, @Other partial ostectomy, other bones@, @Total ostectomy, other bones@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [C05A, D04A, C02D, A10A, N06A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #27690:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Polycystic kidney, unspecified type@, @Urinary tract infection, site not specified@, @Acidosis@, @End stage renal disease@, @Anemia in chronic kidney disease@, @Hypocalcemia@, @Other nonspecific abnormal serum enzyme levels@, @Personal history of urinary calculi@]
+Procedures: [@Insertion of totally implantable vascular access device [VAD]@, @Hemodialysis@, @Transfusion of packed cells@]
+Medications: [V03A, C08C, A04A, N05A, C09A, J01M, N06A, A12A, N02A, C07A, B05C, N02B, A12C, B01A, A06A]
+
+Patient #25696:
+First visit
+Diagnoses: [@Irradiation cystitis@, @Hepatic encephalopathy@, @Secondary malignant neoplasm of bone and bone marrow@, @Malignant neoplasm of liver, secondary@, @Acute posthemorrhagic anemia@, @Acute kidney failure, unspecified@, @Streptococcal septicemia@, @Severe sepsis@, @Septic shock@, @Acute respiratory failure@, @Pneumonia due to Klebsiella pneumoniae@, @Hemorrhage of rectum and anus@, @Glucocorticoid deficiency@, @Hyposmolality and/or hyponatremia@, @Candidiasis of mouth@, @Hypovolemia@, @Pressure ulcer, buttock@, @Pressure ulcer, hip@, @Pressure ulcer, heel@, @Pressure ulcer, stage II@, @Delirium due to conditions classified elsewhere@, @Late effect of radiation@, @Radiological procedure and radiotherapy as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Gross hematuria@, @Malignant neoplasm of prostate@, @Infection with microorganisms with resistance to multiple drugs@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Neoplasm related pain (acute) (chronic)@, @Long-term (current) use of steroids@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Personal history of venous thrombosis and embolism@, @Personal history of antineoplastic chemotherapy@, @Personal history of irradiation, presenting hazards to health@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Other psoriasis@, @Depressive disorder, not elsewhere classified@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Percutaneous nephrostomy without fragmentation@, @Other transurethral excision or destruction of lesion or tissue of bladder@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Transurethral clearance of bladder@, @Irrigation of other indwelling urinary catheter@, @Other genitourinary instillation@, @Injection or infusion of cancer chemotherapeutic substance@, @Other cystogram@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [G04B, A07D, N07B, J01X, A03B, D06A, R05C, B03B, B02B, D04A, A04A, C01B, J01D, N05A, N03A, C01C, N05B, N01A, N06A, N05C, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Secondary malignant neoplasm of bone and bone marrow@, @Urinary tract infection, site not specified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Delirium due to conditions classified elsewhere@, @Anemia, unspecified@, @Neoplasm related pain (acute) (chronic)@, @Pure hypercholesterolemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Other psoriasis@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Other endovascular procedures on other vessels@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of thrombolytic agent@, @Angiocardiography of venae cavae@]
+Medications: [M03B, N07B, J01E, D07A, A04A, C01B, J01D, N05A, N03A, N05B, J01M, N06A, A07A, N02A, A12B, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other complications due to other internal prosthetic device, implant, and graft@, @Other venous embolism and thrombosis of inferior vena cava@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Secondary malignant neoplasm of bone and bone marrow@, @Urinary tract infection, site not specified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Personal history of malignant neoplasm of prostate@, @Neoplasm related pain (acute) (chronic)@, @Personal history of irradiation, presenting hazards to health@, @Personal history of venous thrombosis and embolism@, @Obstructive sleep apnea (adult)(pediatric)@, @Other psoriasis@]
+Procedures: [@Injection or infusion of thrombolytic agent@, @Angiocardiography of venae cavae@, @Arteriography of other intra-abdominal arteries@, @Non-invasive mechanical ventilation@, @Transfusion of packed cells@]
+Medications: [B03B, C01B, N05A, N03A, J01M, N06A, C10A, A12A, C03C, N02A, A12B, N02B, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #5124:**
+During the first visit, this patient presented with complications primarily related to type I diabetes, including diabetic ketoacidosis, renal and neurological issues, and diabetic retinopathy. They also had chronic kidney disease and hypertension, requiring insulin and other medications for management. Procedures included venous catheterization. In the second visit, the patient experienced acute and chronic osteomyelitis, bacteremia, and anemia, necessitating spinal surgeries and blood transfusions. The focus was on managing infections and complications from diabetes.
+
+**Patient #27690:**
+This patient had severe kidney-related issues, including acute kidney failure and end-stage renal disease, compounded by hypertension and anemia. They underwent hemodialysis and received blood transfusions. Their treatment primarily involved managing kidney function and associated complications, such as acidosis and hypocalcemia.
+
+**Patient #25696:**
+The first visit revealed a complex case with secondary malignant neoplasms, severe sepsis, and acute respiratory failure, alongside complications from previous cancer treatments. Procedures included nephrostomy and chemotherapy infusions. The second visit focused on managing venous thrombosis and infections, with a history of prostate cancer and ongoing pain management. In the third visit, the patient continued to deal with thrombosis and infections, with a history of cancer and radiation exposure influencing their treatment plan.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #25696** is the most plausible candidate for receiving L01D. This patient has a history of secondary malignant neoplasms and has undergone chemotherapy, making them a suitable candidate for L01D, which is often used in oncology settings. Their complex medical history, including cancer-related diagnoses and procedures, aligns with the potential benefits of L01D.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #25696:
+
+First visit:
+Original diagnoses: [@Irradiation cystitis@, @Hepatic encephalopathy@, @Secondary malignant neoplasm of bone and bone marrow@, @Malignant neoplasm of liver, secondary@, @Acute posthemorrhagic anemia@, @Acute kidney failure, unspecified@, @Streptococcal septicemia@, @Severe sepsis@, @Septic shock@, @Acute respiratory failure@, @Pneumonia due to Klebsiella pneumoniae@, @Hemorrhage of rectum and anus@, @Glucocorticoid deficiency@, @Hyposmolality and/or hyponatremia@, @Candidiasis of mouth@, @Hypovolemia@, @Pressure ulcer, buttock@, @Pressure ulcer, hip@, @Pressure ulcer, heel@, @Pressure ulcer, stage II@, @Delirium due to conditions classified elsewhere@, @Late effect of radiation@, @Radiological procedure and radiotherapy as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Gross hematuria@, @Malignant neoplasm of prostate@, @Infection with microorganisms with resistance to multiple drugs@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Neoplasm related pain (acute) (chronic)@, @Long-term (current) use of steroids@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Personal history of venous thrombosis and embolism@, @Personal history of antineoplastic chemotherapy@, @Personal history of irradiation, presenting hazards to health@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Other psoriasis@, @Depressive disorder, not elsewhere classified@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Tumor lysis syndrome@, @Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Percutaneous nephrostomy without fragmentation@, @Other transurethral excision or destruction of lesion or tissue of bladder@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Transurethral clearance of bladder@, @Irrigation of other indwelling urinary catheter@, @Other genitourinary instillation@, @Injection or infusion of cancer chemotherapeutic substance@, @Other cystogram@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Biopsy of bone marrow@]
+Original medications: [G04B, A07D, N07B, J01X, A03B, D06A, R05C, B03B, B02B, D04A, A04A, C01B, J01D, N05A, N03A, C01C, N05B, N01A, N06A, N05C, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [L01D, L01B]
+
+Second visit:
+Original diagnoses: [@Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Secondary malignant neoplasm of bone and bone marrow@, @Urinary tract infection, site not specified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Delirium due to conditions classified elsewhere@, @Anemia, unspecified@, @Neoplasm related pain (acute) (chronic)@, @Pure hypercholesterolemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Other psoriasis@, @Personal history of malignant neoplasm of prostate@]
+New diagnoses: [@Neutropenia, unspecified@]
+Original procedures: [@Other endovascular procedures on other vessels@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of thrombolytic agent@, @Angiocardiography of venae cavae@]
+New procedures: [@Allogeneic hematopoietic stem cell transplant without purging@]
+Original medications: [M03B, N07B, J01E, D07A, A04A, C01B, J01D, N05A, N03A, N05B, J01M, N06A, A07A, N02A, A12B, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01D, L01C]
+
+Third visit:
+Original diagnoses: [@Other complications due to other internal prosthetic device, implant, and graft@, @Other venous embolism and thrombosis of inferior vena cava@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Secondary malignant neoplasm of bone and bone marrow@, @Urinary tract infection, site not specified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Personal history of malignant neoplasm of prostate@, @Neoplasm related pain (acute) (chronic)@, @Personal history of irradiation, presenting hazards to health@, @Personal history of venous thrombosis and embolism@, @Obstructive sleep apnea (adult)(pediatric)@, @Other psoriasis@]
+New diagnoses: [@Fever presenting with conditions classified elsewhere@]
+Original procedures: [@Injection or infusion of thrombolytic agent@, @Angiocardiography of venae cavae@, @Arteriography of other intra-abdominal arteries@, @Non-invasive mechanical ventilation@, @Transfusion of packed cells@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [B03B, C01B, N05A, N03A, J01M, N06A, C10A, A12A, C03C, N02A, A12B, N02B, A12C, B01A, A06A]
+New medications: [L01D, L01X]
+---

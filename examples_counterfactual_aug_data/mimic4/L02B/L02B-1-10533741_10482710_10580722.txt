@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L02B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L02B.
+- We also have a list of medical variables possibly associated with L02B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Malignant neoplasm of unspecified site of unspecified female breast@, @Malignant neoplasm of breast (female), unspecified@, @Overweight@, @Dementia in other diseases classified elsewhere, unspecified severity, with behavioral disturbance@, @Estrogen receptor positive status [ER+]@, @Personal history of malignant neoplasm of breast@, @Vitamin B12 deficiency anemia, unspecified@, @Subdural hemorrhage@, @Cervical spondylosis with myelopathy@, @Acute pharyngitis, unspecified@].
+Procedures: [@Other operations on intestines@, @Occlusion of Stomach with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Introduction of Destructive Agent into Upper GI, Percutaneous Approach@, @Other abdominoperineal resection of the rectum@, @Open robotic assisted procedure@, @Closed [percutaneous] [needle] biopsy of breast@, @Drainage of Abdominal Wall, Open Approach@, @Other mechanical vitrectomy@, @Other operations on retina, choroid, and posterior chamber@, @Injection or infusion of glucarpidase@].
+Medications: [R03D, L01B, P01A, J02A, B03A, B01A, A10B, C01A, R01A, A02B, H05B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10533741:
+First visit
+Diagnoses: [@Cardiogenic shock@, @Sepsis, unspecified organism@, @Severe sepsis with septic shock@, @Pericardial effusion (noninflammatory)@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Hypothyroidism, unspecified@, @Essential (primary) hypertension@, @Other specified cardiac arrhythmias@, @Bipolar disorder, unspecified@, @Dysphonia@, @Dysphagia, unspecified@, @Diarrhea, unspecified@, @Anemia, unspecified@, @Other secondary thrombocytopenia@, @Epistaxis@, @Essential tremor@, @Alcohol dependence, uncomplicated@, @Bariatric surgery status@, @Other place in single-family (private) house as the place of occurrence of the external cause@]
+Procedures: [@Extracorporeal Oxygenation, Membrane, Peripheral Veno-arterial@, @Removal of Other Device from Lower Artery, Open Approach@, @Performance of Cardiac Pacing, Continuous@, @Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@, @Insertion of Monitoring Device into Upper Artery, Percutaneous Approach@, @Respiratory Ventilation, Greater than 96 Consecutive Hours@]
+Medications: [A11D, J05A, A07D, N05C, B03B, N01A, H03A, N03A, A10A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10482710:
+First visit
+Diagnoses: [@Paroxysmal supraventricular tachycardia@, @Unspecified acquired hypothyroidism@, @Atrial fibrillation@, @Syncope and collapse@, @Personal history of tuberculosis@, @Personal history of irradiation, presenting hazards to health@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Impotence of organic origin@, @Fever, unspecified@, @Contusion of face, scalp, and neck except eye(s)@, @Unspecified fall@, @Accidents occurring in residential institution@, @Other external cause status@]
+Procedures: [@Closed [endoscopic] biopsy of bronchus@]
+Medications: [R05D, R01A, D07A, H03A, C01E, C01B, R03A, J01D, N06A, A07A, C07A, A12A, A02B, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Rheumatic disorders of both mitral and tricuspid valves@, @Pneumonia, unspecified organism@, @Acute on chronic diastolic (congestive) heart failure@, @Atrial septal defect@, @Persistent atrial fibrillation@, @Acute posthemorrhagic anemia@, @Bronchiectasis, uncomplicated@, @Hypothyroidism, unspecified@, @Long term (current) use of antithrombotics/antiplatelets@, @Thrombocytopenia, unspecified@, @Hypertensive heart disease with heart failure@, @Nonspecific elevation of levels of transaminase and lactic acid dehydrogenase [LDH]@, @Chronic sinusitis, unspecified@, @Hypoxemia@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@]
+Procedures: [@Supplement Mitral Valve with Synthetic Substitute, Open Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@, @Supplement Tricuspid Valve with Synthetic Substitute, Open Approach@, @Excision of Mitral Valve, Open Approach@, @Destruction of Conduction Mechanism, Open Approach@, @Performance of Cardiac Output, Continuous@, @Occlusion of Left Atrial Appendage, Open Approach@]
+Medications: [C01D, N01A, R03A, C03C, A10A, A07A, A02A, C07A, A12A, A02B, N02A, B05C, A12C, N02B, A06A]
+Third visit
+Diagnoses: [@Non-ST elevation (NSTEMI) myocardial infarction@, @Acute on chronic systolic (congestive) heart failure@, @Hypothyroidism, unspecified@, @Bronchiectasis, uncomplicated@, @Insomnia, unspecified@, @Long term (current) use of antithrombotics/antiplatelets@, @Unspecified atrial fibrillation@, @Hyperlipidemia, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@]
+Procedures: [@Dilation of Coronary Artery, One Artery with Drug-eluting Intraluminal Device, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@]
+Medications: [J01E, C03C, A12C, B01A]
+
+Patient #10580722:
+First visit
+Diagnoses: [@Personal history of nicotine dependence@]
+Procedures: [@Resection of Gallbladder, Open Approach@]
+Medications: [A12A, N02A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Calculus of gallbladder with acute cholecystitis without obstruction@]
+Procedures: [@Drainage of Gallbladder with Drainage Device, Percutaneous Approach@]
+Medications: [J01C, A12A, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L02B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L02B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L02B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L02B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10533741:**
+This patient has a complex medical history characterized by severe cardiovascular and infectious conditions, including cardiogenic shock and sepsis. They also have chronic conditions such as hypertension, hypothyroidism, and bipolar disorder. The patient has undergone critical procedures like extracorporeal oxygenation and cardiac pacing, indicating severe cardiac instability. Their medication regimen includes treatments for infections, hypertension, and psychiatric conditions. Given the absence of breast cancer-related diagnoses or treatments, prescribing L02B, typically used for hormone-related cancers, may not be immediately relevant.
+
+**Patient #10482710:**
+This patient presents with a history of cardiac issues, including atrial fibrillation and heart failure, alongside hypothyroidism. They have undergone significant cardiac procedures such as valve replacements and coronary artery interventions. Across multiple visits, the patient has shown signs of heart disease progression, including myocardial infarction. Their medication history includes treatments for heart conditions and hypothyroidism. The absence of breast cancer-related diagnoses makes L02B less immediately applicable, although their history of irradiation could suggest a potential risk for cancer development.
+
+**Patient #10580722:**
+This patient has a relatively simpler medical history, primarily involving gallbladder issues, including acute cholecystitis, which required surgical intervention. They have a personal history of nicotine dependence but no significant comorbidities related to cancer or hormone therapy. Their medication history is limited to pain management and anticoagulants. Without any indication of hormone-related cancer, prescribing L02B is not relevant.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10482710** is the most plausible candidate for receiving L02B. Although they do not currently have a diagnosis of breast cancer, their history of irradiation presents a potential risk factor for developing malignancies. This makes them a candidate for preventive or adjunctive hormone therapy, which L02B could provide.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10482710:
+
+First visit:
+Original diagnoses: [@Paroxysmal supraventricular tachycardia@, @Unspecified acquired hypothyroidism@, @Atrial fibrillation@, @Syncope and collapse@, @Personal history of tuberculosis@, @Personal history of irradiation, presenting hazards to health@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Impotence of organic origin@, @Fever, unspecified@, @Contusion of face, scalp, and neck except eye(s)@, @Unspecified fall@, @Accidents occurring in residential institution@, @Other external cause status@]
+New diagnoses: [@Estrogen receptor positive status [ER+]@]
+Original procedures: [@Closed [endoscopic] biopsy of bronchus@]
+New procedures: [@Closed [percutaneous] [needle] biopsy of breast@]
+Original medications: [R05D, R01A, D07A, H03A, C01E, C01B, R03A, J01D, N06A, A07A, C07A, A12A, A02B, A12C, N02B, B01A, A06A]
+New medications: [L02B, B03A]
+
+Second visit:
+Original diagnoses: [@Rheumatic disorders of both mitral and tricuspid valves@, @Pneumonia, unspecified organism@, @Acute on chronic diastolic (congestive) heart failure@, @Atrial septal defect@, @Persistent atrial fibrillation@, @Acute posthemorrhagic anemia@, @Bronchiectasis, uncomplicated@, @Hypothyroidism, unspecified@, @Long term (current) use of antithrombotics/antiplatelets@, @Thrombocytopenia, unspecified@, @Hypertensive heart disease with heart failure@, @Nonspecific elevation of levels of transaminase and lactic acid dehydrogenase [LDH]@, @Chronic sinusitis, unspecified@, @Hypoxemia@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@]
+New diagnoses: [@Malignant neoplasm of breast (female), unspecified@]
+Original procedures: [@Supplement Mitral Valve with Synthetic Substitute, Open Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@, @Supplement Tricuspid Valve with Synthetic Substitute, Open Approach@, @Excision of Mitral Valve, Open Approach@, @Destruction of Conduction Mechanism, Open Approach@, @Performance of Cardiac Output, Continuous@, @Occlusion of Left Atrial Appendage, Open Approach@]
+New procedures: [@Other operations on intestines@]
+Original medications: [C01D, N01A, R03A, C03C, A10A, A07A, A02A, C07A, A12A, A02B, N02A, B05C, A12C, N02B, A06A]
+New medications: [L02B, L01B]
+
+Third visit:
+Original diagnoses: [@Non-ST elevation (NSTEMI) myocardial infarction@, @Acute on chronic systolic (congestive) heart failure@, @Hypothyroidism, unspecified@, @Bronchiectasis, uncomplicated@, @Insomnia, unspecified@, @Long term (current) use of antithrombotics/antiplatelets@, @Unspecified atrial fibrillation@, @Hyperlipidemia, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@]
+New diagnoses: [@Personal history of malignant neoplasm of breast@]
+Original procedures: [@Dilation of Coronary Artery, One Artery with Drug-eluting Intraluminal Device, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@]
+New procedures: [@Closed [percutaneous] [needle] biopsy of breast@]
+Original medications: [J01E, C03C, A12C, B01A]
+New medications: [L02B, H05B]
+---

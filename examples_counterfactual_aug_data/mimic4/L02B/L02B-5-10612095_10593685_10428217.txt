@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L02B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L02B.
+- We also have a list of medical variables possibly associated with L02B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Malignant neoplasm of unspecified site of unspecified female breast@, @Malignant neoplasm of breast (female), unspecified@, @Overweight@, @Dementia in other diseases classified elsewhere, unspecified severity, with behavioral disturbance@, @Estrogen receptor positive status [ER+]@, @Personal history of malignant neoplasm of breast@, @Vitamin B12 deficiency anemia, unspecified@, @Subdural hemorrhage@, @Cervical spondylosis with myelopathy@, @Acute pharyngitis, unspecified@].
+Procedures: [@Other operations on intestines@, @Occlusion of Stomach with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Introduction of Destructive Agent into Upper GI, Percutaneous Approach@, @Other abdominoperineal resection of the rectum@, @Open robotic assisted procedure@, @Closed [percutaneous] [needle] biopsy of breast@, @Drainage of Abdominal Wall, Open Approach@, @Other mechanical vitrectomy@, @Other operations on retina, choroid, and posterior chamber@, @Injection or infusion of glucarpidase@].
+Medications: [R03D, L01B, P01A, J02A, B03A, B01A, A10B, C01A, R01A, A02B, H05B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10612095:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Esophageal reflux@, @Unspecified sinusitis (chronic)@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of one vascular stent@, @Procedure on single vessel@]
+Medications: [A03B, D11A, M04A, N05C, D07A, D04A, A12B, C10A, A02A, C07A, A01A, A02B, N02B, B01A]
+Second visit
+Diagnoses: [@Cervical spondylosis with myelopathy@, @Chronic diastolic heart failure@, @Thrombocytopenia, unspecified@, @Congestive heart failure, unspecified@, @Regional enteritis of small intestine@, @Drug-induced delirium@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Unspecified essential hypertension@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Unspecified disorder of autonomic nervous system@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Anemia, unspecified@, @Gastroparesis@, @Orthostatic hypotension@, @Insomnia, unspecified@, @Abnormality of gait@, @Aortic valve disorders@, @Pure hypercholesterolemia@, @Urinary incontinence, unspecified@, @Anxiety state, unspecified@, @Personal history of tobacco use@, @Personal history of other malignant neoplasm of skin@, @Aortocoronary bypass status@, @Percutaneous transluminal coronary angioplasty status@, @Long-term (current) use of aspirin@, @Accidental fall on or from other stairs or steps@, @Home accidents@]
+Procedures: [@Other cervical fusion of the posterior column, posterior technique@, @Repair of vertebral fracture@, @Excision of bone for graft, other bones@, @Fusion or refusion of 4-8 vertebrae@]
+Medications: [H02A, R06A, D11A, N05C, C01B, A02A, C07A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Diastolic heart failure, unspecified@, @Chronic total occlusion of coronary artery@, @Congestive heart failure, unspecified@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [H02A, R06A, C09C, R05C, M04A, M01A, N05C, D07A, A07E, C08C, C10A, A02A, C07A, A01A, A02B, B05C, B01A]
+
+Patient #10593685:
+First visit
+Diagnoses: [@Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Acute on chronic diastolic (congestive) heart failure@, @Acute kidney failure, unspecified@, @Hemiplegia, unspecified affecting right dominant side@, @Chronic kidney disease, unspecified@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Personal history of nicotine dependence@, @Unspecified atrial fibrillation@, @Type 2 diabetes mellitus with diabetic polyneuropathy@, @Other specified disorders of veins@, @Other place in single-family (private) house as the place of occurrence of the external cause@, @Other hyperlipidemia@, @Unspecified sensorineural hearing loss@, @Personal history of colonic polyps@, @Pulmonary hypertension, unspecified@, @Rheumatic tricuspid insufficiency@, @Hypotension, unspecified@, @Long term (current) use of antithrombotics/antiplatelets@, @Encounter for immunization@]
+Procedures: [@Restoration of Cardiac Rhythm, Single@]
+Medications: [R01A, C03C, C07A, B01A, A06A]
+
+Patient #10428217:
+First visit
+Diagnoses: [@Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Chronic diastolic heart failure@, @Drug-induced delirium@, @Urinary tract infection, site not specified@, @Other and unspecified coagulation defects@, @Pulmonary collapse@, @Hypercalcemia@, @Autoimmune hepatitis@, @Drug induced neutropenia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Chronic airway obstruction, not elsewhere classified@, @Other chronic pulmonary heart diseases@, @Personal history of tobacco use@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Dehydration@, @Fever presenting with conditions classified elsewhere@, @Esophageal reflux@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Obstructive sleep apnea (adult)(pediatric)@, @Other opiates and related narcotics causing adverse effects in therapeutic use@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Cirrhosis of liver without mention of alcohol@, @Other iatrogenic hypotension@]
+Procedures: [@Biopsy of bone marrow@, @Injection or infusion of cancer chemotherapeutic substance@, @Parenteral infusion of concentrated nutritional substances@, @Central venous catheter placement with guidance@]
+Medications: [D01A, A11D, M04A, C05A, R01A, D07A, B03B, A07E, D04A, N05A, R03A, N05B, H04A, A04A, J01D, N06A, A10A, A07A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Other and unspecified infection due to central venous catheter@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Septic shock@, @Spontaneous bacterial peritonitis@, @Pneumonia, organism unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Acute diastolic heart failure@, @Other ascites@, @Atrial flutter@, @Delirium due to conditions classified elsewhere@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Autoimmune hepatitis@, @Chronic airway obstruction, not elsewhere classified@, @Thrombocytopenia, unspecified@, @Congestive heart failure, unspecified@, @Pressure ulcer, lower back@, @Pressure ulcer, unspecified stage@, @Other disorders of plasma protein metabolism@, @Drug induced neutropenia@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Other chronic pulmonary heart diseases@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous abdominal drainage@, @Injection or infusion of oxazolidinone class of antibiotics@, @Other intubation of respiratory tract@]
+Medications: [J02A, C01A, C03B, J01X, A07D, B02B, C01C, C05A, R01A, J01C, N05C, D07A, A07E, J01M, C01B, N05A, R03A, H04A, C03C, A04A, J01D, N06A, A10A, A07A, A02A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L02B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L02B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L02B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L02B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10612095:**
+This patient has a history of coronary artery disease, including coronary atherosclerosis and heart failure, which has been managed with procedures like angioplasty and stent placement. They also have chronic conditions such as hypertension and hyperlipidemia, alongside benign prostate hypertrophy and esophageal reflux. Over multiple visits, the patient has experienced complications like thrombocytopenia and drug-induced delirium, and has a history of tobacco use and skin malignancy. The presence of cervical spondylosis with myelopathy suggests some neurological involvement. Medications include a mix of cardiovascular, gastrointestinal, and pain management drugs.
+
+**Patient #10593685:**
+This patient presents with complex cardiovascular and renal issues, including hypertensive heart disease with chronic kidney disease and heart failure. They also have diabetes with complications affecting the kidneys and nerves. Atrial fibrillation and pulmonary hypertension are notable, and there is a history of nicotine dependence. The patient has experienced acute kidney failure and hypotension. Medications are primarily focused on managing cardiovascular and renal conditions, with antithrombotics being a long-term therapy.
+
+**Patient #10428217:**
+This patient has a history of lymphoma and is dealing with complications like drug-induced neutropenia and coagulation defects. They have chronic heart failure and kidney disease, alongside diabetes and autoimmune hepatitis. The patient has experienced severe infections, including sepsis and pneumonia, and has undergone intensive procedures like mechanical ventilation and catheter placements. Medications include a wide range of treatments for infections, heart conditions, and diabetes, with a focus on managing adverse effects from antineoplastic drugs.
+
+2. Selection of the Most Suitable Patient:
+Patient #10428217 is the most plausible candidate for receiving L02B. This patient has a history of lymphoma and is dealing with complications from antineoplastic drugs, which aligns with the potential use of L02B, a class of medications often used in oncology settings. The presence of severe infections and chronic conditions further supports the potential benefit of introducing L02B to manage or mitigate cancer-related symptoms or treatment side effects.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10428217:
+
+First visit:
+Original diagnoses: [@Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Chronic diastolic heart failure@, @Drug-induced delirium@, @Urinary tract infection, site not specified@, @Other and unspecified coagulation defects@, @Pulmonary collapse@, @Hypercalcemia@, @Autoimmune hepatitis@, @Drug induced neutropenia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Chronic airway obstruction, not elsewhere classified@, @Other chronic pulmonary heart diseases@, @Personal history of tobacco use@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Dehydration@, @Fever presenting with conditions classified elsewhere@, @Esophageal reflux@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Obstructive sleep apnea (adult)(pediatric)@, @Other opiates and related narcotics causing adverse effects in therapeutic use@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Cirrhosis of liver without mention of alcohol@, @Other iatrogenic hypotension@]
+New diagnoses: [@Estrogen receptor positive status [ER+]@, @Personal history of malignant neoplasm of breast@]
+Original procedures: [@Biopsy of bone marrow@, @Injection or infusion of cancer chemotherapeutic substance@, @Parenteral infusion of concentrated nutritional substances@, @Central venous catheter placement with guidance@]
+New procedures: [@Closed [percutaneous] [needle] biopsy of breast@]
+Original medications: [D01A, A11D, M04A, C05A, R01A, D07A, B03B, A07E, D04A, N05A, R03A, N05B, H04A, A04A, J01D, N06A, A10A, A07A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [L02B, L01B]
+
+Second visit:
+Original diagnoses: [@Other and unspecified infection due to central venous catheter@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Septic shock@, @Spontaneous bacterial peritonitis@, @Pneumonia, organism unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Acute diastolic heart failure@, @Other ascites@, @Atrial flutter@, @Delirium due to conditions classified elsewhere@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Autoimmune hepatitis@, @Chronic airway obstruction, not elsewhere classified@, @Thrombocytopenia, unspecified@, @Congestive heart failure, unspecified@, @Pressure ulcer, lower back@, @Pressure ulcer, unspecified stage@, @Other disorders of plasma protein metabolism@, @Drug induced neutropenia@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Other chronic pulmonary heart diseases@]
+New diagnoses: [@Vitamin B12 deficiency anemia, unspecified@]
+Original procedures: [@Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous abdominal drainage@, @Injection or infusion of oxazolidinone class of antibiotics@, @Other intubation of respiratory tract@]
+New procedures: [@Drainage of Abdominal Wall, Open Approach@]
+Original medications: [J02A, C01A, C03B, J01X, A07D, B02B, C01C, C05A, R01A, J01C, N05C, D07A, A07E, J01M, C01B, N05A, R03A, H04A, C03C, A04A, J01D, N06A, A10A, A07A, A02A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [L02B, H05B]
+---

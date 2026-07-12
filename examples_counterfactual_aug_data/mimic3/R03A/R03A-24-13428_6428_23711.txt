@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R03A.
+- We also have a list of medical variables possibly associated with R03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@, @Bronchiectasis with acute exacerbation@, @Thoracoscopic surgical procedure converted to open procedure@, @Other hyperalimentation@, @Influenza with other respiratory manifestations@, @Rosacea@, @Swelling, mass, or lump in chest@, @Calculus of gallbladder and bile duct without cholecystitis, with obstruction@, @Drug-induced psychotic disorder with hallucinations@, @Other motor vehicle nontraffic accident involving collision with stationary object injuring driver of motor vehicle other than motorcycle@].
+Procedures: [@Internal fixation of bone without fracture reduction, scapula, clavicle, and thorax [ribs and sternum]@, @Endoscopic removal of bronchial device(s) or substances@, @Total esophagectomy@, @Extracorporeal membrane oxygenation [ECMO]@, @Replacement of laryngeal or tracheal stent@, @Other repair of omentum@, @Reclosure of postoperative disruption of abdominal wall@, @Intrathoracic esophagogastrostomy@, @Closed [percutaneous] [needle] biopsy of thyroid gland@, @Tracheostomy toilette@].
+Medications: [R01A, C03X, P02B, M01C, R03D, D07A, A02B, J01G, M03A, R05C, B01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #13428:
+First visit
+Diagnoses: [@Dissection of aorta, thoracic@, @Acute kidney failure with lesion of tubular necrosis@, @Hemopericardium@, @Acidosis@, @Urinary tract infection, site not specified@, @Acute and subacute necrosis of liver@, @Unspecified essential hypertension@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [N07A, R05C, A03F, C01D, A04A, A02A, C01C, N05B, J01M, N01A, A10A, N05C, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Mitral valve insufficiency and aortic valve stenosis@, @Rheumatic heart failure (congestive)@, @Unspecified essential hypertension@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Left heart cardiac catheterization@, @Extracorporeal circulation auxiliary to open heart surgery@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@]
+Medications: [A03B, C01E, N07A, A03F, C01D, C09A, C01C, N05B, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #6428:
+First visit
+Diagnoses: [@Other staphylococcal septicemia@, @Septic shock@, @End stage renal disease@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Severe sepsis@, @Systemic lupus erythematosus@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Hyperpotassemia@, @Leukocytopenia, unspecified@, @Genital herpes, unspecified@, @Sicca syndrome@, @Renal dialysis status@, @Examination of participant in clinical trial@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+Procedures: [@Venous catheterization for renal dialysis@, @Hemodialysis@, @Spinal tap@]
+Medications: [P01B, H05B, J05A, J01X, C01E, V03A, A04A, A02A, J01D, C01C, N05B, C10A, B05C, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Fever, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Systemic lupus erythematosus@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Sicca syndrome@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Hemodialysis@]
+Medications: [J01X, D06A, A07E, A04A, A02A, N02A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute diastolic heart failure@, @Other specified alveolar and parietoalveolar pneumonopathies@, @Systemic lupus erythematosus@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Chronic glomerulonephritis in diseases classified elsewhere@]
+Procedures: [@Hemodialysis@]
+Medications: [C01E, V03A, C08C, C02D, C09A, N06A, N05C, C07A, B05C, A01A, N02B, B01A]
+
+Patient #23711:
+First visit
+Diagnoses: [@Diabetes with ketoacidosis, type II or unspecified type, not stated as uncontrolled@, @Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Postsurgical hypothyroidism@, @Anemia, unspecified@, @Esophageal reflux@]
+Procedures: [@Left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Venous catheterization, not elsewhere classified@]
+Medications: [M03B, A11D, H03A, A10A, C10A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #13428:**
+During the first visit, this patient presented with severe cardiovascular issues, including aortic dissection and acute kidney failure, necessitating complex surgical interventions such as thoracic vessel replacement and extracorporeal circulation during open-heart surgery. The patient also had hypertension and anemia. In the second visit, the focus shifted to valvular heart disease, with mitral valve insufficiency and aortic stenosis leading to rheumatic heart failure. The treatment involved aortic valve replacement and extensive cardiac imaging and catheterization procedures. The persistent hypertension was managed with a complex medication regimen.
+
+**Patient #6428:**
+This patient has a complex medical history dominated by end-stage renal disease and systemic lupus erythematosus, leading to severe infections and septic shock during the first visit. The patient required renal dialysis and experienced complications related to vascular devices. In subsequent visits, the patient continued to manage chronic kidney disease and lupus, with episodes of heart failure and pneumonopathies. The treatment consistently included hemodialysis and a variety of medications to manage infections, cardiovascular issues, and lupus symptoms.
+
+**Patient #23711:**
+The primary concerns for this patient include diabetes with ketoacidosis, acute kidney failure, and a history of subendocardial infarction. The patient also deals with chronic hepatitis B and postsurgical hypothyroidism. Cardiovascular assessments, including cardiac catheterization and coronary arteriography, were performed to evaluate heart function. The medication regimen addresses diabetes, cardiovascular health, and thyroid function.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #6428** is the most plausible candidate for receiving R03A. This patient has a history of respiratory issues, including pneumonopathies and heart failure, which could potentially benefit from a medication targeting respiratory conditions like R03A. The presence of systemic lupus erythematosus and end-stage renal disease complicates the clinical picture, but the respiratory involvement makes this patient a suitable candidate for exploring the effects of R03A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #6428:
+
+First visit:
+Original diagnoses: [@Other staphylococcal septicemia@, @Septic shock@, @End stage renal disease@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Severe sepsis@, @Systemic lupus erythematosus@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Hyperpotassemia@, @Leukocytopenia, unspecified@, @Genital herpes, unspecified@, @Sicca syndrome@, @Renal dialysis status@, @Examination of participant in clinical trial@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+New diagnoses: [@Other specified alveolar and parietoalveolar pneumonopathies@]
+Original procedures: [@Venous catheterization for renal dialysis@, @Hemodialysis@, @Spinal tap@]
+New procedures: []
+Original medications: [P01B, H05B, J05A, J01X, C01E, V03A, A04A, A02A, J01D, C01C, N05B, C10A, B05C, N02B, A12C, B01A, A06A]
+New medications: [R03A]
+
+Second visit:
+Original diagnoses: [@Fever, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Systemic lupus erythematosus@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Sicca syndrome@, @Personal history of venous thrombosis and embolism@]
+New diagnoses: []
+Original procedures: [@Hemodialysis@]
+New procedures: []
+Original medications: [J01X, D06A, A07E, A04A, A02A, N02A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R03A]
+
+Third visit:
+Original diagnoses: [@Acute diastolic heart failure@, @Other specified alveolar and parietoalveolar pneumonopathies@, @Systemic lupus erythematosus@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Chronic glomerulonephritis in diseases classified elsewhere@]
+New diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@]
+Original procedures: [@Hemodialysis@]
+New procedures: []
+Original medications: [C01E, V03A, C08C, C02D, C09A, N06A, N05C, C07A, B05C, A01A, N02B, B01A]
+New medications: [R03A]
+---

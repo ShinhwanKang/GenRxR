@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N04B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N04B.
+- We also have a list of medical variables possibly associated with N04B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Paralysis agitans@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Urinary obstruction, not elsewhere classified@, @Malignant neoplasm of bladder, part unspecified@, @Closed fracture of surgical neck of humerus@, @Restless legs syndrome (RLS)@, @Other specified acquired deformity of head@, @Other degenerative diseases of the basal ganglia@, @Late effect of intracranial injury without mention of skull fracture@].
+Procedures: [@Other electroshock therapy@, @Insertion or replacement of single array neurostimulator pulse generator, not specified as rechargeable@, @Infusion of immunosuppressive antibody therapy@, @Percutaneous aspiration of prostate@, @Application of external fixator device, humerus@, @Other miscellaneous procedures@, @Insertion of catheter(s) into cranial cavity or tissue@, @Closed reduction of fracture without internal fixation, humerus@, @Implantation or replacement of intracranial neurostimulator lead(s)@, @Replacement of ventricular shunt@].
+Medications: [N06B, G03X, A03A, G04B, J01G, L01A, B02A, R01B, N06D, S01E, G04C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20086:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Multiple involvement of mitral and aortic valves@, @Urinary tract infection, site not specified@, @Occlusion and stenosis of carotid artery with cerebral infarction@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other intubation of respiratory tract@, @Venous catheterization, not elsewhere classified@, @Injection of antibiotic@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N06B, J01F, D01A, D07A, J01C, N05B, R01A, J01M, N01A, N06A, R03A, C07A, N02B, B01A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute and chronic respiratory failure@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Chronic airway obstruction, not elsewhere classified@, @Mitral valve disorders@, @Severe sepsis@, @Tracheostomy status@, @Candidiasis of other urogenital sites@, @Unspecified essential hypertension@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [N06B, J01C, R01A, N06A, R03A, A07A, A12B, C07A, A01A, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute and chronic respiratory failure@, @Acute kidney failure, unspecified@, @Unspecified septicemia@, @Hypotension, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Bronchial dilation@, @Other operations on trachea@, @Other intubation of respiratory tract@, @Other bronchoscopy@, @Fiber-optic bronchoscopy@, @Non-invasive mechanical ventilation@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [D01A, D07A, C01B, C01C, N05B, R01A, N01A, A10A, R03A, A07A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #27117:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Morbid obesity@, @Constipation, unspecified@, @Cardiomegaly@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@(Aorto)coronary bypass of one coronary artery@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@]
+Medications: [M01A, A03B, N07A, A03F, C01D, C09A, C01C, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute myocardial infarction of other lateral wall, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Procedure on two vessels@, @Insertion of two vascular stents@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [A03B, A04A, C09A, N05C, C10A, C07A, A01A, N02B, A12C, B01A, A02B]
+
+Patient #25117:
+First visit
+Diagnoses: [@Closed fracture of shaft of femur@, @Acute respiratory failure@, @Pulmonary congestion and hypostasis@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic combined systolic and diastolic heart failure@, @Acute posthemorrhagic anemia@, @Hyperosmolality and/or hypernatremia@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Postprocedural fever@, @Esophageal reflux@, @M?ni?re's disease, unspecified@, @Leukocytosis, unspecified@, @Personal history of venous thrombosis and embolism@, @Fall from other slipping, tripping, or stumbling@]
+Procedures: [@Open reduction of fracture with internal fixation, femur@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C02A, A02A, C02D, J01D, C09A, C01C, J01M, N01A, N06A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N04B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N04B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N04B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N04B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #20086:**
+- **First Visit:** This patient presented with respiratory and cardiac issues, including pneumonia and valve disorders, alongside a urinary tract infection. They underwent mechanical ventilation and received antibiotics, indicating a serious infection and respiratory distress.
+- **Second Visit:** The patient's condition progressed to septicemia and respiratory failure, with acute kidney failure and atrial fibrillation. The treatment included continued mechanical ventilation and blood transfusions, highlighting a critical state.
+- **Third Visit:** The patient experienced aspiration pneumonitis and hypotension, with ongoing respiratory and kidney issues. Procedures involved tracheostomy and bronchoscopy, suggesting severe respiratory compromise.
+
+**Patient #27117:**
+- **First Visit:** This patient had significant cardiac issues, including coronary artery disease and myocardial infarction history, coupled with obesity and hypertension. They underwent coronary bypass surgery and received medications for heart conditions and cholesterol management.
+- **Second Visit:** The patient suffered an acute myocardial infarction, requiring coronary angioplasty and stent placement. The focus remained on managing heart disease and hypertension, with medications supporting cardiovascular health.
+
+**Patient #25117:**
+- **First Visit:** This patient dealt with a femur fracture, respiratory failure, and heart failure, alongside kidney disease and anemia. They underwent fracture repair and mechanical ventilation, indicating severe trauma and multi-organ involvement. Medications addressed heart and kidney conditions, as well as infection control.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #20086** is the most plausible candidate for receiving N04B. The presence of severe respiratory issues, including chronic airway obstruction and tracheostomy status, suggests potential benefit from medications targeting neurological conditions, such as those affecting respiratory control. N04B, often used for Parkinson's disease, could be considered if there is an underlying neurological component contributing to respiratory dysfunction.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #20086:
+First visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Multiple involvement of mitral and aortic valves@, @Urinary tract infection, site not specified@, @Occlusion and stenosis of carotid artery with cerebral infarction@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@]
+New diagnoses: [@Restless legs syndrome (RLS)@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other intubation of respiratory tract@, @Venous catheterization, not elsewhere classified@, @Injection of antibiotic@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Insertion or replacement of single array neurostimulator pulse generator, not specified as rechargeable@]
+Original medications: [N06B, J01F, D01A, D07A, J01C, N05B, R01A, J01M, N01A, N06A, R03A, C07A, N02B, B01A, A02B]
+New medications: [N04B, G03X]
+
+Second visit:
+Original diagnoses: [@Unspecified septicemia@, @Acute and chronic respiratory failure@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Chronic airway obstruction, not elsewhere classified@, @Mitral valve disorders@, @Severe sepsis@, @Tracheostomy status@, @Candidiasis of other urogenital sites@, @Unspecified essential hypertension@]
+New diagnoses: [@Other degenerative diseases of the basal ganglia@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: [@Implantation or replacement of intracranial neurostimulator lead(s)@]
+Original medications: [N06B, J01C, R01A, N06A, R03A, A07A, A12B, C07A, A01A, A12C, B01A, A02B]
+New medications: [N04B, G04B]
+
+Third visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute and chronic respiratory failure@, @Acute kidney failure, unspecified@, @Unspecified septicemia@, @Hypotension, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Other degenerative diseases of the basal ganglia@]
+Original procedures: [@Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Bronchial dilation@, @Other operations on trachea@, @Other intubation of respiratory tract@, @Other bronchoscopy@, @Fiber-optic bronchoscopy@, @Non-invasive mechanical ventilation@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+New procedures: [@Replacement of ventricular shunt@]
+Original medications: [D01A, D07A, C01B, C01C, N05B, R01A, N01A, A10A, R03A, A07A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N04B, N06D]
+---

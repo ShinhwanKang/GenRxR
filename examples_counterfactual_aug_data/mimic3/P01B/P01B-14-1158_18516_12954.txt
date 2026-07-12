@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (P01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed P01B.
+- We also have a list of medical variables possibly associated with P01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Congenital pigmentary anomalies of skin@, @Sicca syndrome@, @Other specified anomalies of kidney@, @Pneumocystosis@, @Retinal hemorrhage@, @Regional enteritis of small intestine@, @Chronic glomerulonephritis in diseases classified elsewhere@, @Chronic pain syndrome@, @Acquired spondylolisthesis@, @Raynaud's syndrome@].
+Procedures: [@Dilation and curettage following delivery or abortion@, @Other local excision or destruction of lesion or tissue of anus@, @Unilateral vulvectomy@, @Other cardiovascular stress test@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Subtalar fusion@, @Other fusion of foot@, @Bilateral nephrectomy@, @Ureteroscopy@].
+Medications: [P01A, G03C, J04A, L01X, L01A, B02A, R06A, L01B, D10A, J01F, G02C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #1158:
+First visit
+Diagnoses: [@Sinoatrial node dysfunction@, @Closed fracture of malar and maxillary bones@, @Pathologic fracture of vertebrae@, @Atrial fibrillation@, @Atrioventricular block, complete@, @Acute diastolic heart failure@, @Congestive heart failure, unspecified@, @Other accidental fall from one level to another@, @Home accidents@]
+Procedures: [@Initial insertion of dual-chamber device@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Control of epistaxis by other means@, @Open reduction of maxillary fracture@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Insertion of temporary transvenous pacemaker system@, @Pulmonary artery wedge monitoring@, @Transfusion of packed cells@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [D10A, D04A, C02D, N05B, N01A, A12A, A12B, C07A, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Mechanical complication of tracheostomy@, @Chronic respiratory failure@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Intestinal infection due to Clostridium difficile@, @Stenosis of larynx@, @Other diseases of trachea and bronchus@, @Edema of larynx@, @Fitting and adjustment of cardiac pacemaker@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Fiber-optic bronchoscopy@, @Closed [endoscopic] biopsy of bronchus@, @Replacement of tracheostomy tube@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [H05B, C05A, R05C, D07A, C01B, A02A, J01M, N05C, R03A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Closed fracture of vault of skull with subarachnoid, subdural, and extradural hemorrhage, with no loss of consciousness@, @Pathologic fracture of vertebrae@, @Atrial fibrillation@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Pneumonia due to Pseudomonas@, @Alkalosis@, @Urinary tract infection, site not specified@, @Acute respiratory failure@, @Other accidental fall from one level to another@, @Home accidents@, @Osteoporosis, unspecified@, @Other encephalopathy@, @Abnormal coagulation profile@, @First degree atrioventricular block@]
+Procedures: [@Temporary tracheostomy@, @Electroencephalogram@, @Venous catheterization, not elsewhere classified@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Transfusion of packed cells@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [A11D, M03A, B02B, J01C, C02D, N03A, C01C, J01M, N05C, A07A, A12A, C03C, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #18516:
+First visit
+Diagnoses: [@Streptococcal septicemia@, @Septic shock@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Cirrhosis of liver without mention of alcohol@, @Congestive heart failure, unspecified@, @Atrial fibrillation@]
+Procedures: [@Hemodialysis@, @Venous catheterization, not elsewhere classified@]
+Medications: [V03A, A07E, C09A, A07A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #12954:
+First visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Thrombocytopenia, unspecified@, @Unspecified essential hypertension@, @Gastrostomy status@, @Tracheostomy status@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Atrial fibrillation@, @Heart valve replaced by transplant@]
+Procedures: [@Other endoscopy of small intestine@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [J01F, C09C, C01A, D06A, C05A, B03B, B02B, A07E, N05A, R01A, J01M, N05C, R03A, A07A, C03C, B05C, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Aortic valve disorders@, @Congestive heart failure, unspecified@, @Acquired coagulation factor deficiency@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Acute kidney failure with lesion of tubular necrosis@, @Acute and subacute necrosis of liver@, @Alcoholic cirrhosis of liver@, @Other and unspecified alcohol dependence, unspecified@, @Alcohol withdrawal@, @Foreign body in main bronchus@, @Hip joint replacement@, @Unspecified essential hypertension@, @Other iatrogenic hypotension@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Temporary tracheostomy@, @Combined right and left heart cardiac catheterization@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Other intubation of respiratory tract@, @Pulmonary artery wedge monitoring@, @Insertion of endotracheal tube@, @Infusion of vasopressor agent@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Enteral infusion of concentrated nutritional substances@, @Other electric countershock of heart@]
+Medications: [A11D, M01A, C09C, D10A, S01E, C01A, C01E, D01A, N07A, C05A, J01E, C08C, B03B, B02B, C01B, A02A, C02D, N05A, C01C, N05B, J01M, N01A, A10A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing P01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving P01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received P01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [P01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #1158:**
+- **First Visit:** This patient presents with significant cardiac issues, including atrial fibrillation and heart failure, alongside a history of fractures and falls. They underwent several cardiac procedures, including pacemaker insertions and mechanical ventilation. The medication regimen includes cardiovascular drugs and anticoagulants.
+- **Second Visit:** The patient continues to experience cardiac complications and respiratory issues, with a tracheostomy complication and chronic respiratory failure. They are also managing infections and anticoagulant use. Procedures focus on respiratory management, including bronchoscopy and tracheostomy tube replacement.
+- **Third Visit:** The patient has complex medical issues, including skull fractures with hemorrhage, pneumonia, and acute respiratory failure. They continue to experience atrial fibrillation and urinary tract infections. The treatment involves intensive respiratory support and infection management.
+
+**Patient #18516:**
+- **First Visit:** This patient suffers from severe systemic issues, including septicemia, septic shock, and end-stage renal disease. They also have cirrhosis and heart failure. Hemodialysis is a critical part of their treatment, supported by medications for cardiovascular and gastrointestinal management.
+
+**Patient #12954:**
+- **First Visit:** The patient deals with anemia, hypertension, and chronic bronchitis exacerbations. They have a history of gastric ulcers and atrial fibrillation. The treatment includes nutritional support and transfusions, with a focus on managing cardiovascular and respiratory conditions.
+- **Second Visit:** The patient's condition involves complex cardiovascular issues, including aortic valve disorders and heart failure. They also face liver and kidney complications, alongside alcohol dependence. The treatment includes extensive cardiac procedures and respiratory support, with medications addressing cardiovascular, respiratory, and liver conditions.
+
+2. Selection of the Most Suitable Patient:
+- **Selected Patient:** Patient #1158
+- **Reasoning:** Patient #1158 is a suitable candidate for P01B due to their complex cardiac and respiratory conditions, which align with the potential benefits of P01B. The presence of atrial fibrillation and heart failure, alongside respiratory complications, suggests that P01B could be beneficial in managing these conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #1158:
+
+First visit:
+Original diagnoses: [@Sinoatrial node dysfunction@, @Closed fracture of malar and maxillary bones@, @Pathologic fracture of vertebrae@, @Atrial fibrillation@, @Atrioventricular block, complete@, @Acute diastolic heart failure@, @Congestive heart failure, unspecified@, @Other accidental fall from one level to another@, @Home accidents@]
+New diagnoses: [@Sinoatrial node dysfunction@, @Closed fracture of malar and maxillary bones@, @Pathologic fracture of vertebrae@, @Atrial fibrillation@, @Atrioventricular block, complete@, @Acute diastolic heart failure@, @Congestive heart failure, unspecified@, @Other accidental fall from one level to another@, @Home accidents@, @Chronic pain syndrome@]
+Original procedures: [@Initial insertion of dual-chamber device@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Control of epistaxis by other means@, @Open reduction of maxillary fracture@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Insertion of temporary transvenous pacemaker system@, @Pulmonary artery wedge monitoring@, @Transfusion of packed cells@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: [@Initial insertion of dual-chamber device@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Control of epistaxis by other means@, @Open reduction of maxillary fracture@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Insertion of temporary transvenous pacemaker system@, @Pulmonary artery wedge monitoring@, @Transfusion of packed cells@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other cardiovascular stress test@]
+Original medications: [D10A, D04A, C02D, N05B, N01A, A12A, A12B, C07A, A01A, N02B, A12C, B01A, A06A]
+New medications: [P01B, D10A, D04A, C02D, N05B, N01A, A12A, A12B, C07A, A01A, N02B, A12C, B01A, A06A]
+
+Second visit:
+Original diagnoses: [@Mechanical complication of tracheostomy@, @Chronic respiratory failure@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Intestinal infection due to Clostridium difficile@, @Stenosis of larynx@, @Other diseases of trachea and bronchus@, @Edema of larynx@, @Fitting and adjustment of cardiac pacemaker@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Mechanical complication of tracheostomy@, @Chronic respiratory failure@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Intestinal infection due to Clostridium difficile@, @Stenosis of larynx@, @Other diseases of trachea and bronchus@, @Edema of larynx@, @Fitting and adjustment of cardiac pacemaker@, @Long-term (current) use of anticoagulants@, @Raynaud's syndrome@]
+Original procedures: [@Fiber-optic bronchoscopy@, @Closed [endoscopic] biopsy of bronchus@, @Replacement of tracheostomy tube@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Fiber-optic bronchoscopy@, @Closed [endoscopic] biopsy of bronchus@, @Replacement of tracheostomy tube@, @Enteral infusion of concentrated nutritional substances@, @Ureteroscopy@]
+Original medications: [H05B, C05A, R05C, D07A, C01B, A02A, J01M, N05C, R03A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [P01B, H05B, C05A, R05C, D07A, C01B, A02A, J01M, N05C, R03A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Closed fracture of vault of skull with subarachnoid, subdural, and extradural hemorrhage, with no loss of consciousness@, @Pathologic fracture of vertebrae@, @Atrial fibrillation@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Pneumonia due to Pseudomonas@, @Alkalosis@, @Urinary tract infection, site not specified@, @Acute respiratory failure@, @Other accidental fall from one level to another@, @Home accidents@, @Osteoporosis, unspecified@, @Other encephalopathy@, @Abnormal coagulation profile@, @First degree atrioventricular block@]
+New diagnoses: [@Closed fracture of vault of skull with subarachnoid, subdural, and extradural hemorrhage, with no loss of consciousness@, @Pathologic fracture of vertebrae@, @Atrial fibrillation@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Pneumonia due to Pseudomonas@, @Alkalosis@, @Urinary tract infection, site not specified@, @Acute respiratory failure@, @Other accidental fall from one level to another@, @Home accidents@, @Osteoporosis, unspecified@, @Other encephalopathy@, @Abnormal coagulation profile@, @First degree atrioventricular block@, @Retinal hemorrhage@]
+Original procedures: [@Temporary tracheostomy@, @Electroencephalogram@, @Venous catheterization, not elsewhere classified@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Transfusion of packed cells@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+New procedures: [@Temporary tracheostomy@, @Electroencephalogram@, @Venous catheterization, not elsewhere classified@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Transfusion of packed cells@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Phacoemulsification and aspiration of cataract@]
+Original medications: [A11D, M03A, B02B, J01C, C02D, N03A, C01C, J01M, N05C, A07A, A12A, C03C, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [P01B, A11D, M03A, B02B, J01C, C02D, N03A, C01C, J01M, N05C, A07A, A12A, C03C, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+---

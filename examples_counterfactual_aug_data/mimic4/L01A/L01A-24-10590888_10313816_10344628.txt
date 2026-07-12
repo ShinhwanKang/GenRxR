@@ -1,0 +1,136 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01A.
+- We also have a list of medical variables possibly associated with L01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Hallucinations@, @Other amyloidosis@, @Neutropenia, unspecified@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Acute myeloblastic leukemia, in remission@, @Fever@, @Multiple myeloma, without mention of having achieved remission@, @Encounter for antineoplastic immunotherapy@, @Fever presenting with conditions classified elsewhere@, @Encounter for therapeutic drug monitoring@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Transfusion of Nonautologous Hematopoietic Stem Cells into Peripheral Vein, Percutaneous Approach@, @Transfusion of Nonautologous Bone Marrow into Central Vein, Percutaneous Approach@, @Transplant from live related donor@, @Allogeneic hematopoietic stem cell transpant without purging@, @Allogeneic bone marrow transplant without purging@, @Venous cutdown@, @Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@, @Cord blood stem cell transplant@, @Fluoroscopy of Superior Vena Cava using Other Contrast, Guidance@].
+Medications: [N05B, A05A, A07D, D06B, L01B, L01C, L01D, D01A, J02A, J01M, D04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10590888:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Obstructive sleep apnea (adult)(pediatric)@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Aortography@]
+Medications: [C03A, N05C, C08C, C09A, C10A, A02A, C07A, A01A, B05C, N02B]
+Second visit
+Diagnoses: [@Acute venous embolism and thrombosis of deep vessels of distal lower extremity@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Other pulmonary embolism and infarction@, @Malignant neoplasm of liver, secondary@, @Unspecified essential hypertension@, @Hyperpotassemia@, @Other malignant neoplasm without specification of site@, @Atrial fibrillation@, @Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Heart valve replaced by transplant@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified sleep apnea@, @Long-term (current) use of anticoagulants@, @Diseases of tricuspid valve@, @Mitral valve disorders@, @Other chronic pulmonary heart diseases@, @Personal history of Methicillin resistant Staphylococcus aureus@]
+Procedures: [@Closed (percutaneous) [needle] biopsy of liver@]
+Medications: [C08C, C09A, N05B, H04A, A12B, C10A, C07A, N02A, B05C, N02B, B01A, A06A]
+
+Patient #10313816:
+First visit
+Diagnoses: [@Body Mass Index 50.0-59.9, adult@, @Morbid obesity@, @Unspecified essential hypertension@, @Esophageal reflux@]
+Procedures: [@Subtalar fusion@]
+Medications: [C03A, D04A, A04A, J01D, A02A, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Obesity, unspecified@]
+Procedures: [@Tendon transfer or transplantation@, @Other change in muscle or tendon length@, @Excision of lesion of other soft tissue@]
+Medications: [D04A, A04A, J01D, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Morbid obesity@, @Other chronic nonalcoholic liver disease@, @Unspecified vitamin D deficiency@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Body Mass Index 50.0-59.9, adult@, @Esophageal reflux@]
+Procedures: [@Laparoscopic gastroenterostomy@, @Laparoscopic repair of diaphragmatic hernia, abdominal approach@, @Other endoscopy of small intestine@]
+Medications: [A05A, V03A, C09A, D04A, N05A, J01D, A12A, A02B, A12C, B01A, A06A]
+
+Patient #10344628:
+First visit
+Diagnoses: [@Closed fracture of orbital floor (blow-out)@, @Unspecified fall@, @Closed fracture of nasal bones@, @Unspecified essential hypertension@, @Atrial fibrillation@, @Mononeuritis of unspecified site@, @Gout, unspecified@, @Alcohol abuse, unspecified@, @Long-term (current) use of anticoagulants@, @Automatic implantable cardiac defibrillator in situ@, @Open wound of forehead, without mention of complication@]
+Procedures: [@Linear repair of laceration of eyelid or eyebrow@]
+Medications: [A11D, B02B, D11A, J01C, B03B, C01B, N03A, N05B, H04A, A12B, C10A, A02A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Pulmonary collapse@, @Unspecified fall@, @Unspecified essential hypertension@, @Atrial fibrillation@, @Asthma, unspecified type, unspecified@, @Gout, unspecified@, @Mononeuritis of unspecified site@, @Depressive disorder, not elsewhere classified@, @Other late effects of cerebrovascular disease@, @Other malaise and fatigue@, @Automatic implantable cardiac defibrillator in situ@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Other bronchoscopy@, @Other lavage of bronchus and trachea@, @Venous catheterization, not elsewhere classified@]
+Medications: [R01A, N05C, C01B, R03A, N03A, N05B, C10A, N06A, A07A, A02A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10590888:**
+During the first visit, this patient presented with cardiovascular issues, including aortic valve disorders and coronary artery disease, alongside type II diabetes and hypertension. Procedures focused on cardiac catheterization and arteriography. Medications were primarily for cardiovascular and metabolic conditions. By the second visit, the patient's condition had progressed to include complications like venous embolism, pulmonary embolism, and secondary liver cancer. The patient also had a history of heart valve replacement and was on long-term anticoagulants. The complexity of their cardiovascular and thromboembolic conditions, along with cancer, suggests a potential need for antineoplastic treatments.
+
+**Patient #10313816:**
+Initially, this patient was dealing with severe obesity and related conditions such as hypertension and esophageal reflux. Surgical interventions included subtalar fusion. By the second visit, obesity remained a primary concern, with additional procedures addressing musculoskeletal issues. In the third visit, the patient continued to struggle with obesity and liver disease, alongside vitamin D deficiency and diaphragmatic hernia, with surgical interventions focused on gastrointestinal issues. The patient's profile does not strongly indicate a need for L01A, as their conditions are more metabolic and orthopedic.
+
+**Patient #10344628:**
+This patient initially presented with trauma-related injuries, including fractures and wounds, alongside chronic conditions like hypertension, atrial fibrillation, and gout. They also had an implantable cardiac defibrillator. By the second visit, respiratory issues like pneumonia and pulmonary collapse were prominent, along with ongoing cardiovascular and neurological concerns. The patient's profile is dominated by trauma and chronic cardiovascular issues, with less indication for antineoplastic therapy.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10590888** is the most plausible candidate for receiving L01A. The presence of secondary liver cancer and complex cardiovascular conditions, including a history of heart valve replacement and thromboembolic events, suggests that antineoplastic therapy could be beneficial. The patient's existing cancer diagnosis aligns with the potential use of L01A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10590888:
+
+First visit:
+Original diagnoses: [@Aortic valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Obstructive sleep apnea (adult)(pediatric)@]
+New diagnoses: [@Neutropenia, unspecified@]
+Original procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Aortography@]
+New procedures: []
+Original medications: [C03A, N05C, C08C, C09A, C10A, A02A, C07A, A01A, B05C, N02B]
+New medications: [L01A]
+
+Second visit:
+Original diagnoses: [@Acute venous embolism and thrombosis of deep vessels of distal lower extremity@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Other pulmonary embolism and infarction@, @Malignant neoplasm of liver, secondary@, @Unspecified essential hypertension@, @Hyperpotassemia@, @Other malignant neoplasm without specification of site@, @Atrial fibrillation@, @Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Heart valve replaced by transplant@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified sleep apnea@, @Long-term (current) use of anticoagulants@, @Diseases of tricuspid valve@, @Mitral valve disorders@, @Other chronic pulmonary heart diseases@, @Personal history of Methicillin resistant Staphylococcus aureus@]
+New diagnoses: [@Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@]
+Original procedures: [@Closed (percutaneous) [needle] biopsy of liver@]
+New procedures: [@Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@]
+Original medications: [C08C, C09A, N05B, H04A, A12B, C10A, C07A, N02A, B05C, N02B, B01A, A06A]
+New medications: [L01A]
+
+---

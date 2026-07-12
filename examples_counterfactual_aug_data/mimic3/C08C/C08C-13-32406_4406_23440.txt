@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C08C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C08C.
+- We also have a list of medical variables possibly associated with C08C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Urge incontinence@, @Encounter for antineoplastic immunotherapy@, @Late effects of cerebrovascular disease, dysarthria@, @Acute post-thoracotomy pain@, @Glaucoma stage, unspecified@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Other specified peripheral vascular diseases@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Proteinuria@, @Body Mass Index 36.0-36.9, adult@].
+Procedures: [@Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Re-entry operation (aorta)@, @Insertion or replacement of external ventricular drain [EVD]@, @Resection of vessel with replacement, upper limb vessels@, @Percutaneous vertebroplasty@, @Partial shoulder replacement@, @Operations on chordae tendineae@, @Other enucleation of eyeball@, @Other surgical occlusion of vessels, aorta, abdominal@, @Local excision of lesion or tissue of bone, unspecified site@].
+Medications: [C09X, C02A, C07A, C02D, C09C, V03A, C01D, A11C, R01B, L04A, H05B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #32406:
+First visit
+Diagnoses: [@Closed fracture of acetabulum@, @Pneumonia, organism unspecified@, @Pulmonary collapse@, @Acute posthemorrhagic anemia@, @Other complications due to genitourinary device, implant, and graft@, @Unspecified fall@, @Hypoxemia@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@]
+Procedures: [@Open reduction of fracture with internal fixation, other specified bone@]
+Medications: [G04C, D11A, C09C, A10B, D06A, C05A, J01E, A04A, A02A, N05A, R01A, J01M, N06A, R03A, C10A, A07A, A12A, C03C, N02A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Acute respiratory failure@, @Pulmonary congestion and hypostasis@, @Other esophagitis@, @Hypopotassemia@, @Anemia, unspecified@, @Leukocytosis, unspecified@, @Atrial fibrillation@, @Hypoxemia@, @Hematemesis@, @Flatulence, eructation, and gas pain@, @Constipation, unspecified@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Obesity, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Other and unspecified hyperlipidemia@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Insertion of other (naso-)gastric tube@]
+Medications: [J01F, A10B, C05A, R05C, A07E, A04A, J01D, R01A, A10A, R03A, C10A, A07A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #4406:
+First visit
+Diagnoses: [@Acute vascular insufficiency of intestine@, @Congestive heart failure, unspecified@, @Cardiac arrest@, @Atrial fibrillation@, @Other convulsions@, @Urinary tract infection, site not specified@, @Bacteremia@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@]
+Procedures: [@Flexible sigmoidoscopy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of large intestine@, @Parenteral infusion of concentrated nutritional substances@, @Injection or infusion of oxazolidinone class of antibiotics@]
+Medications: [N06B, C03A, D10A, J01X, C05A, C01D, B02B, N05A, C01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Unspecified septicemia@, @Pneumonia due to Klebsiella pneumoniae@, @Acute kidney failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Atrial fibrillation@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Other intubation of respiratory tract@, @Bronchoscopy through artificial stoma@, @Other incision with drainage of skin and subcutaneous tissue@]
+Medications: [C05A, J01E, V03A, B02B, A04A, C01B, J01C, C02D, N05B, R01A, A10A, R03A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #23440:
+First visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Acute diastolic heart failure@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of breast@, @Unspecified essential hypertension@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Combined right and left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using two catheters@]
+Medications: [A03B, C01D, A02A, C09A, N06A, C10A, N02A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Unspecified disease of pericardium@, @Unspecified essential hypertension@, @Atrial fibrillation@, @First degree atrioventricular block@, @Other and unspecified hyperlipidemia@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Pericardiocentesis@, @Left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Other and unspecified coronary arteriography@, @Diagnostic ultrasound of heart@, @Right heart cardiac catheterization@]
+Medications: [R05D, A03B, R05C, C01B, J01D, C09A, J01M, N06A, R03A, C10A, C03C, C07A, A01A, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Combined systolic and diastolic heart failure, unspecified@, @Cardiac complications, not elsewhere classified@, @Acute posthemorrhagic anemia@, @Coronary atherosclerosis of native coronary artery@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [N07A, A03F, C01D, C01B, J01D, C09A, C01C, N01A, A10A, N05C, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C08C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C08C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C08C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C08C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #32406:**
+  During the first visit, this patient presented with a complex medical profile including a fracture, pneumonia, and anemia, alongside chronic conditions like diabetes and hypertension. The treatment involved surgical intervention for the fracture and management of respiratory and cardiovascular symptoms. In the second visit, the patient experienced gastrointestinal and respiratory issues, with notable conditions like esophagitis and acute respiratory failure. The ongoing management of diabetes, hypertension, and hyperlipidemia continued, indicating a need for comprehensive cardiovascular care.
+
+- **Patient #4406:**
+  This patient initially faced severe cardiovascular and renal challenges, including heart failure, cardiac arrest, and acute kidney failure, compounded by anemia and infections. The interventions were intensive, involving mechanical ventilation and nutritional support. In the second visit, respiratory and septic conditions were prominent, with pneumonia and septicemia requiring significant respiratory support and catheterization. The patient's profile suggests a high cardiovascular risk, with ongoing heart failure and atrial fibrillation management.
+
+- **Patient #23440:**
+  The first visit for this patient was marked by acute myocardial infarction and heart failure, necessitating coronary interventions like angioplasty and stenting. The patient also had a history of breast cancer and ongoing management of hypertension and diabetes. In the second visit, the patient continued to experience cardiac issues, including atrial fibrillation and coronary artery disease, with further cardiac catheterization and anticoagulant use. By the third visit, the patient had recurrent myocardial infarction and heart failure, requiring coronary bypass surgery, highlighting the need for aggressive cardiovascular management.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #23440** is the most suitable candidate for receiving C08C. This patient has a significant history of cardiovascular disease, including myocardial infarction, heart failure, and atrial fibrillation, which are conditions where calcium channel blockers like C08C could be beneficial. The ongoing management of these conditions, alongside hypertension and coronary artery disease, aligns with potential therapeutic benefits from C08C.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #23440:
+First visit:
+Original diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Acute diastolic heart failure@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of breast@, @Unspecified essential hypertension@]
+New diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Combined right and left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using two catheters@]
+New procedures: []
+Original medications: [A03B, C01D, A02A, C09A, N06A, C10A, N02A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+New medications: [C08C]
+
+Second visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Unspecified disease of pericardium@, @Unspecified essential hypertension@, @Atrial fibrillation@, @First degree atrioventricular block@, @Other and unspecified hyperlipidemia@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of breast@]
+New diagnoses: [@Proteinuria@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Pericardiocentesis@, @Left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Other and unspecified coronary arteriography@, @Diagnostic ultrasound of heart@, @Right heart cardiac catheterization@]
+New procedures: []
+Original medications: [R05D, A03B, R05C, C01B, J01D, C09A, J01M, N06A, R03A, C10A, C03C, C07A, A01A, N02B, B01A, A06A, A02B]
+New medications: [C08C]
+
+Third visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Combined systolic and diastolic heart failure, unspecified@, @Cardiac complications, not elsewhere classified@, @Acute posthemorrhagic anemia@, @Coronary atherosclerosis of native coronary artery@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of breast@]
+New diagnoses: []
+Original procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+New procedures: []
+Original medications: [N07A, A03F, C01D, C01B, J01D, C09A, C01C, N01A, A10A, N05C, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C08C]
+---

@@ -1,0 +1,122 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (H03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed H03A.
+- We also have a list of medical variables possibly associated with H03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Unspecified acquired hypothyroidism@, @Other postablative hypothyroidism@, @Open wound of face, unspecified site, without mention of complication@, @Other injury into spleen without mention of open wound into cavity@, @Acute venous embolism and thrombosis of subclavian veins@, @Head injury, unspecified@, @Body Mass Index 45.0-49.9, adult@, @Acute post-thoracotomy pain@, @Accidents occurring in public building@, @Accidental fall from commode@].
+Procedures: [@Other excision of pleura@, @Myotomy@, @Obliteration and total excision of vagina@, @Proctotomy@, @Other bunionectomy@, @Gastroscopy through artificial stoma@, @Gastrointestinal scan and radioisotope function study@, @Intra-abdominal manipulation of intestine, not otherwise specified@, @Other local excision or destruction of lesion or tissue of urethra@, @Cystometrogram@].
+Medications: [G03C, J01A, L02B, L01C, N06B, G03X, A11C, R01B, C01A, C03B, C10A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #31185:
+First visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Unspecified septicemia@, @Severe sepsis@, @Pneumonia, organism unspecified@, @Acute on chronic diastolic heart failure@, @Cardiogenic shock@, @Other chronic pulmonary heart diseases@, @Obstructive sleep apnea (adult)(pediatric)@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Morbid obesity@, @Congestive heart failure, unspecified@, @Polycythemia vera@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Other psoriasis@, @Chronic airway obstruction, not elsewhere classified@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@, @Pulmonary artery wedge monitoring@, @Administration of inhaled nitric oxide@]
+Medications: [C03A, N07B, J01F, M04A, C01A, D07A, B02B, J01D, C01C, R01A, A10A, N05C, R03A, C10A, A07A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #4506:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other complications due to other cardiac device, implant, and graft@, @Intermediate coronary syndrome@, @Atrial fibrillation@, @Old myocardial infarction@]
+Procedures: [@Single internal mammary-coronary artery bypass@]
+Medications: [M01A, C01E, N07A, D04A, C02D, N05B, N01A, A10A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage complicating a procedure@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Aortocoronary bypass status@]
+Procedures: [@Excision or destruction of lesion of chest wall@, @Other incision of pleura@, @Insertion of intercostal catheter for drainage@]
+Medications: [B02B, C01B, N01A, A10A, R03A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #10434:
+First visit
+Diagnoses: [@Complications of transplanted liver@, @Cholangitis@, @Unspecified pleural effusion@, @Mitral valve disorders@, @Urinary tract infection, site not specified@, @Intestinal infection due to Clostridium difficile@]
+Procedures: [@Temporary tracheostomy@, @Decortication of lung@, @Percutaneous abdominal drainage@, @Closed [percutaneous] [needle] biopsy of intra-abdominal mass@, @Closed (percutaneous) [needle] biopsy of liver@, @Thoracentesis@, @Closed [endoscopic] biopsy of bronchus@, @Right heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of venae cavae@, @Venous catheterization, not elsewhere classified@]
+Medications: [N06B, L04A, A07D, C02A, D10A, C03D, J01X, D01A, J01E, A03F, B03B, A07E, A02A, J01C, C02D, C09A, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hepatic encephalopathy@, @Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Hyposmolality and/or hyponatremia@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Mitral valve disorders@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C03D, B02B, N05B, C03C, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Complications of transplanted liver@, @Acute hepatitis C without mention of hepatic coma@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Drug-induced delirium@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [A07D, D11A, J01E, A03F, B02B, D04A, J01C, N05A, C09A, C01C, N05B, R01A, N01A, N06A, N05C, R03A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing H03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving H03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received H03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [H03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #31185:**
+  This patient presents with a complex array of cardiovascular and respiratory issues, including severe sepsis, pneumonia, and heart failure. They also suffer from chronic conditions like diabetes, hypertension, and morbid obesity. The patient's treatment includes mechanical ventilation and various cardiovascular medications. The presence of morbid obesity and other metabolic conditions might suggest a potential benefit from H03A, typically used for thyroid-related issues, which can influence metabolic rate.
+
+- **Patient #4506:**
+  The primary concerns for this patient are cardiovascular in nature, with coronary artery disease and atrial fibrillation being prominent. They have undergone coronary artery bypass surgery and experience complications related to cardiac devices. The patient is on a regimen of cardiovascular and anticoagulant medications. The focus on cardiac health and the absence of metabolic or thyroid-related issues make H03A less immediately relevant.
+
+- **Patient #10434:**
+  This patient has a history of liver complications, including hepatitis and cirrhosis, alongside infections and kidney issues. They have undergone numerous procedures related to liver and cardiac health. The presence of chronic airway obstruction and metabolic disturbances could suggest a potential indirect benefit from H03A, though the primary focus remains on managing liver and infection-related complications.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #31185** is the most plausible candidate for receiving H03A. The presence of morbid obesity and metabolic conditions, such as diabetes and hyperlipidemia, suggests that addressing potential thyroid dysfunction could be beneficial. H03A, used for hypothyroidism, could help manage metabolic rate and weight, indirectly aiding in the management of their complex cardiovascular and respiratory conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #31185:
+First visit:
+Original diagnoses: [@Acute and chronic respiratory failure@, @Unspecified septicemia@, @Severe sepsis@, @Pneumonia, organism unspecified@, @Acute on chronic diastolic heart failure@, @Cardiogenic shock@, @Other chronic pulmonary heart diseases@, @Obstructive sleep apnea (adult)(pediatric)@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Morbid obesity@, @Congestive heart failure, unspecified@, @Polycythemia vera@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Other psoriasis@, @Chronic airway obstruction, not elsewhere classified@]
+New diagnoses: [@Unspecified acquired hypothyroidism@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@, @Pulmonary artery wedge monitoring@, @Administration of inhaled nitric oxide@]
+New procedures: []
+Original medications: [C03A, N07B, J01F, M04A, C01A, D07A, B02B, J01D, C01C, R01A, A10A, N05C, R03A, C10A, A07A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [H03A]
+---

@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01D.
+- We also have a list of medical variables possibly associated with C01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Malignant neoplasm of bladder, part unspecified@, @Encounter for antineoplastic immunotherapy@, @Body Mass Index 45.0-49.9, adult@, @Rheumatic aortic stenosis@, @Accidents occurring in public building@, @Accidental fall from commode@, @Elevated blood pressure reading without diagnosis of hypertension@, @Open fracture of unspecified part of fibula with tibia@, @Glaucoma stage, unspecified@, @Unspecified congenital anomaly of heart@].
+Procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Revision of lead [electrode]@, @Repair of atrial septal defect with tissue graft@, @Replacement of automatic cardioverter/defibrillator lead(s) only@, @Percutaneous nephrostomy with fragmentation@, @Allogeneic bone marrow transplant without purging@, @Insertion of sternal fixation device with rigid plates@, @Aspiration of bursa@, @Heart revascularization by arterial implant@, @Phacoemulsification and aspiration of cataract@].
+Medications: [C07A, N07A, C10A, A01A, A03F, C03C, C02D, A10A, C03B, C03A, C08C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #12837:
+First visit
+Diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Acute diastolic heart failure@, @Unspecified viral hepatitis C without hepatic coma@, @Ulcer of other part of foot@, @Acute posthemorrhagic anemia@, @Acute kidney failure, unspecified@, @Arthropathy associated with neurological disorders@, @Long-term (current) use of insulin@, @Other chest pain@, @Obesity, unspecified@]
+Procedures: [@Other change in muscle or tendon length@, @Triple arthrodesis@, @Midtarsal fusion@, @Other bunionectomy@, @Other excision, fusion and repair of toes@, @Non-invasive mechanical ventilation@]
+Medications: [C03B, R03D, M03B, G04B, C09C, H03A, D04A, A04A, A02A, N05A, N03A, N05B, J01M, A10A, N06A, R03A, A07A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Infection (chronic) of amputation stump@, @Ulcer of other part of foot@, @Atherosclerosis of native arteries of the extremities with gangrene@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Acute osteomyelitis, ankle and foot@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Arthropathy associated with neurological disorders@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Major depressive affective disorder, single episode, unspecified@, @Anxiety state, unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Heart valve replaced by other means@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Other bunionectomy@, @Repair of hammer toe@, @Other tenotomy@, @Other partial ostectomy, tarsals and metatarsals@, @Amputation of toe@, @Closure of skin and subcutaneous tissue of other sites@]
+Medications: [R03D, G04B, D01A, A03F, H03A, D04A, A04A, N05A, N03A, C01C, N05B, J01M, A10A, N06A, N05C, C10A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #16911:
+First visit
+Diagnoses: [@Malignant neoplasm of ovary@, @Unspecified pleural effusion@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Hypovolemia@, @Acquired coagulation factor deficiency@, @Umbilical hernia without mention of obstruction or gangrene@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of breast@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Other removal of both ovaries and tubes at same operative episode@, @Biopsy of peritoneum@, @Other open umbilical herniorrhaphy@, @Biopsy of cul-de-sac@, @Regional lymph node excision@, @Venous catheterization, not elsewhere classified@, @Thoracentesis@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [L02B, R05D, M01A, H03A, B02B, D04A, A02A, J01D, N05A, C09A, N05B, N01A, N06A, N05C, A12A, C03C, N02A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of other specified sites@, @Encephalopathy, unspecified@, @Paroxysmal supraventricular tachycardia@, @Unspecified disease of pericardium@, @Unspecified pleural effusion@, @Acute kidney failure, unspecified@, @Hydronephrosis@, @Acidosis@, @Hyposmolality and/or hyponatremia@, @Drug-induced delirium@, @Neoplasm related pain (acute) (chronic)@, @Abdominal pain, other specified site@, @Altered mental status@, @Unspecified essential hypertension@, @Hypotension, unspecified@, @Unspecified acquired hypothyroidism@, @Anemia in neoplastic disease@, @Anemia, unspecified@, @Insomnia, unspecified@, @Depressive disorder, not elsewhere classified@, @Personal history of malignant neoplasm of ovary@, @Personal history of malignant neoplasm of breast@, @Personal history of antineoplastic chemotherapy@, @Personal history of irradiation, presenting hazards to health@, @Do not resuscitate status@, @Benzodiazepine-based tranquilizers causing adverse effects in therapeutic use@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Medications: [L01C, L02B, L01X, D07A, H03A, D04A, A04A, A02A, N05A, N05B, J01M, N06A, A07A, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #9976:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Acidosis@, @Alcohol abuse, unspecified@, @Dehydration@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Esophageal reflux@, @Asthma, unspecified type, unspecified@, @Intestinal infection due to other organism, not elsewhere classified@]
+Procedures: [@Biopsy of bone marrow@]
+Medications: [A11D, B03B, A04A, A02A, N06A, R03A, C10A, A12B, C07A, B05C, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Dissection of aorta, thoracic@, @Pneumonitis due to inhalation of food or vomitus@, @Hemopericardium@, @Sinoatrial node dysfunction@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@, @Iatrogenic pneumothorax@, @Bacteremia@, @Alcohol withdrawal delirium@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Acute alcoholic intoxication in alcoholism, unspecified@, @Other persistent mental disorders due to conditions classified elsewhere@, @Hypoglycemia, unspecified@, @Other malaise and fatigue@, @Unspecified fall@]
+Procedures: [@Operations on other structures adjacent to valves of heart@, @(Aorto)coronary bypass of three coronary arteries@, @Resection of vessel with replacement, thoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Thoracentesis@, @Diagnostic ultrasound of heart@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Insertion of temporary transvenous pacemaker system@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Pulmonary artery wedge monitoring@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Aortography@, @Combined right and left heart cardiac catheterization@, @Insertion of endotracheal tube@, @Other electric countershock of heart@, @Insertion of intercostal catheter for drainage@]
+Medications: [G04B, A11D, G04C, M04A, C01E, N07A, B03B, B02B, A02A, C02D, N05A, C09A, C01C, N05B, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Pneumonitis due to inhalation of food or vomitus@, @Acidosis@, @Other specified disorders of stomach and duodenum@, @Other and unspecified alcohol dependence, continuous@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Esophageal reflux@, @Cirrhosis of liver without mention of alcohol@, @Anemia, unspecified@]
+Procedures: [@Transfusion of packed cells@, @Other endoscopy of small intestine@]
+Medications: [A11D, B03B, A04A, N05B, R01A, N06A, R03A, C10A, C03C, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #12837:
+This patient presents with a complex medical history primarily involving cardiovascular and metabolic issues. Initially, they have diabetes with neurological complications, heart failure, viral hepatitis C, and obesity. They also experience acute kidney failure and anemia. The treatments include various orthopedic procedures and non-invasive ventilation. Medications are extensive, focusing on cardiovascular, respiratory, and metabolic management. In the second visit, the patient shows signs of infection and gangrene, likely due to diabetes, alongside heart failure and depression. Surgical interventions focus on wound management and amputation, with medications addressing infections and cardiovascular issues.
+
+Patient #16911:
+The primary concern for this patient is cancer, with a history of ovarian and breast malignancies. They also suffer from pleural effusion, kidney failure, and hypertension. Procedures are largely related to cancer management, including biopsies and chemotherapy infusions. Medications reflect cancer treatment and supportive care. In the second visit, the patient continues to deal with cancer-related complications, including encephalopathy and tachycardia. The focus remains on managing cancer symptoms and associated conditions, with medications supporting chemotherapy and addressing hypertension and mental health.
+
+Patient #9976:
+This patient has a history of cardiovascular issues, including coronary artery disease and hypertension, alongside alcohol-related problems. They have undergone bypass surgery and have a pacemaker. The first visit shows acute kidney failure and acidosis, with medications targeting cardiovascular and mental health. In the second visit, complications include aortic dissection and pneumonitis, with extensive cardiac procedures performed. The third visit highlights gastrointestinal issues and continued cardiovascular concerns, with treatments focusing on managing cholesterol and hypertension.
+
+2. Selection of the Most Suitable Patient:
+Patient #9976 is the most plausible candidate for receiving C01D. This patient has significant cardiovascular issues, including coronary artery disease and hypertension, which align with the potential benefits of C01D, a cardiovascular medication. The patient's history of bypass surgery and pacemaker implantation further supports the need for comprehensive cardiovascular management.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #9976:
+First visit:
+Original diagnoses: [@Acute kidney failure, unspecified@, @Acidosis@, @Alcohol abuse, unspecified@, @Dehydration@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Esophageal reflux@, @Asthma, unspecified type, unspecified@, @Intestinal infection due to other organism, not elsewhere classified@]
+New diagnoses: [@Elevated blood pressure reading without diagnosis of hypertension@]
+Original procedures: [@Biopsy of bone marrow@]
+New procedures: []
+Original medications: [A11D, B03B, A04A, A02A, N06A, R03A, C10A, A12B, C07A, B05C, N02B, B01A, A06A, A02B]
+New medications: [C01D]
+
+Second visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Dissection of aorta, thoracic@, @Pneumonitis due to inhalation of food or vomitus@, @Hemopericardium@, @Sinoatrial node dysfunction@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@, @Iatrogenic pneumothorax@, @Bacteremia@, @Alcohol withdrawal delirium@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Acute alcoholic intoxication in alcoholism, unspecified@, @Other persistent mental disorders due to conditions classified elsewhere@, @Hypoglycemia, unspecified@, @Other malaise and fatigue@, @Unspecified fall@]
+New diagnoses: []
+Original procedures: [@Operations on other structures adjacent to valves of heart@, @(Aorto)coronary bypass of three coronary arteries@, @Resection of vessel with replacement, thoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Thoracentesis@, @Diagnostic ultrasound of heart@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Insertion of temporary transvenous pacemaker system@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Pulmonary artery wedge monitoring@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Aortography@, @Combined right and left heart cardiac catheterization@, @Insertion of endotracheal tube@, @Other electric countershock of heart@, @Insertion of intercostal catheter for drainage@]
+New procedures: []
+Original medications: [G04B, A11D, G04C, M04A, C01E, N07A, B03B, B02B, A02A, C02D, N05A, C09A, C01C, N05B, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01D]
+
+Third visit:
+Original diagnoses: [@Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Pneumonitis due to inhalation of food or vomitus@, @Acidosis@, @Other specified disorders of stomach and duodenum@, @Other and unspecified alcohol dependence, continuous@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Esophageal reflux@, @Cirrhosis of liver without mention of alcohol@, @Anemia, unspecified@]
+New diagnoses: [@Glaucoma stage, unspecified@]
+Original procedures: [@Transfusion of packed cells@, @Other endoscopy of small intestine@]
+New procedures: []
+Original medications: [A11D, B03B, A04A, N05B, R01A, N06A, R03A, C10A, C03C, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+New medications: [C01D]
+---

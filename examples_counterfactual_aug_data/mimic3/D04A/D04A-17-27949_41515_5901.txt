@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D04A.
+- We also have a list of medical variables possibly associated with D04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Need for desensitization to allergens@, @Unspecified adjustment reaction@, @Diplopia@, @Flail chest@, @Traumatic subcutaneous emphysema@, @Toxic shock syndrome@, @Closed fracture of patella@, @Atrioventricular block, unspecified@, @Encounter for antineoplastic immunotherapy@, @Accidental fall from ladder@].
+Procedures: [@Immunization for allergy@, @Transplant from live non-related donor@, @Allogeneic hematopoietic stem cell transpant without purging@, @Transplant from live related donor@, @Intrathoracic esophagogastrostomy@, @Autologous hematopoietic stem cell transplant without purging@, @Total ostectomy, other bones@, @Therapeutic photopheresis@, @Control of epistaxis by other means@, @Other incision of perirenal or periureteral tissue@].
+Medications: [A16A, V04C, N01B, L01D, L01C, L01A, B02A, L01B, P02B, M01C, J02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #27949:
+First visit
+Diagnoses: [@Closed fracture of base of skull with subarachnoid, subdural, and extradural hemorrhage, with brief [less than one hour] loss of consciousness@, @Other fall@, @Accidents occurring in unspecified place@, @Syncope and collapse@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@]
+Medications: [G04B, C03A, G04C, D11A, A10B, C02D, N03A, N05B, N01A, A10A, C07A, B05C, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant essential hypertension@, @Congestive heart failure, unspecified@, @Chronic systolic heart failure@, @Hyposmolality and/or hyponatremia@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Pneumonia, organism unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Subarachnoid hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness@, @Subdural hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness@, @Unspecified fall@, @Acute kidney failure, unspecified@, @Hypopotassemia@, @Malnutrition of moderate degree@, @Candidiasis of mouth@, @Other convulsions@, @Delirium due to conditions classified elsewhere@, @Dermatitis due to drugs and medicines taken internally@, @Hydantoin derivatives causing adverse effects in therapeutic use@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [G04B, C03A, G04C, D11A, A10B, D01A, C08C, J01C, C02D, J01D, N05A, N03A, C09A, J01M, N06A, A07A, A12B, C07A, B05C, N02B, A12C, B01A, A06A]
+
+Patient #41515:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Pulmonary collapse@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Disorder of bone and cartilage, unspecified@, @Tobacco use disorder@, @Dysthymic disorder@, @Other acquired absence of organ@, @Acquired absence of intestine (large) (small)@, @Personal history of other malignant neoplasm of skin@, @Personal history of urinary calculi@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Venous catheterization, not elsewhere classified@]
+Medications: [A10B, N07A, A03F, H03A, C01D, C01C, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of autologous vein bypass graft@, @Hyposmolality and/or hyponatremia@, @Other left bundle branch block@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Disorder of bone and cartilage, unspecified@, @Depressive disorder, not elsewhere classified@, @Other constipation@, @Tobacco use disorder@, @Other acquired absence of organ@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Other and unspecified coronary arteriography@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Injection or infusion of platelet inhibitor@]
+Medications: [A10B, A03B, A03F, H03A, C01D, A04A, A02A, N05A, C09A, N05B, C10A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A]
+
+Patient #5901:
+First visit
+Diagnoses: [@Angiodysplasia of stomach and duodenum with hemorrhage@, @Pressure ulcer, lower back@, @Schizophrenic disorders, residual type, chronic@, @Unspecified essential hypertension@, @Chronic airway obstruction, not elsewhere classified@, @Esophageal reflux@, @Barrett's esophagus@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Gastrostomy status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [D07A, A02A, N05A, N06A, C10A, A07A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Closed fracture of T7-T12 level with unspecified spinal cord injury@, @Pulmonary collapse@, @Acute diastolic heart failure@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified accident@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Edema of larynx@, @Infection with microorganisms resistant to penicillins@, @Angioneurotic edema, not elsewhere classified@, @Anemia, unspecified@, @Abnormal involuntary movements@]
+Procedures: [@Dorsal and dorsolumbar fusion of the anterior column, anterior technique@, @Repair of vertebral fracture@, @Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Excision of bone for graft, other bones@, @Fusion or refusion of 2-3 vertebrae@, @Insertion of interbody spinal fusion device@, @Fusion or refusion of 4-8 vertebrae@, @Insertion of intercostal catheter for drainage@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [H05B, N07B, D06A, R05C, D07A, C01D, C01B, C02D, N05A, C09A, C01C, R01A, N06A, N05C, R03A, C10A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Urinary tract infection, site not specified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Hemorrhage of gastrointestinal tract, unspecified@, @Unspecified schizophrenia, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Tachycardia, unspecified@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@]
+Procedures: [@Other transfusion of whole blood@]
+Medications: [N07B, D06A, D01A, D07A, A02A, N05A, J01M, N06A, C10A, A07A, C07A, A01A, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #27949:**
+During the first visit, this patient experienced a skull fracture with associated hemorrhages and brief unconsciousness, alongside other injuries from a fall. They also have chronic conditions like type II diabetes, hypertension, and benign prostate hypertrophy. Treatment included nutritional support. In the second visit, the patient presented with severe hypertension, heart failure, and complications from previous injuries, including subarachnoid and subdural hemorrhages. They also developed pneumonia, septicemia, and acute kidney failure. The patient was treated with a variety of medications targeting heart conditions, infections, and diabetes, alongside nutritional support and catheterization.
+
+**Patient #41515:**
+Initially, this patient had coronary artery disease, pulmonary collapse, and chronic conditions such as diabetes, hypertension, hyperlipidemia, and hypothyroidism. They underwent coronary artery bypass surgery and other cardiac procedures. In the second visit, the patient suffered a heart attack and had further coronary interventions, including stent placement. Chronic conditions persisted, and treatment continued with medications for heart disease, diabetes, and mental health issues.
+
+**Patient #5901:**
+The first visit revealed gastrointestinal bleeding due to angiodysplasia, pressure ulcers, and chronic schizophrenia. The patient also had hypertension, airway obstruction, and diabetes, managed with medications and nutritional support. In the second visit, the patient had a spinal fracture with pulmonary complications and heart failure. They underwent spinal surgeries and ventilation support. The third visit involved septicemia, urinary tract infection, and ongoing anemia. Treatments included blood transfusions and medications for infections, mental health, and chronic conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #5901** is the most plausible candidate for receiving D04A. This patient has a history of allergic reactions and infections, such as angioneurotic edema and septicemia, which could potentially benefit from a medication like D04A, often used for managing allergic conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #5901:
+
+First visit:
+Original diagnoses: [@Angiodysplasia of stomach and duodenum with hemorrhage@, @Pressure ulcer, lower back@, @Schizophrenic disorders, residual type, chronic@, @Unspecified essential hypertension@, @Chronic airway obstruction, not elsewhere classified@, @Esophageal reflux@, @Barrett's esophagus@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Gastrostomy status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Need for desensitization to allergens@]
+Original procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+New procedures: [@Immunization for allergy@]
+Original medications: [D07A, A02A, N05A, N06A, C10A, A07A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D04A, A16A]
+
+Second visit:
+Original diagnoses: [@Closed fracture of T7-T12 level with unspecified spinal cord injury@, @Pulmonary collapse@, @Acute diastolic heart failure@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified accident@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Edema of larynx@, @Infection with microorganisms resistant to penicillins@, @Angioneurotic edema, not elsewhere classified@, @Anemia, unspecified@, @Abnormal involuntary movements@]
+New diagnoses: [@Diplopia@]
+Original procedures: [@Dorsal and dorsolumbar fusion of the anterior column, anterior technique@, @Repair of vertebral fracture@, @Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Excision of bone for graft, other bones@, @Fusion or refusion of 2-3 vertebrae@, @Insertion of interbody spinal fusion device@, @Fusion or refusion of 4-8 vertebrae@, @Insertion of intercostal catheter for drainage@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [H05B, N07B, D06A, R05C, D07A, C01D, C01B, C02D, N05A, C09A, C01C, R01A, N06A, N05C, R03A, C10A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D04A, V04C]
+
+Third visit:
+Original diagnoses: [@Unspecified septicemia@, @Urinary tract infection, site not specified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Hemorrhage of gastrointestinal tract, unspecified@, @Unspecified schizophrenia, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Tachycardia, unspecified@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@]
+New diagnoses: [@Unspecified adjustment reaction@]
+Original procedures: [@Other transfusion of whole blood@]
+New procedures: []
+Original medications: [N07B, D06A, D07A, A02A, N05A, J01M, N06A, C10A, A07A, C07A, A01A, A12C, A06A, A02B]
+New medications: [D04A, N01B]
+---

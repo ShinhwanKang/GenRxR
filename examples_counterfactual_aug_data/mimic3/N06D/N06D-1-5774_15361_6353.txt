@@ -1,0 +1,137 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N06D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N06D.
+- We also have a list of medical variables possibly associated with N06D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Other disorders of bone and cartilage@, @Contusion of orbital tissues@, @Contusion of knee@, @Dementia with lewy bodies@, @Senile dementia, uncomplicated@, @Other persistent mental disorders due to conditions classified elsewhere@, @Dementia in conditions classified elsewhere with behavioral disturbance@, @Macroglobulinemia@].
+Procedures: [@Suprapubic prostatectomy@, @Bilateral repair of femoral hernia with graft or prosthesis@, @Revision of hip replacement, femoral component@, @Other reconstruction of other facial bone@, @Other operations on lacrimal system@, @Other eyelid repair@, @Percutaneous aspiration of prostate@, @Other destruction of lesion of small intestine, except duodenum@, @Closed reduction of fracture without internal fixation, femur@, @Other transurethral prostatectomy@].
+Medications: [G03X, N06B, L01A, L02B, R03D, N04B, N05A, C03A, N06A, B01A, A06A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #5774:
+First visit
+Diagnoses: [@Unspecified disease of pericardium@, @Other specified diseases of hair and hair follicles@, @Other and unspecified coagulation defects@, @Acute myeloid leukemia, without mention of having achieved remission@, @Systolic heart failure, unspecified@, @Other primary cardiomyopathies@, @Acute respiratory failure@, @Unspecified pleural effusion@, @Blood in stool@, @Intestinal infection due to Clostridium difficile@, @Other chronic pulmonary heart diseases@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Atrial fibrillation@]
+Procedures: [@Mediastinoscopy@, @Biopsy of lymphatic structure@, @Closed endoscopic biopsy of lung@, @Thoracentesis@, @Biopsy of bone marrow@, @Injection or infusion of cancer chemotherapeutic substance@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@, @Closed biopsy of skin and subcutaneous tissue@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Transfusion of platelets@]
+Medications: [L01D, L01B, J04A, D06B, J02A, A07D, J01F, M04A, A10B, D06A, C01E, B02B, A07E, D04A, A04A, A02A, J01C, C09A, N05B, J01M, N01A, A10A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumococcal septicemia [Streptococcus pneumoniae septicemia]@, @Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]@, @Septic shock@, @Acute kidney failure, unspecified@, @Acute myeloid leukemia, in remission@, @Peripheral stem cells replaced by transplant@, @Other pulmonary insufficiency, not elsewhere classified@, @Urinary tract infection, site not specified@, @Complications of transplanted bone marrow@, @Cytomegaloviral disease@, @Toxic encephalopathy@, @Other protein-calorie malnutrition@, @Atrial fibrillation@, @Severe sepsis@, @Thrombocytopenia, unspecified@, @Hypothermia@, @Congestive heart failure, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@, @Atrial cardioversion@, @Closed [endoscopic] biopsy of bronchus@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of other serum@, @Transfusion of platelets@, @Transfusion of packed cells@, @Hemodialysis@, @Closed (percutaneous) [needle] biopsy of liver@]
+Medications: [P01A, D06B, J02A, L04A, J05A, J01X, S01E, C01A, J01E, V03A, A03F, D07A, B02B, A07E, C01B, J01D, C01C, N05B, R01A, J01M, A10A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Complications of transplanted bone marrow@, @Cardiac tamponade@, @Urinary tract infection, site not specified@, @Secondary cardiomyopathy, unspecified@, @Acute myeloid leukemia, without mention of having achieved remission@, @Acute and subacute necrosis of liver@, @Acute kidney failure, unspecified@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other specified bacterial infections in conditions classified elsewhere and of unspecified site, other gram-negative organisms@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Atrial fibrillation@, @Unspecified essential hypertension@]
+Procedures: [@Pericardiotomy@, @Transfusion of packed cells@]
+Medications: [P01A, D06B, J02A, G04B, L04A, R05D, J01X, S01E, D06A, N07A, J01E, R05C, A03F, B03B, C01D, A07E, D04A, J01C, J01D, C01C, N01A, A10A, N05C, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #15361:
+First visit
+Diagnoses: [@Malignant neoplasm of upper lobe, bronchus or lung@, @Acute respiratory failure@, @Secondary malignant neoplasm of other specified sites@, @Aspergillosis@, @Pneumonia in aspergillosis@, @Other respiratory complications@, @Pulmonary collapse@, @Pneumonitis due to inhalation of food or vomitus@, @Acidosis@, @Iatrogenic pneumothorax@, @Delirium due to conditions classified elsewhere@, @Ventilator associated pneumonia@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Chronic hepatitis C without mention of hepatic coma@, @Thrombocytopenia, unspecified@, @Removal of other organ (partial) (total) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Personal history of tobacco use@]
+Procedures: [@Transpleural thoracoscopy@, @Temporary tracheostomy@, @Other lobectomy of lung@, @Excision or destruction of lesion of chest wall@, @Other repair of chest wall@, @Simple excision of other lymphatic structure@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Closed [endoscopic] biopsy of bronchus@, @Other lavage of bronchus and trachea@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Transfusion of platelets@, @Venous catheterization, not elsewhere classified@, @Percutaneous [endoscopic] gastrostomy [PEG]@]
+Medications: [N01B, J02A, G04C, J05A, M01A, N07B, D10A, S01E, J01E, R05C, A03F, D04A, C01B, J01C, J01D, N05A, N03A, C01C, R01A, N01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Human immunodeficiency virus [HIV] disease@, @Thrombocytopenia, unspecified@, @Acute respiratory failure@, @Chronic hepatitis C without mention of hepatic coma@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Opioid abuse, unspecified@]
+Procedures: [@Non-invasive mechanical ventilation@, @Venous catheterization, not elsewhere classified@]
+Medications: [J05A, N07B, J01E, N03A, N05B, R01A, J01M, R03A, A12B, N02B, B01A, A06A, A02B]
+
+Patient #6353:
+First visit
+Diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hyperpotassemia@, @Acidosis@, @Calculus of kidney@, @Gastroparesis@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Syncope and collapse@, @Other specified cardiac dysrhythmias@, @Orthostatic hypotension@, @Anemia, unspecified@, @Pure hypercholesterolemia@, @Hypocalcemia@, @Other acquired deformities of ankle and foot@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Insertion of temporary transvenous pacemaker system@]
+Medications: [C02A, D10A, A03B, C05A, A03F, C08C, D04A, C02D, A10A, N06A, A12A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Hyperpotassemia@, @Acidosis@, @Gastroparesis@, @Polyneuropathy in diabetes@, @Anemia in chronic kidney disease@, @Other specified cardiac dysrhythmias@, @Other specified hypotension@]
+Procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Arthrocentesis@, @Injection of therapeutic substance into joint or ligament@, @Injection of steroid@]
+Medications: [C02A, D10A, A03B, C01E, V03A, A03F, C08C, B03B, H03A, C01D, D04A, C01B, A02A, C02D, N03A, N05B, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N06D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N06D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N06D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N06D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #5774:**
+- **First Visit:** This patient presents with a complex cardiovascular and hematological profile, including heart failure, atrial fibrillation, and acute myeloid leukemia. They also have respiratory complications and diabetes. The treatment plan includes various diagnostic and therapeutic procedures, such as biopsies and transfusions, alongside a comprehensive medication regimen targeting cancer, infections, and heart conditions.
+- **Second Visit:** The patient's condition has evolved to include severe infections like pneumococcal septicemia and pneumonia, leading to septic shock and acute kidney failure. They are undergoing intensive treatments, including mechanical ventilation and hemodialysis, reflecting a critical state. The medication list is extensive, addressing infections, immune suppression, and cardiovascular support.
+- **Third Visit:** The patient continues to experience severe complications related to their leukemia and cardiac issues, with additional challenges like cardiac tamponade and adverse drug effects. The treatment remains intensive, focusing on managing infections and cardiovascular stability.
+
+**Patient #15361:**
+- **First Visit:** This patient is dealing with advanced respiratory issues, including lung cancer and associated complications like pneumonia and respiratory failure. They have a history of HIV and hepatitis C, complicating their clinical picture. The treatment involves significant respiratory support, including mechanical ventilation and thoracic procedures, alongside medications for infections and respiratory symptoms.
+- **Second Visit:** The patient's condition includes methicillin-susceptible pneumonia and ongoing HIV management. Respiratory failure persists, and the treatment plan focuses on non-invasive ventilation and infection control, with a medication regimen targeting viral and bacterial infections.
+
+**Patient #6353:**
+- **First Visit:** This patient has a complex metabolic and renal profile, with diabetes, acute kidney failure, and chronic kidney disease. They experience electrolyte imbalances and cardiac dysrhythmias, requiring careful management. The treatment includes medications for diabetes, hypertension, and cholesterol, alongside procedures for cardiac stabilization.
+- **Second Visit:** The patient's renal and cardiac conditions persist, with additional complications like anemia and polyneuropathy. The treatment involves cardiac device implantation and joint injections, with medications addressing diabetes, hypertension, and neurological symptoms.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #6353** is the most plausible candidate for receiving N06D. This patient has a history of depressive disorder, which aligns with the potential use of N06D, a class of medications often used for cognitive and mood disorders. The presence of neurological manifestations and polyneuropathy further supports the potential benefit of N06D in managing their symptoms.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #6353:
+First visit:
+Original diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hyperpotassemia@, @Acidosis@, @Calculus of kidney@, @Gastroparesis@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Syncope and collapse@, @Other specified cardiac dysrhythmias@, @Orthostatic hypotension@, @Anemia, unspecified@, @Pure hypercholesterolemia@, @Hypocalcemia@, @Other acquired deformities of ankle and foot@, @Depressive disorder, not elsewhere classified@]
+New diagnoses: [@Depressive disorder, not elsewhere classified@, @Senile dementia, uncomplicated@]
+Original procedures: [@Insertion of temporary transvenous pacemaker system@]
+New procedures: []
+Original medications: [C02A, D10A, A03B, C05A, A03F, C08C, D04A, C02D, A10A, N06A, A12A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N06D, N06A]
+
+Second visit:
+Original diagnoses: [@Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Hyperpotassemia@, @Acidosis@, @Gastroparesis@, @Polyneuropathy in diabetes@, @Anemia in chronic kidney disease@, @Other specified cardiac dysrhythmias@, @Other specified hypotension@]
+New diagnoses: [@Polyneuropathy in diabetes@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Original procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Arthrocentesis@, @Injection of therapeutic substance into joint or ligament@, @Injection of steroid@]
+New procedures: []
+Original medications: [C02A, D10A, A03B, C01E, V03A, A03F, C08C, B03B, H03A, C01D, D04A, C01B, A02A, C02D, N03A, N05B, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A02B]
+New medications: [N06D, N06A]
+---

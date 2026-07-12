@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (M04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed M04A.
+- We also have a list of medical variables possibly associated with M04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Malignant neoplasm of bladder, part unspecified@, @Open wound of chest (wall), without mention of complication@, @Rheumatic aortic stenosis@, @Glaucoma stage, unspecified@, @Acute gouty arthropathy@, @Gout, unspecified@, @Other malignant lymphomas, lymph nodes of multiple sites@, @Accidental poisoning by agents primarily affecting cardiovascular system@, @Stomatitis and mucositis, unspecified@].
+Procedures: [@Therapeutic leukopheresis@, @Endoscopic retrograde pancreatography [ERP]@, @Intracoronary artery thrombolytic infusion@, @Intra-abdominal manipulation of intestine, not otherwise specified@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Other repair or plastic operations on bone, tarsals and metatarsals@, @Achillotenotomy@, @Injection of other agent, except neurolytic@, @Biopsy of uvula and soft palate@, @Removal of dental prosthesis@].
+Medications: [L01D, L01C, L01B, L01X, C03X, B02A, C02C, C03B, L01A, D06B, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #21102:
+First visit
+Diagnoses: [@Dissection of aorta, thoracic@, @Aortic valve disorders@, @Cardiac complications, not elsewhere classified@, @Cardiac arrest@, @Atrioventricular block, complete@, @Ventricular fibrillation@, @Paroxysmal ventricular tachycardia@, @Atrial flutter@, @Congenital insufficiency of aortic valve@, @Congestive heart failure, unspecified@, @Pulmonary collapse@, @Alkalosis@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Open and other replacement of aortic valve@, @Extracorporeal circulation auxiliary to open heart surgery@, @Arterial catheterization@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other electric countershock of heart@, @Monitoring of cardiac output by other technique@, @Intraoperative cardiac pacemaker@, @Venous catheterization, not elsewhere classified@, @Pulmonary artery wedge monitoring@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Insertion of temporary transvenous pacemaker system@, @Initial insertion of dual-chamber device@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@]
+Medications: [M03A, M01A, S01E, N07A, D04A, A02A, C02D, C09A, C01C, J01M, N01A, A10A, N06A, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute diastolic heart failure@, @Dissection of aorta, thoracoabdominal@, @Hematoma complicating a procedure@, @Mechanical complication of other vascular device, implant, and graft@, @Atrioventricular block, complete@, @Other primary cardiomyopathies@, @Heart valve replaced by other means@, @Fitting and adjustment of cardiac pacemaker@, @Intermediate coronary syndrome@]
+Procedures: [@Implantation of cardiac resynchronization defibrillator, total system [CRT-D]@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Aortography@]
+Medications: [M03B, C03D, C01A, A03B, J01D, C09A, N05B, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A]
+
+Patient #28999:
+First visit
+Diagnoses: [@Obstructive hydrocephalus@, @Secondary malignant neoplasm of brain and spinal cord@, @Other specified visual disturbances@, @Unspecified sleep apnea@, @Personal history of irradiation, presenting hazards to health@]
+Procedures: [@Ventricular shunt to abdominal cavity and organs@]
+Medications: [N06B, N05A, C09A, N05B, C10A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Secondary malignant neoplasm of brain and spinal cord@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of malignant neoplasm of kidney@, @Personal history of tobacco use@, @Body Mass Index between 19-24, adult@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01F, J01E, R05C, J01D, N03A, R01A, A07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #24588:
+First visit
+Diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Congestive heart failure, unspecified@, @Other emphysema@, @Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]@, @Coronary atherosclerosis of native coronary artery@, @Pulmonary congestion and hypostasis@, @Allergic urticaria@, @Other specified hypotension@, @Tobacco use disorder@, @Anxiety state, unspecified@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Coronary arteriography using a single catheter@]
+Medications: [N07B, J01F, C01A, D07A, C01D, D04A, N03A, C09A, N05B, R01A, J01M, N05C, R03A, C10A, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Combined systolic and diastolic heart failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Cardiac complications, not elsewhere classified@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other specified forms of chronic ischemic heart disease@, @Unspecified essential hypertension@, @Fitting and adjustment of automatic implantable cardiac defibrillator@, @Old myocardial infarction@, @Other and unspecified hyperlipidemia@, @Long-term (current) use of anticoagulants@, @Cardiac pacemaker in situ@, @Iron deficiency anemia, unspecified@, @Percutaneous transluminal coronary angioplasty status@, @Encounter for therapeutic drug monitoring@, @Examination of participant in clinical trial@]
+Procedures: [@Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Automatic implantable cardioverter/defibrillator (AICD) check@, @Non-invasive mechanical ventilation@, @Transfusion of packed cells@]
+Medications: [C09C, C03D, C01A, A03B, A02A, R03A, C10A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing M04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving M04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received M04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [M04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #21102:**
+- **First Visit:** This patient presents with severe cardiac conditions, including aortic dissection, valve disorders, and heart failure. The treatment involved extensive cardiovascular procedures like aortic valve replacement and mechanical ventilation. The medication regimen includes a variety of cardiovascular drugs, anticoagulants, and medications for heart rhythm stabilization.
+- **Second Visit:** The patient continues to experience complex cardiac issues, including heart failure and complications from previous procedures. The focus remains on managing heart rhythm and supporting cardiac function, with an emphasis on device implantation and monitoring.
+
+**Patient #28999:**
+- **First Visit:** This patient has a history of brain and spinal cord malignancies, leading to obstructive hydrocephalus. A ventricular shunt was placed to manage this condition. The medication list includes treatments for neurological symptoms, hypertension, and hyperlipidemia.
+- **Second Visit:** The patient develops pneumonia and continues to manage secondary brain malignancies. There is ongoing treatment for hypertension and hyperlipidemia, with a focus on supportive care and infection management.
+
+**Patient #24588:**
+- **First Visit:** The patient experienced an acute myocardial infarction alongside chronic heart failure and emphysema. Treatment included coronary artery stenting and management of heart and respiratory conditions. Medications focus on cardiovascular health, respiratory support, and anxiety management.
+- **Second Visit:** The patient faces ongoing heart failure and ischemic heart disease, with a history of myocardial infarctions. Procedures include stenting and defibrillator adjustments. The medication regimen supports heart function, manages hypertension, and addresses hyperlipidemia.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #24588** is the most suitable candidate for receiving M04A. This patient has a history of acute myocardial infarction and chronic heart failure, which are conditions that could potentially benefit from the urate-lowering effects of M04A, especially if there is an underlying risk or presence of gout, a condition associated with M04A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #24588:
+First visit:
+Original diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Congestive heart failure, unspecified@, @Other emphysema@, @Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]@, @Coronary atherosclerosis of native coronary artery@, @Pulmonary congestion and hypostasis@, @Allergic urticaria@, @Other specified hypotension@, @Tobacco use disorder@, @Anxiety state, unspecified@]
+New diagnoses: [@Acute gouty arthropathy@]
+Original procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Coronary arteriography using a single catheter@]
+New procedures: []
+Original medications: [N07B, J01F, C01A, D07A, C01D, D04A, N03A, C09A, N05B, R01A, J01M, N05C, R03A, C10A, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+New medications: [M04A]
+
+Second visit:
+Original diagnoses: [@Combined systolic and diastolic heart failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Cardiac complications, not elsewhere classified@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other specified forms of chronic ischemic heart disease@, @Unspecified essential hypertension@, @Fitting and adjustment of automatic implantable cardiac defibrillator@, @Old myocardial infarction@, @Other and unspecified hyperlipidemia@, @Long-term (current) use of anticoagulants@, @Cardiac pacemaker in situ@, @Iron deficiency anemia, unspecified@, @Percutaneous transluminal coronary angioplasty status@, @Encounter for therapeutic drug monitoring@, @Examination of participant in clinical trial@]
+New diagnoses: [@Gout, unspecified@]
+Original procedures: [@Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Automatic implantable cardioverter/defibrillator (AICD) check@, @Non-invasive mechanical ventilation@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [C09C, C03D, C01A, A03B, A02A, R03A, C10A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [M04A]
+---

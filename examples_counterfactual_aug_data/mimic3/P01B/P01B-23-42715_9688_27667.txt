@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (P01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed P01B.
+- We also have a list of medical variables possibly associated with P01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Congenital pigmentary anomalies of skin@, @Sicca syndrome@, @Other specified anomalies of kidney@, @Pneumocystosis@, @Retinal hemorrhage@, @Regional enteritis of small intestine@, @Chronic glomerulonephritis in diseases classified elsewhere@, @Chronic pain syndrome@, @Acquired spondylolisthesis@, @Raynaud's syndrome@].
+Procedures: [@Dilation and curettage following delivery or abortion@, @Other local excision or destruction of lesion or tissue of anus@, @Unilateral vulvectomy@, @Other cardiovascular stress test@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Subtalar fusion@, @Other fusion of foot@, @Bilateral nephrectomy@, @Ureteroscopy@].
+Medications: [P01A, G03C, J04A, L01X, L01A, B02A, R06A, L01B, D10A, J01F, G02C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #42715:
+First visit
+Diagnoses: [@Grand mal status@, @Other pulmonary embolism and infarction@, @Pneumonitis due to inhalation of food or vomitus@, @Acute respiratory failure@, @Encephalopathy, unspecified@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Bacteremia@, @Other specified diseases of hair and hair follicles@, @Methicillin resistant Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Personal history of traumatic brain injury@, @Presence of cerebrospinal fluid drainage device@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Spinal tap@, @Central venous catheter placement with guidance@, @Closed [endoscopic] biopsy of bronchus@, @Ventriculopuncture through previously implanted catheter@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [M03B, C02A, H04A, D06A, C01E, J01D, N03A, C01C, J01M, N01A, A07A, A12A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Grand mal status@, @Acidosis@, @Encephalopathy, unspecified@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Hypotension, unspecified@, @Acute respiratory failure@, @Tachycardia, unspecified@, @Presence of cerebrospinal fluid drainage device@, @Personal history of venous thrombosis and embolism@, @Personal history of traumatic brain injury@, @Tracheostomy status@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Venous catheterization, not elsewhere classified@, @Central venous catheter placement with guidance@, @Spinal tap@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N04B, M03B, J01D, N03A, R01A, J01M, N01A, R03A, A07A, A12A, C03C, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Cerebral edema@, @Closed fracture of lumbar vertebra without mention of spinal cord injury@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Motor vehicle traffic accident due to loss of control, without collision on the highway, injuring driver of motor vehicle other than motorcycle@, @Fever presenting with conditions classified elsewhere@, @Tachycardia, unspecified@, @Unspecified essential hypertension@, @Pressure ulcer, lower back@, @Pressure ulcer, stage I@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Temporary tracheostomy@, @Interruption of the vena cava@, @Elevation of skull fracture fragments@, @Closed [endoscopic] biopsy of bronchus@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Spinal tap@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Intracranial pressure monitoring@]
+Medications: [M03B, M03A, C02A, H04A, D06A, C01E, A03F, C08C, A02A, C02D, J01D, N03A, C01C, J01M, N01A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #9688:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Hematoma complicating a procedure@, @Chronic airway obstruction, not elsewhere classified@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified disorder of kidney and ureter@, @Unspecified essential hypertension@, @Morbid obesity@]
+Procedures: [@Implant of pulsation balloon@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Percutaneous cystostomy@, @Transfusion of packed cells@]
+Medications: [N06D, A07E, J01C, N05A, C09A, N05B, N06A, R03A, C10A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other iatrogenic hypotension@, @Unspecified disorder of kidney and ureter@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Morbid obesity@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [N06D, A03B, A07E, D04A, C09A, R01A, N06A, N05C, R03A, C10A, C07A, B05C, A01A, N02B, B01A, A02B]
+
+Patient #27667:
+First visit
+Diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Hypovolemia@, @Acute posthemorrhagic anemia@, @Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@, @Myalgia and myositis, unspecified@, @Osteoporosis, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @M?ni?re's disease, unspecified@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@]
+Medications: [R06A, H03A, N05A, R03A, C10A, A12B, B05C, N02B, A12C, A02B]
+Second visit
+Diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Bipolar disorder, unspecified@, @Other and unspecified hyperlipidemia@, @M?ni?re's disease, unspecified@, @Unspecified acquired hypothyroidism@, @Diverticulosis of colon with hemorrhage@, @Myalgia and myositis, unspecified@, @Asthma, unspecified type, unspecified@, @Osteoporosis, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Acquired absence of kidney@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Other endoscopy of small intestine@, @Colonoscopy@, @Transfusion of packed cells@]
+Medications: [R06A, H03A, D04A, A04A, C01B, A02A, N05C, A12A, A12B, B05C, A12C, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing P01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving P01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received P01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [P01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #42715:**
+- **First Visit:** This patient presents with severe respiratory and neurological issues, including grand mal seizures and acute respiratory failure. They have a history of traumatic brain injury and are dealing with complex infections, such as MRSA and bacteremia. The treatment involves intensive respiratory support and nutritional management, indicating a critical care scenario.
+- **Second Visit:** The patient's condition remains severe, with ongoing respiratory failure and encephalopathy. They experience complications like pneumonia and hypotension, suggesting persistent critical illness. The presence of a tracheostomy and cerebrospinal fluid drainage device highlights ongoing intensive care.
+- **Third Visit:** The patient suffers from cerebral edema and injuries from a motor vehicle accident. They have hypertension and pressure ulcers, indicating prolonged immobility and critical care. The focus remains on managing neurological and respiratory conditions with invasive procedures.
+
+**Patient #9688:**
+- **First Visit:** This patient has significant cardiovascular issues, including coronary artery disease and hypertension, alongside metabolic concerns like diabetes and obesity. They undergo multiple cardiac interventions, suggesting an acute cardiac event. The presence of prostate hypertrophy and kidney disorders adds complexity to their management.
+- **Second Visit:** The focus remains on cardiovascular health, with a history of myocardial infarction and ongoing coronary interventions. The patient experiences hypotension, possibly related to medication or procedures. Their diabetes and obesity continue to be significant health concerns.
+
+**Patient #27667:**
+- **First Visit:** This patient deals with gastrointestinal bleeding from a duodenal ulcer, leading to anemia and hypovolemia. They have chronic conditions like asthma, hypothyroidism, and diabetes, complicating their management. Osteoporosis and Meniere's disease add to their health challenges.
+- **Second Visit:** The patient continues to experience gastrointestinal issues, now with diverticulosis and bleeding. They have bipolar disorder and hyperlipidemia, requiring careful medication management. The presence of an acquired absence of a kidney suggests a history of significant renal issues.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #27667** is the most plausible candidate for receiving P01B. This decision is based on their complex gastrointestinal and renal history, which aligns with the potential benefits of P01B, particularly if it addresses underlying infections or inflammation contributing to their conditions. The presence of chronic conditions like diabetes and hypothyroidism further supports the need for comprehensive management that P01B might offer.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #27667:
+First visit:
+Original diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Hypovolemia@, @Acute posthemorrhagic anemia@, @Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@, @Myalgia and myositis, unspecified@, @Osteoporosis, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @M?ni?re's disease, unspecified@]
+New diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Hypovolemia@, @Acute posthemorrhagic anemia@, @Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@, @Myalgia and myositis, unspecified@, @Osteoporosis, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @M?ni?re's disease, unspecified@, @Chronic pain syndrome@]
+Original procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@]
+New procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@, @Ureteroscopy@]
+Original medications: [R06A, H03A, N05A, R03A, C10A, A12B, B05C, N02B, A12C, A02B]
+New medications: [P01B, R06A, H03A, N05A, R03A, C10A, A12B, B05C, N02B, A12C, A02B]
+
+Second visit:
+Original diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Bipolar disorder, unspecified@, @Other and unspecified hyperlipidemia@, @M?ni?re's disease, unspecified@, @Unspecified acquired hypothyroidism@, @Diverticulosis of colon with hemorrhage@, @Myalgia and myositis, unspecified@, @Asthma, unspecified type, unspecified@, @Osteoporosis, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Acquired absence of kidney@, @Iron deficiency anemia, unspecified@]
+New diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Bipolar disorder, unspecified@, @Other and unspecified hyperlipidemia@, @M?ni?re's disease, unspecified@, @Unspecified acquired hypothyroidism@, @Diverticulosis of colon with hemorrhage@, @Myalgia and myositis, unspecified@, @Asthma, unspecified type, unspecified@, @Osteoporosis, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Acquired absence of kidney@, @Iron deficiency anemia, unspecified@, @Other specified anomalies of kidney@]
+Original procedures: [@Other endoscopy of small intestine@, @Colonoscopy@, @Transfusion of packed cells@]
+New procedures: [@Other endoscopy of small intestine@, @Colonoscopy@, @Transfusion of packed cells@, @Other cardiovascular stress test@]
+Original medications: [R06A, H03A, D04A, A04A, C01B, A02A, N05C, A12A, A12B, B05C, A12C, A02B]
+New medications: [P01B, R06A, H03A, D04A, A04A, C01B, A02A, N05C, A12A, A12B, B05C, A12C, A02B]
+---

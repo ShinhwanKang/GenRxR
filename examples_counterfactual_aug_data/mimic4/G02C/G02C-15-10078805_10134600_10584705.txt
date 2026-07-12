@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G02C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G02C.
+- We also have a list of medical variables possibly associated with G02C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Poisoning by benzodiazepine-based tranquilizers@, @Suicide and self-inflicted poisoning by tranquilizers and other psychotropic agents@, @Secondary malignant neoplasm of adrenal gland@, @Other shock without mention of trauma@, @Other psychoactive substance abuse, uncomplicated@, @Major depressive affective disorder, recurrent episode, unspecified@, @Unspecified pruritic disorder@, @Antineoplastic chemotherapy induced anemia@, @Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@].
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Other excision of joint, shoulder@, @Supplement Right Knee Joint with Liner, Patellar Surface, Open Approach@, @Other operations on joint structures@, @Introduction of High-dose Interleukin-2 into Central Vein, Percutaneous Approach@, @Release Omentum, Percutaneous Endoscopic Approach@, @Release Rectum, Percutaneous Endoscopic Approach@, @Excision of Left Upper Arm Skin, External Approach, Diagnostic@, @Biopsy of joint structure, knee@, @Revision of knee replacement, tibial component@].
+Medications: [B03A, A03B, L01A, D04A, N02B, A03A, C01C, N05B, J01D, N02C, A02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10078805:
+First visit
+Diagnoses: [@Other Gram-negative sepsis@, @Pneumonitis due to inhalation of food and vomit@, @Acute respiratory failure with hypoxia@, @Severe sepsis with septic shock@, @Acute kidney failure with tubular necrosis@, @Acute and subacute hepatic failure without coma@, @Acute systolic (congestive) heart failure@, @Urinary tract infection, site not specified@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Do not resuscitate@, @Physical restraint status@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Chronic kidney disease, stage 3 (moderate)@, @Unspecified urinary incontinence@, @Mild cognitive impairment of uncertain or unknown etiology@, @Major depressive disorder, single episode, unspecified@, @Hyperlipidemia, unspecified@, @Gout, unspecified@, @Unspecified fall, initial encounter@, @History of falling@, @Unspecified place in unspecified non-institutional (private) residence as the place of occurrence of the external cause@, @Personal history of malignant neoplasm of prostate@, @Acquired absence of other genital organ(s)@, @Personal history of irradiation@, @Personal history of nicotine dependence@]
+Procedures: [@Respiratory Ventilation, 24-96 Consecutive Hours@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@, @Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening@]
+Medications: [M04A, R01A, N01A, N05A, N05B, C10A, J01D, N06A, A07A, A01A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Cellulitis and abscess of leg, except foot@, @Venous (peripheral) insufficiency, unspecified@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Gout, unspecified@, @Personal history of tobacco use@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Other incision with drainage of skin and subcutaneous tissue@]
+Medications: [C09C, M04A, C10A, N02B, B01A, A06A]
+
+Patient #10134600:
+First visit
+Diagnoses: [@Unilateral primary osteoarthritis, right knee@, @Anemia, unspecified@, @Essential (primary) hypertension@, @Obstructive sleep apnea (adult) (pediatric)@, @Gastro-esophageal reflux disease without esophagitis@, @Obesity, unspecified@, @Body mass index [BMI] 36.0-36.9, adult@, @Hyperlipidemia, unspecified@, @Hypothyroidism, unspecified@, @Insomnia, unspecified@, @Personal history of malignant neoplasm of breast@, @Vitamin D deficiency, unspecified@, @Deficiency of other specified B group vitamins@, @Unspecified glaucoma@, @Unspecified macular degeneration@, @Dizziness and giddiness@, @Constipation, unspecified@, @Long term (current) use of antithrombotics/antiplatelets@, @Presence of left artificial hip joint@, @Personal history of nicotine dependence@]
+Procedures: [@Replacement of Right Knee Joint with Synthetic Substitute, Cemented, Open Approach@]
+Medications: [N04B, H03A, J01D, A02A, A12A, A02B, N02B]
+Second visit
+Diagnoses: [@Unilateral primary osteoarthritis, left hip@, @Vitamin B12 deficiency anemia, unspecified@, @Unspecified atrial fibrillation@, @Obstructive sleep apnea (adult) (pediatric)@, @Gastro-esophageal reflux disease without esophagitis@, @Obesity, unspecified@, @Body mass index [BMI] 37.0-37.9, adult@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Hypothyroidism, unspecified@, @Insomnia, unspecified@, @Personal history of malignant neoplasm of breast@, @Personal history of antineoplastic chemotherapy@, @Vitamin D deficiency, unspecified@, @Unspecified glaucoma@, @Unspecified macular degeneration@, @Dizziness and giddiness@, @Personal history of nicotine dependence@, @Long term (current) use of antithrombotics/antiplatelets@]
+Procedures: [@Replacement of Left Hip Joint with Synthetic Substitute, Open Approach@]
+Medications: [R06A, H03A, J01D, A02A, A12A, A01A, N02A, A12C, N02B, A06A]
+
+Patient #10584705:
+First visit
+Diagnoses: [@Bloodstream infection due to central venous catheter, initial encounter@, @End stage renal disease@, @Bacteremia@, @Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease@, @Secondary hyperparathyroidism of renal origin@, @Hypertensive emergency@, @Acidosis@, @Kidney transplant failure@, @Surgical operation with implant of artificial internal device as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Methicillin resistant Staphylococcus aureus infection as the cause of diseases classified elsewhere@, @Surgical operation with transplant of whole organ as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Anemia in chronic kidney disease@, @Iron deficiency anemia, unspecified@, @Hyperkalemia@, @Fluid overload, unspecified@, @Hypoxemia@, @Hypoglycemia, unspecified@, @Cardiac murmur, unspecified@, @Anxiety disorder, unspecified@, @Chronic viral hepatitis C@, @Dependence on renal dialysis@, @Personal history of nicotine dependence@]
+Procedures: [@Removal of Infusion Device from Lower Vein, Percutaneous Approach@, @Insertion of Infusion Device into Lower Vein, Percutaneous Approach@, @Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@, @Insertion of Tunneled Vascular Access Device into Chest Subcutaneous Tissue and Fascia, Percutaneous Approach@, @Insertion of Infusion Device into Right Atrium, Percutaneous Approach@]
+Medications: [C02A, V03A, J01C, C01D, C02D, R03A, A10A, A07A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Bloodstream infection due to central venous catheter, initial encounter@, @Acute respiratory failure with hypoxia@, @End stage renal disease@, @Secondary hyperparathyroidism of renal origin@, @Bacteremia@, @Kidney transplant failure@, @Acute posthemorrhagic anemia@, @Pleural effusion in other conditions classified elsewhere@, @Acquired coagulation factor deficiency@, @Dependence on renal dialysis@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Patient room in hospital as the place of occurrence of the external cause@, @Methicillin resistant Staphylococcus aureus infection as the cause of diseases classified elsewhere@, @Surgical operation with transplant of whole organ as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Essential (primary) hypertension@, @Hyperkalemia@, @Cardiac murmur, unspecified@, @Unspecified viral hepatitis C without hepatic coma@, @Anemia in chronic kidney disease@, @Personal history of nicotine dependence@, @Vitamin D deficiency, unspecified@, @Fluid overload, unspecified@]
+Procedures: [@Drainage of Right Pleural Cavity with Drainage Device, Percutaneous Approach@, @Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@]
+Medications: [C02A, V03A, C02D, D04A, C01B, A07A, A12C, N02B, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G02C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G02C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G02C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G02C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10078805:**
+This patient has a complex medical history with significant acute and chronic conditions. Initially, they presented with severe infections and organ failures, including sepsis, acute respiratory failure, and acute kidney and liver issues. They also have chronic conditions such as diabetes with kidney complications, heart failure, and cognitive impairment. During a subsequent visit, they dealt with cellulitis and venous insufficiency, alongside ongoing hypertension and hyperlipidemia. The patient's history of prostate cancer and tobacco use is notable. Given the severity and complexity of their conditions, particularly the acute and chronic infections and organ failures, prescribing G02C, typically used for hormonal therapies, may not be directly relevant.
+
+**Patient #10134600:**
+This patient primarily deals with chronic conditions such as osteoarthritis, hypertension, obesity, and sleep apnea. They have a history of breast cancer and are managing hyperlipidemia and hypothyroidism. Their treatment includes joint replacements and managing vitamin deficiencies. The patient's chronic pain and potential depressive symptoms, alongside their history of cancer, might make them a candidate for G02C if it aligns with hormonal therapy needs, particularly if their cancer history involves hormone-sensitive pathways.
+
+**Patient #10584705:**
+This patient has a critical condition with end-stage renal disease, requiring dialysis and dealing with complications from kidney transplant failure. They have recurrent bloodstream infections and cardiovascular issues, including hypertension and hyperkalemia. The patient also has a history of anxiety and hepatitis C. Their medical management is heavily focused on renal and cardiovascular support. The presence of chronic anemia and the requirement for dialysis suggest a complex medical regimen where G02C might not directly fit unless addressing specific hormonal imbalances related to their conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10134600** is the most plausible candidate for receiving G02C. This decision is based on their history of breast cancer, a condition where hormonal therapies like G02C could be relevant, especially if the cancer was hormone receptor-positive. Additionally, their chronic pain and potential depressive symptoms could also align with the medication's therapeutic profile.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10134600:
+First visit:
+Original diagnoses: [@Unilateral primary osteoarthritis, right knee@, @Anemia, unspecified@, @Essential (primary) hypertension@, @Obstructive sleep apnea (adult) (pediatric)@, @Gastro-esophageal reflux disease without esophagitis@, @Obesity, unspecified@, @Body mass index [BMI] 36.0-36.9, adult@, @Hyperlipidemia, unspecified@, @Hypothyroidism, unspecified@, @Insomnia, unspecified@, @Personal history of malignant neoplasm of breast@, @Vitamin D deficiency, unspecified@, @Deficiency of other specified B group vitamins@, @Unspecified glaucoma@, @Unspecified macular degeneration@, @Dizziness and giddiness@, @Constipation, unspecified@, @Long term (current) use of antithrombotics/antiplatelets@, @Presence of left artificial hip joint@, @Personal history of nicotine dependence@]
+New diagnoses: [@Major depressive affective disorder, recurrent episode, unspecified@]
+Original procedures: [@Replacement of Right Knee Joint with Synthetic Substitute, Cemented, Open Approach@]
+New procedures: []
+Original medications: [N04B, H03A, J01D, A02A, A12A, A02B, N02B]
+New medications: [G02C, L01A]
+
+Second visit:
+Original diagnoses: [@Unilateral primary osteoarthritis, left hip@, @Vitamin B12 deficiency anemia, unspecified@, @Unspecified atrial fibrillation@, @Obstructive sleep apnea (adult) (pediatric)@, @Gastro-esophageal reflux disease without esophagitis@, @Obesity, unspecified@, @Body mass index [BMI] 37.0-37.9, adult@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Hypothyroidism, unspecified@, @Insomnia, unspecified@, @Personal history of malignant neoplasm of breast@, @Personal history of antineoplastic chemotherapy@, @Vitamin D deficiency, unspecified@, @Unspecified glaucoma@, @Unspecified macular degeneration@, @Dizziness and giddiness@, @Personal history of nicotine dependence@, @Long term (current) use of antithrombotics/antiplatelets@]
+New diagnoses: [@Other psychoactive substance abuse, uncomplicated@]
+Original procedures: [@Replacement of Left Hip Joint with Synthetic Substitute, Open Approach@]
+New procedures: []
+Original medications: [R06A, H03A, J01D, A02A, A12A, A01A, N02A, A12C, N02B, A06A]
+New medications: [G02C, B03A]
+---

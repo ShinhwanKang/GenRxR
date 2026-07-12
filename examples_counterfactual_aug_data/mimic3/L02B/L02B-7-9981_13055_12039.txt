@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L02B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L02B.
+- We also have a list of medical variables possibly associated with L02B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Diabetes with hyperosmolarity, type II or unspecified type, not stated as uncontrolled@, @Malignant neoplasm of other specified sites of female breast@, @Pathologic fracture of other specified site@, @Personal history of poliomyelitis@, @Personal history of malignant neoplasm of breast@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Hypoparathyroidism@, @Personal history of hodgkin's disease@, @Hallucinations@, @Malignant neoplasm of ovary@].
+Procedures: [@Sinogram of abdominal wall@, @Biopsy of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Biopsy of cul-de-sac@, @Ureteroscopy@, @Repair of arteriovenous fistula@, @Incision of chest wall@, @Suture of laceration of stomach@, @Other arthrotomy, knee@, @Closed [endoscopic] biopsy of small intestine@, @Endarterectomy, aorta@].
+Medications: [G03X, L01C, G02C, L01X, A06A, N02B, M04A, A10B, H03A, N06D, C01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9981:
+First visit
+Diagnoses: [@Acute and subacute bacterial endocarditis@, @Bacteremia@, @Cerebral embolism with cerebral infarction@, @Intracranial abscess@, @Multiple involvement of mitral and aortic valves@, @Unspecified essential hypertension@, @Dermatitis due to drugs and medicines taken internally@, @Penicillins causing adverse effects in therapeutic use@]
+Procedures: [@Closed [percutaneous] [needle] biopsy of brain@]
+Medications: [D06A, C01E, B03B, D04A, A04A, J01C, J01D, N03A, R01A, J01M, C10A, A07A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Subarachnoid hemorrhage@, @Intracranial abscess@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Atrial fibrillation@, @Obstructive hydrocephalus@, @Meningitis, unspecified@, @Embolism and thrombosis of other specified artery@, @Multiple involvement of mitral and aortic valves@, @Rheumatic heart failure (congestive)@, @Other specified hypoglycemia@, @Insulins and antidiabetic agents causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Late effects of cerebrovascular disease, aphasia@]
+Procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@, @Temporary tracheostomy@, @Ventricular shunt to structure in head and neck@, @Incision of peritoneum@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@, @Arteriography of cerebral arteries@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@]
+Medications: [J02A, A11D, M03A, H04A, D06A, R05C, B03B, C01B, J01D, N03A, C01C, N01A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Mitral valve stenosis and aortic valve stenosis@, @Chronic airway obstruction, not elsewhere classified@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of bronchus and lung@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Tobacco use disorder@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Open and other replacement of mitral valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [G04B, C03A, M01A, H04A, N07A, A03F, C01D, A04A, C01B, A02A, J01D, C01C, R01A, J01M, N01A, A10A, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #13055:
+First visit
+Diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Family history of ischemic heart disease@, @Personal history of tobacco use@]
+Procedures: [@Implant of pulsation balloon@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Left heart cardiac catheterization@]
+Medications: [R06A, D04A, A02A, N05B, N05C, C10A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other complications due to other cardiac device, implant, and graft@, @Intermediate coronary syndrome@, @Old myocardial infarction@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of two coronary arteries@, @Implant of pulsation balloon@, @Extracorporeal circulation auxiliary to open heart surgery@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@]
+Medications: [M01A, N07A, A03F, C01D, C01C, N01A, A10A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #12039:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of heel and midfoot@, @Acute posthemorrhagic anemia@, @Other complications due to other vascular device, implant, and graft@, @Aortocoronary bypass status@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Long-term (current) use of anticoagulants@, @Gout, unspecified@, @Examination of participant in clinical trial@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Other partial ostectomy, tibia and fibula@, @Incision of vessel, lower limb arteries@, @Excisional debridement of wound, infection, or burn@, @Percutaneous angioscopy@, @Incision of vessel, lower limb veins@, @Aortography@, @Arteriography of femoral and other lower extremity arteries@, @Transfusion of packed cells@]
+Medications: [M04A, A10B, D06A, D04A, J01C, N05A, J01M, N05C, C10A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Acidosis@, @Gout, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M04A, A10B, C01E, N07A, A02A, C02D, N01A, A10A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L02B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L02B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L02B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L02B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #9981:**
+- **First Visit:** This patient presents with severe cardiac and neurological issues, including bacterial endocarditis and cerebral embolism. They have undergone a brain biopsy and are on a complex medication regimen, including antibiotics and antihypertensives. The presence of dermatitis due to medication suggests sensitivity to certain drugs.
+- **Second Visit:** The patient experiences acute complications such as subarachnoid hemorrhage and kidney failure, requiring intensive interventions like mechanical ventilation and nutritional support. Their history of embolism and thrombosis indicates ongoing vascular challenges.
+- **Third Visit:** Chronic conditions dominate, with valve stenosis and atrial fibrillation being prominent. The patient's history of lung cancer and tobacco use disorder suggests a complex medical background, potentially relevant for cancer-related treatments.
+
+**Patient #13055:**
+- **First Visit:** This patient has acute myocardial infarction and coronary artery disease, with a family history of heart disease. They have undergone cardiac catheterization and stent placement, indicating significant coronary intervention. Their medication includes lipid-lowering agents and anticoagulants.
+- **Second Visit:** The focus remains on coronary artery disease, with additional complications from cardiac devices. Surgical interventions like bypass surgery are notable, reflecting severe coronary artery pathology. The patient's medication regimen supports cardiovascular health and manages hyperlipidemia.
+
+**Patient #12039:**
+- **First Visit:** The patient suffers from peripheral artery disease with gangrene and has a history of diabetes and hypertension. They have undergone vascular procedures and are on insulin and anticoagulants. The presence of gout and anemia suggests a complex metabolic profile.
+- **Second Visit:** Coronary artery disease is a key concern, with acidosis and ongoing diabetes management. The patient has undergone coronary bypass surgery, indicating severe cardiovascular involvement. Their medication includes diabetes management and gout treatment.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #9981** is the most plausible candidate for receiving L02B. This is due to their complex cardiac history, including valve stenosis and atrial fibrillation, alongside a personal history of lung cancer. The presence of these conditions suggests that they might benefit from a medication like L02B, which is often used in hormone-related cancer treatments.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #9981:
+
+First visit:
+Original diagnoses: [@Acute and subacute bacterial endocarditis@, @Bacteremia@, @Cerebral embolism with cerebral infarction@, @Intracranial abscess@, @Multiple involvement of mitral and aortic valves@, @Unspecified essential hypertension@, @Dermatitis due to drugs and medicines taken internally@, @Penicillins causing adverse effects in therapeutic use@]
+New diagnoses: [@Malignant neoplasm of other specified sites of female breast@]
+Original procedures: [@Closed [percutaneous] [needle] biopsy of brain@]
+New procedures: [@Biopsy of bone, scapula, clavicle, and thorax [ribs and sternum]@]
+Original medications: [D06A, C01E, B03B, D04A, A04A, J01C, J01D, N03A, R01A, J01M, C10A, A07A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A]
+New medications: [L02B, G03X]
+
+Second visit:
+Original diagnoses: [@Subarachnoid hemorrhage@, @Intracranial abscess@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Atrial fibrillation@, @Obstructive hydrocephalus@, @Meningitis, unspecified@, @Embolism and thrombosis of other specified artery@, @Multiple involvement of mitral and aortic valves@, @Rheumatic heart failure (congestive)@, @Other specified hypoglycemia@, @Insulins and antidiabetic agents causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Late effects of cerebrovascular disease, aphasia@]
+New diagnoses: [@Personal history of malignant neoplasm of breast@]
+Original procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@, @Temporary tracheostomy@, @Ventricular shunt to structure in head and neck@, @Incision of peritoneum@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@, @Arteriography of cerebral arteries@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@]
+New procedures: [@Ureteroscopy@]
+Original medications: [J02A, A11D, M03A, H04A, D06A, R05C, B03B, C01B, J01D, N03A, C01C, N01A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L02B, L01C]
+
+Third visit:
+Original diagnoses: [@Mitral valve stenosis and aortic valve stenosis@, @Chronic airway obstruction, not elsewhere classified@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of bronchus and lung@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Tobacco use disorder@]
+New diagnoses: [@Malignant neoplasm of ovary@]
+Original procedures: [@Open and other replacement of aortic valve with tissue graft@, @Open and other replacement of mitral valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@]
+New procedures: [@Repair of arteriovenous fistula@]
+Original medications: [G04B, C03A, M01A, H04A, N07A, A03F, C01D, A04A, C01B, A02A, J01D, C01C, R01A, J01M, N01A, A10A, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L02B, H03A]
+---

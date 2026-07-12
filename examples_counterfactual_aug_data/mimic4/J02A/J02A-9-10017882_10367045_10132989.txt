@@ -1,0 +1,137 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J02A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J02A.
+- We also have a list of medical variables possibly associated with J02A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other sites of candidiasis@, @Delusional disorder@, @Major depressive disorder, recurrent, unspecified@, @Acute myeloid leukemia, without mention of having achieved remission@, @Disseminated intravascular coagulation [defibrination syndrome]@, @Anoxic brain damage, not elsewhere classified@, @Acute myeloblastic leukemia, in remission@, @Cephalosporin group causing adverse effects in therapeutic use@, @Drug induced neutropenia@, @Fever presenting with conditions classified elsewhere@].
+Procedures: [@Cord blood stem cell transplant@, @Drainage of Spleen with Drainage Device, Percutaneous Approach@, @Release Jejunum, Open Approach@, @Extirpation of Matter from Pelvic Region Subcutaneous Tissue and Fascia, Open Approach@, @Other operations on intestines@, @Change Drainage Device in Spleen, External Approach@, @Detachment at Left Lower Arm, Mid, Open Approach@, @Detachment at Right Lower Arm, Mid, Open Approach@, @Reposition Ulnar Nerve, Open Approach@, @Reposition Median Nerve, Open Approach@].
+Medications: [A12C, L01D, L01A, P01A, J01A, D06B, A05A, A07A, B02A, D01A, M03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10017882:
+First visit
+Diagnoses: [@Acute respiratory failure with hypoxia@, @Myocardial infarction type 2@, @Major depressive disorder, recurrent severe without psychotic features@, @Delirium due to known physiological condition@, @Alkalosis@, @Unspecified protein-calorie malnutrition@, @Other problems related to lifestyle@, @Opioid use, unspecified, uncomplicated@, @Chronic obstructive pulmonary disease, unspecified@, @Insomnia, unspecified@, @Alcohol dependence, uncomplicated@, @Hypothyroidism, unspecified@, @Retention of urine, unspecified@, @Cystitis, unspecified without hematuria@, @Polyneuropathy, unspecified@, @Presence of cardiac pacemaker@, @Cough@, @Personal history of self-harm@, @Iron deficiency anemia, unspecified@, @Unspecified place or not applicable@]
+Procedures: [@Respiratory Ventilation, 24-96 Consecutive Hours@]
+Medications: [A11D, B03B, N01A, A12B, C03C, A12A, A02B, B05C, A12C, A06A]
+Second visit
+Diagnoses: [@Major depressive disorder, recurrent severe without psychotic features@, @Urinary tract infection, site not specified@, @Unspecified protein-calorie malnutrition@, @Contact with and (suspected) exposure to COVID-19@, @Other chronic pain@, @Hypothyroidism, unspecified@, @Chronic obstructive pulmonary disease, unspecified@, @Cannabis use, unspecified, uncomplicated@, @Encounter for adjustment and management of other part of cardiac pacemaker@, @Iron deficiency anemia, unspecified@, @Hypotension due to drugs@, @Patient room in hospital as the place of occurrence of the external cause@]
+Procedures: [@Measurement of Cardiac Pacemaker, External Approach@]
+Medications: [D07A, B03B]
+
+Patient #10367045:
+First visit
+Diagnoses: [@Obstruction of bile duct@, @Gastro-esophageal reflux disease without esophagitis@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Obstructive sleep apnea (adult) (pediatric)@, @Barrett's esophagus without dysplasia@, @Contact with and (suspected) exposure to other viral communicable diseases@, @Calculus of kidney@, @Personal history of urinary calculi@, @Deficiency of other specified B group vitamins@]
+Procedures: [@Extraction of Common Hepatic Duct, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Dilation of Common Hepatic Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Fluoroscopy of Bile Ducts using Other Contrast@]
+Medications: [A12A, N02A]
+Second visit
+Diagnoses: [@Essential (primary) hypertension@, @Gastro-esophageal reflux disease without esophagitis@, @Hyperlipidemia, unspecified@, @Obstructive sleep apnea (adult) (pediatric)@, @Deficiency of other specified B group vitamins@]
+Procedures: [@Excision of Left Lobe Liver, Open Approach, Diagnostic@, @Excision of Aortic Lymphatic, Open Approach, Diagnostic@]
+Medications: [M01A, C01E, N02A, B05C]
+
+Patient #10132989:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Anxiety state, unspecified@, @Depressive disorder, not elsewhere classified@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Tobacco use disorder@, @Acquired absence of kidney@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@]
+Medications: [N05C, C08C, N05A, N03A, A12B, A07A, A02A, A01A, N02A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Non-healing surgical wound@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Anxiety state, unspecified@, @Depressive disorder, not elsewhere classified@, @Unspecified essential hypertension@, @Tobacco use disorder@, @Other and unspecified hyperlipidemia@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@]
+Medications: [J01E, C01D, C08C, N05A, N03A, A12B, N06A, A07A, A12A, A01A, N02A, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J02A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J02A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J02A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J02A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #10017882:**
+- **First Visit:** This patient presents with a complex clinical picture including respiratory failure and a history of myocardial infarction. They also suffer from major depressive disorder and delirium, likely due to physiological stressors. Malnutrition and substance use disorders, including alcohol and opioids, complicate their health further. The presence of a cardiac pacemaker suggests significant cardiac issues. Treatment has included respiratory support and various medications for nutritional support and pain management.
+- **Second Visit:** The patient's depression persists, and they now have a urinary tract infection and chronic pain. They have been exposed to COVID-19, which may exacerbate their respiratory and nutritional issues. Management of their cardiac pacemaker continues, and they experience drug-induced hypotension, indicating complex medication management needs.
+
+**Patient #10367045:**
+- **First Visit:** This patient has a history of bile duct obstruction and gastro-esophageal reflux, alongside hypertension and hyperlipidemia. Sleep apnea and Barrett's esophagus are notable for potential complications. They have a history of kidney stones and vitamin B deficiencies, which may affect their metabolic health. Procedures have focused on diagnostic and therapeutic interventions for bile duct issues.
+- **Second Visit:** The patient's hypertension and reflux persist, with ongoing vitamin deficiencies. They have undergone diagnostic excisions of liver and lymphatic tissues, suggesting investigation into potential malignancies or other serious conditions.
+
+**Patient #10132989:**
+- **First Visit:** This patient struggles with atherosclerosis causing rest pain, indicating significant peripheral vascular disease. They also have thyroid dysfunction and anxiety, with a history of hypertension and tobacco use. The absence of a kidney suggests prior significant renal issues. They have undergone vascular procedures to manage their atherosclerosis.
+- **Second Visit:** The patient's vascular issues continue, now complicated by a non-healing surgical wound. They experience complications from previous surgical interventions, indicating ongoing challenges in managing their cardiovascular and metabolic health.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: #10017882**
+
+**Reasoning:** Patient #10017882 is the most suitable candidate for J02A, an antifungal medication, due to their complex clinical picture involving respiratory failure, malnutrition, and exposure to COVID-19, which could predispose them to opportunistic infections like candidiasis. Their history of substance use and cardiac issues may also increase their risk for fungal infections, making antifungal prophylaxis or treatment a plausible consideration.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #10017882:
+
+**First visit:**
+- Original diagnoses: [@Acute respiratory failure with hypoxia@, @Myocardial infarction type 2@, @Major depressive disorder, recurrent severe without psychotic features@, @Delirium due to known physiological condition@, @Alkalosis@, @Unspecified protein-calorie malnutrition@, @Other problems related to lifestyle@, @Opioid use, unspecified, uncomplicated@, @Chronic obstructive pulmonary disease, unspecified@, @Insomnia, unspecified@, @Alcohol dependence, uncomplicated@, @Hypothyroidism, unspecified@, @Retention of urine, unspecified@, @Cystitis, unspecified without hematuria@, @Polyneuropathy, unspecified@, @Presence of cardiac pacemaker@, @Cough@, @Personal history of self-harm@, @Iron deficiency anemia, unspecified@, @Unspecified place or not applicable@]
+- New diagnoses: [@Other sites of candidiasis@]
+- Original procedures: [@Respiratory Ventilation, 24-96 Consecutive Hours@]
+- New procedures: []
+- Original medications: [A11D, B03B, N01A, A12B, C03C, A12A, A02B, B05C, A12C, A06A]
+- New medications: [J02A]
+
+**Second visit:**
+- Original diagnoses: [@Major depressive disorder, recurrent severe without psychotic features@, @Urinary tract infection, site not specified@, @Unspecified protein-calorie malnutrition@, @Contact with and (suspected) exposure to COVID-19@, @Other chronic pain@, @Hypothyroidism, unspecified@, @Chronic obstructive pulmonary disease, unspecified@, @Cannabis use, unspecified, uncomplicated@, @Encounter for adjustment and management of other part of cardiac pacemaker@, @Iron deficiency anemia, unspecified@, @Hypotension due to drugs@, @Patient room in hospital as the place of occurrence of the external cause@]
+- New diagnoses: [@Fever presenting with conditions classified elsewhere@]
+- Original procedures: [@Measurement of Cardiac Pacemaker, External Approach@]
+- New procedures: []
+- Original medications: [D07A, B03B]
+- New medications: [J02A]
+
+---

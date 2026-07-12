@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01C.
+- We also have a list of medical variables possibly associated with L01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@, @Fever presenting with conditions classified elsewhere@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Ankylosing spondylitis@, @Other specified aplastic anemias@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Unspecified disorder of adrenal glands@, @Genital herpes, unspecified@, @Hodgkin's disease, unspecified type, unspecified site, extranodal and solid organ sites@].
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Biopsy of uvula and soft palate@, @Open biopsy of thyroid gland@, @Closed [needle] biopsy of tongue@, @Closed [percutaneous] [needle] biopsy of lung@, @Percutaneous vertebroplasty@, @Blepharorrhaphy@, @Injection of other agent into spinal canal@, @Teleradiotherapy using photons@, @Endoscopic excision or destruction of lesion or tissue of lung@].
+Medications: [L01X, L01D, L01B, P01A, M04A, A04A, D06B, B05C, A01A, J02A, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #3800:
+First visit
+Diagnoses: [@Cerebral artery occlusion, unspecified with cerebral infarction@, @Atrial fibrillation@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Urinary tract infection, site not specified@, @Compression of brain@]
+Procedures: [@Other craniectomy@, @Lobectomy of brain@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@]
+Medications: [C01B, C02D, N03A, C01C, J01M, N01A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Intracerebral hemorrhage@, @Atrial fibrillation@, @Coma@, @Unspecified essential hypertension@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [B03B, A04A, C02D, N03A, J01M, A10A, A07A, A12A, C03C, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #3191:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Congestive heart failure, unspecified@, @Systemic lupus erythematosus@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Open and other replacement of aortic valve@, @Extracorporeal circulation auxiliary to open heart surgery@, @Injection or infusion of nesiritide@]
+Medications: [M04A, A10B, C01A, N07A, D07A, C01D, C02D, N03A, C01C, R01A, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #23734:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Cerebral edema@, @Cerebral embolism with cerebral infarction@, @Acute diastolic heart failure@, @Ventilator associated pneumonia@, @Diastolic heart failure, unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Iatrogenic pulmonary embolism and infarction@, @Hemoptysis, unspecified@, @Urinary tract infection, site not specified@, @Acidosis@, @Other diseases of lung, not elsewhere classified@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Congestive heart failure, unspecified@, @Morbid obesity@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Obstructive sleep apnea (adult)(pediatric)@, @Other lymphedema@, @Cardiac arrest@]
+Procedures: [@Other endovascular procedures on other vessels@, @Arteriography of pulmonary arteries@, @Fiber-optic bronchoscopy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other bronchoscopy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [M03A, B02B, J01C, J01D, C01C, N01A, N05C, R03A, A07A, C03C, C07A, B05C, A01A, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Cellulitis and abscess of leg, except foot@, @Morbid obesity@, @Obstructive sleep apnea (adult)(pediatric)@, @Venous (peripheral) insufficiency, unspecified@]
+Procedures: [@Other bronchoscopy@]
+Medications: [J01C, J01D, N06A, N05C, A01A, N02B, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Acute on chronic systolic heart failure@, @Acute respiratory failure@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Obstructive sleep apnea (adult)(pediatric)@, @Morbid obesity@, @Depressive disorder, not elsewhere classified@, @Other psoriasis@]
+Procedures: [@Diagnostic ultrasound of heart@, @Other electric countershock of heart@, @Non-invasive mechanical ventilation@]
+Medications: [C01A, C05A, D07A, C01B, J01D, C09A, N05B, N06A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. **Summaries of Each Patient:**
+
+   - **Patient #3800:**
+     During the first visit, this patient experienced significant neurological issues, including a cerebral artery occlusion leading to a stroke and brain compression. They underwent major neurosurgical procedures such as a craniectomy and lobectomy, and required prolonged mechanical ventilation. The second visit was marked by a severe intracerebral hemorrhage and coma, necessitating continued mechanical ventilation and nutritional support. The patient's cardiovascular history, including atrial fibrillation and hypertension, alongside chronic anemia, suggests a complex medical background. The use of anticoagulants and antihypertensives is prominent, but there is no direct indication for L01C, which is typically used in oncology settings.
+
+   - **Patient #3191:**
+     This patient has a history of cardiovascular issues, including aortic valve disorders and heart failure, compounded by systemic lupus erythematosus and asthma. They underwent aortic valve replacement surgery with the support of extracorporeal circulation. The medication regimen includes treatments for gout, diabetes, and cardiovascular conditions. Although the patient's systemic lupus erythematosus might suggest potential use of immunosuppressants, there is no clear indication for L01C, which is primarily used for cancer treatment.
+
+   - **Patient #23734:**
+     The first visit involved acute respiratory failure and heart failure, with complications such as cerebral edema and infections, requiring intensive respiratory support and bronchoscopy. The second visit focused on cellulitis and obesity-related issues, while the third visit highlighted chronic heart failure and respiratory issues, alongside depression and psoriasis. The patient's complex medical history includes frequent use of antibiotics and cardiovascular medications. Given the presence of multiple systemic issues and the potential for hematological complications, this patient could be a candidate for L01C if there were an underlying malignancy or severe autoimmune condition.
+
+2. **Selection of the Most Suitable Patient:**
+
+   - **Patient #23734** is the most plausible candidate for receiving L01C. This decision is based on the patient's complex medical history, which includes systemic issues and potential for hematological complications. The presence of conditions like acute respiratory failure, heart failure, and psoriasis, along with the frequent need for intensive care, suggests a scenario where L01C could be considered if an underlying malignancy or severe autoimmune condition were present.
+
+3. **Generate Counterfactual Data for the Selected Patient:**
+
+   ---
+   Counterfactual Data for Patient #23734:
+   
+   First visit:
+   Original diagnoses: [@Acute respiratory failure@, @Cerebral edema@, @Cerebral embolism with cerebral infarction@, @Acute diastolic heart failure@, @Ventilator associated pneumonia@, @Diastolic heart failure, unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Iatrogenic pulmonary embolism and infarction@, @Hemoptysis, unspecified@, @Urinary tract infection, site not specified@, @Acidosis@, @Other diseases of lung, not elsewhere classified@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Congestive heart failure, unspecified@, @Morbid obesity@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Obstructive sleep apnea (adult)(pediatric)@, @Other lymphedema@, @Cardiac arrest@]
+   New diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@]
+   
+   Original procedures: [@Other endovascular procedures on other vessels@, @Arteriography of pulmonary arteries@, @Fiber-optic bronchoscopy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other bronchoscopy@, @Enteral infusion of concentrated nutritional substances@]
+   New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+   
+   Original medications: [M03A, B02B, J01C, J01D, C01C, N01A, N05C, R03A, A07A, C03C, C07A, B05C, A01A, A12C, A06A, A02B]
+   New medications: [L01C, L01X, L01D]
+   
+   Second visit:
+   Original diagnoses: [@Cellulitis and abscess of leg, except foot@, @Morbid obesity@, @Obstructive sleep apnea (adult)(pediatric)@, @Venous (peripheral) insufficiency, unspecified@]
+   New diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@]
+   
+   Original procedures: [@Other bronchoscopy@]
+   New procedures: []
+   
+   Original medications: [J01C, J01D, N06A, N05C, A01A, N02B, A12C, B01A, A06A]
+   New medications: [L01C]
+   
+   Third visit:
+   Original diagnoses: [@Acute on chronic systolic heart failure@, @Acute respiratory failure@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Obstructive sleep apnea (adult)(pediatric)@, @Morbid obesity@, @Depressive disorder, not elsewhere classified@, @Other psoriasis@]
+   New diagnoses: [@Other specified aplastic anemias@]
+   
+   Original procedures: [@Diagnostic ultrasound of heart@, @Other electric countershock of heart@, @Non-invasive mechanical ventilation@]
+   New procedures: []
+   
+   Original medications: [C01A, C05A, D07A, C01B, J01D, C09A, N05B, N06A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A]
+   New medications: [L01C]
+   ---

@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (H05B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed H05B.
+- We also have a list of medical variables possibly associated with H05B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@End stage renal disease@, @Other and unspecified disc disorder, cervical region@, @Closed fracture of patella@, @Encounter for antineoplastic immunotherapy@, @Other finger(s) amputation status@, @Primary hyperparathyroidism@, @Other psychotropic agents causing adverse effects in therapeutic use@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Accidental poisoning by central nervous system stimulants@, @Poisoning by other sedatives and hypnotics@].
+Procedures: [@Amputation and disarticulation of finger@, @Local excision of lesion or tissue of bone, unspecified site@, @Incision of pilonidal sinus or cyst@, @Replacement of other device for musculoskeletal immobilization@, @Cardiovascular and hematopoietic scan and radioisotope function study@, @Local excision of lesion or tissue of bone, radius and ulna@, @Biopsy of bone, tarsals and metatarsals@, @Removal of peritoneal drainage device@, @Removal of external immobilization device@, @Excision or destruction of lesion or tissue of scrotum@].
+Medications: [M01C, V03A, R01B, A11C, J02A, D06A, H03B, A04A, C08C, J04A, C02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #24289:
+First visit
+Diagnoses: [@Grand mal status@, @Paralytic ileus@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Other complications due to other vascular device, implant, and graft@, @Urinary tract infection, site not specified@, @Acute posthemorrhagic anemia@, @Late effect of radiation@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Excisional debridement of wound, infection, or burn@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Other incision with drainage of skin and subcutaneous tissue@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [C09C, S01E, C05A, J01E, A03F, B03B, J01C, N03A, C01C, R01A, J01M, N05C, R03A, C10A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Grand mal status@, @Mitral valve insufficiency and aortic valve insufficiency@, @Diseases of tricuspid valve@, @Unspecified essential hypertension@, @Personal history of malignant melanoma of skin@, @Late effect of radiation@, @Aphasia@]
+Procedures: [@Spinal tap@]
+Medications: [N03A, N05C, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #27530:
+First visit
+Diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Chronic kidney disease, unspecified@, @Kidney replaced by transplant@, @Coronary atherosclerosis of native coronary artery@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Anemia in chronic kidney disease@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of two vascular stents@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@]
+Medications: [L04A, J01F, A03B, C05A, A07E, J01D, C09A, N05B, N05C, C10A, C03C, C07A, B05C, A01A, N02B, B01A]
+Second visit
+Diagnoses: [@Kidney replaced by transplant@, @Acute kidney failure, unspecified@, @Delirium due to conditions classified elsewhere@, @Polycystic kidney, unspecified type@, @Paralytic ileus@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Other digestive system complications@, @Atrial flutter@, @Blood in stool@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Unspecified essential hypertension@, @Atrial fibrillation@, @Gout, unspecified@, @Other and unspecified Escherichia coli [E. coli]@, @Esophageal reflux@, @Insomnia, unspecified@, @Old myocardial infarction@, @Personal history of malignant neoplasm of large intestine@, @Percutaneous transluminal coronary angioplasty status@, @Do not resuscitate status@]
+Procedures: [@Open total intra-abdominal colectomy@, @Other small-to-large intestinal anastomosis@, @Continent ileostomy@, @Other electric countershock of heart@, @Application or administration of an adhesion barrier substance@, @Central venous catheter placement with guidance@, @Diagnostic ultrasound of heart@]
+Medications: [L04A, A07D, M04A, C05A, A03F, D07A, A07E, A04A, C01B, J01D, N05A, C09A, R01A, N05C, R03A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Polycystic kidney, unspecified type@, @Atrial flutter@, @Cardiac complications, not elsewhere classified@, @Kidney replaced by transplant@, @Urinary tract infection, site not specified@, @Paralytic ileus@, @Atrial fibrillation@, @Peritoneal adhesions (postoperative) (postinfection)@, @Coronary atherosclerosis of native coronary artery@, @Retention of urine, unspecified@, @Gout, unspecified@, @Old myocardial infarction@, @Percutaneous transluminal coronary angioplasty status@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Open and other resection of transverse colon@, @Other small-to-large intestinal anastomosis@, @Other lysis of peritoneal adhesions@, @Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Catheter based invasive electrophysiologic testing@, @Other electric countershock of heart@, @Replacement of indwelling urinary catheter@]
+Medications: [L04A, M04A, H04A, C05A, A03F, D07A, C01D, A07E, A04A, C01B, J01D, N05A, J01M, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #22285:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Hyperpotassemia@, @Acidosis@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@]
+Procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Venous catheterization, not elsewhere classified@]
+Medications: [A10B, N07A, C08C, D04A, C02D, C01C, N05B, N01A, A10A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Cardiac arrest@, @End stage renal disease@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Atrial flutter@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Awaiting organ transplant status@, @Other primary cardiomyopathies@, @Polyneuropathy in diabetes@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Background diabetic retinopathy@, @Aortocoronary bypass status@, @Automatic implantable cardiac defibrillator in situ@, @Surgical or other procedure not carried out because of contraindication@, @Anemia in chronic kidney disease@, @Old myocardial infarction@, @Mitral valve disorders@, @Other and unspecified hyperlipidemia@, @Long-term (current) use of anticoagulants@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+Procedures: [@Cardiopulmonary resuscitation, not otherwise specified@, @Pulmonary artery wedge monitoring@, @Hemodialysis@]
+Medications: [L04A, C03A, A11D, C09C, A10B, V03A, C01D, A04A, C01B, C02D, N01A, A10A, C10A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing H05B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving H05B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received H05B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [H05B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #24289:**
+During the first visit, this patient presented with a range of conditions including seizures, a severe infection, and complications from vascular devices. They underwent various invasive procedures such as gastrostomy and mechanical ventilation. The medications administered were broad, addressing cardiovascular, neurological, and infectious issues. In the second visit, the focus shifted to heart valve diseases and hypertension, with a history of skin cancer and radiation effects. Treatment included neurological and pain management medications.
+
+**Patient #27530:**
+Initially, this patient experienced a heart attack and had a history of kidney disease, including a transplant. They underwent significant cardiac interventions like stenting and catheterization. The medications were aimed at managing heart and kidney conditions. In the second visit, the patient faced acute kidney failure and heart failure, with complications like delirium and infections. The treatment involved gastrointestinal and cardiovascular procedures. By the third visit, the focus was on managing cardiac rhythm disorders and urinary issues, with continued emphasis on heart and kidney health through various medications.
+
+**Patient #22285:**
+This patient dealt with coronary artery disease and kidney failure, alongside diabetes-related complications. They underwent coronary bypass surgery and received medications for heart and kidney management. In the second visit, the patient's condition included end-stage renal disease and heart failure, with diabetes affecting multiple systems. The treatment involved dialysis and cardiac monitoring, with medications targeting diabetes, heart, and kidney issues.
+
+2. Selection of the Most Suitable Patient:
+Patient #22285 is the most plausible candidate for receiving H05B due to their end-stage renal disease and chronic kidney conditions, which align with the potential benefits of H05B. The presence of hypertensive chronic kidney disease and diabetes-related renal manifestations further supports this choice.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #22285:
+
+First visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Hyperpotassemia@, @Acidosis@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@]
+New diagnoses: [@Primary hyperparathyroidism@]
+Original procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [A10B, N07A, C08C, D04A, C02D, C01C, N05B, N01A, A10A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [H05B]
+
+Second visit:
+Original diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Cardiac arrest@, @End stage renal disease@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Atrial flutter@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Awaiting organ transplant status@, @Other primary cardiomyopathies@, @Polyneuropathy in diabetes@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Background diabetic retinopathy@, @Aortocoronary bypass status@, @Automatic implantable cardiac defibrillator in situ@, @Surgical or other procedure not carried out because of contraindication@, @Anemia in chronic kidney disease@, @Old myocardial infarction@, @Mitral valve disorders@, @Other and unspecified hyperlipidemia@, @Long-term (current) use of anticoagulants@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+New diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@]
+Original procedures: [@Cardiopulmonary resuscitation, not otherwise specified@, @Pulmonary artery wedge monitoring@, @Hemodialysis@]
+New procedures: []
+Original medications: [L04A, C03A, A11D, C09C, A10B, V03A, C01D, A04A, C01B, C02D, N01A, A10A, C10A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [H05B]
+---

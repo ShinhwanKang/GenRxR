@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (M04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed M04A.
+- We also have a list of medical variables possibly associated with M04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Malignant neoplasm of bladder, part unspecified@, @Open wound of chest (wall), without mention of complication@, @Rheumatic aortic stenosis@, @Glaucoma stage, unspecified@, @Acute gouty arthropathy@, @Gout, unspecified@, @Other malignant lymphomas, lymph nodes of multiple sites@, @Accidental poisoning by agents primarily affecting cardiovascular system@, @Stomatitis and mucositis, unspecified@].
+Procedures: [@Therapeutic leukopheresis@, @Endoscopic retrograde pancreatography [ERP]@, @Intracoronary artery thrombolytic infusion@, @Intra-abdominal manipulation of intestine, not otherwise specified@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Other repair or plastic operations on bone, tarsals and metatarsals@, @Achillotenotomy@, @Injection of other agent, except neurolytic@, @Biopsy of uvula and soft palate@, @Removal of dental prosthesis@].
+Medications: [L01D, L01C, L01B, L01X, C03X, B02A, C02C, C03B, L01A, D06B, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9973:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Other convulsions@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Other disorders of neurohypophysis@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Multiple sclerosis@, @Quadriplegia, unspecified@, @Acute respiratory failure@, @Candidiasis of other urogenital sites@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Unspecified essential hypertension@, @Encephalopathy, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [G04B, C02A, D11A, S01E, D01A, C08C, C01B, A02A, C02D, J01D, N03A, N05B, R01A, J01M, N01A, N06A, N05C, R03A, C10A, A07A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Internal hemorrhoids with other complication@, @Chronic diastolic heart failure@, @Acute posthemorrhagic anemia@, @Hypovolemia@, @Multiple sclerosis@, @Neurogenic bladder NOS@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Unspecified essential hypertension@, @Benign neoplasm of colon@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Endoscopic polypectomy of large intestine@]
+Medications: [G04B, D11A, C08C, N03A, C09A, R01A, N01A, N06A, R03A, C03C, B05C, N02B, A12C, A06A, A02B]
+
+Patient #423:
+First visit
+Diagnoses: [@Other ventral hernia without mention of obstruction or gangrene@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Other emphysema@, @Urinary complications, not elsewhere classified@, @Hypoxemia@, @Retention of urine, unspecified@, @Postinflammatory pulmonary fibrosis@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Gout, unspecified@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Other and open repair of other hernia of anterior abdominal wall with graft or prosthesis@, @Insertion of indwelling urinary catheter@]
+Medications: [C01E, D04A, A04A, A12A, N02A, A12B, C07A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Dissection of aorta, thoracic@, @Pneumonia, organism unspecified@, @Aortic valve disorders@, @Hemopericardium@, @Unspecified pleural effusion@, @Urinary tract infection, site not specified@, @Other and unspecified coagulation defects@, @Atrial fibrillation@, @Dermatitis due to drugs and medicines taken internally@, @Sulfonamides causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Other iatrogenic hypotension@, @Unspecified sinusitis (chronic)@, @Diarrhea@]
+Procedures: [@Operations on other structures adjacent to valves of heart@, @Resection of vessel with replacement, thoracic vessels@, @Other repair of vessel@, @Extracorporeal circulation auxiliary to open heart surgery@, @Other electric countershock of heart@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Infusion of vasopressor agent@, @Closed [endoscopic] biopsy of bronchus@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A10B, S01E, A03B, C01E, N07A, J01E, R05C, B02B, D04A, A02A, J01C, C02D, C01C, J01M, A10A, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Mechanical complication of other vascular device, implant, and graft@, @Dissection of aorta, thoracic@, @Unilateral paralysis of vocal cords or larynx, partial@, @Urinary tract infection, site not specified@, @Hypopotassemia@, @Atrial fibrillation@, @Unspecified essential hypertension@]
+Procedures: [@Other endovascular procedures on other vessels@, @Aorta-subclavian-carotid bypass@, @Laryngoscopy and other tracheoscopy@, @Venous catheterization, not elsewhere classified@]
+Medications: [C01E, N07A, C08C, C02D, C09A, C01C, J01M, N01A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #8597:
+First visit
+Diagnoses: [@Malignant neoplasm of other specified sites of pancreas@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Other specified intestinal obstruction@, @Atrial fibrillation@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Other iatrogenic hypotension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Biopsy of peritoneum@, @Exteriorization of large intestine@, @Intra-abdominal manipulation of large intestine@, @Transfusion of other serum@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [A10B, B02B, D04A, A10A, R03A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Varices of other sites@, @Hematemesis@, @Blood in stool@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Atrial fibrillation@, @Anticoagulants causing adverse effects in therapeutic use@, @Other diseases of spleen@, @Other specified gastritis, without mention of hemorrhage@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other specified disorders of stomach and duodenum@, @Unspecified essential hypertension@, @Long-term (current) use of anticoagulants@, @Unspecified acquired hypothyroidism@, @Personal history of venous thrombosis and embolism@, @Colostomy status@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of other serum@, @Gastric lavage@, @Insertion of other (naso-)gastric tube@, @Transfusion of packed cells@]
+Medications: [A10B, H03A, A12B, C07A, B05C, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing M04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving M04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received M04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [M04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #9973:**
+During the first visit, this patient presented with a complex medical history including heart failure, respiratory issues, and neurological conditions such as multiple sclerosis and quadriplegia. The patient required mechanical ventilation and nutritional support, indicating severe systemic involvement. Their medication regimen was extensive, addressing cardiovascular, neurological, and infectious conditions. In the second visit, the focus shifted slightly with the emergence of gastrointestinal issues like internal hemorrhoids and esophageal reflux, alongside persistent cardiovascular and neurological concerns. The treatment plan included endoscopic procedures for gastrointestinal evaluation and polypectomy.
+
+**Patient #423:**
+This patient initially experienced cardiovascular issues, notably a myocardial infarction and atrial fibrillation, alongside respiratory and urinary complications. Gout was also noted, which is relevant to M04A, a medication typically used for gout management. The second visit was marked by severe cardiovascular complications, including aortic dissection and hemopericardium, necessitating complex cardiac procedures and intensive care. The third visit continued to focus on cardiovascular and urinary issues, with ongoing management of atrial fibrillation and hypertension. The presence of gout and cardiovascular conditions suggests potential suitability for M04A.
+
+**Patient #8597:**
+The first visit highlighted significant oncological concerns with pancreatic and retroperitoneal malignancies, alongside atrial fibrillation and diabetes. The patient underwent various procedures related to cancer management and nutritional support. In the second visit, gastrointestinal bleeding and anemia became prominent, with ongoing management of atrial fibrillation and diabetes. The focus was on managing complications related to cancer and its treatment, with no direct indication for M04A.
+
+2. Selection of the Most Suitable Patient:
+Patient #423 is the most plausible candidate for receiving M04A. This decision is based on the presence of gout, a primary indication for M04A, alongside cardiovascular conditions that could potentially benefit from the medication's effects on uric acid levels. The patient's repeated cardiovascular complications and history of gout make them a suitable candidate for exploring the effects of M04A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #423:
+First visit:
+Original diagnoses: [@Other ventral hernia without mention of obstruction or gangrene@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Other emphysema@, @Urinary complications, not elsewhere classified@, @Hypoxemia@, @Retention of urine, unspecified@, @Postinflammatory pulmonary fibrosis@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Gout, unspecified@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Personal history of venous thrombosis and embolism@]
+New diagnoses: [@Acute gouty arthropathy@]
+Original procedures: [@Other and open repair of other hernia of anterior abdominal wall with graft or prosthesis@, @Insertion of indwelling urinary catheter@]
+New procedures: []
+Original medications: [C01E, D04A, A04A, A12A, N02A, A12B, C07A, A12C, B01A, A06A, A02B]
+New medications: [M04A]
+
+Second visit:
+Original diagnoses: [@Dissection of aorta, thoracic@, @Pneumonia, organism unspecified@, @Aortic valve disorders@, @Hemopericardium@, @Unspecified pleural effusion@, @Urinary tract infection, site not specified@, @Other and unspecified coagulation defects@, @Atrial fibrillation@, @Dermatitis due to drugs and medicines taken internally@, @Sulfonamides causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Other iatrogenic hypotension@, @Unspecified sinusitis (chronic)@, @Diarrhea@]
+New diagnoses: []
+Original procedures: [@Operations on other structures adjacent to valves of heart@, @Resection of vessel with replacement, thoracic vessels@, @Other repair of vessel@, @Extracorporeal circulation auxiliary to open heart surgery@, @Other electric countershock of heart@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Infusion of vasopressor agent@, @Closed [endoscopic] biopsy of bronchus@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [A10B, S01E, A03B, C01E, N07A, J01E, R05C, B02B, D04A, A02A, J01C, C02D, C01C, J01M, A10A, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [M04A]
+
+Third visit:
+Original diagnoses: [@Mechanical complication of other vascular device, implant, and graft@, @Dissection of aorta, thoracic@, @Unilateral paralysis of vocal cords or larynx, partial@, @Urinary tract infection, site not specified@, @Hypopotassemia@, @Atrial fibrillation@, @Unspecified essential hypertension@]
+New diagnoses: []
+Original procedures: [@Other endovascular procedures on other vessels@, @Aorta-subclavian-carotid bypass@, @Laryngoscopy and other tracheoscopy@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [C01E, N07A, C08C, C02D, C09A, C01C, J01M, N01A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [M04A]
+---

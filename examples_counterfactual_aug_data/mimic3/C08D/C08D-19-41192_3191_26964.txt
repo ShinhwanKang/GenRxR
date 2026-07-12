@@ -1,0 +1,114 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C08D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C08D.
+- We also have a list of medical variables possibly associated with C08D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Unspecified circulatory system disorder@, @Bimalleolar fracture, closed@, @Accidental poisoning by agents primarily affecting cardiovascular system@, @Other cataract@, @Other hemoptysis@, @Malignant neoplasm of ampulla of vater@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Cocaine dependence, unspecified@, @Lichenification and lichen simplex chronicus@, @Other specified hemiplegia and hemiparesis affecting unspecified side@].
+Procedures: [@Closed [endoscopic] [needle] biopsy of nasal sinus@, @Other diagnostic procedures on rectum, rectosigmoid and perirectal tissue@, @Suture of laceration of chest wall@, @Implantation of automatic cardioverter/defibrillator pulse generator only@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Insertion of sternal fixation device with rigid plates@, @Intracardiac echocardiography@, @Application of other cast@, @Replacement of automatic cardioverter/defibrillator pulse generator only@, @Closed [percutaneous] [needle] biopsy of thyroid gland@].
+Medications: [R01B, L01C, A02B, R03D, A06A, P01A, D06B, C01B, J04A, S01E, C03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #41192:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Empyema with fistula@, @Unspecified septicemia@, @Severe sepsis@, @Acute kidney failure with lesion of tubular necrosis@, @Acute respiratory failure@, @Disruption of internal operation (surgical) wound@, @Acidosis@, @Urinary tract infection, site not specified@, @Other diseases of trachea and bronchus@, @Abdominal aneurysm without mention of rupture@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hyperpotassemia@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of pulmonary embolism@, @Personal history of tobacco use@, @Long-term (current) use of insulin@, @Personal history of malignant neoplasm of bronchus and lung@, @Other specified antibiotics causing adverse effects in therapeutic use@]
+Procedures: [@Other lobectomy of lung@, @Decortication of lung@, @Other repair and plastic operations on bronchus@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of intercostal catheter for drainage@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Insertion of endotracheal tube@, @Central venous catheter placement with guidance@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01G, M03A, A10B, S01E, H04A, D06A, D01A, V03A, R05C, A03F, C08C, C01B, A02A, J01C, J01D, C01C, R01A, J01M, N01A, A10A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of lower lobe, bronchus or lung@, @Pulmonary collapse@, @Foreign body in main bronchus@, @Foreign body in other specified parts bronchus and lung@, @Hypotension, unspecified@, @Abdominal aneurysm without mention of rupture@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of pulmonary embolism@, @Personal history of tobacco use@, @Other acquired absence of organ@, @Inhalation and ingestion of other object causing obstruction of respiratory tract or suffocation@]
+Procedures: [@Thoracoscopic lobectomy of lung@, @Regional lymph node excision@, @Closed [endoscopic] biopsy of bronchus@]
+Medications: [A10B, H04A, C08C, D04A, A04A, C01B, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #3191:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Congestive heart failure, unspecified@, @Systemic lupus erythematosus@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Open and other replacement of aortic valve@, @Extracorporeal circulation auxiliary to open heart surgery@, @Injection or infusion of nesiritide@]
+Medications: [M04A, A10B, C01A, N07A, D07A, C01D, C02D, N03A, C01C, R01A, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #26964:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute on chronic diastolic heart failure@, @Ventricular fibrillation@, @Cardiac arrest@, @Other complications due to other cardiac device, implant, and graft@, @Acute kidney failure, unspecified@, @Ventilator associated pneumonia@, @Mitral valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Other specified forms of chronic ischemic heart disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other and unspecified hyperlipidemia@, @Personal history of malignant neoplasm of prostate@, @Chronic kidney disease, Stage II (mild)@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Other secondary thrombocytopenia@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@]
+Procedures: [@Annuloplasty@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of one coronary artery@, @Implant of pulsation balloon@, @Extracorporeal circulation auxiliary to open heart surgery@, @Cardiopulmonary resuscitation, not otherwise specified@, @Coronary arteriography using two catheters@, @Closed [endoscopic] biopsy of bronchus@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Fiber-optic bronchoscopy@]
+Medications: [C03B, C03A, M03A, A03B, H04A, C01E, N07A, C05A, R05C, A03F, C01D, C01B, A02A, J01C, C02D, N05A, N03A, C09A, C01C, N05B, R01A, J01M, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C08D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C08D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C08D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C08D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #41192:**
+During the first visit, this patient presented with severe respiratory and systemic conditions, including pneumonia, septicemia, and acute kidney failure, alongside chronic issues like type II diabetes and hypertension. The treatment involved intensive respiratory support and dialysis, reflecting the severity of their condition. By the second visit, the focus shifted to managing a malignant neoplasm in the lung, with procedures targeting lung and lymph node involvement. The patient's history of hypertension and hyperlipidemia remained consistent, suggesting ongoing cardiovascular risk management.
+
+**Patient #3191:**
+This patient primarily dealt with cardiovascular and autoimmune conditions, including aortic valve disorders and systemic lupus erythematosus. The treatment involved surgical intervention for the aortic valve and supportive measures for heart failure. Asthma was also noted, indicating a respiratory component that could influence cardiovascular health. The patient's medication regimen included cardiovascular and immunosuppressive agents, reflecting the complexity of managing their conditions.
+
+**Patient #26964:**
+The clinical picture for this patient was dominated by acute cardiac events, such as a subendocardial infarction and ventricular fibrillation, alongside chronic heart failure and coronary artery disease. The treatment involved both surgical and supportive cardiac procedures. The presence of chronic kidney disease and a history of prostate cancer added layers of complexity to their management. The medication list included a range of cardiovascular drugs, underscoring the focus on managing heart and kidney health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #26964** is the most suitable candidate for receiving C08D. This decision is based on their extensive history of cardiovascular issues, including acute heart failure and coronary artery disease, conditions where calcium channel blockers like C08D could provide therapeutic benefits. The patient's chronic kidney disease and history of cardiac events further support the potential utility of C08D in managing their cardiovascular risk profile.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #26964:
+First visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute on chronic diastolic heart failure@, @Ventricular fibrillation@, @Cardiac arrest@, @Other complications due to other cardiac device, implant, and graft@, @Acute kidney failure, unspecified@, @Ventilator associated pneumonia@, @Mitral valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Other specified forms of chronic ischemic heart disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other and unspecified hyperlipidemia@, @Personal history of malignant neoplasm of prostate@, @Chronic kidney disease, Stage II (mild)@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Other secondary thrombocytopenia@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@]
+New diagnoses: [@Unspecified circulatory system disorder@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@]
+Original procedures: [@Annuloplasty@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of one coronary artery@, @Implant of pulsation balloon@, @Extracorporeal circulation auxiliary to open heart surgery@, @Cardiopulmonary resuscitation, not otherwise specified@, @Coronary arteriography using two catheters@, @Closed [endoscopic] biopsy of bronchus@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Fiber-optic bronchoscopy@]
+New procedures: [@Intracardiac echocardiography@]
+Original medications: [C03B, C03A, M03A, A03B, H04A, C01E, N07A, C05A, R05C, A03F, C01D, C01B, A02A, J01C, C02D, N05A, N03A, C09A, C01C, N05B, R01A, J01M, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C08D, R01B]
+---

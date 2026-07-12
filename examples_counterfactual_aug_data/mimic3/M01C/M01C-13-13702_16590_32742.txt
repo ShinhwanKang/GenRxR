@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (M01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed M01C.
+- We also have a list of medical variables possibly associated with M01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Aspiration of fluid as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Personal history of contact with and (suspected) exposure to asbestos@, @Other specified forms of effusion, except tuberculous@, @Hypoglycemia, unspecified@, @Abscess of intestine@, @Fitting and adjustment of automatic implantable cardiac defibrillator@, @Pneumonia due to escherichia coli [E. coli]@, @Other and unspecified mycoses@, @Other colostomy and enterostomy complication@, @Metabolic encephalopathy@].
+Procedures: [@Dermal regenerative graft@, @Thoracoscopic decortication of lung@, @Other permanent ileostomy@, @Other repair of abdominal wall@, @Injection into thoracic cavity@, @Small-to-small intestinal anastomosis@, @Other incision of pleura@, @Thoracentesis@, @Other partial resection of small intestine@, @Other enterostomy@].
+Medications: [N06B, J01G, H05B, R03D, J02A, A07D, G04C, A07E, C02A, J01D, N07B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #13702:
+First visit
+Diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Hyposmolality and/or hyponatremia@, @Unspecified acquired hypothyroidism@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Other operations on trachea@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Other intubation of respiratory tract@, @Other bronchoscopy@, @Closed [endoscopic] biopsy of bronchus@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R03D, C05A, D07A, H03A, C01D, A07E, C01B, N05B, R01A, J01M, N01A, N06A, N05C, R03A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Chronic airway obstruction, not elsewhere classified@, @Acidosis@, @Acute venous embolism and thrombosis of unspecified deep vessels of lower extremity@, @Diaphragmatic hernia without mention of obstruction or gangrene@]
+Procedures: [@Other repair and plastic operations on trachea@, @Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other intubation of respiratory tract@, @Injection or infusion of oxazolidinone class of antibiotics@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [N01B, G04B, M01A, J01X, R05C, H03A, C02D, N05A, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Acute kidney failure, unspecified@, @Encephalopathy, unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Hyperosmolality and/or hypernatremia@, @Primary pulmonary hypertension@, @Toxic myopathy@, @Hematemesis@, @Acidosis@, @Esophagitis, unspecified@, @Influenza with other respiratory manifestations@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@, @Other iatrogenic hypotension@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@, @Other diseases of trachea and bronchus@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Unspecified essential hypertension@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C03A, C09C, A03B, H04A, D07A, B03B, H03A, C01D, A07E, C02D, J01D, N05A, N05B, R01A, N01A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #16590:
+First visit
+Diagnoses: [@Subarachnoid hemorrhage following injury without mention of open intracranial wound, with brief [less than one hour] loss of consciousness@, @Contusion of lung without mention of open wound into thorax@, @Other pulmonary embolism and infarction@, @Cerebral edema@, @Methicillin resistant pneumonia due to Staphylococcus aureus@, @Unspecified protein-calorie malnutrition@, @Mixed acid-base balance disorder@, @Candidiasis of mouth@, @Pulmonary collapse@, @Motor vehicle traffic accident due to loss of control, without collision on the highway, injuring motorcyclist@, @Subdural hemorrhage following injury without mention of open intracranial wound, with brief [less than one hour] loss of consciousness@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Intracranial pressure monitoring@, @Insertion of endotracheal tube@, @Central venous catheter placement with guidance@, @Enteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Bronchoscopy through artificial stoma@]
+Medications: [M03A, C02A, H04A, C08C, A04A, C02D, J01D, N05A, N03A, N01A, A10A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified intracranial hemorrhage@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01E, D04A, C02D, N05A, N03A, C09A, A10A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #32742:
+First visit
+Diagnoses: [@Diverticulitis of colon with hemorrhage@, @End stage renal disease@, @Complications of transplanted kidney@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other postoperative infection@, @Cellulitis and abscess of trunk@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Asthma, unspecified type, unspecified@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@, @Unspecified viral infection@, @Hypercalcemia@]
+Procedures: [@Open and other right hemicolectomy@, @Arteriography of other intra-abdominal arteries@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Injection or infusion of oxazolidinone class of antibiotics@]
+Medications: [H05B, A11C, A07D, C09C, J01X, C05A, V03A, C08C, A04A, C01B, J01C, J01D, N05B, N01A, R03A, C10A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hypertensive encephalopathy@, @Acute edema of lung, unspecified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @End stage renal disease@, @Intestinal infection due to Clostridium difficile@, @Secondary hyperparathyroidism (of renal origin)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Unspecified disorder of kidney and ureter@, @Diverticulosis of colon (without mention of hemorrhage)@, @Internal hemorrhoids without mention of complication@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Primary hyperparathyroidism@, @Unspecified acquired hypothyroidism@, @Renal dialysis status@, @Intestinal bypass or anastomosis status@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization for renal dialysis@, @Spinal tap@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@]
+Medications: [C02C, H05B, D06B, C02A, C09C, V03A, C08C, H03A, C01D, A04A, C01B, J01C, C02D, J01D, N05A, N03A, N05B, J01M, N01A, R03A, C10A, A07A, C07A, B05C, A01A, N02B, A12C, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing M01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving M01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received M01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [M01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #13702:**
+- **First Visit:** This patient has a history of chronic bronchitis with acute exacerbations, leading to acute respiratory failure and pneumonia. They also experience electrolyte imbalances and hypothyroidism. Treatment involves various respiratory interventions, including mechanical ventilation and bronchoscopy, alongside a comprehensive medication regimen addressing respiratory, cardiovascular, and mental health conditions.
+- **Second Visit:** The patient's respiratory issues persist, with chronic airway obstruction and acidosis. A venous embolism and diaphragmatic hernia are also present. The treatment plan includes prolonged mechanical ventilation and tracheostomy, with a continued focus on respiratory and cardiovascular support.
+- **Third Visit:** The patient's condition has worsened, with acute and chronic respiratory failure, kidney failure, and encephalopathy. They also suffer from hypertension, hyperlipidemia, and gastrointestinal issues. The treatment remains intensive, with mechanical ventilation and nutritional support, while medications target a broad range of systemic issues.
+
+**Patient #16590:**
+- **First Visit:** Following a traumatic incident, this patient suffers from multiple hemorrhages, lung contusion, and pulmonary embolism, alongside infections and malnutrition. They require respiratory support, nutritional supplementation, and infection management, with medications addressing cardiovascular and metabolic conditions.
+- **Second Visit:** The patient continues to deal with intracranial hemorrhage and diabetes, with hypertension management being a priority. The treatment is less intensive, focusing on vascular access and medication adjustments for chronic conditions.
+
+**Patient #32742:**
+- **First Visit:** This patient has complex renal issues, including end-stage renal disease and complications from a kidney transplant. They also experience diverticulitis, infections, and cardiovascular conditions. Treatment includes dialysis and surgical interventions, with a medication regimen targeting renal, cardiovascular, and metabolic health.
+- **Second Visit:** The patient's renal and cardiovascular issues persist, with additional complications such as pulmonary edema and infections. They continue to receive dialysis and respiratory support, with medications focusing on managing hypertension, infections, and metabolic imbalances.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #13702** is the most suitable candidate for receiving M01C. This patient has a history of chronic respiratory issues and inflammatory conditions, which could potentially benefit from the anti-inflammatory effects of M01C. The presence of chronic bronchitis and respiratory failure aligns with conditions that might be managed with medications in the M01C category.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #13702:
+
+First visit:
+Original diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Hyposmolality and/or hyponatremia@, @Unspecified acquired hypothyroidism@, @Depressive disorder, not elsewhere classified@]
+New diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Hyposmolality and/or hyponatremia@, @Unspecified acquired hypothyroidism@, @Depressive disorder, not elsewhere classified@, @Other specified forms of effusion, except tuberculous@]
+Original procedures: [@Other operations on trachea@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Other intubation of respiratory tract@, @Other bronchoscopy@, @Closed [endoscopic] biopsy of bronchus@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Other operations on trachea@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Other intubation of respiratory tract@, @Other bronchoscopy@, @Closed [endoscopic] biopsy of bronchus@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@, @Thoracentesis@]
+Original medications: [R03D, C05A, D07A, H03A, C01D, A07E, C01B, N05B, R01A, J01M, N01A, N06A, N05C, R03A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [M01C, R03D, C05A, D07A, H03A, C01D, A07E, C01B, N05B, R01A, J01M, N01A, N06A, N05C, R03A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Second visit:
+Original diagnoses: [@Chronic airway obstruction, not elsewhere classified@, @Acidosis@, @Acute venous embolism and thrombosis of unspecified deep vessels of lower extremity@, @Diaphragmatic hernia without mention of obstruction or gangrene@]
+New diagnoses: [@Chronic airway obstruction, not elsewhere classified@, @Acidosis@, @Acute venous embolism and thrombosis of unspecified deep vessels of lower extremity@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Metabolic encephalopathy@]
+Original procedures: [@Other repair and plastic operations on trachea@, @Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other intubation of respiratory tract@, @Injection or infusion of oxazolidinone class of antibiotics@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@]
+New procedures: [@Other repair and plastic operations on trachea@, @Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other intubation of respiratory tract@, @Injection or infusion of oxazolidinone class of antibiotics@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@]
+Original medications: [N01B, G04B, M01A, J01X, R05C, H03A, C02D, N05A, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [M01C, N01B, G04B, M01A, J01X, R05C, H03A, C02D, N05A, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Acute and chronic respiratory failure@, @Acute kidney failure, unspecified@, @Encephalopathy, unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Hyperosmolality and/or hypernatremia@, @Primary pulmonary hypertension@, @Toxic myopathy@, @Hematemesis@, @Acidosis@, @Esophagitis, unspecified@, @Influenza with other respiratory manifestations@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@, @Other iatrogenic hypotension@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@, @Other diseases of trachea and bronchus@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Unspecified essential hypertension@]
+New diagnoses: [@Acute and chronic respiratory failure@, @Acute kidney failure, unspecified@, @Encephalopathy, unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Hyperosmolality and/or hypernatremia@, @Primary pulmonary hypertension@, @Toxic myopathy@, @Hematemesis@, @Acidosis@, @Esophagitis, unspecified@, @Influenza with other respiratory manifestations@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@, @Other iatrogenic hypotension@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@, @Other diseases of trachea and bronchus@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Unspecified essential hypertension@, @Metabolic encephalopathy@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@, @Enteral infusion of concentrated nutritional substances@, @Thoracentesis@]
+Original medications: [C03A, C09C, A03B, H04A, D07A, B03B, H03A, C01D, A07E, C02D, J01D, N05A, N05B, R01A, N01A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [M01C, C03A, C09C, A03B, H04A, D07A, B03B, H03A, C01D, A07E, C02D, J01D, N05A, N05B, R01A, N01A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+---

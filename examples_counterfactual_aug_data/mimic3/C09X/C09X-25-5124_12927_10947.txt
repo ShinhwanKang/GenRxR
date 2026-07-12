@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C09X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C09X.
+- We also have a list of medical variables possibly associated with C09X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Systemic lupus erythematosus@, @Other specified peripheral vascular diseases@, @Chronic glomerulonephritis in diseases classified elsewhere@, @Other disorders of bone and cartilage@, @Abdominal pain, other specified site@, @Abdominal pain, unspecified site@, @End stage renal disease@, @Extrinsic asthma, unspecified@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@].
+Procedures: [@Removal of transplanted or rejected kidney@, @Injection of anesthetic into peripheral nerve for analgesia@, @Incision of peritoneum@, @Removal of peritoneal drainage device@, @Peritoneal dialysis@, @Hemodialysis@, @Phlebography of other specified sites using contrast material@, @Exploratory laparotomy@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Non-invasive mechanical ventilation@].
+Medications: [C02A, C02D, A07E, C08C, C07A, B01A, N02A, A04A, A11C, V03A, N03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #5124:
+First visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Acute kidney failure, unspecified@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Polyneuropathy in diabetes@, @Gastroparesis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Long-term (current) use of insulin@, @Pure hypercholesterolemia@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Background diabetic retinopathy@, @Depressive disorder, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C03B, C02A, J01F, H04A, C05A, A03F, A04A, C01B, A02A, C02D, J01D, A10A, N06A, C10A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute osteomyelitis, other specified sites@, @Bacteremia@, @Intraspinal abscess@, @Acute posthemorrhagic anemia@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Chronic osteomyelitis, other specified sites@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@]
+Procedures: [@Dorsal and dorsolumbar fusion of the anterior column, anterior technique@, @Fusion or refusion of 2-3 vertebrae@, @Excision of intervertebral disc@, @Insertion of interbody spinal fusion device@, @Other partial ostectomy, other bones@, @Total ostectomy, other bones@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [C05A, D04A, C02D, A10A, N06A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #12927:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Chronic obstructive asthma with (acute) exacerbation@, @Acute diastolic heart failure@, @Pneumonia, organism unspecified@, @Paroxysmal ventricular tachycardia@, @Atrial fibrillation@, @Acute kidney failure, unspecified@, @Hyperpotassemia@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hyperparathyroidism, unspecified@, @Unspecified sleep apnea@, @Unspecified essential hypertension@, @Obesity, unspecified@, @Unspecified disorder of kidney and ureter@, @Epistaxis@, @Unspecified hearing loss@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Catheter based invasive electrophysiologic testing@, @Cardiac mapping@, @Non-invasive mechanical ventilation@]
+Medications: [P01A, R03D, C03D, C05A, R05C, A07E, C09A, N05B, R01A, J01M, A10A, N06A, R03A, C10A, C03C, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Paroxysmal supraventricular tachycardia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute respiratory failure@, @Chronic obstructive asthma, unspecified@, @Hypercalcemia@, @Unspecified sleep apnea@, @Personal history of tuberculosis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Disorders of phosphorus metabolism@, @Enlargement of lymph nodes@, @Anemia, unspecified@, @Anxiety state, unspecified@, @Benzodiazepine-based tranquilizers causing adverse effects in therapeutic use@, @Accidents occurring in residential institution@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@]
+Medications: [R03D, J01F, C05A, V03A, D07A, A07E, C02D, N05B, R01A, N01A, A10A, N06A, N05C, R03A, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #10947:
+First visit
+Diagnoses: [@Poisoning by other opiates and related narcotics@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Cirrhosis of liver without mention of alcohol@, @Urinary tract infection, site not specified@, @Hyperpotassemia@, @Closed fracture of lumbar vertebra without mention of spinal cord injury@, @Poisoning by analgesics, antipyretics, and antirheumatics, undetermined whether accidentally or purposely inflicted@, @Acidosis@, @Other iatrogenic hypotension@, @Other encephalopathy@, @Other sequelae of chronic liver disease@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Osteoporosis, unspecified@]
+Procedures: [@Hemodialysis@]
+Medications: [N06D, H05B, B03B, A02A, J01M, A07A, C07A, B05C, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @Acute posthemorrhagic anemia@, @Bacteremia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Cirrhosis of liver without mention of alcohol@, @Thrombocytopenia, unspecified@, @Compression of vein@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Venous (peripheral) insufficiency, unspecified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of native coronary artery@, @Portal hypertension@, @Other persistent mental disorders due to conditions classified elsewhere@, @Other psoriasis@, @Painful respiration@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Hemodialysis@, @Transfusion of packed cells@, @Injection or infusion of other therapeutic or prophylactic substance@, @Transfusion of platelets@]
+Medications: [B03B, B02B, N02A, A12B, C07A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C09X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C09X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C09X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C09X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #5124:**
+  During the first visit, this patient presented with complex diabetes-related complications, including uncontrolled type I diabetes with renal and neurological manifestations, as well as acute kidney failure. They also had chronic kidney disease and were on long-term insulin therapy. Other conditions included hypercholesterolemia and obstructive sleep apnea. The treatment involved venous catheterization. In the second visit, the focus shifted to infections and bone issues, with diagnoses of osteomyelitis and bacteremia, alongside diabetes-related complications. Surgical interventions included spinal fusion and disc excision, indicating significant orthopedic concerns.
+
+- **Patient #12927:**
+  The first visit was marked by acute respiratory and cardiac issues, including acute respiratory failure and diastolic heart failure, alongside chronic obstructive asthma and pneumonia. The patient also had acute kidney failure and diabetes with renal manifestations. Procedures included cardiac interventions and non-invasive ventilation. In the second visit, the patient continued to experience severe cardiac and respiratory conditions, with chronic heart failure and respiratory failure. They also had end stage renal disease, requiring continuous mechanical ventilation and transfusions. The presence of hypertensive chronic kidney disease suggests a potential benefit from C09X.
+
+- **Patient #10947:**
+  This patient had a history of substance poisoning and severe liver disease, including cirrhosis and esophageal varices. They also had end stage renal disease and underwent hemodialysis. Other conditions included osteoporosis and diabetes without complications. In the second visit, complications from dialysis and infections were prominent, with anemia and thrombocytopenia also noted. The patient underwent angioplasty and continued hemodialysis, indicating ongoing vascular and renal challenges.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #12927** is the most plausible candidate for receiving C09X. This patient has hypertensive chronic kidney disease with end stage renal disease, a condition directly associated with the potential benefits of C09X. The medication could help manage their hypertension and potentially improve renal outcomes, aligning with the patient's complex cardiovascular and renal profile.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #12927:
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Chronic obstructive asthma with (acute) exacerbation@, @Acute diastolic heart failure@, @Pneumonia, organism unspecified@, @Paroxysmal ventricular tachycardia@, @Atrial fibrillation@, @Acute kidney failure, unspecified@, @Hyperpotassemia@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hyperparathyroidism, unspecified@, @Unspecified sleep apnea@, @Unspecified essential hypertension@, @Obesity, unspecified@, @Unspecified disorder of kidney and ureter@, @Epistaxis@, @Unspecified hearing loss@]
+New diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@]
+Original procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Catheter based invasive electrophysiologic testing@, @Cardiac mapping@, @Non-invasive mechanical ventilation@]
+New procedures: []
+Original medications: [P01A, R03D, C03D, C05A, R05C, A07E, C09A, N05B, R01A, J01M, A10A, N06A, R03A, C10A, C03C, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [C09X]
+
+Second visit:
+Original diagnoses: [@Acute kidney failure, unspecified@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Paroxysmal supraventricular tachycardia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute respiratory failure@, @Chronic obstructive asthma, unspecified@, @Hypercalcemia@, @Unspecified sleep apnea@, @Personal history of tuberculosis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Disorders of phosphorus metabolism@, @Enlargement of lymph nodes@, @Anemia, unspecified@, @Anxiety state, unspecified@, @Benzodiazepine-based tranquilizers causing adverse effects in therapeutic use@, @Accidents occurring in residential institution@]
+New diagnoses: [@End stage renal disease@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [R03D, J01F, C05A, V03A, D07A, A07E, C02D, N05B, R01A, N01A, A10A, N06A, N05C, R03A, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C09X]
+---

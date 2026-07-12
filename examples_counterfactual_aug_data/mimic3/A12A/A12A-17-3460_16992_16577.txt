@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A12A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A12A.
+- We also have a list of medical variables possibly associated with A12A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Abdominal aneurysm, ruptured@, @Contusion of lung without mention of open wound into thorax@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring driver of motor vehicle other than motorcycle@, @Other specified bacterial infections in conditions classified elsewhere and of unspecified site, other anaerobes@, @Stricture or kinking of ureter@, @Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Rupture of artery@, @Closed fracture of seventh cervical vertebra@, @Benign neoplasm of heart@, @Acute appendicitis with generalized peritonitis@].
+Procedures: [@Extracorporeal circulation auxiliary to open heart surgery@, @Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @(Aorto)coronary bypass of three coronary arteries@, @Open and other replacement of aortic valve with tissue graft@, @(Aorto)coronary bypass of one coronary artery@, @Open and other replacement of mitral valve with tissue graft@, @Open heart valvuloplasty of mitral valve without replacement@, @Annuloplasty@, @Temporary ileostomy@].
+Medications: [B05C, A12C, N07A, N01A, A02B, P02B, M01C, V04C, C01C, A06A, N01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #3460:
+First visit
+Diagnoses: [@Gastroesophageal laceration-hemorrhage syndrome@, @Alcoholic cirrhosis of liver@, @Other and unspecified alcohol dependence, continuous@, @Acute posthemorrhagic anemia@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Portal hypertension@, @Acute conjunctivitis, unspecified@]
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Other endoscopy of small intestine@]
+Medications: [D10A, B03B, B02B, N05B, J01M, N06A, N05C, A12B, C07A, B05C, N02B, A12C, A02B]
+Second visit
+Diagnoses: [@Unspecified essential hypertension@, @Alcoholic cirrhosis of liver@, @Malignant neoplasm of liver, primary@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Unspecified viral hepatitis C without hepatic coma@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Other transplant of liver@, @Partial hepatectomy@, @Transplant from cadaver@, @Other cholangiogram@, @Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@]
+Medications: [J05A, D11A, D01A, J01E, D07A, A07E, C01C, N01A, A10A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #16992:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Other venous embolism and thrombosis of inferior vena cava@, @Other primary cardiomyopathies@, @Mitral valve disorders@, @Other specified forms of chronic ischemic heart disease@, @Cardiac pacemaker in situ@]
+Procedures: [@Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@, @Catheter based invasive electrophysiologic testing@, @Insertion of intercostal catheter for drainage@, @Pulmonary artery wedge monitoring@]
+Medications: [N01B, C01A, C01E, B03B, B02B, D04A, J01D, C09A, C01C, N05B, C10A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Gastroesophageal laceration-hemorrhage syndrome@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Chronic kidney disease, unspecified@, @Other specified forms of chronic ischemic heart disease@, @Long-term (current) use of anticoagulants@, @Automatic implantable cardiac defibrillator in situ@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Transfusion of packed cells@, @Transfusion of other serum@]
+Medications: [C01A, C01B, C09A, N05C, C10A, C03C, C07A, A12C, A02B]
+Third visit
+Diagnoses: [@Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Chronic systolic heart failure@, @Acute respiratory failure@, @Unspecified protein-calorie malnutrition@, @Infection with microorganisms resistant to penicillins@, @Congestive heart failure, unspecified@, @Dehydration@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@]
+Medications: [C03D, C01A, B02B, C01B, C09A, C01C, R01A, J01M, N01A, N05C, R03A, C10A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #16577:
+First visit
+Diagnoses: [@Intracerebral hemorrhage@, @Other convulsions@, @Multiple myeloma, without mention of having achieved remission@, @Acute kidney failure, unspecified@, @Other thalassemia@, @Personal history of malignant neoplasm of large intestine@, @Unspecified essential hypertension@, @Gout, unspecified@, @Anemia, unspecified@, @Nontoxic multinodular goiter@]
+Procedures: [@Spinal tap@, @Transfusion of packed cells@]
+Medications: [J01E, C08C, B02B, D04A, C02D, N03A, C09A, N02A, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Multiple myeloma, without mention of having achieved remission@, @Other convulsions@, @Other thalassemia@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Personal history of malignant neoplasm of large intestine@, @Unspecified essential hypertension@, @Anemia, unspecified@, @Unspecified disorder of kidney and ureter@, @Gout, unspecified@, @Polycystic kidney, unspecified type@]
+Procedures: [@Spinal tap@]
+Medications: [J01E, C08C, B03B, N05A, N03A, C01C, N05B, J01M, N01A, A07A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A12A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A12A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A12A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A12A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #3460:**
+- **First Visit:** This patient presents with severe liver-related issues, including alcoholic cirrhosis and portal hypertension, likely due to chronic alcohol dependence. They have also experienced a significant gastrointestinal bleed, indicated by gastroesophageal laceration-hemorrhage syndrome and acute posthemorrhagic anemia. Procedures focused on managing esophageal lesions and examining the small intestine. Medications include treatments for liver conditions and hypertension, as well as nutritional supplements.
+- **Second Visit:** The patient's liver condition has progressed to include a malignant neoplasm and viral hepatitis infections. They underwent a liver transplant and related procedures. The medication regimen expanded to include antiviral and antidiabetic medications, reflecting the complexity of their condition.
+
+**Patient #16992:**
+- **First Visit:** This patient has a complex cardiac history, including congestive heart failure, cardiomyopathy, and mitral valve disorders. They have undergone significant cardiac procedures, such as the implantation of a cardioverter/defibrillator. Medications focus on heart failure management and anticoagulation.
+- **Second Visit:** The cardiac issues persist, with additional diagnoses of kidney disease and hyperlipidemia. The patient continues to receive treatments for heart conditions and undergoes transfusions, indicating ongoing management of anemia or blood loss.
+- **Third Visit:** The patient experiences respiratory failure and pneumonia, alongside worsening heart failure. Nutritional support and respiratory interventions are necessary, and medications address heart failure, infection, and hypertension.
+
+**Patient #16577:**
+- **First Visit:** This patient has a history of intracerebral hemorrhage and multiple myeloma, with complications including acute kidney failure and anemia. They have undergone spinal taps and blood transfusions. Medications address hypertension, anemia, and infection.
+- **Second Visit:** The patient's multiple myeloma persists, with additional complications such as urinary tract infections and intestinal infections. Kidney issues continue, and the medication regimen includes antibiotics and treatments for hypertension and anemia.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #16992** is the most plausible candidate for receiving A12A. The patient has a complex cardiac history and ongoing management of heart failure, which aligns with potential benefits of A12A, a medication often used in cardiovascular contexts. The presence of chronic kidney disease and hyperlipidemia further supports the potential use of A12A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #16992:
+
+First visit:
+Original diagnoses: [@Congestive heart failure, unspecified@, @Other venous embolism and thrombosis of inferior vena cava@, @Other primary cardiomyopathies@, @Mitral valve disorders@, @Other specified forms of chronic ischemic heart disease@, @Cardiac pacemaker in situ@]
+New diagnoses: [@Rupture of artery@]
+Original procedures: [@Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@, @Catheter based invasive electrophysiologic testing@, @Insertion of intercostal catheter for drainage@, @Pulmonary artery wedge monitoring@]
+New procedures: [@Single internal mammary-coronary artery bypass@]
+Original medications: [N01B, C01A, C01E, B03B, B02B, D04A, J01D, C09A, C01C, N05B, C10A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A12A]
+
+Second visit:
+Original diagnoses: [@Gastroesophageal laceration-hemorrhage syndrome@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Chronic kidney disease, unspecified@, @Other specified forms of chronic ischemic heart disease@, @Long-term (current) use of anticoagulants@, @Automatic implantable cardiac defibrillator in situ@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other and unspecified hyperlipidemia@]
+New diagnoses: [@Benign neoplasm of heart@]
+Original procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Transfusion of packed cells@, @Transfusion of other serum@]
+New procedures: [@Open heart valvuloplasty of mitral valve without replacement@]
+Original medications: [C01A, C01B, C09A, N05C, C10A, C03C, C07A, A12C, A02B]
+New medications: [A12A]
+
+Third visit:
+Original diagnoses: [@Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Chronic systolic heart failure@, @Acute respiratory failure@, @Unspecified protein-calorie malnutrition@, @Infection with microorganisms resistant to penicillins@, @Congestive heart failure, unspecified@, @Dehydration@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@]
+New diagnoses: [@Acute appendicitis with generalized peritonitis@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@]
+New procedures: [@Temporary ileostomy@]
+Original medications: [C03D, C01A, B02B, C01B, C09A, C01C, R01A, J01M, N01A, N05C, R03A, C10A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A12A]
+---

@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A10B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A10B.
+- We also have a list of medical variables possibly associated with A10B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Allergic rhinitis, cause unspecified@, @Rheumatic aortic stenosis@, @Accidents occurring in public building@, @Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Secondary and unspecified malignant neoplasm of intrapelvic lymph nodes@, @Motor vehicle traffic accident of unspecified nature injuring driver of motor vehicle other than motorcycle@, @Secondary and unspecified malignant neoplasm of lymph nodes of inguinal region and lower limb@, @Flail chest@, @Malignant neoplasm of pancreas, part unspecified@, @Thoracic or lumbosacral neuritis or radiculitis, unspecified@].
+Procedures: [@Other excision of vessels, abdominal veins@, @Excision of cyst of epididymis@, @Other repair or plastic operations on bone, tarsals and metatarsals@, @Achillotenotomy@, @Stretching of foreskin@, @Monitoring of coronary blood flow@, @Other repair of rectum@, @Other partial excision of thymus@, @Pedicle or flap graft, not otherwise specified@, @Other operations on joint structures@].
+Medications: [P02B, N07A, C10A, C09A, L02B, C07A, A10A, C03C, C01D, N02B, M01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #12065:
+First visit
+Diagnoses: [@Other diseases of trachea and bronchus@, @Unspecified pleural effusion@, @Sarcoidosis@, @Obstructive sleep apnea (adult)(pediatric)@, @Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@]
+Procedures: [@Other repair and plastic operations on trachea@, @Other repair and plastic operations on bronchus@, @Fiber-optic bronchoscopy@]
+Medications: [N01B, D04A, J01D, N03A, N06A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Sarcoidosis@, @Lung involvement in other diseases classified elsewhere@, @Stenosis of larynx@, @Asthma, unspecified type, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Unspecified acquired hypothyroidism@, @Knee joint replacement@, @Long-term (current) use of steroids@, @Anemia, unspecified@]
+Procedures: [@Other repair and plastic operations on trachea@, @Local excision or destruction of lesion or tissue of trachea@, @Removal of intraluminal foreign body from larynx without incision@, @Fiber-optic bronchoscopy@, @Other nonoperative respiratory measurements@, @Laryngoscopy and other tracheoscopy@, @Other intubation of respiratory tract@]
+Medications: [R03D, M03B, M01A, R05C, H03A, A07E, J01D, N03A, R01A, N01A, N06A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #25297:
+First visit
+Diagnoses: [@Subdural hemorrhage@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anxiety state, unspecified@]
+Procedures: [@Incision of cerebral meninges@]
+Medications: [R05D, C02D, N03A, C09A, N05B, N06A, N05C, C10A, C07A, B05C, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Unspecified fall@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+Procedures: [@Incision of cerebral meninges@]
+Medications: [C05A, B02B, D04A, C02D, N03A, N05C, A12B, C07A, B05C, N02B, A12C]
+
+Patient #14565:
+First visit
+Diagnoses: [@Other and unspecified infection due to central venous catheter@, @Septicemia due to pseudomonas@, @Severe sepsis@, @Septic shock@, @Toxic encephalopathy@, @Other primary cardiomyopathies@, @Acidosis@, @Other and unspecified coagulation defects@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Unspecified disorder of autonomic nervous system@, @Unspecified acquired hypothyroidism@, @Other specified cardiac dysrhythmias@, @Hypopotassemia@, @Depressive disorder, not elsewhere classified@, @Posttraumatic stress disorder@, @Long-term (current) use of steroids@, @Esophageal reflux@, @Other chronic pain@, @Other acute pain@]
+Procedures: [@Central venous catheter placement with guidance@]
+Medications: [A03A, N06B, J01G, A07D, M01A, J01X, D06A, H03A, A04A, C01B, A02A, N03A, R03A, A07A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Bacteremia@, @Other primary cardiomyopathies@, @Retention of urine, unspecified@, @Infection with microorganisms resistant to penicillins@, @Other specified cardiac dysrhythmias@, @Orthostatic hypotension@, @Unspecified acquired hypothyroidism@, @Posttraumatic stress disorder@, @Benign neoplasm of adrenal gland@, @Abnormal involuntary movements@]
+Procedures: [@Incision with removal of foreign body or device from skin and subcutaneous tissue@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@]
+Medications: [N06B, R06A, M01A, J01X, C01E, H03A, D04A, A02A, N03A, A07A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Septicemia due to anaerobes@, @Congestive heart failure, unspecified@, @Retention of urine, unspecified@, @Other primary cardiomyopathies@, @Other specified cardiac dysrhythmias@, @Unspecified acquired hypothyroidism@, @Hypopotassemia@, @Chronic lymphocytic thyroiditis@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Incision with removal of foreign body or device from skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@]
+Medications: [G02C, N06B, M01A, D06A, H03A, D04A, A04A, N03A, A07A, A12A, C03C, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A10B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A10B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A10B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A10B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #12065:**
+During the first visit, this patient presented with respiratory issues, including asthma and obstructive sleep apnea, alongside sarcoidosis and hypothyroidism. Procedures focused on the trachea and bronchus, likely addressing respiratory complications. Medications included treatments for asthma and hypothyroidism, as well as pain management and cardiovascular support. In the second visit, the patient's conditions were similar, with the addition of knee joint replacement and anemia. The procedures expanded to include laryngoscopy and respiratory tract intubation, indicating ongoing respiratory management. The medication regimen remained comprehensive, addressing respiratory, cardiovascular, and pain management needs.
+
+**Patient #25297:**
+This patient initially experienced a subdural hemorrhage, atrial fibrillation, and hypertension, with anxiety and hypercholesterolemia also noted. The primary procedure was an incision of cerebral meninges, likely related to the hemorrhage. Medications targeted cardiovascular health, anxiety, and cholesterol management. In the second visit, the patient had a repeat subdural hemorrhage, again without consciousness loss, and experienced a fall. The clinical focus remained on managing atrial fibrillation and hypertension, with medications continuing to support cardiovascular and mental health.
+
+**Patient #14565:**
+The first visit revealed severe infections, including septicemia and sepsis, alongside toxic encephalopathy and cardiac issues. Procedures included central venous catheter placement, likely for infection management. The medication list was extensive, addressing infections, cardiac conditions, and pain. In the second visit, infections persisted, with additional cardiac dysrhythmias and hypotension. Procedures involved removing foreign bodies and administering antibiotics. By the third visit, the patient faced congestive heart failure and ongoing infections, with procedures focusing on managing vascular device complications. Medications continued to target infections, cardiac health, and hypothyroidism.
+
+2. Selection of the Most Suitable Patient:
+Patient #25297 is the most plausible candidate for receiving A10B. This patient has a history of atrial fibrillation and hypertension, conditions that could benefit from the glucose-lowering effects of A10B, potentially aiding in cardiovascular risk reduction. The presence of hypercholesterolemia further supports the potential benefit of A10B in managing metabolic syndrome components.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #25297:
+
+First visit:
+Original diagnoses: [@Subdural hemorrhage@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anxiety state, unspecified@]
+New diagnoses: [@Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anxiety state, unspecified@, @Allergic rhinitis, cause unspecified@]
+Original procedures: [@Incision of cerebral meninges@]
+New procedures: [@Incision of cerebral meninges@, @Monitoring of coronary blood flow@]
+Original medications: [R05D, C02D, N03A, C09A, N05B, N06A, N05C, C10A, C07A, B05C, N02B, A12C, B01A, A06A]
+New medications: [A10B, C02D, N03A, C09A, N05B, N06A, N05C, C10A, C07A, B05C, N02B, A12C, B01A, A06A]
+
+Second visit:
+Original diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Unspecified fall@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+New diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Unspecified fall@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Thoracic or lumbosacral neuritis or radiculitis, unspecified@]
+Original procedures: [@Incision of cerebral meninges@]
+New procedures: [@Incision of cerebral meninges@, @Other operations on joint structures@]
+Original medications: [C05A, B02B, D04A, C02D, N03A, N05C, A12B, C07A, B05C, N02B, A12C]
+New medications: [A10B, B02B, D04A, C02D, N03A, N05C, A12B, C07A, B05C, N02B, A12C]
+---

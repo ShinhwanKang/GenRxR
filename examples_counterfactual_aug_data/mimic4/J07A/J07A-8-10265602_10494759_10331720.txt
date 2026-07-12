@@ -1,0 +1,151 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J07A.
+- We also have a list of medical variables possibly associated with J07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Outcome of delivery, single liveborn@, @Other viral diseases in the mother, delivered, with or without mention of antepartum condition@, @Elderly multigravida, delivered with or without mention of antepartum condition@, @Other current conditions classifiable elsewhere of mother, delivered, with or without mention of antepartum condition@, @Obesity complicating pregnancy, childbirth, or the puerperium, delivered, with or without mention of antepartum condition@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Premature rupture of membranes, delivered, with or without mention of antepartum condition@, @Infection of amniotic cavity, delivered, with or without mention of antepartum condition@, @Carrier or suspected carrier of group B streptococcus@, @Anemia of mother, delivered, with or without mention of antepartum condition@].
+Procedures: [@Other bilateral destruction or occlusion of fallopian tubes@, @Other mid forceps operation@, @Other operations assisting delivery@, @Repair of current obstetric laceration of corpus uteri@, @Reposition Products of Conception, Via Natural or Artificial Opening@, @Obstetric tamponade of uterus or vagina@, @Vaginal packing@, @Drainage of Amniotic Fluid, Diagnostic from Products of Conception, Percutaneous Approach@, @External version assisting delivery@, @Occlusion of Bilateral Fallopian Tubes, Open Approach@].
+Medications: [C01E, N02B, A06A, A02A, C05A, R05D, M01A, H01B, G03A, A09A, J01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10265602:
+First visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Body mass index [BMI] 40.0-44.9, adult@, @Iron deficiency anemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Essential (primary) hypertension@, @Hypokalemia@, @Other chronic pain@, @Obesity, unspecified@, @Personal history of nicotine dependence@]
+Procedures: [@Excision of Stomach, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Inspection of Lower Intestinal Tract, Via Natural or Artificial Opening Endoscopic@]
+Medications: [A12A, A02B, A12C]
+Second visit
+Diagnoses: [@Diverticulitis of colon (without mention of hemorrhage)@, @Body Mass Index 40.0-44.9, adult@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Irritable bowel syndrome@, @Obesity, unspecified@, @Tobacco use disorder@, @Hypovolemia@]
+Procedures: [@Laparoscopic left hemicolectomy@]
+Medications: [C03A, A03F, M01A, D07A, C09A, C01B, R03A, A04A, A02A, A12A, A02B, N02A, B05C, A12C, N02B, B01A]
+
+Patient #10494759:
+First visit
+Diagnoses: [@Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Aortocoronary bypass status@]
+Procedures: [@Percutaneous angioplasty of extracranial vessel(s)@, @Percutaneous insertion of carotid artery stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Arteriography of cerebral arteries@]
+Medications: [G04C, A03B, C09C, C03A, C01D, C09A, C10A, C07A, A01A, B05C, A12C, N02B, B01A]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Cardiac complications, not elsewhere classified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Cellulitis and abscess of upper arm and forearm@, @Intermediate coronary syndrome@, @Atrial fibrillation@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Retention of urine, unspecified@, @Occlusion and stenosis of multiple and bilateral precerebral arteries without mention of cerebral infarction@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@]
+Medications: [N07A, G04C, A03B, C09C, C03A, C01C, A03F, N05C, C01D, B03B, N01A, C08C, J01M, C09A, D04A, C01B, N05B, A12B, C03C, C10A, A10A, A07A, A02A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, A06A]
+
+Patient #10331720:
+First visit
+Diagnoses: [@Polycystic ovaries@, @Asthma, unspecified type, unspecified@, @Personal history of tobacco use@]
+Procedures: [@Thoracoscopic excision of lesion or tissue of lung@, @Injection into thoracic cavity@, @Injection of antibiotic@, @Insertion of intercostal catheter for drainage@]
+Medications: [N05B, A12A, N02A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Candidiasis of vulva and vagina@, @Tobacco use disorder@]
+Procedures: [@Thoracoscopic excision of lesion or tissue of lung@, @Other excision of pleura@, @Insertion of intercostal catheter for drainage@]
+Medications: [D01A, N07B, C01E, A12B, A04A, A02A, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Asthma, unspecified type, unspecified@, @Personal history of tobacco use@]
+Procedures: [@Insertion of intercostal catheter for drainage@]
+Medications: [A02A, N02A, B05C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #10265602:**
+- **First Visit:** This patient presents with a combination of obesity, hypertension, and anemia, alongside gastrointestinal issues like GERD. Procedures indicate a focus on gastrointestinal diagnostics. Medications suggest treatment for electrolyte imbalance and acid reflux.
+- **Second Visit:** The patient continues to struggle with obesity and hypertension, with added complications of diverticulitis and asthma. A significant surgical procedure, a laparoscopic left hemicolectomy, was performed. Medications now include treatments for hypertension, pain, and asthma, indicating a broad management approach for multiple conditions.
+
+**Patient #10494759:**
+- **First Visit:** This patient has significant cardiovascular issues, including carotid artery stenosis and hypertension, with a history of coronary bypass surgery. Procedures focus on vascular interventions, including stenting and angiography. Medications are primarily cardiovascular, addressing hypertension, lipid levels, and blood clot prevention.
+- **Second Visit:** Cardiovascular concerns persist with coronary atherosclerosis and atrial fibrillation, complicated by infections related to vascular devices. The patient underwent complex cardiac procedures, including bypass surgery. Medications continue to target cardiovascular health, with additional treatments for infection and inflammation.
+
+**Patient #10331720:**
+- **First Visit:** The patient has polycystic ovaries and asthma, with a history of tobacco use. Procedures are thoracic, including lung lesion excision and antibiotic injections. Medications address pain, blood clot prevention, and constipation.
+- **Second Visit:** The focus shifts to a gynecological infection, with continued tobacco use. Thoracic procedures persist, suggesting ongoing respiratory issues. Medications now include antifungal treatment.
+- **Third Visit:** Asthma and tobacco use remain consistent, with repeated thoracic drainage procedures. Medications continue to address pain and constipation.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: #10331720**
+
+**Reasoning:** This patient, with a history of polycystic ovaries and gynecological infections, is the most plausible candidate for J07A, which is associated with obstetric and gynecological conditions. The patient's ongoing respiratory issues and history of tobacco use may also benefit from the potential anti-inflammatory effects of J07A.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+
+Counterfactual Data for Patient #10331720:
+
+**First visit:**
+- Original diagnoses: [@Polycystic ovaries@, @Asthma, unspecified type, unspecified@, @Personal history of tobacco use@]
+- New diagnoses: [@Carrier or suspected carrier of group B streptococcus@]
+- Original procedures: [@Thoracoscopic excision of lesion or tissue of lung@, @Injection into thoracic cavity@, @Injection of antibiotic@, @Insertion of intercostal catheter for drainage@]
+- New procedures: [@Drainage of Amniotic Fluid, Diagnostic from Products of Conception, Percutaneous Approach@]
+- Original medications: [N05B, A12A, N02A, N02B, B01A, A06A]
+- New medications: [J07A, A09A]
+
+**Second visit:**
+- Original diagnoses: [@Candidiasis of vulva and vagina@, @Tobacco use disorder@]
+- New diagnoses: [@Anemia of mother, delivered, with or without mention of antepartum condition@]
+- Original procedures: [@Thoracoscopic excision of lesion or tissue of lung@, @Other excision of pleura@, @Insertion of intercostal catheter for drainage@]
+- New procedures: [@Vaginal packing@]
+- Original medications: [D01A, N07B, C01E, A12B, A04A, A02A, N02B, B01A, A06A]
+- New medications: [J07A, G03A]
+
+**Third visit:**
+- Original diagnoses: [@Asthma, unspecified type, unspecified@, @Personal history of tobacco use@]
+- New diagnoses: [@Obesity complicating pregnancy, childbirth, or the puerperium, delivered, with or without mention of antepartum condition@]
+- Original procedures: [@Insertion of intercostal catheter for drainage@]
+- New procedures: [@External version assisting delivery@]
+- Original medications: [A02A, N02A, B05C, N02B, B01A, A06A]
+- New medications: [J07A, C05A]
+
+---

@@ -1,0 +1,125 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D01A.
+- We also have a list of medical variables possibly associated with D01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Perforation of esophagus@, @Tumor lysis syndrome@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Other specified congenital anomalies of brain@, @Acute post-thoracotomy pain@, @Accidents occurring in public building@, @Accidental fall from commode@, @Other stomatitis and mucositis (ulcerative)@, @Candidal esophagitis@, @Candidiasis of other urogenital sites@].
+Procedures: [@Other transplant of liver@, @Total hepatectomy@, @Repair of other bile ducts@, @Pancreatic transplant, not otherwise specified@, @Other repair of esophagus@, @Re-entry operation (aorta)@, @Upper GI series@, @Ligation of thoracic duct@, @Nephrostomy@, @Allogeneic bone marrow transplant without purging@].
+Medications: [C03X, L01D, J02A, P02B, M01C, A12C, J05A, L01B, B02A, J01X, L04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #4406:
+First visit
+Diagnoses: [@Acute vascular insufficiency of intestine@, @Congestive heart failure, unspecified@, @Cardiac arrest@, @Atrial fibrillation@, @Other convulsions@, @Urinary tract infection, site not specified@, @Bacteremia@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@]
+Procedures: [@Flexible sigmoidoscopy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of large intestine@, @Parenteral infusion of concentrated nutritional substances@, @Injection or infusion of oxazolidinone class of antibiotics@]
+Medications: [N06B, C03A, D10A, J01X, C05A, C01D, B02B, N05A, C01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Unspecified septicemia@, @Pneumonia due to Klebsiella pneumoniae@, @Acute kidney failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Atrial fibrillation@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Other intubation of respiratory tract@, @Bronchoscopy through artificial stoma@, @Other incision with drainage of skin and subcutaneous tissue@]
+Medications: [C05A, J01E, V03A, B02B, A04A, C01B, J01C, C02D, N05B, R01A, A10A, R03A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #23082:
+First visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Atrial fibrillation@, @Pneumonia, organism unspecified@, @Postmyocardial infarction syndrome@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Implant of pulsation balloon@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using a single catheter@, @Injection or infusion of thrombolytic agent@, @Thoracentesis@, @Insertion of temporary transvenous pacemaker system@]
+Medications: [R05D, J01F, C01D, D04A, N05B, R01A, J01M, N05C, R03A, C10A, N02A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Atrial fibrillation@, @Atrial flutter@, @Acute myocardial infarction of unspecified site, subsequent episode of care@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Excision of aneurysm of heart@, @Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [C01E, N07A, D04A, N05B, N01A, A10A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #26012:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Anxiety state, unspecified@, @Personal history of tobacco use@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of three coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+Medications: [A10B, A03B, N07A, A03F, C01D, C09A, C01C, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #4406:
+During the first visit, this patient experienced severe cardiovascular and renal issues, including acute intestinal vascular insufficiency, heart failure, and kidney failure. They also faced complications like cardiac arrest and urinary tract infection, necessitating intensive procedures such as mechanical ventilation and nutritional support. The second visit showed a continuation of respiratory and cardiac challenges, with acute respiratory failure and pneumonia. The management included advanced respiratory support and catheterizations. Given the severity and nature of these conditions, the introduction of D01A, typically an antifungal, might not align directly with the primary issues unless a fungal infection is suspected or confirmed.
+
+Patient #23082:
+This patient primarily dealt with cardiac issues, including myocardial infarction and atrial fibrillation. The first visit involved interventions like coronary stenting and thrombolytic therapy. The second visit continued to focus on cardiac care with bypass surgeries and anticoagulant management. While the patient has a history of pneumonia, the primary focus remains on cardiovascular health. D01A might be considered if there is a suspicion of fungal involvement in the respiratory or cardiac complications, but it is not directly indicated based on the current data.
+
+Patient #26012:
+The clinical picture for this patient is dominated by cardiac and metabolic conditions, including subendocardial infarction, coronary artery disease, and diabetes. Procedures have focused on coronary artery bypass and cardiac catheterization. The presence of esophageal reflux and anxiety suggests additional management needs. While D01A could be considered if there were signs of fungal infection, the current data does not strongly indicate its necessity.
+
+2. Selection of the Most Suitable Patient:
+Patient #4406 is the most plausible candidate for receiving D01A. This decision is based on the presence of severe respiratory and systemic infections, including unspecified septicemia and pneumonia, which could potentially involve fungal pathogens. The patient's complex medical history and the need for intensive care suggest a higher risk for opportunistic infections, making D01A a reasonable consideration.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #4406:
+First visit:
+Original diagnoses: [@Acute vascular insufficiency of intestine@, @Congestive heart failure, unspecified@, @Cardiac arrest@, @Atrial fibrillation@, @Other convulsions@, @Urinary tract infection, site not specified@, @Bacteremia@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@]
+New diagnoses: [@Candidal esophagitis@]
+Original procedures: [@Flexible sigmoidoscopy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of large intestine@, @Parenteral infusion of concentrated nutritional substances@, @Injection or infusion of oxazolidinone class of antibiotics@]
+New procedures: [@Upper GI series@]
+Original medications: [N06B, C03A, D10A, J01X, C05A, C01D, B02B, N05A, C01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [D01A, J02A]
+
+Second visit:
+Original diagnoses: [@Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Unspecified septicemia@, @Pneumonia due to Klebsiella pneumoniae@, @Acute kidney failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Atrial fibrillation@]
+New diagnoses: [@Candidiasis of other urogenital sites@]
+Original procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Other intubation of respiratory tract@, @Bronchoscopy through artificial stoma@, @Other incision with drainage of skin and subcutaneous tissue@]
+New procedures: [@Nephrostomy@]
+Original medications: [C05A, J01E, V03A, B02B, A04A, C01B, J01C, C02D, N05B, R01A, A10A, R03A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D01A, J02A]
+---

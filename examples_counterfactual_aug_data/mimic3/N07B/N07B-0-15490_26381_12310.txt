@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N07B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N07B.
+- We also have a list of medical variables possibly associated with N07B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Poisoning by methadone@, @Closed fracture of patella@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Open wound of other and multiple sites of face, without mention of complication@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Opioid type dependence, continuous@, @Opioid type dependence, unspecified@].
+Procedures: [@Closed reduction of fracture with internal fixation, phalanges of hand@, @Closed reduction of fracture with internal fixation, tarsals and metatarsals@, @Laparoscopic incisional hernia repair with graft or prosthesis@, @Injection of hemorrhoids@, @Open reduction of dislocation of ankle@, @Debridement of open fracture site, other specified bone@, @Control of (postoperative) hemorrhage of anus@, @Other incision of bone without division, other bones@, @Cisternal puncture@, @Alcohol rehabilitation and detoxification@].
+Medications: [M01C, A03A, R01B, P03A, G02C, M03B, A11D, L01C, N05B, N03A, J04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #15490:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Atherosclerosis of renal artery@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Peripheral vascular disease, unspecified@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Aortography@]
+Medications: [N07A, H03A, C01D, D04A, A02A, C02D, N01A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Cardiac complications, not elsewhere classified@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Endarterectomy, other vessels of head and neck@]
+Medications: [H03A, C10A, C07A, A01A, N02B, A02B]
+
+Patient #26381:
+First visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Atrial fibrillation@]
+Procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@, @Arteriography of cerebral arteries@]
+Medications: [D10A, A03B, A12B, C07A, A01A, A12C, B01A]
+Second visit
+Diagnoses: [@Subarachnoid hemorrhage@, @Obstructive hydrocephalus@, @Pneumonitis due to inhalation of food or vomitus@, @Pneumonia due to Hemophilus influenzae [H. influenzae]@, @Meningitis, unspecified@, @Cardiac complications, not elsewhere classified@, @Urinary tract infection, site not specified@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Atrial fibrillation@]
+Procedures: [@Ventricular shunt to extracranial site NEC@, @Other diagnostic procedures on brain and cerebral meninges@, @Enteral infusion of concentrated nutritional substances@, @Arteriography of cerebral arteries@, @Endovascular (total) embolization or occlusion of head and neck vessels@, @Spinal tap@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@]
+Medications: [A07D, B02B, D04A, J01C, C02D, N05A, N03A, N05B, R01A, J01M, N01A, N06A, N05C, R03A, A12A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #12310:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Hodgkin's disease, unspecified type, unspecified site, extranodal and solid organ sites@, @Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Paroxysmal ventricular tachycardia@, @Other primary cardiomyopathies@, @Thrombocytopenia, unspecified@, @Unspecified septicemia@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Pulmonary artery wedge monitoring@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of nesiritide@, @Insertion of endotracheal tube@]
+Medications: [J01G, R05D, M04A, D10A, C03D, C01A, C05A, B03B, C01D, J01C, N05A, C09A, C01C, R01A, J01M, N06A, N05C, R03A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Hodgkin's disease, unspecified type, unspecified site, extranodal and solid organ sites@, @Acute kidney failure, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Pulmonary artery wedge monitoring@, @Arterial catheterization@]
+Medications: [V03A, N05A, C01C, R01A, R03A, A07A, C03C, N02A, B05C, A01A, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N07B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N07B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N07B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N07B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #15490:
+This patient primarily deals with cardiovascular issues, including coronary artery disease, renal artery atherosclerosis, and hypertension. Their treatment history includes complex cardiac procedures such as coronary artery bypass grafting and catheterization. The medications align with managing cardiovascular conditions and related symptoms. During a subsequent visit, the patient presented with carotid artery issues and cardiac dysrhythmias, indicating ongoing cardiovascular challenges. Given the absence of neurological or addiction-related conditions, N07B, typically used for neurological or addiction-related treatments, might not be immediately relevant.
+
+Patient #26381:
+The patient has a history of cerebral aneurysm and atrial fibrillation, with interventions focused on cerebral vascular procedures. The second visit reveals severe complications, including subarachnoid hemorrhage, hydrocephalus, and infections, requiring extensive neurological and supportive care. The presence of atrial fibrillation and the need for neurological interventions suggest that N07B could be considered, particularly if neurological stabilization or addiction management becomes relevant.
+
+Patient #12310:
+This patient experiences severe cardiac and respiratory issues, including heart failure, respiratory failure, and septicemia. The treatment approach involves intensive respiratory support and cardiac monitoring. In the second visit, the patient continues to struggle with heart failure and kidney issues, alongside chronic airway obstruction. The focus remains on managing cardiac and respiratory conditions. Given the absence of neurological or addiction-related conditions, N07B might not be immediately applicable.
+
+2. Selection of the Most Suitable Patient:
+
+Patient #26381 is the most plausible candidate for receiving N07B. This patient has significant neurological involvement, with conditions like cerebral aneurysm and subarachnoid hemorrhage, alongside atrial fibrillation. The potential for neurological stabilization or management of neurological symptoms aligns with the use of N07B, which is often prescribed for neurological conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #26381:
+First visit:
+Original diagnoses: [@Cerebral aneurysm, nonruptured@, @Atrial fibrillation@]
+New diagnoses: [@Opioid type dependence, unspecified@]
+Original procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@, @Arteriography of cerebral arteries@]
+New procedures: [@Alcohol rehabilitation and detoxification@]
+Original medications: [D10A, A03B, A12B, C07A, A01A, A12C, B01A]
+New medications: [N07B, N05B]
+
+Second visit:
+Original diagnoses: [@Subarachnoid hemorrhage@, @Obstructive hydrocephalus@, @Pneumonitis due to inhalation of food or vomitus@, @Pneumonia due to Hemophilus influenzae [H. influenzae]@, @Meningitis, unspecified@, @Cardiac complications, not elsewhere classified@, @Urinary tract infection, site not specified@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Atrial fibrillation@]
+New diagnoses: [@Opioid type dependence, continuous@]
+Original procedures: [@Ventricular shunt to extracranial site NEC@, @Other diagnostic procedures on brain and cerebral meninges@, @Enteral infusion of concentrated nutritional substances@, @Arteriography of cerebral arteries@, @Endovascular (total) embolization or occlusion of head and neck vessels@, @Spinal tap@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Cisternal puncture@]
+Original medications: [A07D, B02B, D04A, J01C, C02D, N05A, N03A, N05B, R01A, J01M, N01A, N06A, N05C, R03A, A12A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [N07B, M03B]
+---

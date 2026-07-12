@@ -1,0 +1,137 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D10A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D10A.
+- We also have a list of medical variables possibly associated with D10A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of malar and maxillary bones@, @Closed fracture of orbital floor (blow-out)@, @Cephalosporin group causing adverse effects in therapeutic use@, @Closed fracture of nasal bones@, @Closed fracture of other facial bones@, @Open wound of forehead, without mention of complication@, @Defibrination syndrome@, @Infection of amniotic cavity, delivered, with or without mention of antepartum condition@, @Bell's palsy@, @Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@].
+Procedures: [@Excision of Left Sphenoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Right Maxillary Sinus, Percutaneous Endoscopic Approach@, @Excision of Left Ethmoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Right Ethmoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Left Maxillary Sinus, Percutaneous Endoscopic Approach@, @Excision of Right Sphenoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Nasal Turbinate, Percutaneous Endoscopic Approach, Diagnostic@, @Other repair of the cruciate ligaments@, @Excision of dental lesion of jaw@, @Infusion of drotrecogin alfa (activated)@].
+Medications: [J01G, B02A, M03A, G03X, P01A, J05A, D01A, L04A, D06A, A11C, D06B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10404505:
+First visit
+Diagnoses: [@Streptococcal septicemia@, @Metabolic encephalopathy@, @Cellulitis and abscess of leg, except foot@, @Urinary tract infection, site not specified@, @Acidosis@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Other and unspecified Escherichia coli [E. coli]@, @Knee joint replacement@, @Other psoriasis@, @Other and unspecified hyperlipidemia@, @Obesity, unspecified@, @History of fall@, @Personal history of tobacco use@, @Urinary incontinence, unspecified@, @Peripheral vascular disease, unspecified@]
+Procedures: [@Central venous catheter placement with guidance@, @Diagnostic ultrasound of heart@]
+Medications: [G04B, C03A, J01C, J01M, C09A, C01B, H04A, C10A, A04A, J01D, N06A, A07A, C07A, A02B, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Body Mass Index 40 and over, adult@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Mitral valve disorders@, @Obesity, unspecified@]
+Procedures: [@Total knee replacement@]
+Medications: [A10B, C03A, C09A, D04A, H04A, C10A, A04A, J01D, A02A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Body Mass Index 45.0-49.9, adult@, @Morbid obesity@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other alteration of consciousness@, @Rash and other nonspecific skin eruption@]
+Procedures: [@Total knee replacement@]
+Medications: [G04B, A10B, C03A, D07A, C09A, H04A, C10A, A04A, J01D, A02A, C07A, A12A, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10237677:
+First visit
+Diagnoses: [@Nonrheumatic aortic (valve) stenosis@, @Other postprocedural shock, initial encounter@, @Acidosis@, @Hemorrhagic disorder due to extrinsic circulating anticoagulants@, @Chronic diastolic (congestive) heart failure@, @Acute posthemorrhagic anemia@, @Type 2 diabetes mellitus without complications@, @Hyperlipidemia, unspecified@, @Presence of cardiac pacemaker@, @Presence of artificial knee joint, bilateral@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Essential (primary) hypertension@, @Other reconstructive surgery as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Encounter for examination for normal comparison and control in clinical research program@]
+Procedures: [@Replacement of Aortic Valve with Zooplastic Tissue, Percutaneous Approach@, @Repair Left Femoral Artery, Open Approach@, @Extirpation of Matter from Left Upper Leg Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [A03B, C08C, C09A, H04A, A12B, C03C, J01D, A10A, A07A, A12A, A01A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10120556:
+First visit
+Diagnoses: [@Other cholangitis@, @Obstruction of bile duct@, @Metabolic encephalopathy@, @Liver cell carcinoma@, @Bacteremia@, @Portal hypertension@, @Secondary esophageal varices without bleeding@, @Acute kidney failure, unspecified@, @Congenital insufficiency of aortic valve@, @Enterococcus as the cause of diseases classified elsewhere@, @Nonalcoholic steatohepatitis (NASH)@, @Other cirrhosis of liver@, @Other diseases of stomach and duodenum@, @Type 2 diabetes mellitus without complications@, @Long term (current) use of insulin@, @Essential (primary) hypertension@, @Parkinson's disease@, @Gout, unspecified@, @Acquired absence of other specified parts of digestive tract@, @Personal history of nicotine dependence@, @Encounter for palliative care@, @Gastro-esophageal reflux disease without esophagitis@, @Contact with and (suspected) exposure to COVID-19@]
+Procedures: [@Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Extirpation of Matter from Common Bile Duct, Via Natural or Artificial Opening Endoscopic@]
+Medications: [G04B, M04A, C01E, A10A, A07A, A02A, A12A, N02A, B05C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D10A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D10A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D10A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D10A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10404505:**
+  - **First Visit:** This patient presents with a complex medical history including severe infections such as streptococcal septicemia and cellulitis, alongside metabolic issues like diabetes and acidosis. They also have chronic conditions such as hypertension and chronic kidney disease. The patient has undergone procedures like central venous catheter placement and heart ultrasound, indicating a need for close monitoring. Medications include a range of antibiotics, antihypertensives, and treatments for diabetes and hyperlipidemia.
+  - **Second Visit:** The focus shifts to musculoskeletal issues, with osteoarthrosis and obesity being prominent. The patient underwent a total knee replacement, suggesting significant joint deterioration. Diabetes and hypertension remain consistent health concerns, with medications adjusted to manage these chronic conditions.
+  - **Third Visit:** The patient's obesity has worsened, now classified as morbid. They continue to manage diabetes, hypertension, and hyperlipidemia. The total knee replacement indicates ongoing joint issues. A new skin condition has emerged, possibly related to their chronic health issues.
+
+- **Patient #10237677:**
+  - **First Visit:** This patient deals with significant cardiovascular issues, including aortic stenosis and heart failure, necessitating procedures like aortic valve replacement and femoral artery repair. They also have diabetes and hyperlipidemia, which are managed alongside hypertension. The presence of a cardiac pacemaker and artificial knee joints suggests a history of extensive surgical interventions. Medications focus on cardiovascular support, diabetes management, and anticoagulation.
+
+- **Patient #10120556:**
+  - **First Visit:** This patient has a complex hepatic and gastrointestinal profile, with conditions like liver cell carcinoma, cirrhosis, and portal hypertension. They also face metabolic challenges, including diabetes and Parkinson's disease. Procedures focus on bile duct management, reflecting significant liver dysfunction. Medications include treatments for gout, hypertension, and gastrointestinal issues, alongside insulin for diabetes.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #10404505** is the most suitable candidate for receiving D10A. This patient has a history of skin conditions (psoriasis and nonspecific skin eruptions) and obesity, which could potentially benefit from D10A, typically used for dermatological conditions. The presence of chronic conditions like diabetes and hypertension may also align with the potential benefits of D10A, given its association with certain dermatological and metabolic conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10404505:
+
+First visit:
+Original diagnoses: [@Streptococcal septicemia@, @Metabolic encephalopathy@, @Cellulitis and abscess of leg, except foot@, @Urinary tract infection, site not specified@, @Acidosis@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Other and unspecified Escherichia coli [E. coli]@, @Knee joint replacement@, @Other psoriasis@, @Other and unspecified hyperlipidemia@, @Obesity, unspecified@, @History of fall@, @Personal history of tobacco use@, @Urinary incontinence, unspecified@, @Peripheral vascular disease, unspecified@]
+New diagnoses: [@Closed fracture of nasal bones@, @Bell's palsy@]
+Original procedures: [@Central venous catheter placement with guidance@, @Diagnostic ultrasound of heart@]
+New procedures: [@Excision of Nasal Turbinate, Percutaneous Endoscopic Approach, Diagnostic@]
+Original medications: [G04B, C03A, J01C, J01M, C09A, C01B, H04A, C10A, A04A, J01D, N06A, A07A, C07A, A02B, B05C, A12C, N02B, B01A, A06A]
+New medications: [D10A, J01G]
+
+Second visit:
+Original diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Body Mass Index 40 and over, adult@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Mitral valve disorders@, @Obesity, unspecified@]
+New diagnoses: [@Closed fracture of malar and maxillary bones@]
+Original procedures: [@Total knee replacement@]
+New procedures: []
+Original medications: [A10B, C03A, C09A, D04A, H04A, C10A, A04A, J01D, A02A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [D10A]
+
+Third visit:
+Original diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Body Mass Index 45.0-49.9, adult@, @Morbid obesity@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other alteration of consciousness@, @Rash and other nonspecific skin eruption@]
+New diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@]
+Original procedures: [@Total knee replacement@]
+New procedures: []
+Original medications: [G04B, A10B, C03A, D07A, C09A, H04A, C10A, A04A, J01D, A02A, C07A, A12A, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [D10A, L04A]
+---

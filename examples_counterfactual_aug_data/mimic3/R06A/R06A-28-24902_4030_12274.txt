@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R06A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R06A.
+- We also have a list of medical variables possibly associated with R06A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@M?ni?re's disease, unspecified@, @Swelling, mass, or lump in chest@, @Brachial neuritis or radiculitis NOS@, @Extrinsic asthma, unspecified@, @Staphylococcal meningitis@, @Amphetamine or related acting sympathomimetic abuse, unspecified@, @Accidental poisoning by aromatic analgesics, not elsewhere classified@, @Congenital pigmentary anomalies of skin@, @Inhalation and ingestion of food causing obstruction of respiratory tract or suffocation@, @Personal history of allergy to other specified medicinal agents@].
+Procedures: [@Other excision of vessels, abdominal veins@, @Thymectomy, not otherwise specified@, @Other surgical occlusion of vessels, other vessels of head and neck@, @Exchange transfusion@, @Replacement of cast on lower limb@, @Endarterectomy, other thoracic vessels@, @Open biopsy of thyroid gland@, @Rotator cuff repair@, @Injection of anesthetic into sympathetic nerve for analgesia@, @Biopsy of bone, radius and ulna@].
+Medications: [R01B, R03D, P01B, G02C, G03X, G03C, L01C, D07A, D06B, R05D, A02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #24902:
+First visit
+Diagnoses: [@Unspecified pleural effusion@, @Urinary tract infection, site not specified@, @Other specified noninflammatory disorders of vagina@, @Unspecified essential hypertension@]
+Procedures: [@Other total excision of thymus@, @Other dilation and curettage@, @Closed biopsy of uterus@, @Therapeutic plasmapheresis@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N07A, C05A, D07A, A07E, C02D, N06A, R03A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other pulmonary embolism and infarction@, @Myasthenia gravis without (acute) exacerbation@, @Acute respiratory failure@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Esophageal reflux@, @Hypotension, unspecified@]
+Procedures: [@Interruption of the vena cava@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Arteriography of pulmonary arteries@, @Angioplasty of other non-coronary vessel(s)@]
+Medications: [C01C, B05C, A01A, A12C, B01A]
+Third visit
+Diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Unspecified essential hypertension@]
+Procedures: [@Other endoscopy of small intestine@, @Endoscopic control of gastric or duodenal bleeding@, @Therapeutic plasmapheresis@]
+Medications: [L04A, A10B, N07A, D07A, B02B, A07E, J01M, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #4030:
+First visit
+Diagnoses: [@Acute and subacute bacterial endocarditis@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, other streptococcus@]
+Procedures: [@Open and other replacement of mitral valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M01A, C01E, N07A, C01D, D04A, C01C, N01A, A10A, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Acute and subacute bacterial endocarditis@, @Congestive heart failure, unspecified@, @Pulmonary collapse@, @Anemia, unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, other streptococcus@, @Pain in limb@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [D06A, C01E, D04A, J01C, C09A, C01C, N05B, N05C, A07A, C03C, N02A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #12274:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Acute kidney failure, unspecified@, @Severe sepsis@, @Unspecified essential hypertension@, @Dysthymic disorder@, @Posttraumatic stress disorder@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [N07B, J01F, C08C, J01C, J01D, N03A, C09A, C01C, R01A, N06A, R03A, A07A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Dissection of carotid artery@, @Occlusion and stenosis of carotid artery with cerebral infarction@, @Hemiplegia, unspecified, affecting nondominant side@, @Fall from other slipping, tripping, or stumbling@, @Alcohol abuse, unspecified@, @Posttraumatic stress disorder@, @Other acquired absence of organ@, @Attention deficit disorder with hyperactivity@, @Dysthymic disorder@, @Other late effects of cerebrovascular disease, facial weakness@]
+Procedures: [@Percutaneous angioplasty of extracranial vessel(s)@, @Injection or infusion of thrombolytic agent@, @Percutaneous insertion of carotid artery stent(s)@, @Arteriography of cerebral arteries@]
+Medications: [A11D, N07B, R05C, B03B, N05A, N03A, C01C, N06A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R06A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R06A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R06A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R06A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #24902:**
+- **First Visit:** This patient presented with a range of conditions including pleural effusion, a urinary tract infection, and essential hypertension. They underwent procedures like thymus excision and therapeutic plasmapheresis, indicating complex medical needs. The medication regimen included treatments for hypertension and respiratory issues.
+- **Second Visit:** The patient experienced pulmonary embolism, myasthenia gravis, and respiratory failure, suggesting severe cardiovascular and respiratory challenges. Procedures were focused on vascular interventions, and medications included anticoagulants and cardiovascular support.
+- **Third Visit:** The patient had a duodenal ulcer with bleeding and gallbladder issues, alongside persistent hypertension. Endoscopic procedures were performed to manage gastrointestinal bleeding, and medications continued to address a mix of chronic conditions.
+
+**Patient #4030:**
+- **First Visit:** This patient had bacterial endocarditis and a streptococcal infection, requiring mitral valve replacement and extracorporeal circulation. The medication list was extensive, addressing cardiovascular and infection-related needs.
+- **Second Visit:** The patient continued to struggle with endocarditis and developed congestive heart failure and pulmonary collapse. A venous catheterization was performed, and medications targeted heart failure, infections, and pain management.
+
+**Patient #12274:**
+- **First Visit:** The patient had severe sepsis, pneumonia, and acute kidney failure, indicating critical systemic infections and organ dysfunction. The treatment included antibiotics and cardiovascular medications.
+- **Second Visit:** The patient suffered a carotid artery dissection leading to a cerebral infarction, resulting in hemiplegia and facial weakness. Procedures focused on vascular interventions, and medications addressed neurological and psychiatric conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #24902** is the most suitable candidate for receiving R06A. The presence of respiratory conditions such as pleural effusion and respiratory failure, alongside hypertension and gastrointestinal issues, suggests that R06A, which is often used for respiratory and allergic conditions, could potentially benefit this patient by addressing respiratory symptoms and related complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #24902:
+
+First visit:
+Original diagnoses: [@Unspecified pleural effusion@, @Urinary tract infection, site not specified@, @Other specified noninflammatory disorders of vagina@, @Unspecified essential hypertension@]
+New diagnoses: [@Extrinsic asthma, unspecified@, @Personal history of allergy to other specified medicinal agents@]
+Original procedures: [@Other total excision of thymus@, @Other dilation and curettage@, @Closed biopsy of uterus@, @Therapeutic plasmapheresis@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [N07A, C05A, D07A, A07E, C02D, N06A, R03A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [R06A, R01B]
+
+Second visit:
+Original diagnoses: [@Other pulmonary embolism and infarction@, @Myasthenia gravis without (acute) exacerbation@, @Acute respiratory failure@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Esophageal reflux@, @Hypotension, unspecified@]
+New diagnoses: [@Extrinsic asthma, unspecified@]
+Original procedures: [@Interruption of the vena cava@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Arteriography of pulmonary arteries@, @Angioplasty of other non-coronary vessel(s)@]
+New procedures: []
+Original medications: [C01C, B05C, A01A, A12C, B01A]
+New medications: [R06A, R03D]
+
+Third visit:
+Original diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Unspecified essential hypertension@]
+New diagnoses: []
+Original procedures: [@Other endoscopy of small intestine@, @Endoscopic control of gastric or duodenal bleeding@, @Therapeutic plasmapheresis@]
+New procedures: []
+Original medications: [L04A, A10B, N07A, D07A, B02B, A07E, J01M, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [R06A]
+---

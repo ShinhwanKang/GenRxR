@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C09A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C09A.
+- We also have a list of medical variables possibly associated with C09A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Delusional disorder@, @Bipolar I disorder, most recent episode (or current) manic, unspecified@, @Acute myocardial infarction of other inferior wall, initial episode of care@, @Anoxic brain damage@, @Arthropathy associated with neurological disorders@, @Unspecified essential hypertension@, @Other and unspecified agents primarily affecting the cardiovascular system causing adverse effects in therapeutic use@, @Cellulitis and abscess of toe, unspecified@, @Automatic implantable cardiac defibrillator in situ@, @Coronary atherosclerosis of autologous vein bypass graft@].
+Procedures: [@Other cardiovascular stress test@, @Replacement of automatic cardioverter/defibrillator lead(s) only@, @Ankle fusion@, @Other fusion of foot@, @Other soft tissue x-ray of upper limb@, @Dilation of Coronary Artery, Two Arteries, Bifurcation, with Drug-eluting Intraluminal Device, Percutaneous Approach@, @Other and unspecified radical abdominal hysterectomy@, @Removal of foreign body from peritoneal cavity@, @Revision of lead [electrode]@, @Insertion of sternal fixation device with rigid plates@].
+Medications: [A16A, C10A, C07A, C03A, A10B, C08C, B01A, A03B, H05B, A01A, H03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10574208:
+First visit
+Diagnoses: [@Abdominal pain, unspecified site@, @Anxiety state, unspecified@, @Intestinal bypass or anastomosis status@, @Personal history of malignant neoplasm of other gastrointestinal tract@, @Esophageal reflux@, @Dyskinesia of esophagus@, @Gastroparesis@, @Posttraumatic stress disorder@, @Unspecified acquired hypothyroidism@, @Pure hypercholesterolemia@, @Raynaud's syndrome@, @Family history of malignant neoplasm of gastrointestinal tract@, @Family history of other cardiovascular diseases@]
+Procedures: [@Injection or infusion of other therapeutic or prophylactic substance@, @Magnetic resonance imaging of other and unspecified sites@]
+Medications: [A03B, A03F, C05A, M01A, N01A, H03A, D04A, N05A, N03A, N05B, C10A, A04A, N06A, N02A, N02B, B01A, A06A]
+
+Patient #10060142:
+First visit
+Diagnoses: [@Chronic pancreatitis@, @Cyst and pseudocyst of pancreas@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Esophageal reflux@, @Barrett's esophagus@, @Anxiety state, unspecified@, @Personal history of tobacco use@, @Family history of malignant neoplasm of trachea, bronchus, and lung@, @Unspecified pleural effusion@]
+Procedures: [@Other endoscopy of small intestine@, @Drainage of pancreatic cyst by catheter@, @Diagnostic ultrasound of digestive system@]
+Medications: [J01M, N05B, A12A, A02B, N02A, B01A]
+Second visit
+Diagnoses: [@Acute pancreatitis@, @Cyst and pseudocyst of pancreas@, @Other specified diseases of pancreas@, @Iron deficiency anemia, unspecified@, @Esophageal reflux@, @Barrett's esophagus@, @Anxiety state, unspecified@, @Other chronic pain@, @Abdominal pain, unspecified site@, @Thoracic or lumbosacral neuritis or radiculitis, unspecified@]
+Procedures: [@Insertion of (naso-)intestinal tube@, @Other endoscopy of small intestine@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [H01C, A09A, B03B, J01M, A12A, A01A, A02B, N02A, A12C, N02B, A06A]
+Third visit
+Diagnoses: [@Acute pancreatitis@, @Cyst and pseudocyst of pancreas@, @Chronic pancreatitis@, @Personal history of tobacco use@, @Anxiety state, unspecified@, @Barrett's esophagus@, @Iron deficiency anemia, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@]
+Medications: [A12A, A02B, N02A, A12C, B01A]
+
+Patient #10380003:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Old myocardial infarction@, @Percutaneous transluminal coronary angioplasty status@, @Chronic obstructive asthma, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Obesity, unspecified@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Depressive disorder, not elsewhere classified@, @Bariatric surgery status@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of one vascular stent@, @Procedure on single vessel@]
+Medications: [R06A, A03B, N05A, R03A, C10A, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Atherosclerotic heart disease of native coronary artery with unstable angina pectoris@, @Unspecified diastolic (congestive) heart failure@, @Body mass index [BMI] 40.0-44.9, adult@, @Presence of aortocoronary bypass graft@, @Hyperlipidemia, unspecified@, @Type 2 diabetes mellitus without complications@, @Chronic obstructive pulmonary disease, unspecified@, @Hypertensive heart disease with heart failure@, @Obstructive sleep apnea (adult) (pediatric)@, @Gastro-esophageal reflux disease without esophagitis@, @Iron deficiency anemia, unspecified@, @Major depressive disorder, single episode, unspecified@, @Anxiety disorder, unspecified@, @Obesity, unspecified@, @Personal history of nicotine dependence@, @Bariatric surgery status@]
+Procedures: [@Fluoroscopy of Multiple Coronary Arteries using Other Contrast@]
+Medications: [C01D, N05B, C03C, A10A, A12C, B01A]
+Third visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Chronic obstructive asthma, unspecified@, @Percutaneous transluminal coronary angioplasty status@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Morbid obesity@, @Dysthymic disorder@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of two vascular stents@, @Procedure on single vessel@]
+Medications: [R06A, M03B, N05C, N05A, R03A, C10A, N06A, A02A, C07A, A01A, A02B, N02A, N02B, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C09A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C09A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C09A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C09A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10574208:**
+This patient presents with a complex history of gastrointestinal issues, including abdominal pain, esophageal reflux, and gastroparesis. There is a notable history of anxiety and PTSD, along with hypothyroidism and hypercholesterolemia. The patient also has a family history of gastrointestinal and cardiovascular diseases. The treatments have included various medications for gastrointestinal, cardiovascular, and mental health conditions, as well as imaging procedures. The presence of hypercholesterolemia and a family history of cardiovascular diseases could make this patient a candidate for cardiovascular medications, though the current focus seems more on managing gastrointestinal and mental health issues.
+
+**Patient #10060142:**
+This patient has a recurring theme of pancreatic issues, including chronic and acute pancreatitis, along with cysts. There are also concerns about esophageal conditions like Barrett's esophagus and reflux. Anxiety and a history of tobacco use are present, contributing to the patient's overall health profile. Treatments have included endoscopic procedures and nutritional support. The patient's condition is primarily centered around gastrointestinal and pancreatic health, with some cardiovascular risk factors present, such as tobacco use and anxiety, which could be relevant for C09A consideration.
+
+**Patient #10380003:**
+This patient has significant cardiovascular issues, including coronary artery disease, a history of myocardial infarction, and hypertension. There is also a presence of type 2 diabetes, obesity, and obstructive sleep apnea, which complicate the cardiovascular profile. The patient has undergone multiple cardiac procedures, including angioplasty and stenting, and is on a regimen of cardiovascular and diabetes medications. The presence of hypertension and coronary artery disease makes this patient a strong candidate for medications like C09A, which are often used to manage cardiovascular conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10380003** is the most suitable candidate for receiving C09A. This decision is based on their extensive history of cardiovascular issues, including coronary artery disease and hypertension, which are directly relevant to the therapeutic use of C09A. The patient's comorbidities, such as diabetes and obesity, further emphasize the need for comprehensive cardiovascular management.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10380003:
+
+First visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Old myocardial infarction@, @Percutaneous transluminal coronary angioplasty status@, @Chronic obstructive asthma, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Obesity, unspecified@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Depressive disorder, not elsewhere classified@, @Bariatric surgery status@]
+New diagnoses: [@Unspecified essential hypertension@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of one vascular stent@, @Procedure on single vessel@]
+New procedures: []
+Original medications: [R06A, A03B, N05A, R03A, C10A, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+New medications: [C09A]
+
+Second visit:
+Original diagnoses: [@Atherosclerotic heart disease of native coronary artery with unstable angina pectoris@, @Unspecified diastolic (congestive) heart failure@, @Body mass index [BMI] 40.0-44.9, adult@, @Presence of aortocoronary bypass graft@, @Hyperlipidemia, unspecified@, @Type 2 diabetes mellitus without complications@, @Chronic obstructive pulmonary disease, unspecified@, @Hypertensive heart disease with heart failure@, @Obstructive sleep apnea (adult) (pediatric)@, @Gastro-esophageal reflux disease without esophagitis@, @Iron deficiency anemia, unspecified@, @Major depressive disorder, single episode, unspecified@, @Anxiety disorder, unspecified@, @Obesity, unspecified@, @Personal history of nicotine dependence@, @Bariatric surgery status@]
+New diagnoses: [@Unspecified essential hypertension@]
+Original procedures: [@Fluoroscopy of Multiple Coronary Arteries using Other Contrast@]
+New procedures: []
+Original medications: [C01D, N05B, C03C, A10A, A12C, B01A]
+New medications: [C09A]
+
+Third visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Chronic obstructive asthma, unspecified@, @Percutaneous transluminal coronary angioplasty status@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Morbid obesity@, @Dysthymic disorder@]
+New diagnoses: [@Unspecified essential hypertension@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of two vascular stents@, @Procedure on single vessel@]
+New procedures: []
+Original medications: [R06A, M03B, N05C, N05A, R03A, C10A, N06A, A02A, C07A, A01A, A02B, N02A, N02B, B01A]
+New medications: [C09A]
+---

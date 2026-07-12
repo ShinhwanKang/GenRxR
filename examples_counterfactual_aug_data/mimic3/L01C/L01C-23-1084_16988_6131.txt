@@ -1,0 +1,154 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01C.
+- We also have a list of medical variables possibly associated with L01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@, @Fever presenting with conditions classified elsewhere@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Ankylosing spondylitis@, @Other specified aplastic anemias@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Unspecified disorder of adrenal glands@, @Genital herpes, unspecified@, @Hodgkin's disease, unspecified type, unspecified site, extranodal and solid organ sites@].
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Biopsy of uvula and soft palate@, @Open biopsy of thyroid gland@, @Closed [needle] biopsy of tongue@, @Closed [percutaneous] [needle] biopsy of lung@, @Percutaneous vertebroplasty@, @Blepharorrhaphy@, @Injection of other agent into spinal canal@, @Teleradiotherapy using photons@, @Endoscopic excision or destruction of lesion or tissue of lung@].
+Medications: [L01X, L01D, L01B, P01A, M04A, A04A, D06B, B05C, A01A, J02A, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #1084:
+First visit
+Diagnoses: [@Calculus of kidney@, @Unspecified septicemia@, @Hydronephrosis@, @Hypopotassemia@, @Pyelonephritis, unspecified@, @Pure hypercholesterolemia@, @Unspecified sleep apnea@]
+Procedures: [@Percutaneous nephrostomy without fragmentation@]
+Medications: [M03B, D06A, J01C, N03A, N06A, C10A, A07A, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Bladder neck obstruction@, @Personal history of malignant neoplasm of prostate@, @Late effect of radiation@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Obstructive sleep apnea (adult)(pediatric)@]
+Procedures: [@Radical cystectomy@, @Formation of cutaneous uretero-ileostomy@]
+Medications: [M01A, D01A, D04A, N01A, N05C, A07A, N02A, A12B, B05C, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Poisoning by other sedatives and hypnotics@, @Drug-induced delirium@, @Drug withdrawal@, @Other and unspecified hyperlipidemia@, @Lumbago@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Opioid type dependence, unspecified@, @Benign essential hypertension@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Spinal tap@]
+Medications: [N07B, B03B, N05B, J01M, N01A, N06A, N05C, C10A, A07A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #16988:
+First visit
+Diagnoses: [@Diverticulosis of colon with hemorrhage@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Aortic valve disorders@, @Diseases of tricuspid valve@, @Paroxysmal ventricular tachycardia@, @Dehydration@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Esophageal reflux@, @Long-term (current) use of anticoagulants@, @Heart valve replaced by other means@, @Unspecified essential hypertension@]
+Procedures: [@Other endoscopy of small intestine@, @Colonoscopy@, @Arteriography of other intra-abdominal arteries@, @Transfusion of packed cells@, @Computerized axial tomography of abdomen@]
+Medications: [B03B, C10A, A12A, C03C, C07A, B05C, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Cardiac complications, not elsewhere classified@, @Cardiac arrest@, @Hematoma complicating a procedure@, @Other specified conduction disorders@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Heart valve replaced by other means@, @Long-term (current) use of anticoagulants@, @Encounter for therapeutic drug monitoring@, @Esophageal reflux@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Asbestosis@]
+Procedures: [@Mediastinoscopy@, @Biopsy of lymphatic structure@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other bronchoscopy@, @Cardiopulmonary resuscitation, not otherwise specified@, @Insertion of endotracheal tube@, @Diagnostic ultrasound of heart@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@, @Other esophagoscopy@]
+Medications: [G04C, M03A, C09C, D10A, D04A, C01C, R01A, N01A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute on chronic combined systolic and diastolic heart failure@, @Pneumonia, organism unspecified@, @Unspecified pleural effusion@, @Burkitt's tumor or lymphoma, unspecified site, extranodal and solid organ sites@, @Cellulitis and abscess of upper arm and forearm@, @Long-term (current) use of anticoagulants@, @Atrial fibrillation@, @Adult failure to thrive@, @Heart valve replaced by other means@, @Esophageal reflux@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Diverticulosis of colon (without mention of hemorrhage)@, @Pure hypercholesterolemia@, @Hypoxemia@, @Congestive heart failure, unspecified@]
+Procedures: [@Thoracentesis@, @Insertion of intercostal catheter for drainage@, @Venous catheterization, not elsewhere classified@]
+Medications: [C01A, C01E, A03F, A04A, C01B, J01D, N06A, C10A, A07A, C03C, N02A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #6131:
+First visit
+Diagnoses: [@Closed fracture of acetabulum@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Injury to other intra-abdominal organs without mention of open wound into cavity, peritoneum@, @Closed fracture of five ribs@, @Closed fracture of sternum@]
+Procedures: [@Interruption of the vena cava@, @Exploratory laparotomy@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of intercostal catheter for drainage@, @Phlebography of other Intra-Abdominal veins using contrast material@, @Other myectomy@, @Other immobilization, pressure, and attention to wound@, @Other irrigation of wound@]
+Medications: [N04B, D06B, M03A, B02B, A04A, C01B, J01C, C01C, N05B, R01A, N01A, A10A, R03A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Severe sepsis@, @Pneumonia, organism unspecified@, @Intestinal infection due to Clostridium difficile@, @Urinary tract infection, site not specified@, @Pulmonary collapse@, @Acute respiratory failure@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Fiber-optic bronchoscopy@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [N04B, M03B, D10A, D06A, C01E, R05C, A02A, N05A, N03A, N05B, R01A, N01A, N05C, R03A, A07A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #1084:**
+- **First Visit:** This patient initially presented with conditions related to the urinary system, including kidney stones and hydronephrosis, alongside a bacterial infection and electrolyte imbalance. The treatment involved a procedure to relieve kidney obstruction.
+- **Second Visit:** The patient had a history of prostate cancer and underwent significant urological surgery. They also had hypertension and thyroid issues, which were managed with medications.
+- **Third Visit:** The patient experienced complications from medication, including delirium and withdrawal symptoms. They also had chronic conditions such as hypertension and hyperlipidemia. Respiratory support was required due to severe reactions.
+
+**Patient #16988:**
+- **First Visit:** This patient had complex cardiac issues, including heart failure and arrhythmias, alongside gastrointestinal problems like diverticulosis. They were on anticoagulants and underwent various diagnostic and therapeutic procedures.
+- **Second Visit:** The patient experienced cardiac complications, requiring intensive interventions such as CPR and mechanical ventilation. They also had respiratory and prostate-related conditions.
+- **Third Visit:** The patient continued to struggle with heart failure and respiratory issues, including pneumonia and pleural effusion. They had a history of lymphoma, which could potentially justify the use of L01C.
+
+**Patient #6131:**
+- **First Visit:** This patient suffered from multiple traumatic injuries, including fractures and internal organ damage, requiring extensive surgical and supportive care.
+- **Second Visit:** The patient developed severe infections and respiratory failure, necessitating prolonged mechanical ventilation and nutritional support. Their condition was critical, with multiple organ systems affected.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient:** Patient #16988
+
+**Reasoning:** Patient #16988 is the most plausible candidate for receiving L01C due to their history of lymphoma, which is a condition that could potentially benefit from antineoplastic therapy. The patient's ongoing cardiac and respiratory issues also align with the need for comprehensive management, including potential cancer treatment.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #16988:
+
+**First visit:**
+- Original diagnoses: [@Diverticulosis of colon with hemorrhage@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Aortic valve disorders@, @Diseases of tricuspid valve@, @Paroxysmal ventricular tachycardia@, @Dehydration@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Esophageal reflux@, @Long-term (current) use of anticoagulants@, @Heart valve replaced by other means@, @Unspecified essential hypertension@]
+- New diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@]
+- Original procedures: [@Other endoscopy of small intestine@, @Colonoscopy@, @Arteriography of other intra-abdominal arteries@, @Transfusion of packed cells@, @Computerized axial tomography of abdomen@]
+- New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+- Original medications: [B03B, C10A, A12A, C03C, C07A, B05C, A12C, B01A, A02B]
+- New medications: [L01C, L01X]
+
+**Second visit:**
+- Original diagnoses: [@Cardiac complications, not elsewhere classified@, @Cardiac arrest@, @Hematoma complicating a procedure@, @Other specified conduction disorders@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Heart valve replaced by other means@, @Long-term (current) use of anticoagulants@, @Encounter for therapeutic drug monitoring@, @Esophageal reflux@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Asbestosis@]
+- New diagnoses: [@Fever presenting with conditions classified elsewhere@]
+- Original procedures: [@Mediastinoscopy@, @Biopsy of lymphatic structure@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other bronchoscopy@, @Cardiopulmonary resuscitation, not otherwise specified@, @Insertion of endotracheal tube@, @Diagnostic ultrasound of heart@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@, @Other esophagoscopy@]
+- New procedures: [@Teleradiotherapy using photons@]
+- Original medications: [G04C, M03A, C09C, D10A, D04A, C01C, R01A, N01A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+- New medications: [L01C, L01D]
+
+**Third visit:**
+- Original diagnoses: [@Acute on chronic combined systolic and diastolic heart failure@, @Pneumonia, organism unspecified@, @Unspecified pleural effusion@, @Burkitt's tumor or lymphoma, unspecified site, extranodal and solid organ sites@, @Cellulitis and abscess of upper arm and forearm@, @Long-term (current) use of anticoagulants@, @Atrial fibrillation@, @Adult failure to thrive@, @Heart valve replaced by other means@, @Esophageal reflux@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Diverticulosis of colon (without mention of hemorrhage)@, @Pure hypercholesterolemia@, @Hypoxemia@, @Congestive heart failure, unspecified@]
+- New diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@]
+- Original procedures: [@Thoracentesis@, @Insertion of intercostal catheter for drainage@, @Venous catheterization, not elsewhere classified@]
+- New procedures: [@Endoscopic excision or destruction of lesion or tissue of lung@]
+- Original medications: [C01A, C01E, A03F, A04A, C01B, J01D, N06A, C10A, A07A, C03C, N02A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+- New medications: [L01C, L01B]
+---

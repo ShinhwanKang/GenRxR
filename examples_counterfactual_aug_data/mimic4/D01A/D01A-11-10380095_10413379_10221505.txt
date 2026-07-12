@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D01A.
+- We also have a list of medical variables possibly associated with D01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Candidiasis of other urogenital sites@, @Hallucinations@, @Major depressive disorder, recurrent, unspecified@, @Peripheral stem cells replaced by transplant@, @Candidiasis of mouth@, @Defibrination syndrome@, @Long-term (current) use of antibiotics@, @Candidiasis of vulva and vagina@, @Personal history of alcoholism@, @Acute myeloid leukemia, without mention of having achieved remission@].
+Procedures: [@Other transplant of liver@, @Allogeneic bone marrow transplant without purging@, @Total hepatectomy@, @Cord blood stem cell transplant@, @Inspection of Liver, Open Approach@, @Homotransplant of pancreas@, @Other operations on intestines@, @Replacement of Thoracic Aorta, Descending with Zooplastic Tissue, Open Approach@, @Change Drainage Device in Spleen, External Approach@, @Suture of laceration of esophagus@].
+Medications: [L01A, D06B, J01A, L01D, J02A, A05A, J05A, J01G, L01B, L04A, R01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10380095:
+First visit
+Diagnoses: [@Cervical spondylosis with myelopathy@, @Tobacco use disorder@, @Arthrodesis status@, @Unspecified essential hypertension@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Home accidents@]
+Procedures: [@Refusion of other cervical spine, posterior column, posterior technique@, @Refusion of dorsal and dorsolumbar spine, posterior column, posterior technique@, @Fusion or refusion of 9 or more vertebrae@, @Excision of bone for graft, other bones@]
+Medications: [M03B, N01A, C08C, A12B, J01D, C07A, A12A, A01A, A02B, N02A, N02B, A06A]
+Second visit
+Diagnoses: [@Acute systolic (congestive) heart failure@, @Chronic obstructive pulmonary disease with (acute) exacerbation@, @Hypertensive heart disease with heart failure@, @Tobacco use@, @Other problems related to lifestyle@, @Elevation of levels of liver transaminase levels@, @Spinal stenosis, cervical region@, @Arthrodesis status@, @Bradycardia, unspecified@, @Other cardiomyopathies@, @Bifascicular block@]
+Procedures: [@Insertion of Pacemaker, Dual Chamber into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Ventricle, Percutaneous Approach@, @Insertion of Pacemaker Lead into Right Atrium, Percutaneous Approach@, @Measurement of Cardiac Sampling and Pressure, Left Heart, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Low Osmolar Contrast@]
+Medications: [C01D, B03B, C02D, C03C, C07A, N02A, A06A]
+
+Patient #10413379:
+First visit
+Diagnoses: [@Lumbosacral spondylosis without myelopathy@, @Pulmonary collapse@, @Closed fracture of lumbar vertebra without mention of spinal cord injury@, @Hypoxemia@, @Tachycardia, unspecified@, @Asthma, unspecified type, unspecified@, @Esophageal reflux@]
+Procedures: [@Lumbar and lumbosacral fusion of the anterior column, anterior technique@, @Excision of intervertebral disc@, @Internal fixation of bone without fracture reduction, other bones@, @Fusion or refusion of 2-3 vertebrae@, @Insertion of interbody spinal fusion device@, @Insertion of recombinant bone morphogenetic protein@]
+Medications: [D04A, N05A, R03A, N03A, J01D, N06A, A02A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Hematoma complicating a procedure@, @Hemoperitoneum (nontraumatic)@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Paralytic ileus@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Asthma, unspecified type, unspecified@, @Esophageal reflux@, @Obstructive sleep apnea (adult)(pediatric)@, @Anemia, unspecified@, @Heart disease, unspecified@]
+Procedures: [@Reopening of recent laparotomy site@, @Other repair of abdominal wall@, @Application or administration of an adhesion barrier substance@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Diagnostic ultrasound of heart@, @Arterial catheterization@, @Percutaneous abdominal drainage@]
+Medications: [R05C, A03F, M01A, J01C, N01A, N05A, R03A, N03A, A12B, C03C, A04A, J01D, N06A, A10A, A07A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10221505:
+First visit
+Diagnoses: [@Post term pregnancy, delivered, with or without mention of antepartum condition@, @Previous cesarean delivery, delivered, with or without mention of antepartum condition@, @Elderly multigravida, delivered with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@]
+Procedures: [@Low cervical cesarean section@]
+Medications: [J07A, A03F, C05A, M01A, C01E, A04A, A02A, N02B, A06A]
+Second visit
+Diagnoses: [@Other and unspecified cord entanglement, without mention of compression, complicating labor and delivery, delivered, with or without mention of antepartum condition@, @Post term pregnancy, delivered, with or without mention of antepartum condition@, @Surgical or other procedure not carried out because of patient's decision@, @Outcome of delivery, single liveborn@]
+Procedures: [@Low cervical cesarean section@]
+Medications: [A03F, C05A, M01A, C01E, A04A, A02A, A12A, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10380095:**
+  - **First Visit:** This patient has a history of cervical spine issues, including spondylosis and complications from spinal surgeries, which have led to multiple spinal fusion procedures. The patient also deals with hypertension and tobacco use disorder. Medications include muscle relaxants and antihypertensives, likely to manage pain and blood pressure.
+  - **Second Visit:** The patient's condition has progressed to include acute heart failure and chronic obstructive pulmonary disease exacerbation, alongside existing hypertension. The patient underwent pacemaker insertion due to cardiac complications, and medications now include heart failure treatments and diuretics.
+
+- **Patient #10413379:**
+  - **First Visit:** This patient presents with lumbar spine issues, including spondylosis and a lumbar fracture, leading to spinal fusion surgeries. Respiratory issues such as asthma and esophageal reflux are also present, with medications addressing pain, reflux, and asthma.
+  - **Second Visit:** The patient experienced complications from a procedure, resulting in acute kidney and respiratory failure. Additional conditions include anemia and sleep apnea, with treatments involving mechanical ventilation and drainage procedures. Medications now include antibiotics and respiratory support drugs.
+
+- **Patient #10221505:**
+  - **First Visit:** This pregnant patient experienced a post-term delivery with a history of cesarean sections. The delivery was managed via a cesarean section, and medications include those for gastrointestinal issues and pain management.
+  - **Second Visit:** The patient faced complications during labor due to cord entanglement but successfully delivered a single liveborn. The clinical context remains focused on delivery management, with similar medications as the first visit.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #10413379** is the most suitable candidate for receiving D01A. This patient has a history of respiratory issues, including asthma and acute respiratory failure, which could potentially benefit from D01A, especially if it addresses fungal infections that might complicate respiratory conditions. The presence of esophageal reflux and the need for antibiotics also align with potential benefits from D01A, which is often used to treat fungal infections.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10413379:
+First visit:
+Original diagnoses: [@Lumbosacral spondylosis without myelopathy@, @Pulmonary collapse@, @Closed fracture of lumbar vertebra without mention of spinal cord injury@, @Hypoxemia@, @Tachycardia, unspecified@, @Asthma, unspecified type, unspecified@, @Esophageal reflux@]
+New diagnoses: [@Candidiasis of mouth@, @Candidiasis of other urogenital sites@]
+Original procedures: [@Lumbar and lumbosacral fusion of the anterior column, anterior technique@, @Excision of intervertebral disc@, @Internal fixation of bone without fracture reduction, other bones@, @Fusion or refusion of 2-3 vertebrae@, @Insertion of interbody spinal fusion device@, @Insertion of recombinant bone morphogenetic protein@]
+New procedures: []
+Original medications: [D04A, N05A, R03A, N03A, J01D, N06A, A02A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [D01A, J02A]
+
+Second visit:
+Original diagnoses: [@Hematoma complicating a procedure@, @Hemoperitoneum (nontraumatic)@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Paralytic ileus@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Asthma, unspecified type, unspecified@, @Esophageal reflux@, @Obstructive sleep apnea (adult)(pediatric)@, @Anemia, unspecified@, @Heart disease, unspecified@]
+New diagnoses: [@Candidiasis of vulva and vagina@]
+Original procedures: [@Reopening of recent laparotomy site@, @Other repair of abdominal wall@, @Application or administration of an adhesion barrier substance@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Diagnostic ultrasound of heart@, @Arterial catheterization@, @Percutaneous abdominal drainage@]
+New procedures: []
+Original medications: [R05C, A03F, M01A, J01C, N01A, N05A, R03A, N03A, A12B, C03C, A04A, J01D, N06A, A10A, A07A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [D01A, J02A]
+---

@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N06B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N06B.
+- We also have a list of medical variables possibly associated with N06B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Allergic gastroenteritis and colitis@, @Persistent fetal circulation@, @Vascular disorders of male genital organs@, @Subarachnoid hemorrhage following injury without mention of open intracranial wound, with loss of consciousness of unspecified duration@, @Superficial injury of cornea@, @Contusion of orbital tissues@, @Atresia and stenosis of small intestine@, @Hypospadias@, @Other specified perinatal disorders of digestive system@, @Reaction to spinal or lumbar puncture@].
+Procedures: [@Manual rupture of joint adhesions@, @Percutaneous aspiration of prostate@, @Insertion or replacement of external ventricular drain [EVD]@, @Reopening of laminectomy site@, @Insertion of catheter(s) into cranial cavity or tissue@, @Spinal blood patch@, @Other surgical collapse of lung@, @Excision of bone for graft, tibia and fibula@, @Other local excision or destruction of lesion of joint, ankle@, @Lumbar and lumbosacral fusion of the posterior column, posterior technique@].
+Medications: [M01C, G03X, A03A, R01B, L01B, N04B, H03B, N06D, G02C, M03B, A07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20199:
+First visit
+Diagnoses: [@Regional enteritis of small intestine with large intestine@, @Perforation of intestine@, @Peritoneal abscess@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Other partial resection of small intestine@, @Other laparotomy@, @Application or administration of an adhesion barrier substance@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [D01A, B02B, A07E, D04A, A04A, C01B, C01C, J01M, N01A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Unspecified septicemia@, @Sepsis@, @Unspecified protein-calorie malnutrition@, @Regional enteritis of unspecified site@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [J01E, D07A, B03B, A07E, A02A, N05B, J01M, N06A, A07A, A01A, A02B]
+
+Patient #4929:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Acute systolic heart failure@, @Unspecified pleural effusion@, @Hypotension, unspecified@, @Chest pain, unspecified@]
+Procedures: [@Insertion of intercostal catheter for drainage@, @Arterial catheterization@]
+Medications: [R05D, S01E, R05C, C01B, C02D, N03A, N05B, R01A, J01M, N06A, R03A, A12A, N02A, A12B, C07A, B05C, A01A, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Pulmonary congestion and hypostasis@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@, @Personal history of tobacco use@, @Anxiety state, unspecified@, @Other iatrogenic hypotension@, @Unspecified cataract@, @Hypovolemia@, @Other chronic pain@, @Lumbago@]
+Procedures: [@Revision of hip replacement, acetabular component@]
+Medications: [G02C, M01A, J01E, A07E, A04A, A02A, N05A, N03A, N06A, A07A, A12A, C03C, N02A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #28278:
+First visit
+Diagnoses: [@Malignant neoplasm of other specified sites of stomach@, @Secondary malignant neoplasm of small intestine including duodenum@, @Secondary malignant neoplasm of other specified sites@, @Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Pulmonary collapse@, @Cardiac complications, not elsewhere classified@, @Paroxysmal supraventricular tachycardia@, @Removal of other organ (partial) (total) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Esophageal reflux@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Partial gastrectomy with anastomosis to jejunum@, @Regional lymph node excision@, @Other local excision of lesion of duodenum@, @Cholecystectomy@]
+Medications: [N01B, C01B, R03A, A12A, N02A, C07A, B05C, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Peritoneal abscess@, @Other postoperative infection@, @Bacteremia@, @Paroxysmal supraventricular tachycardia@, @Dyspepsia and other specified disorders of function of stomach@, @Removal of other organ (partial) (total) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Anticoagulants causing adverse effects in therapeutic use@, @Personal history of malignant neoplasm of stomach@, @Unspecified essential hypertension@]
+Procedures: [@Percutaneous abdominal drainage@, @Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [D10A, C01E, R05C, A03F, A02A, J01M, N06A, N05C, C10A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N06B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N06B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N06B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N06B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #20199:**
+  - **First Visit:** This patient presents with significant gastrointestinal issues, including regional enteritis affecting both the small and large intestines, and complications such as intestinal perforation and a peritoneal abscess. Cardiac dysrhythmias are also noted. The treatment involved surgical procedures like partial resection of the intestine and laparotomy, alongside nutritional support through parenteral infusion. The medication regimen is extensive, addressing infections, cardiac conditions, and nutritional deficiencies.
+  - **Second Visit:** The patient continues to experience severe complications, now including sepsis and malnutrition, alongside ongoing regional enteritis. Iron deficiency anemia is also present. Treatment focuses on managing infections and nutritional support, with venous catheterization performed for access.
+
+- **Patient #4929:**
+  - **First Visit:** This patient suffers from respiratory and cardiac issues, including pneumonia, pulmonary insufficiency, congestive heart failure, and acute heart failure. Additional complications include urinary tract infection and pleural effusion. Procedures include drainage via intercostal catheter and arterial catheterization. The medication list suggests treatment for cardiac and respiratory conditions, pain, and infections.
+  - **Second Visit:** The focus shifts to complications from surgical implants and anemia, with a history of tobacco use and anxiety noted. The patient also experiences chronic pain and hypotension. A hip replacement revision is performed, and medications address pain, anxiety, and infections.
+
+- **Patient #28278:**
+  - **First Visit:** This patient has a history of malignancies, including stomach and intestinal cancers, alongside gallbladder issues and pulmonary collapse. Cardiac complications and hypertension are also present. Surgical interventions include gastrectomy and cholecystectomy. Medications target cardiac issues, pain, and hypertension.
+  - **Second Visit:** Postoperative infections and bacteremia are prominent, with ongoing cardiac issues and a history of stomach cancer. Procedures focus on drainage and nutritional support. Medications continue to address cardiac conditions, infections, and hypertension.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #4929
+- **Reasoning:** This patient presents with anxiety and chronic pain, which are conditions that could potentially benefit from N06B, a medication class often associated with neurological and psychological conditions. The presence of anxiety and the need for managing chronic pain make this patient a plausible candidate for N06B, as it could help address these issues.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #4929:
+First visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Acute systolic heart failure@, @Unspecified pleural effusion@, @Hypotension, unspecified@, @Chest pain, unspecified@]
+New diagnoses: [@Pneumonia, organism unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Acute systolic heart failure@, @Unspecified pleural effusion@, @Hypotension, unspecified@, @Chest pain, unspecified@, @Anxiety state, unspecified@]
+Original procedures: [@Insertion of intercostal catheter for drainage@, @Arterial catheterization@]
+New procedures: [@Insertion of intercostal catheter for drainage@, @Arterial catheterization@]
+Original medications: [R05D, S01E, R05C, C01B, C02D, N03A, N05B, R01A, J01M, N06A, R03A, A12A, N02A, A12B, C07A, B05C, A01A, B01A, A06A, A02B]
+New medications: [N06B, R05D, S01E, R05C, C01B, C02D, N03A, N05B, R01A, J01M, R03A, A12A, N02A, A12B, C07A, B05C, A01A, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Acute posthemorrhagic anemia@, @Pulmonary congestion and hypostasis@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@, @Personal history of tobacco use@, @Anxiety state, unspecified@, @Other iatrogenic hypotension@, @Unspecified cataract@, @Hypovolemia@, @Other chronic pain@, @Lumbago@]
+New diagnoses: [@Acute posthemorrhagic anemia@, @Pulmonary congestion and hypostasis@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@, @Personal history of tobacco use@, @Anxiety state, unspecified@, @Other iatrogenic hypotension@, @Unspecified cataract@, @Hypovolemia@, @Other chronic pain@, @Lumbago@, @Reaction to spinal or lumbar puncture@]
+Original procedures: [@Revision of hip replacement, acetabular component@]
+New procedures: [@Revision of hip replacement, acetabular component@, @Spinal blood patch@]
+Original medications: [G02C, M01A, J01E, A07E, A04A, A02A, N05A, N03A, N06A, A07A, A12A, C03C, N02A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N06B, G02C, M01A, J01E, A07E, A04A, A02A, N05A, N03A, A07A, A12A, C03C, N02A, A01A, N02B, A12C, B01A, A06A, A02B]
+---

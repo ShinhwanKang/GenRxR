@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A11C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A11C.
+- We also have a list of medical variables possibly associated with A11C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Extreme immaturity, 500-749 grams@, @Other preterm infants, 750-999 grams@, @Open fracture of unspecified part of fibula with tibia@, @Antirheumatics [antiphlogistics] causing adverse effects in therapeutic use@, @Extreme immaturity, 750-999 grams@, @Hypoparathyroidism@, @Interstitial emphysema and related conditions@, @24 completed weeks of gestation@, @25-26 completed weeks of gestation@, @Patent ductus arteriosus@].
+Procedures: [@Partial substernal thyroidectomy@, @Closed [endoscopic] biopsy of trachea@, @Open biopsy of rectum@, @Injection of other agent, except neurolytic@, @Other soft tissue x-ray of face, head, and neck@, @Other digestive tract x-ray@, @Local perfusion of large intestine@, @Relaxation of scar or web contracture of skin@, @Biopsy of bone, humerus@, @Excision of bone for graft, unspecified site@].
+Medications: [P03A, C09X, J01A, V03A, G03X, H05B, L04A, B02A, C03B, C08C, P01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #27278:
+First visit
+Diagnoses: [@Subarachnoid hemorrhage following injury without mention of open intracranial wound, with brief [less than one hour] loss of consciousness@, @Dementia in conditions classified elsewhere with behavioral disturbance@, @Urinary tract infection, site not specified@, @Obstructive hydrocephalus@, @Unspecified protein-calorie malnutrition@, @Paroxysmal supraventricular tachycardia@, @Accidental fall on or from other stairs or steps@, @Closed fracture of acromial end of clavicle@, @Dementia with lewy bodies@, @Euthyroid sick syndrome@, @Dehydration@, @Unspecified essential hypertension@, @Anemia, unspecified@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Aortocoronary bypass status@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @History of fall@]
+Procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Other cystoscopy@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [G04C, C01A, C08C, H03A, D04A, C02D, N05A, N03A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Pulmonary collapse@, @Obstructive hydrocephalus@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Other specified cardiac dysrhythmias@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Unspecified acquired hypothyroidism@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Sepsis@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [N04B, G04C, C01A, C08C, B03B, H03A, N05A, N03A, R03A, C10A, A07A, N02A, C07A, A01A, N02B, B01A, A06A]
+
+Patient #22067:
+First visit
+Diagnoses: [@Retention of urine, unspecified@, @Concussion, with loss of consciousness of 30 minutes or less@, @Urinary tract infection, site not specified@, @Fall from other slipping, tripping, or stumbling@, @Fitting and adjustment of cardiac pacemaker@, @Unspecified essential hypertension@, @Cervical spondylosis without myelopathy@, @Old myocardial infarction@, @Pain in joint, shoulder region@, @Delirium due to conditions classified elsewhere@]
+Procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Temporary tracheostomy@, @Repair of vertebral fracture@, @Other cervical fusion of the posterior column, posterior technique@, @Fusion or refusion of 2-3 vertebrae@, @Insertion of interbody spinal fusion device@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [G04C, D04A, C02D, C01C, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Cholangitis@, @Chronic kidney disease, Stage IV (severe)@, @Panhypopituitarism@, @Other primary cardiomyopathies@, @Sepsis@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Old myocardial infarction@, @Other testicular hypofunction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Personal history of Methicillin resistant Staphylococcus aureus@, @Gastrostomy status@, @Tracheostomy status@, @Cardiac pacemaker in situ@]
+Procedures: [@Endoscopic insertion of stent (tube) into bile duct@, @Endoscopic sphincterotomy and papillotomy@]
+Medications: [J01C, C10A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #28939:
+First visit
+Diagnoses: [@Other specified intestinal obstruction@, @Urinary tract infection, site not specified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Chronic airway obstruction, not elsewhere classified@, @Laparoscopic surgical procedure converted to open procedure@, @Atrial fibrillation@, @Personal history of malignant neoplasm of esophagus@, @Encounter for palliative care@, @Hypopotassemia@, @Disorders of magnesium metabolism@, @Secondary malignant neoplasm of small intestine including duodenum@, @Pressure ulcer, buttock@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@]
+Procedures: [@Other partial resection of small intestine@, @Small-to-small intestinal anastomosis@, @Biopsy of peritoneum@, @Other enterostomy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A03B, A03F, D04A, A04A, C01B, J01D, N05A, N05B, N01A, R03A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Unspecified pleural effusion@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Chronic airway obstruction, not elsewhere classified@, @Personal history of malignant neoplasm of esophagus@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Endoscopic dilation of pylorus@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A03F, C01B, N01A, R03A, A07A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Malignant neoplasm of other specified part of esophagus@, @Pneumonia, organism unspecified@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Secondary malignant neoplasm of other digestive organs and spleen@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Chronic airway obstruction, not elsewhere classified@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Total esophagectomy@, @Intrathoracic esophagogastrostomy@, @Enteral infusion of concentrated nutritional substances@, @Other bronchoscopy@]
+Medications: [N01B, M01A, D04A, R01A, J01M, N01A, R03A, A07A, A12A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A11C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A11C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A11C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A11C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #27278:**
+During the first visit, this patient presented with a mix of neurological and cardiovascular issues, including a history of brain injury, dementia, and heart rhythm problems. They also had urinary and nutritional complications, requiring procedures like gastrostomy and blood transfusions. The second visit showed a progression to severe infections like septicemia and pneumonia, alongside persistent heart and prostate issues. The treatment plan included medications for heart conditions, thyroid issues, and pain management.
+
+**Patient #22067:**
+In the first visit, this patient experienced urinary retention, a concussion, and hypertension, alongside a history of heart issues requiring a pacemaker. They underwent multiple spinal and respiratory procedures, indicating severe musculoskeletal and respiratory challenges. The second visit revealed worsening conditions, including severe kidney disease, sepsis, and heart failure, necessitating advanced gastrointestinal and cardiac interventions. The medication regimen focused on managing heart, kidney, and infection-related issues.
+
+**Patient #28939:**
+Initially, this patient dealt with intestinal obstruction, diabetes, and hypertension, with a history of cancer and electrolyte imbalances. They underwent significant gastrointestinal surgeries. In the second visit, respiratory issues like pneumonitis and pleural effusion were prominent, along with ongoing diabetes and hypertension management. The third visit highlighted a focus on cancer treatment, with procedures targeting esophageal cancer and related complications. The medication plan was comprehensive, addressing pain, infection, and chronic conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #22067** is the most suitable candidate for receiving A11C. This decision is based on their complex cardiovascular and renal conditions, including chronic kidney disease and heart failure, which may benefit from the introduction of A11C, potentially a medication targeting such comorbidities. The presence of diabetes and hypertension further supports this choice, as A11C might offer therapeutic advantages in managing these interconnected conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #22067:
+First visit:
+Original diagnoses: [@Retention of urine, unspecified@, @Concussion, with loss of consciousness of 30 minutes or less@, @Urinary tract infection, site not specified@, @Fall from other slipping, tripping, or stumbling@, @Fitting and adjustment of cardiac pacemaker@, @Unspecified essential hypertension@, @Cervical spondylosis without myelopathy@, @Old myocardial infarction@, @Pain in joint, shoulder region@, @Delirium due to conditions classified elsewhere@]
+New diagnoses: [@Hypoparathyroidism@, @Interstitial emphysema and related conditions@]
+Original procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Temporary tracheostomy@, @Repair of vertebral fracture@, @Other cervical fusion of the posterior column, posterior technique@, @Fusion or refusion of 2-3 vertebrae@, @Insertion of interbody spinal fusion device@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Parenteral infusion of concentrated nutritional substances@]
+New procedures: [@Closed [endoscopic] biopsy of trachea@]
+Original medications: [G04C, D04A, C02D, C01C, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A11C, H05B]
+
+Second visit:
+Original diagnoses: [@Unspecified septicemia@, @Cholangitis@, @Chronic kidney disease, Stage IV (severe)@, @Panhypopituitarism@, @Other primary cardiomyopathies@, @Sepsis@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Old myocardial infarction@, @Other testicular hypofunction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Personal history of Methicillin resistant Staphylococcus aureus@, @Gastrostomy status@, @Tracheostomy status@, @Cardiac pacemaker in situ@]
+New diagnoses: [@Patent ductus arteriosus@]
+Original procedures: [@Endoscopic insertion of stent (tube) into bile duct@, @Endoscopic sphincterotomy and papillotomy@]
+New procedures: [@Partial substernal thyroidectomy@]
+Original medications: [J01C, C10A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A11C, L04A]
+---

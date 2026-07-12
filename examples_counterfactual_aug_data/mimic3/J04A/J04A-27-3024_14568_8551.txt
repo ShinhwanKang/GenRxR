@@ -1,0 +1,132 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J04A.
+- We also have a list of medical variables possibly associated with J04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Vascular disorders of male genital organs@, @Staphylococcal meningitis@, @Encounter for antineoplastic immunotherapy@, @Intraventricular hemorrhage unspecified grade@, @Late effects of cerebrovascular disease, hemiplegia affecting nondominant side@, @Closed fracture of one or more phalanges of foot@, @Pneumonia due to Legionnaires' disease@, @Complications affecting other specified body systems, not elsewhere classified, hypertension@, @Major osseous defects@, @Embolism and thrombosis of thoracic aorta@].
+Procedures: [@Other incision of bone without division, other bones@, @Open and other multiple segmental resection of large intestine@, @Bone graft, other bones@, @Revision of hip replacement, acetabular liner and/or femoral head only@, @Other repair or plastic operations on bone, other bones@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Biopsy of joint structure, other specified sites@, @Thoracoscopic lobectomy of lung@, @Thoracoscopic lung biopsy@].
+Medications: [A16A, R01B, P01A, L01D, P01B, L01A, D06A, G02C, D06B, A06A, J01F].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #3024:
+First visit
+Diagnoses: [@Streptococcal septicemia@, @Septic shock@, @Empyema without mention of fistula@, @Acute respiratory failure@, @Malignant neoplasm of liver, not specified as primary or secondary@, @Chronic airway obstruction, not elsewhere classified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Other and unspecified alcohol dependence, unspecified@, @Alcohol withdrawal@, @Essential thrombocythemia@, @Benign neoplasm of colon@, @Severe sepsis@, @Delirium due to conditions classified elsewhere@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous (endoscopic) jejunostomy [PEJ]@, @Thoracentesis@, @Insertion of endotracheal tube@, @Insertion of intercostal catheter for drainage@, @Closed (percutaneous) [needle] biopsy of liver@, @Endoscopic polypectomy of large intestine@, @Transfusion of packed cells@, @Other incision of pleura@, @Other endoscopy of small intestine@, @Closed [endoscopic] biopsy of bronchus@, @Arterial catheterization@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+Medications: [A11D, A07D, J01F, R05C, A03F, D07A, B03B, C01B, J01D, N05A, C01C, N05B, R01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of intrahepatic bile ducts@, @Malignant neoplasm of liver, secondary@, @Hematemesis@, @Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Chronic airway obstruction, not elsewhere classified@, @Alcohol abuse, unspecified@, @Hypovolemia@, @Blood in stool@, @Aneurysm of other visceral artery@, @Obstruction of bile duct@, @Hypotension, unspecified@, @Personal history of colonic polyps@, @Gastrostomy status@]
+Procedures: [@Other endovascular procedures on other vessels@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Endoscopic insertion of stent (tube) into bile duct@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Other endoscopy of small intestine@, @Replacement of gastrostomy tube@, @Arterial catheterization@, @Transfusion of packed cells@, @Transfusion of other serum@]
+Medications: [A11D, D07A, B03B, B02B, C01B, C01C, R01A, N01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, B05C, A12C, B01A, A06A, A02B]
+
+Patient #14568:
+First visit
+Diagnoses: [@Acute on chronic diastolic heart failure@, @Chronic airway obstruction, not elsewhere classified@, @Chronic kidney disease, unspecified@, @Hyposmolality and/or hyponatremia@, @Atrial fibrillation@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Constipation, unspecified@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [C05A, H03A, R01A, N01A, R03A, A07A, A12A, C03C, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+
+Patient #8551:
+First visit
+Diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Other convulsions@, @Chronic airway obstruction, not elsewhere classified@, @Urinary complications, not elsewhere classified@, @Retention of urine, unspecified@, @Unspecified protein-calorie malnutrition@, @Gastroparesis@, @Diabetes with other specified manifestations, type II or unspecified type, uncontrolled@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Peripheral vascular disease, unspecified@, @Unspecified sleep apnea@, @Below knee amputation status@]
+Procedures: [@Other enterostomy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [G04C, D04A, C01B, N05A, N03A, A10A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Other convulsions@, @Acute posthemorrhagic anemia@, @Esophageal hemorrhage@, @Polyneuropathy in diabetes@, @Gastroparesis@, @Long-term (current) use of insulin@, @Unspecified essential hypertension@, @Old myocardial infarction@, @Other and unspecified hyperlipidemia@, @Other esophagitis@, @Below knee amputation status@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [A11D, N07B, A03F, D04A, N05A, N03A, C01C, N05B, N01A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Other convulsions@, @Acidosis@, @Esophageal hemorrhage@, @Systemic inflammatory response syndrome due to noninfectious process with acute organ dysfunction@, @Unspecified essential hypertension@, @Below knee amputation status@, @Iron deficiency anemia, unspecified@, @Diabetes with ketoacidosis, type II or unspecified type, not stated as uncontrolled@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Gastroparesis@, @Polyneuropathy in diabetes@, @Peripheral vascular disease, unspecified@, @Other esophagitis@, @Attention to other artificial opening of digestive tract@]
+Procedures: [@Percutaneous (endoscopic) jejunostomy [PEJ]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Replacement of gastrostomy tube@]
+Medications: [D10A, A03F, D04A, N05A, N03A, C01C, N05B, A10A, N06A, A07A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #3024:**
+  During the first visit, this patient experienced severe systemic infections, including septicemia and septic shock, alongside respiratory failure and liver cancer. They underwent intensive treatments such as mechanical ventilation and nutritional support via jejunostomy. The second visit was marked by liver cancer progression and complications like bile duct obstruction and gastrointestinal bleeding, necessitating procedures like bile duct stenting and continued respiratory support. The patient's history of alcohol dependence and anemia were also notable.
+
+- **Patient #14568:**
+  This patient primarily suffers from heart-related issues, including heart failure and atrial fibrillation, compounded by chronic kidney disease and electrolyte imbalances. They required respiratory support through intubation and mechanical ventilation during their visit. The presence of hypertension and hyperlipidemia suggests a complex cardiovascular profile that is managed with a range of medications.
+
+- **Patient #8551:**
+  The first visit highlighted diabetes with neurological complications and urinary issues, alongside malnutrition and hypertension. The second visit showed a continuation of diabetes management, with added concerns of anemia and esophageal bleeding. By the third visit, the patient faced severe infections and metabolic disturbances, including septic shock and acidosis, requiring intensive interventions like vasopressor infusion and nutritional support. The patient's history of diabetes and peripheral vascular disease is significant.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient: #3024**
+  This patient is the most plausible candidate for receiving J04A, which is typically used for treating tuberculosis. The presence of severe systemic infections, respiratory complications, and a history of liver issues might suggest a potential benefit from J04A, especially if there was a suspicion or risk of mycobacterial infection complicating their condition.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+   ---
+   Counterfactual Data for Patient #3024:
+   
+   First visit:
+   Original diagnoses: [@Streptococcal septicemia@, @Septic shock@, @Empyema without mention of fistula@, @Acute respiratory failure@, @Malignant neoplasm of liver, not specified as primary or secondary@, @Chronic airway obstruction, not elsewhere classified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Other and unspecified alcohol dependence, unspecified@, @Alcohol withdrawal@, @Essential thrombocythemia@, @Benign neoplasm of colon@, @Severe sepsis@, @Delirium due to conditions classified elsewhere@]
+   New diagnoses: [@Staphylococcal meningitis@, @Pneumonia due to Legionnaires' disease@]
+   Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous (endoscopic) jejunostomy [PEJ]@, @Thoracentesis@, @Insertion of endotracheal tube@, @Insertion of intercostal catheter for drainage@, @Closed (percutaneous) [needle] biopsy of liver@, @Endoscopic polypectomy of large intestine@, @Transfusion of packed cells@, @Other incision of pleura@, @Other endoscopy of small intestine@, @Closed [endoscopic] biopsy of bronchus@, @Arterial catheterization@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+   New procedures: [@Diagnostic ultrasound of abdomen and retroperitoneum@]
+   Original medications: [A11D, A07D, J01F, R05C, A03F, D07A, B03B, C01B, J01D, N05A, C01C, N05B, R01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+   New medications: [J04A, A16A]
+
+   Second visit:
+   Original diagnoses: [@Malignant neoplasm of intrahepatic bile ducts@, @Malignant neoplasm of liver, secondary@, @Hematemesis@, @Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Chronic airway obstruction, not elsewhere classified@, @Alcohol abuse, unspecified@, @Hypovolemia@, @Blood in stool@, @Aneurysm of other visceral artery@, @Obstruction of bile duct@, @Hypotension, unspecified@, @Personal history of colonic polyps@, @Gastrostomy status@]
+   New diagnoses: [@Complications affecting other specified body systems, not elsewhere classified, hypertension@]
+   Original procedures: [@Other endovascular procedures on other vessels@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Endoscopic insertion of stent (tube) into bile duct@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Other endoscopy of small intestine@, @Replacement of gastrostomy tube@, @Arterial catheterization@, @Transfusion of packed cells@, @Transfusion of other serum@]
+   New procedures: [@Biopsy of joint structure, other specified sites@]
+   Original medications: [A11D, D07A, B03B, B02B, C01B, C01C, R01A, N01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, B05C, A12C, B01A, A06A, A02B]
+   New medications: [J04A, L01D]
+   ---

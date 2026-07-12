@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N02A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N02A.
+- We also have a list of medical variables possibly associated with N02A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other acute postoperative pain@, @Other retroperitoneal abscess@, @Dental caries, unspecified@, @Cervicalgia@, @Other paraproteinemias@, @Closed fracture of unspecified part of neck of femur@, @Septic pulmonary embolism@, @Nontraumatic compartment syndrome of abdomen@, @Acquired spondylolisthesis@, @Disorders of bursae and tendons in shoulder region, unspecified@].
+Procedures: [@Insertion of recombinant bone morphogenetic protein@, @Partial hip replacement@, @Nephroureterectomy@, @Lumbar and lumbosacral fusion of the anterior column, posterior technique@, @Closure of stoma of large intestine@, @Dorsal and dorsolumbar fusion of the anterior column, anterior technique@, @Other operations on vessels of heart@, @Other excision of joint, other specified sites@, @Lumbar and lumbosacral fusion of the anterior column, anterior technique@, @Cardioplegia@].
+Medications: [C03X, P02B, M01C, V04C, N01B, A06A, M01A, C09X, N07A, L01D, A12C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #30564:
+First visit
+Diagnoses: [@Diverticulosis of colon with hemorrhage@, @Acute posthemorrhagic anemia@, @Internal hemorrhoids without mention of complication@, @Esophageal reflux@, @Sinoatrial node dysfunction@, @Other and unspecified hyperlipidemia@, @Asthma, unspecified type, unspecified@, @Dysthymic disorder@, @Cardiac pacemaker in situ@]
+Procedures: [@Arteriography of other intra-abdominal arteries@, @Colonoscopy@]
+Medications: [A02A, N06A, C10A, B05C, A02B]
+Second visit
+Diagnoses: [@Diverticulitis of colon with hemorrhage@, @Acute posthemorrhagic anemia@, @Hemorrhage of gastrointestinal tract, unspecified@, @Syncope and collapse@, @Sinoatrial node dysfunction@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @History of fall@, @Cardiac pacemaker in situ@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [N06A, C10A, A12A, A02B]
+Third visit
+Diagnoses: [@Diverticulosis of colon with hemorrhage@, @Acute posthemorrhagic anemia@, @Sinoatrial node dysfunction@, @Benign neoplasm of colon@, @Internal hemorrhoids without mention of complication@, @Cardiac pacemaker in situ@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Esophageal reflux@, @Asthma, unspecified type, unspecified@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Arteriography of other intra-abdominal arteries@, @Colonoscopy@, @Transfusion of packed cells@]
+Medications: [C10A, A12B, B05C, A12C, B01A, A06A, A02B]
+
+Patient #15964:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Septic shock@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Cardiac arrest@, @Sepsis@, @Enlargement of lymph nodes@, @Hypotension, unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Rheumatoid arthritis@, @Other disorders of calcium metabolism@, @Abnormal coagulation profile@, @Cardiac pacemaker in situ@, @Long-term (current) use of insulin@, @Personal history of colonic polyps@, @Infection with microorganisms resistant to penicillins@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Spinal tap@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of other (naso-)gastric tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@]
+Medications: [A11D, C01A, J01E, D07A, B02B, A07E, A04A, A10A, N06A, N05C, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hypotension, unspecified@, @Acute kidney failure, unspecified@, @Diastolic heart failure, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Atrial fibrillation@, @Hyposmolality and/or hyponatremia@, @Dehydration@, @Adult failure to thrive@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Rheumatoid arthritis@, @Cardiac pacemaker in situ@, @Long-term (current) use of steroids@, @Knee joint replacement@, @Hip joint replacement@, @Hiccough@]
+Procedures: [@Biopsy of bone marrow@, @Closed [endoscopic] biopsy of bronchus@]
+Medications: [J01F, M04A, C03D, A07E, A02A, A10A, N06A, N05C, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #25323:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Urinary tract infection, site not specified@, @Intestinal infection due to Clostridium difficile@, @Sepsis@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [J01X, J01M, A12B, B05C, A01A, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Accidental puncture or laceration during a procedure, not elsewhere classified@, @Other pulmonary embolism and infarction@, @Hemorrhage of gastrointestinal tract, unspecified@, @Intestinal infection due to Clostridium difficile@, @Congestive heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Bacteremia@, @Benign neoplasm of colon@, @Emphysema (subcutaneous) (surgical) resulting from procedure@, @Unspecified essential hypertension@, @Gout, unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@]
+Procedures: [@Endoscopic insertion of stent (tube) into bile duct@, @Removal of T-tube, other bile duct tube, or liver tube@, @Interruption of the vena cava@, @Endoscopic polypectomy of large intestine@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [M04A, J01X, C01A, C09A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Urinary tract infection, site not specified@, @Sepsis@, @Unspecified essential hypertension@, @Anticoagulants causing adverse effects in therapeutic use@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [J01X, J01C, N05A, J01M, R03A, A07A, C03C, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N02A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N02A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N02A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N02A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #30564:**
+This patient has a history of gastrointestinal issues, including diverticulosis and diverticulitis of the colon with hemorrhage, which have led to acute posthemorrhagic anemia. They also experience esophageal reflux and have a cardiac pacemaker due to sinoatrial node dysfunction. Hyperlipidemia and asthma are present, alongside a benign colon neoplasm. The patient has undergone procedures such as colonoscopy and arteriography, and has received blood transfusions. Medications primarily address hyperlipidemia, anemia, and gastrointestinal symptoms.
+
+**Patient #15964:**
+This patient presents with severe systemic conditions, including septicemia, pneumonia, acute kidney failure, and septic shock, leading to cardiac arrest and respiratory failure. They have a history of diabetes, rheumatoid arthritis, and heart failure, with a cardiac pacemaker in place. Procedures include mechanical ventilation and various catheterizations. Medications cover a wide range of treatments, including antibiotics, cardiovascular support, and diabetes management. The complexity and severity of the conditions make pain management a potential consideration.
+
+**Patient #25323:**
+This patient has recurrent septicemia and urinary tract infections, complicated by hypertension and mental health disorders. They have experienced gastrointestinal bleeding and pulmonary embolism, with a history of gout and diverticulosis. Procedures include catheterizations and endoscopic interventions. Medications focus on infection control, hypertension, and anticoagulation. The presence of hypertension and infections suggests a need for careful management of any additional medications.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #15964** is the most plausible candidate for receiving N02A. The patient has multiple severe conditions, including septicemia, pneumonia, and acute kidney failure, which could lead to significant pain management needs. The presence of rheumatoid arthritis and joint replacements further supports the potential benefit of N02A for managing chronic pain.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #15964:
+First visit:
+Original diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Septic shock@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Cardiac arrest@, @Sepsis@, @Enlargement of lymph nodes@, @Hypotension, unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Rheumatoid arthritis@, @Other disorders of calcium metabolism@, @Abnormal coagulation profile@, @Cardiac pacemaker in situ@, @Long-term (current) use of insulin@, @Personal history of colonic polyps@, @Infection with microorganisms resistant to penicillins@]
+New diagnoses: [@Other acute postoperative pain@, @Cervicalgia@]
+Original procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Spinal tap@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of other (naso-)gastric tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@]
+New procedures: [@Insertion of recombinant bone morphogenetic protein@]
+Original medications: [A11D, C01A, J01E, D07A, B02B, A07E, A04A, A10A, N06A, N05C, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N02A, M01A]
+
+Second visit:
+Original diagnoses: [@Hypotension, unspecified@, @Acute kidney failure, unspecified@, @Diastolic heart failure, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Atrial fibrillation@, @Hyposmolality and/or hyponatremia@, @Dehydration@, @Adult failure to thrive@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Rheumatoid arthritis@, @Cardiac pacemaker in situ@, @Long-term (current) use of steroids@, @Knee joint replacement@, @Hip joint replacement@, @Hiccough@]
+New diagnoses: [@Disorders of bursae and tendons in shoulder region, unspecified@]
+Original procedures: [@Biopsy of bone marrow@, @Closed [endoscopic] biopsy of bronchus@]
+New procedures: [@Partial hip replacement@]
+Original medications: [J01F, M04A, C03D, A07E, A02A, A10A, N06A, N05C, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N02A, C03X]
+
+---

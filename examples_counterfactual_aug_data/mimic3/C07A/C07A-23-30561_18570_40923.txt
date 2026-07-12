@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C07A.
+- We also have a list of medical variables possibly associated with C07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Dissection of aorta, thoracic@, @Dissection of aorta, thoracoabdominal@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage I through stage IV, or unspecified@, @Acute combined systolic and diastolic heart failure@, @Abdominal aneurysm, ruptured@, @Cellulitis and abscess of toe, unspecified@, @Acute myocardial infarction of inferoposterior wall, initial episode of care@, @Thoracoabdominal aneurysm, without mention of rupture@, @Contusion of face, scalp, and neck except eye(s)@, @Dissection of coronary artery@].
+Procedures: [@Continuous intra-arterial blood gas monitoring@, @Nonoperative removal of heart assist system@, @(Aorto)coronary bypass of four or more coronary arteries@, @Aorta-iliac-femoral bypass@, @Endovascular implantation of other graft in abdominal aorta@, @Other repair of vessel@, @Mediastinoscopy@, @Delayed closure of granulating abdominal wound@, @Repair of blood vessel with synthetic patch graft@, @Other repair of aneurysm@].
+Medications: [C10A, C01D, A01A, C09X, P02B, M01C, V04C, C02D, C03C, C09A, N07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #30561:
+First visit
+Diagnoses: [@Regional enteritis of large intestine@, @Pneumonia, organism unspecified@, @Fistula of intestine, excluding rectum and anus@, @Unspecified pleural effusion@, @Pulmonary collapse@, @Paralytic ileus@, @Other diseases of spleen@, @Removal of other organ (partial) (total) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Obstructive sleep apnea (adult)(pediatric)@, @Iron deficiency anemia, unspecified@, @Unspecified essential hypertension@, @Tobacco use disorder@, @Other and unspecified hyperlipidemia@, @Obesity, unspecified@, @Depressive disorder, not elsewhere classified@, @Personal history of venous thrombosis and embolism@, @Other iatrogenic hypotension@]
+Procedures: [@Open total intra-abdominal colectomy@, @Total splenectomy@, @Anastomosis of small intestine to rectal stump@, @Thoracentesis@]
+Medications: [C03A, M01A, N07B, H04A, A03F, D07A, C01D, B02B, A02A, J01C, J01D, N05A, R01A, J01M, N01A, N06A, R03A, C10A, A12A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Regional enteritis of small intestine with large intestine@, @Hyposmolality and/or hyponatremia@, @Acute kidney failure, unspecified@, @Unspecified essential hypertension@, @Rheumatoid arthritis@, @Other and unspecified hyperlipidemia@, @Hyperpotassemia@, @Disorders of phosphorus metabolism@, @Tobacco use disorder@, @Chronic airway obstruction, not elsewhere classified@, @Essential thrombocythemia@]
+Procedures: [@Closed [endoscopic] biopsy of rectum@, @Closed [endoscopic] biopsy of small intestine@, @Central venous catheter placement with guidance@]
+Medications: [N07B, D07A, A07E, N05A, R01A, N06A, R03A, N02A, N02B, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Regional enteritis of unspecified site@, @Hyposmolality and/or hyponatremia@, @Acute pancreatitis@, @Acidosis@, @Severe sepsis@, @Unspecified essential hypertension@, @Obesity, unspecified@, @Depressive disorder, not elsewhere classified@, @Tobacco use disorder@, @Hypovolemia@, @Anemia, unspecified@, @Hypotension, unspecified@, @Nonspecific abnormal findings in stool contents@, @Hypopotassemia@, @Tachycardia, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [N05A, C09A, C01C, N05B, R01A, J01M, N06A, R03A, A07A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #18570:
+First visit
+Diagnoses: [@Acute gastric ulcer with hemorrhage, without mention of obstruction@, @Acute posthemorrhagic anemia@, @Unspecified analgesic and antipyretic causing adverse effects in therapeutic use@, @Helicobacter pylori [H. pylori]@, @Unspecified glaucoma@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@]
+Medications: [J01F, S01E, J01C, N05C, A12B, N02B, A12C, A02B]
+Second visit
+Diagnoses: [@Acute gastric ulcer with hemorrhage, without mention of obstruction@, @Thrombocytopenia, unspecified@, @Unspecified analgesic and antipyretic causing adverse effects in therapeutic use@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Other endoscopy of small intestine@, @Transfusion of platelets@, @Transfusion of packed cells@]
+Medications: [S01E, N05C, A12A, A12B, N02B, A12C, A06A, A02B]
+
+Patient #40923:
+First visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Human immunodeficiency virus [HIV] disease@, @Portal hypertension@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Other specified disorders of stomach and duodenum@, @Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Asthma, unspecified type, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@]
+Procedures: [@Other endoscopy of small intestine@]
+Medications: [C02A, J05A, D07A, B03B, N05A, N03A, N06A, R03A, N02A, A12C, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #30561:**
+  - **First Visit:** This patient presents with a complex medical history, including inflammatory bowel disease affecting the large intestine, pneumonia, and sleep apnea. They also have hypertension and hyperlipidemia, which are relevant to cardiovascular health. Obesity and tobacco use disorder further complicate their profile, potentially increasing cardiovascular risk.
+  - **Second Visit:** The patient's condition evolves with the addition of acute kidney failure and rheumatoid arthritis. Hypertension persists, and electrolyte imbalances such as hyperpotassemia are noted, which could be significant in managing blood pressure.
+  - **Third Visit:** The patient experiences severe systemic issues, including septicemia and acute respiratory failure, alongside ongoing hypertension and obesity. The presence of severe sepsis and anemia indicates a critical state, with continued cardiovascular risk factors.
+
+- **Patient #18570:**
+  - **First Visit:** This patient suffers from acute gastric ulcers with bleeding, leading to anemia. They also have a history of adverse reactions to analgesics and are infected with Helicobacter pylori, which is a known cause of ulcers. Glaucoma is an additional concern.
+  - **Second Visit:** The patient's condition remains focused on gastrointestinal bleeding and anemia, with thrombocytopenia complicating their hematological status. The need for platelet and blood transfusions highlights the severity of their bleeding issues.
+
+- **Patient #40923:**
+  - **First Visit:** This patient has a complex profile with gastrointestinal bleeding, HIV, and liver cirrhosis. Portal hypertension and chronic hepatitis C are significant, as they contribute to the overall hepatic and vascular burden. The patient also has diabetes and essential hypertension, which are critical considerations for cardiovascular management.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #30561** is the most suitable candidate for receiving C07A. This decision is based on their persistent hypertension across multiple visits, combined with risk factors such as obesity and tobacco use disorder, which increase their cardiovascular risk. The presence of hyperlipidemia further supports the potential benefit of C07A, a beta-blocker, in managing their blood pressure and reducing cardiovascular risk.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #30561:
+First visit:
+Original diagnoses: [@Regional enteritis of large intestine@, @Pneumonia, organism unspecified@, @Fistula of intestine, excluding rectum and anus@, @Unspecified pleural effusion@, @Pulmonary collapse@, @Paralytic ileus@, @Other diseases of spleen@, @Removal of other organ (partial) (total) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Obstructive sleep apnea (adult)(pediatric)@, @Iron deficiency anemia, unspecified@, @Unspecified essential hypertension@, @Tobacco use disorder@, @Other and unspecified hyperlipidemia@, @Obesity, unspecified@, @Depressive disorder, not elsewhere classified@, @Personal history of venous thrombosis and embolism@, @Other iatrogenic hypotension@]
+New diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage I through stage IV, or unspecified@]
+Original procedures: [@Open total intra-abdominal colectomy@, @Total splenectomy@, @Anastomosis of small intestine to rectal stump@, @Thoracentesis@]
+New procedures: []
+Original medications: [C03A, M01A, N07B, H04A, A03F, D07A, C01D, B02B, A02A, J01C, J01D, N05A, R01A, J01M, N01A, N06A, R03A, C10A, A12A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C07A]
+
+Second visit:
+Original diagnoses: [@Regional enteritis of small intestine with large intestine@, @Hyposmolality and/or hyponatremia@, @Acute kidney failure, unspecified@, @Unspecified essential hypertension@, @Rheumatoid arthritis@, @Other and unspecified hyperlipidemia@, @Hyperpotassemia@, @Disorders of phosphorus metabolism@, @Tobacco use disorder@, @Chronic airway obstruction, not elsewhere classified@, @Essential thrombocythemia@]
+New diagnoses: []
+Original procedures: [@Closed [endoscopic] biopsy of rectum@, @Closed [endoscopic] biopsy of small intestine@, @Central venous catheter placement with guidance@]
+New procedures: []
+Original medications: [N07B, D07A, A07E, N05A, R01A, N06A, R03A, N02A, N02B, A12C, B01A, A06A]
+New medications: [C07A]
+
+Third visit:
+Original diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Regional enteritis of unspecified site@, @Hyposmolality and/or hyponatremia@, @Acute pancreatitis@, @Acidosis@, @Severe sepsis@, @Unspecified essential hypertension@, @Obesity, unspecified@, @Depressive disorder, not elsewhere classified@, @Tobacco use disorder@, @Hypovolemia@, @Anemia, unspecified@, @Hypotension, unspecified@, @Nonspecific abnormal findings in stool contents@, @Hypopotassemia@, @Tachycardia, unspecified@]
+New diagnoses: []
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [N05A, C09A, C01C, N05B, R01A, J01M, N06A, R03A, A07A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A]
+New medications: [C07A]
+---

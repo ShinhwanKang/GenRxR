@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A07E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A07E.
+- We also have a list of medical variables possibly associated with A07E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Pneumocystosis@, @Polymyositis@, @Viral pneumonia, unspecified@, @Other adrenal hypofunction@, @Cellulitis and abscess of buttock@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Open wound of knee, leg [except thigh], and ankle, without mention of complication@, @Late effects of cerebrovascular disease, dysarthria@, @Open wound of chest (wall), without mention of complication@, @Vascular disorders of male genital organs@].
+Procedures: [@Other transplant of liver@, @Total hepatectomy@, @Other mechanical vitrectomy@, @Therapeutic photopheresis@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Biopsy of blood vessel@, @Excision of semilunar cartilage of knee@, @Removal of intraluminal foreign body from larynx without incision@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@].
+Medications: [M01C, C09X, L04A, L01D, P01A, D07A, J01E, J05A, L01B, L01A, H03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #16849:
+First visit
+Diagnoses: [@Acidosis@, @Cervical spondylosis with myelopathy@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@, @Anemia, unspecified@, @Bipolar I disorder, most recent episode (or current) unspecified@, @Unspecified essential hypertension@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [B03B, H03A, N05A, C10A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Severe sepsis@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Schizoaffective disorder, unspecified@, @Anemia, unspecified@, @Hypercalcemia@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C08C, H03A, N05A, C09A, N05B, J01M, C10A, A01A, N02B, B01A, A06A, A02B]
+
+Patient #29530:
+First visit
+Diagnoses: [@Mitral valve disorders@, @Hyposmolality and/or hyponatremia@, @Unspecified psychosis@, @Anemia, unspecified@, @Unspecified essential hypertension@, @Venous (peripheral) insufficiency, unspecified@, @Bipolar disorder, unspecified@, @Unspecified disorder of kidney and ureter@, @Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Esophageal reflux@, @Atherosclerosis of aorta@, @Unspecified hemorrhoids without mention of complication@, @Other postprocedural status@, @Acquired absence of organ, genital organs@]
+Procedures: [@Open and other replacement of mitral valve@, @Extracorporeal circulation auxiliary to open heart surgery@, @Cardioplegia@, @Intraoperative cardiac pacemaker@]
+Medications: [G04B, N07A, A03F, H03A, C01D, N05A, C01C, N01A, A10A, N06A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Compression of brain@, @Accidental fall on or from other stairs or steps@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [N01A, N02A, A12B, A01A, N02B, A06A]
+
+Patient #22520:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Osteoarthrosis, unspecified whether generalized or localized, other specified sites@, @Benign paroxysmal positional vertigo@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Single internal mammary-coronary artery bypass@, @Combined right and left heart cardiac catheterization@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+Medications: [C01E, N07A, C05A, J01E, C08C, A02A, C02D, J01D, C01C, N05B, J01M, N01A, A10A, N06A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute on chronic diastolic heart failure@, @Unspecified pleural effusion@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Atrial fibrillation@, @Other and unspecified hyperlipidemia@, @Hypopotassemia@]
+Procedures: [@Insertion of endotracheal tube@]
+Medications: [C03A, C09C, C05A, C08C, C01D, N05A, N05B, R01A, J01M, N06A, N05C, R03A, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A07E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A07E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A07E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A07E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #16849:
+During the first visit, this patient presented with metabolic imbalances, including acidosis and hypercholesterolemia, alongside cervical spine issues and a mood disorder. They also experienced anemia and hypertension, which were managed with a variety of medications, including those for blood pressure and mental health. The second visit was marked by severe infections, including septicemia and a urinary tract infection, leading to acute kidney failure. The patient's mental health issues persisted, and they continued to receive treatment for anemia and hypercalcemia. The consistent use of venous catheterization suggests ongoing management of complex conditions.
+
+Patient #29530:
+Initially, this patient dealt with cardiovascular issues, including mitral valve disorders and atherosclerosis, alongside electrolyte imbalances and psychosis. They underwent significant cardiac procedures, such as mitral valve replacement, indicating severe heart conditions. The second visit involved a traumatic brain injury due to a fall, requiring mechanical ventilation. The patient's treatment regimen included medications for heart conditions, mental health, and pain management, reflecting the complexity of their medical needs.
+
+Patient #22520:
+This patient had a history of heart disease, including a subendocardial infarction and coronary artery disease, necessitating multiple cardiac surgeries. They also experienced heart failure and atrial fibrillation, requiring comprehensive cardiovascular management. The second visit continued to focus on heart issues, with additional complications like pleural effusion and kidney failure. The patient's medication regimen included treatments for heart conditions, hypertension, and hyperlipidemia, indicating ongoing cardiovascular concerns.
+
+2. Selection of the Most Suitable Patient:
+
+Patient #16849 is the most plausible candidate for receiving A07E. This patient has a history of severe infections and acute kidney failure, conditions that could potentially benefit from the gastrointestinal protective effects of A07E, especially if the medication is aimed at managing complications related to infections or renal issues.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #16849:
+First visit:
+Original diagnoses: [@Acidosis@, @Cervical spondylosis with myelopathy@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@, @Anemia, unspecified@, @Bipolar I disorder, most recent episode (or current) unspecified@, @Unspecified essential hypertension@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@]
+New diagnoses: [@Pneumocystosis@, @Viral pneumonia, unspecified@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Diagnostic ultrasound of abdomen and retroperitoneum@]
+Original medications: [B03B, H03A, N05A, C10A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A07E, J05A]
+
+Second visit:
+Original diagnoses: [@Unspecified septicemia@, @Severe sepsis@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Schizoaffective disorder, unspecified@, @Anemia, unspecified@, @Hypercalcemia@]
+New diagnoses: [@Other adrenal hypofunction@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [C08C, H03A, N05A, C09A, N05B, J01M, C10A, A01A, N02B, B01A, A06A, A02B]
+New medications: [A07E, L04A]
+---

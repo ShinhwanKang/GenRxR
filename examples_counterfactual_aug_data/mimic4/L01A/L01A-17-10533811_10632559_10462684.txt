@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01A.
+- We also have a list of medical variables possibly associated with L01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Hallucinations@, @Other amyloidosis@, @Neutropenia, unspecified@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Acute myeloblastic leukemia, in remission@, @Fever@, @Multiple myeloma, without mention of having achieved remission@, @Encounter for antineoplastic immunotherapy@, @Fever presenting with conditions classified elsewhere@, @Encounter for therapeutic drug monitoring@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Transfusion of Nonautologous Hematopoietic Stem Cells into Peripheral Vein, Percutaneous Approach@, @Transfusion of Nonautologous Bone Marrow into Central Vein, Percutaneous Approach@, @Transplant from live related donor@, @Allogeneic hematopoietic stem cell transpant without purging@, @Allogeneic bone marrow transplant without purging@, @Venous cutdown@, @Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@, @Cord blood stem cell transplant@, @Fluoroscopy of Superior Vena Cava using Other Contrast, Guidance@].
+Medications: [N05B, A05A, A07D, D06B, L01B, L01C, L01D, D01A, J02A, J01M, D04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10533811:
+First visit
+Diagnoses: [@Cerebral infarction due to embolism of left middle cerebral artery@, @Unspecified atrial flutter@, @Chronic atrial fibrillation, unspecified@, @Aphasia@, @Syncope and collapse@, @Long term (current) use of anticoagulants@, @Essential (primary) hypertension@, @Nonrheumatic aortic (valve) stenosis@, @Obstructive sleep apnea (adult) (pediatric)@, @Nicotine dependence, cigarettes, uncomplicated@, @Cervicalgia@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Hyperlipidemia, unspecified@]
+Procedures: [@Ultrasonography of Heart with Aorta, Transesophageal@]
+Medications: [C08D, C02D, N02A, A12C, B01A]
+
+Patient #10632559:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of lung@, @Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Malignant neoplasm of kidney, except pelvis@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [N05B, A02B, N02A, A06A]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of other specified sites@, @Acidosis@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of kidney, except pelvis@, @Hemorrhage of gastrointestinal tract, unspecified@, @Volume depletion, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Anemia, unspecified@, @Chronic kidney disease, Stage II (mild)@, @Hypoxemia@]
+Procedures: [@Open and other right hemicolectomy@, @Laparoscopy@, @Other partial resection of small intestine@, @Cholecystectomy@]
+Medications: [A03F, N01A, C08C, J01M, R03A, A12B, C03C, A04A, J01D, A10A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of liver, secondary@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Personal history of malignant neoplasm of kidney@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@]
+Medications: [C08C, C07A, A02B, A06A]
+
+Patient #10462684:
+First visit
+Diagnoses: [@Headache@, @Hypo-osmolality and hyponatremia@, @Hemiplegia, unspecified affecting left nondominant side@, @Fever, unspecified@, @Elevated white blood cell count, unspecified@]
+Procedures: [@Drainage of Spinal Canal, Percutaneous Approach, Diagnostic@, @Introduction of Regional Anesthetic into Peripheral Nerves and Plexi, Percutaneous Approach@]
+Medications: [N06B, S01E, D06B, M03B, A03F, R01A, C01E, D04A, N03A, A07A, A01A, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Sepsis, unspecified organism@, @Compression of brain@, @Acidosis@, @Migraine, unspecified, not intractable, without status migrainosus@, @Hypoxemia@, @Abnormal coagulation profile@]
+Procedures: [@Insertion of Infusion Device into Right Subclavian Vein, Percutaneous Approach@, @Introduction of Other Anti-infective into Peripheral Vein, Percutaneous Approach@]
+Medications: [D06B, A03F, C01E, A12B, A04A, A07A, A12A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #10533811:**
+This patient presents with a history of cardiovascular issues, including a cerebral infarction due to an embolism, atrial flutter, and chronic atrial fibrillation. They also have hypertension, aortic stenosis, and a history of transient ischemic attacks. The patient is on anticoagulants and has a history of smoking. The primary focus of their treatment appears to be managing cardiovascular health and preventing further cerebrovascular events. Given their current conditions, the introduction of L01A, typically used for cancer treatment, seems less relevant unless a new oncological condition arises.
+
+**Patient #10632559:**
+This patient has a complex oncological history, with secondary malignant neoplasms affecting the lung, liver, and other sites, along with primary kidney cancer. They also suffer from chronic kidney disease and anemia, with complications including acute kidney failure and gastrointestinal hemorrhages. Across multiple visits, they have undergone various surgical procedures and transfusions. The patient is on a broad spectrum of medications, including those for cancer-related pain and infection management. Given the extensive cancer diagnoses, this patient could potentially benefit from L01A if it aligns with their specific cancer treatment needs.
+
+**Patient #10462684:**
+Initially presenting with neurological symptoms such as headaches and hemiplegia, this patient also experiences fever and elevated white blood cell counts. In subsequent visits, they have developed sepsis and brain compression, indicating a severe and possibly deteriorating condition. The treatment focuses on infection control and symptom management. While L01A is not typically indicated for infections or neurological conditions, if an underlying malignancy is suspected or confirmed, it could become relevant.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: #10632559**
+
+**Reasoning:**
+Patient #10632559 is the most plausible candidate for receiving L01A due to their extensive history of cancer, including secondary malignant neoplasms in the lung and liver, and primary kidney cancer. The use of L01A, an antineoplastic agent, could be justified as part of their cancer treatment regimen, especially given the multiple sites of malignancy and the potential need for aggressive treatment.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #10632559:
+
+First visit:
+Original diagnoses: [@Secondary malignant neoplasm of lung@, @Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Malignant neoplasm of kidney, except pelvis@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@]
+New diagnoses: [@Secondary malignant neoplasm of lung@, @Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Malignant neoplasm of kidney, except pelvis@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Neutropenia, unspecified@]
+Original procedures: [@Transfusion of packed cells@]
+New procedures: [@Transfusion of packed cells@, @Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@]
+Original medications: [N05B, A02B, N02A, A06A]
+New medications: [L01A, N05B, A02B, N02A, A06A]
+
+Second visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of other specified sites@, @Acidosis@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of kidney, except pelvis@, @Hemorrhage of gastrointestinal tract, unspecified@, @Volume depletion, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Anemia, unspecified@, @Chronic kidney disease, Stage II (mild)@, @Hypoxemia@]
+New diagnoses: [@Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of other specified sites@, @Acidosis@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of kidney, except pelvis@, @Hemorrhage of gastrointestinal tract, unspecified@, @Volume depletion, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Anemia, unspecified@, @Chronic kidney disease, Stage II (mild)@, @Hypoxemia@, @Fever@]
+Original procedures: [@Open and other right hemicolectomy@, @Laparoscopy@, @Other partial resection of small intestine@, @Cholecystectomy@]
+New procedures: [@Open and other right hemicolectomy@, @Laparoscopy@, @Other partial resection of small intestine@, @Cholecystectomy@, @Autologous hematopoietic stem cell transplant without purging@]
+Original medications: [A03F, N01A, C08C, J01M, R03A, A12B, C03C, A04A, J01D, A10A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [L01A, A03F, N01A, C08C, J01M, R03A, A12B, C03C, A04A, J01D, A10A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Third visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of liver, secondary@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Personal history of malignant neoplasm of kidney@]
+New diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of liver, secondary@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Personal history of malignant neoplasm of kidney@, @Encounter for antineoplastic immunotherapy@]
+Original procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@]
+New procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@, @Transfusion of Nonautologous Hematopoietic Stem Cells into Peripheral Vein, Percutaneous Approach@]
+Original medications: [C08C, C07A, A02B, A06A]
+New medications: [L01A, C08C, C07A, A02B, A06A]
+---

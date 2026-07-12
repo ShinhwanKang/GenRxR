@@ -1,0 +1,128 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J05A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J05A.
+- We also have a list of medical variables possibly associated with J05A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Amphetamine or related acting sympathomimetic abuse, unspecified@, @Human immunodeficiency virus [HIV] disease@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Cytomegaloviral disease@, @Complications of transplanted liver@, @Malignant neoplasm of liver, not specified as primary or secondary@, @Influenza with other respiratory manifestations@, @Pneumocystosis@, @Other specified hypersensitivity angiitis@, @Closed supracondylar fracture of femur@].
+Procedures: [@Other transplant of liver@, @Transplant from cadaver@, @Other kidney transplantation@, @Total hepatectomy@, @Homotransplant of pancreas@, @Open biopsy of kidney@, @Transplant from live related donor@, @Pancreatic transplant, not otherwise specified@, @Other incision of perirenal or periureteral tissue@, @Nephrostomy@].
+Medications: [J01E, L04A, D11A, P02B, B02A, P01A, A16A, D01A, A07E, P03A, J02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #8156:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Rheumatic heart failure (congestive)@, @Diseases of tricuspid valve@, @Atrial fibrillation@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Mitral valve insufficiency and aortic valve insufficiency@, @Other and unspecified hyperlipidemia@, @Other persistent mental disorders due to conditions classified elsewhere@, @Acute myocardial infarction of other anterior wall, subsequent episode of care@]
+Procedures: [@Hemodialysis@]
+Medications: [C09A, R01A, J01M, R03A, C10A, A07A, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Closed fracture of first cervical vertebra@, @Pneumonitis due to inhalation of food or vomitus@, @Acute respiratory failure@, @Atrial fibrillation@, @End stage renal disease@, @Unspecified fall@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Closed fracture of second cervical vertebra@, @Chronic airway obstruction, not elsewhere classified@, @Acute myocardial infarction of unspecified site, subsequent episode of care@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified hearing loss@]
+Procedures: [@Hemodialysis@, @Transfusion of packed cells@]
+Medications: [N06D, C05A, V03A, C08C, D04A, C02D, N05A, C09A, R01A, C10A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #5170:
+First visit
+Diagnoses: [@Other chronic pulmonary heart diseases@, @Osteoporosis, unspecified@, @Other convulsions@, @Other and unspecified alcohol dependence, continuous@, @Acidosis@, @Acute kidney failure with lesion of tubular necrosis@, @Thrombocytopenia, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [A11D, C05A, C08C, B03B, C02D, N05A, N03A, N05B, J01M, A10A, N06A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #23837:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Multiple sclerosis@, @Severe sepsis@, @Anemia, unspecified@, @Leukocytosis, unspecified@, @Hypovolemia@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01C, A07A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Urinary tract infection, site not specified@, @Multiple sclerosis@, @Hypopotassemia@, @Severe sepsis@, @Anemia, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01C, J01M, A12A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J05A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J05A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J05A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J05A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. **Summaries of Each Patient:**
+
+   **Patient #8156:**
+   - **First Visit:** This patient presents with a complex cardiovascular profile, including heart failure, atrial fibrillation, and valve insufficiencies. They also have chronic kidney disease at an advanced stage, necessitating hemodialysis. The presence of hyperlipidemia and a recent myocardial infarction suggests a significant risk for further cardiac events. The mental health condition, possibly secondary to other medical issues, adds another layer of complexity.
+   - **Second Visit:** The patient's condition has worsened, with acute respiratory failure and additional fractures indicating a possible fall. The end-stage renal disease persists, requiring ongoing hemodialysis. The recurrence of atrial fibrillation and heart failure, alongside chronic airway obstruction, suggests a deteriorating respiratory and cardiovascular status.
+
+   **Patient #5170:**
+   - **First Visit:** This patient struggles with chronic pulmonary heart disease and osteoporosis, compounded by alcohol dependence and diabetes. Acute kidney failure and acidosis indicate metabolic instability, while thrombocytopenia suggests potential bleeding risks. The combination of these conditions with convulsions points to a complex and potentially unstable medical picture.
+
+   **Patient #23837:**
+   - **First Visit:** The patient is in a critical state with septicemia and septic shock, alongside severe sepsis and anemia. Multiple sclerosis complicates their condition, and the presence of MRSA as a carrier raises infection control concerns. Hypovolemia suggests significant fluid loss or dehydration.
+   - **Second Visit:** The septic state persists, with a urinary tract infection adding to the burden. Hypopotassemia indicates electrolyte imbalance, while anemia and multiple sclerosis remain ongoing challenges. The patient's condition suggests a need for intensive monitoring and treatment.
+
+2. **Selection of the Most Suitable Patient:**
+
+   **Patient #23837** is the most plausible candidate for receiving J05A. The presence of severe infections, including septicemia and septic shock, along with the potential for opportunistic infections due to multiple sclerosis, aligns with the use of J05A, which is often prescribed for viral infections such as HIV. The patient's critical condition and the need for aggressive infection management make them a suitable candidate for this antiviral therapy.
+
+3. **Generate Counterfactual Data for the Selected Patient:**
+
+   ---
+   Counterfactual Data for Patient #23837:
+   First visit:
+   Original diagnoses: [@Unspecified septicemia@, @Septic shock@, @Multiple sclerosis@, @Severe sepsis@, @Anemia, unspecified@, @Leukocytosis, unspecified@, @Hypovolemia@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@]
+   New diagnoses: [@Human immunodeficiency virus [HIV] disease@, @Cytomegaloviral disease@]
+   Original procedures: [@Venous catheterization, not elsewhere classified@]
+   New procedures: [@Other transplant of liver@]
+   Original medications: [C01C, A07A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+   New medications: [J05A, L04A]
+
+   Second visit:
+   Original diagnoses: [@Unspecified septicemia@, @Septic shock@, @Urinary tract infection, site not specified@, @Multiple sclerosis@, @Hypopotassemia@, @Severe sepsis@, @Anemia, unspecified@]
+   New diagnoses: [@Asymptomatic human immunodeficiency virus [HIV] infection status@]
+   Original procedures: [@Venous catheterization, not elsewhere classified@]
+   New procedures: [@Open biopsy of kidney@]
+   Original medications: [C01C, J01M, A12A, B05C, N02B, A12C, B01A, A06A, A02B]
+   New medications: [J05A, L04A]
+   ---

@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C07A.
+- We also have a list of medical variables possibly associated with C07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Dementia in conditions classified elsewhere with behavioral disturbance@, @Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Antisocial personality disorder@, @Acute myocardial infarction of other inferior wall, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Other specified forms of chronic ischemic heart disease@, @Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of autologous vein bypass graft@, @Acute on chronic systolic heart failure@].
+Procedures: [@Extracorporeal circulation auxiliary to open heart surgery@, @Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @(Aorto)coronary bypass of one coronary artery@, @Resection of vessel with replacement, thoracic vessels@, @(Aorto)coronary bypass of four or more coronary arteries@, @Open and other replacement of aortic valve@, @Automatic implantable cardioverter/defibrillator (AICD) check@, @Intravascular imaging of coronary vessels@, @Nonoperative removal of heart assist system@].
+Medications: [A16A, C10A, C01D, J01A, C01A, N07A, C03C, B01A, C09A, A01A, V03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10645926:
+First visit
+Diagnoses: [@Acute and subacute necrosis of liver@, @Acute kidney failure with lesion of tubular necrosis@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Urinary tract infection, site not specified@, @Regional enteritis of unspecified site@, @Acidosis@, @Friedländer's bacillus infection in conditions classified elsewhere and of unspecified site@, @Thrombocytopenia, unspecified@, @Hypopotassemia@, @Other and unspecified alcohol dependence, unspecified@, @Iron deficiency anemia, unspecified@, @Rash and other nonspecific skin eruption@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Laryngoscopy and other tracheoscopy@, @Closed [endoscopic] biopsy of large intestine@, @Closed [endoscopic] biopsy of rectum@, @Venous catheterization, not elsewhere classified@]
+Medications: [D01A, B02B, R05C, C01C, N05C, A07E, N01A, C01B, N05A, H04A, A12B, C03C, A04A, J01D, N06A, A02A, A12A, A01A, A02B, N02A, B05C, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Acute and subacute necrosis of liver@, @Cerebral edema@, @Hepatorenal syndrome@, @Acute kidney failure with lesion of tubular necrosis@, @Hepatic encephalopathy@, @Acute respiratory failure@, @Other shock without mention of trauma@, @Pneumonia, organism unspecified@, @Acquired coagulation factor deficiency@, @Gangrene@, @Ventilator associated pneumonia@, @Hyposmolality and/or hyponatremia@, @Acidosis@, @Ulcer of ankle@, @Thrombocytopenia, unspecified@, @Long-term (current) use of steroids@, @Oliguria and anuria@]
+Procedures: [@Excision of lesion of other soft tissue@, @Intracranial pressure monitoring@, @Phlebography of other specified sites using contrast material@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [D06B, V03A, R05C, C01C, J01C, N05C, N01A, J01M, N05A, R03A, N03A, H04A, A12B, A04A, J01D, N06A, A07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Regional enteritis of small intestine@, @Other specified intestinal obstruction@, @Fistula of intestine, excluding rectum and anus@, @Urinary tract infection, site not specified@, @Unspecified protein-calorie malnutrition@, @Ulcer of ankle@, @Friedländer's bacillus infection in conditions classified elsewhere and of unspecified site@, @Anemia, unspecified@, @Intestinal infection due to Clostridium difficile@]
+Procedures: [@Other partial resection of small intestine@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Closed [endoscopic] biopsy of large intestine@]
+Medications: [M01A, N05C, D07A, A07E, J01M, D04A, N05A, N03A, H04A, A12B, A04A, N06A, A12A, A01A, A02B, N02A, B05C, A12C, B01A, A06A]
+
+Patient #10138762:
+First visit
+Diagnoses: [@Nicotine dependence, cigarettes, uncomplicated@, @Fall (on) (from) unspecified stairs and steps, initial encounter@, @Unspecified place or not applicable@]
+Procedures: [@Reposition Right Fibula with Internal Fixation Device, Open Approach@, @Reposition Right Tibia with Internal Fixation Device, Open Approach@, @Reposition Right Tibia, External Approach@]
+Medications: [D04A, J01D, A12A, N02A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Malignant neoplasm of upper lobe, right bronchus or lung@, @Pleural effusion, not elsewhere classified@, @Pneumothorax, unspecified@, @Nicotine dependence, cigarettes, uncomplicated@, @Exposure to other specified factors, initial encounter@, @Operating room of hospital as the place of occurrence of the external cause@]
+Procedures: [@Resection of Right Upper Lung Lobe, Open Approach@, @Excision of Thorax Lymphatic, Percutaneous Endoscopic Approach, Diagnostic@, @Repair Upper Vein, Open Approach@]
+Medications: [A02A, A12A, A12C, N02B, B01A, A06A]
+
+Patient #10498486:
+First visit
+Diagnoses: [@Streptococcus B carrier state complicating childbirth@, @Single live birth@, @Second degree perineal laceration during delivery@, @Other immediate postpartum hemorrhage@, @40 weeks gestation of pregnancy@]
+Procedures: [@Delivery of Products of Conception, External Approach@, @Extraction of Products of Conception, Retained, Via Natural or Artificial Opening@, @Repair Perineum Muscle, Open Approach@, @Drainage of Amniotic Fluid, Therapeutic from Products of Conception, Via Natural or Artificial Opening@, @Extirpation of Matter from Uterus, Via Natural or Artificial Opening@]
+Medications: [C01E, A02A, A12A]
+Second visit
+Diagnoses: [@Streptococcus B carrier state complicating childbirth@, @Second degree perineal laceration during delivery@, @39 weeks gestation of pregnancy@, @Single live birth@]
+Procedures: [@Delivery of Products of Conception, External Approach@, @Repair Perineum Muscle, Open Approach@, @Introduction of Other Therapeutic Substance into Female Reproductive, Via Natural or Artificial Opening@]
+Medications: [C01E, A02A, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #10645926:
+This patient has a complex medical history characterized by severe liver and kidney issues, including acute necrosis of the liver and acute kidney failure. They also suffer from chronic gastric ulcers, urinary tract infections, and electrolyte imbalances like hypopotassemia. The patient has undergone various invasive procedures, including mechanical ventilation and biopsies. Medications include anticoagulants and treatments for infections and mental health conditions. In subsequent visits, the patient's condition worsens with cerebral edema, hepatic encephalopathy, and respiratory failure, necessitating intensive care measures like hemodialysis and prolonged ventilation. The third visit highlights ongoing gastrointestinal issues and nutritional deficiencies, with treatments focusing on managing infections and maintaining nutritional support.
+
+Patient #10138762:
+Initially, this patient presented with nicotine dependence and injuries from a fall, requiring orthopedic surgeries for fractures. In a later visit, they were diagnosed with lung cancer and associated complications like pleural effusion and pneumothorax, leading to surgical interventions such as lung lobe resection. The patient's medication regimen includes pain management and anticoagulants, reflecting the need for post-surgical care and cancer treatment.
+
+Patient #10498486:
+This patient has a history of childbirth complications, including streptococcal infections and perineal lacerations. The clinical focus is on managing postpartum hemorrhage and ensuring safe delivery, with procedures addressing both childbirth and immediate postpartum recovery. Medications are primarily supportive, aimed at managing pain and gastrointestinal symptoms. The second visit repeats similar childbirth-related conditions, indicating ongoing obstetric care.
+
+2. Selection of the Most Suitable Patient:
+Patient #10138762 is the most plausible candidate for receiving C07A. This patient has a history of lung cancer and associated cardiovascular risks, such as pleural effusion and pneumothorax, which could potentially benefit from C07A, a beta-blocker, to manage cardiovascular strain and improve overall cardiac function.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10138762:
+First visit:
+Original diagnoses: [@Nicotine dependence, cigarettes, uncomplicated@, @Fall (on) (from) unspecified stairs and steps, initial encounter@, @Unspecified place or not applicable@]
+New diagnoses: [@Coronary atherosclerosis of native coronary artery@]
+Original procedures: [@Reposition Right Fibula with Internal Fixation Device, Open Approach@, @Reposition Right Tibia with Internal Fixation Device, Open Approach@, @Reposition Right Tibia, External Approach@]
+New procedures: []
+Original medications: [D04A, J01D, A12A, N02A, N02B, B01A, A06A]
+New medications: [C07A, A16A]
+
+Second visit:
+Original diagnoses: [@Malignant neoplasm of upper lobe, right bronchus or lung@, @Pleural effusion, not elsewhere classified@, @Pneumothorax, unspecified@, @Nicotine dependence, cigarettes, uncomplicated@, @Exposure to other specified factors, initial encounter@, @Operating room of hospital as the place of occurrence of the external cause@]
+New diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@]
+Original procedures: [@Resection of Right Upper Lung Lobe, Open Approach@, @Excision of Thorax Lymphatic, Percutaneous Endoscopic Approach, Diagnostic@, @Repair Upper Vein, Open Approach@]
+New procedures: [@Intravascular imaging of coronary vessels@]
+Original medications: [A02A, A12A, A12C, N02B, B01A, A06A]
+New medications: [C07A, C10A]
+---

@@ -1,0 +1,125 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A07E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A07E.
+- We also have a list of medical variables possibly associated with A07E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Pneumocystosis@, @Polymyositis@, @Viral pneumonia, unspecified@, @Other adrenal hypofunction@, @Cellulitis and abscess of buttock@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Open wound of knee, leg [except thigh], and ankle, without mention of complication@, @Late effects of cerebrovascular disease, dysarthria@, @Open wound of chest (wall), without mention of complication@, @Vascular disorders of male genital organs@].
+Procedures: [@Other transplant of liver@, @Total hepatectomy@, @Other mechanical vitrectomy@, @Therapeutic photopheresis@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Biopsy of blood vessel@, @Excision of semilunar cartilage of knee@, @Removal of intraluminal foreign body from larynx without incision@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@].
+Medications: [M01C, C09X, L04A, L01D, P01A, D07A, J01E, J05A, L01B, L01A, H03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #25321:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Cellulitis and abscess of foot, except toes@, @Acute osteomyelitis, ankle and foot@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute posthemorrhagic anemia@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Other bone involvement in diseases classified elsewhere@, @Aortocoronary bypass status@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Other partial ostectomy, tarsals and metatarsals@, @Excisional debridement of wound, infection, or burn@, @Other incision with drainage of skin and subcutaneous tissue@, @Arteriography of other intra-abdominal arteries@, @Arteriography of femoral and other lower extremity arteries@, @Percutaneous angioscopy@, @Application of other wound dressing@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [A10B, B03B, C02D, C09A, C01C, J01M, A10A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other specified complications of procedures not elsewhere classified@, @Other amputation stump complication@, @Other chronic pulmonary heart diseases@, @Unspecified deficiency anemia@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other specified disorders of the teeth and supporting structures@, @Long-term (current) use of insulin@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Combined right and left heart cardiac catheterization@, @Local excision of lesion or tissue of bone, other bones@, @Angioplasty of other non-coronary vessel(s)@, @Other partial ostectomy, tarsals and metatarsals@, @Single internal mammary-coronary artery bypass@, @Amputation of toe@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Arteriography of femoral and other lower extremity arteries@, @Application of other wound dressing@, @Transfusion of packed cells@]
+Medications: [R05D, A03B, N07A, J01C, C02D, C01C, N01A, A10A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #26864:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to internal joint prosthesis@, @Acute kidney failure, unspecified@, @Pyogenic arthritis, pelvic region and thigh@, @Chronic diastolic heart failure@, @Hyposmolality and/or hyponatremia@, @Other primary cardiomyopathies@, @Hip joint replacement@, @Other specified bacterial infections in conditions classified elsewhere and of unspecified site, other gram-negative organisms@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Chronic hepatitis C without mention of hepatic coma@, @Other chronic pain@, @Congestive heart failure, unspecified@, @Long-term (current) use of anticoagulants@, @Personal history of venous thrombosis and embolism@, @Anemia, unspecified@, @Unspecified hypertensive heart disease with heart failure@]
+Procedures: [@Other arthrotomy, hip@, @Transfusion of packed cells@, @Arthrocentesis@, @Venous catheterization, not elsewhere classified@]
+Medications: [C03A, D10A, B03B, B02B, A04A, A02A, J01D, N03A, C09A, J01M, A10A, N06A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11448:
+First visit
+Diagnoses: [@Personal history of malignant neoplasm of breast@]
+Procedures: [@Muscle flap graft to breast@]
+Medications: [J01D, N03A, N05B, N06A, A12A, B05C, A01A, N02B, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of other specified sites of female breast@, @Secondary and unspecified malignant neoplasm of lymph nodes of axilla and upper limb@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Unilateral extended simple mastectomy@, @Unilateral simple mastectomy@, @Insertion of breast tissue expander@]
+Medications: [A02A, J01D, N03A, N05B, N02A, A12B, A01A, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A07E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A07E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A07E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A07E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #25321:
+This patient has a complex cardiovascular and metabolic profile, characterized by severe atherosclerosis affecting both coronary and peripheral arteries, leading to gangrene and necessitating multiple bypass surgeries. They also suffer from chronic kidney disease at an advanced stage, likely exacerbated by hypertension and diabetes. The patient has a history of congestive heart failure and has undergone various procedures to manage vascular and cardiac issues. Medications include antihypertensives, antidiabetics, and cardiovascular agents. Given the presence of cellulitis and foot ulcers, there is a potential risk for gastrointestinal complications, which could justify the use of A07E for its gastrointestinal protective effects.
+
+Patient #26864:
+This patient presents with a history of joint infections and acute kidney failure, alongside chronic heart conditions such as diastolic heart failure and cardiomyopathy. They have a history of diabetes and chronic hepatitis C, which complicates their clinical picture. The patient has undergone joint-related procedures and requires regular transfusions. Medications include diuretics, antibiotics, and heart failure treatments. The combination of chronic pain, heart failure, and diabetes might make this patient a candidate for A07E if gastrointestinal protection is deemed necessary due to the risk of gastrointestinal complications from their medication regimen.
+
+Patient #11448:
+The primary concern for this patient is a history of breast cancer, with recent procedures indicating ongoing management of malignancy. They have undergone mastectomies and breast reconstruction. The medication profile suggests management of pain and anxiety, with no significant gastrointestinal or cardiovascular issues noted. Given the focus on cancer treatment, there is less immediate relevance for A07E unless gastrointestinal side effects from cancer therapies become a concern.
+
+2. Selection of the Most Suitable Patient:
+Patient #25321 is the most plausible candidate for receiving A07E. This decision is based on their complex cardiovascular and metabolic conditions, which include diabetes, chronic kidney disease, and a history of cellulitis and ulcers. These factors increase the risk of gastrointestinal complications, making A07E potentially beneficial for its protective effects on the gastrointestinal tract.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #25321:
+First visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Cellulitis and abscess of foot, except toes@, @Acute osteomyelitis, ankle and foot@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute posthemorrhagic anemia@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Other bone involvement in diseases classified elsewhere@, @Aortocoronary bypass status@]
+New diagnoses: [@Viral pneumonia, unspecified@]
+Original procedures: [@Other (peripheral) vascular shunt or bypass@, @Other partial ostectomy, tarsals and metatarsals@, @Excisional debridement of wound, infection, or burn@, @Other incision with drainage of skin and subcutaneous tissue@, @Arteriography of other intra-abdominal arteries@, @Arteriography of femoral and other lower extremity arteries@, @Percutaneous angioscopy@, @Application of other wound dressing@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: [@Diagnostic ultrasound of abdomen and retroperitoneum@]
+Original medications: [A10B, B03B, C02D, C09A, C01C, J01M, A10A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A06A]
+New medications: [A07E, L04A]
+
+Second visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other specified complications of procedures not elsewhere classified@, @Other amputation stump complication@, @Other chronic pulmonary heart diseases@, @Unspecified deficiency anemia@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other specified disorders of the teeth and supporting structures@, @Long-term (current) use of insulin@]
+New diagnoses: [@Other adrenal hypofunction@]
+Original procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Combined right and left heart cardiac catheterization@, @Local excision of lesion or tissue of bone, other bones@, @Angioplasty of other non-coronary vessel(s)@, @Other partial ostectomy, tarsals and metatarsals@, @Single internal mammary-coronary artery bypass@, @Amputation of toe@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Arteriography of femoral and other lower extremity arteries@, @Application of other wound dressing@, @Transfusion of packed cells@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [R05D, A03B, N07A, J01C, C02D, C01C, N01A, A10A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A07E, J05A]
+---

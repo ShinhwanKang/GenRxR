@@ -1,0 +1,137 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A07E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A07E.
+- We also have a list of medical variables possibly associated with A07E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Pneumocystosis@, @Polymyositis@, @Viral pneumonia, unspecified@, @Other adrenal hypofunction@, @Cellulitis and abscess of buttock@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Open wound of knee, leg [except thigh], and ankle, without mention of complication@, @Late effects of cerebrovascular disease, dysarthria@, @Open wound of chest (wall), without mention of complication@, @Vascular disorders of male genital organs@].
+Procedures: [@Other transplant of liver@, @Total hepatectomy@, @Other mechanical vitrectomy@, @Therapeutic photopheresis@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Biopsy of blood vessel@, @Excision of semilunar cartilage of knee@, @Removal of intraluminal foreign body from larynx without incision@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@].
+Medications: [M01C, C09X, L04A, L01D, P01A, D07A, J01E, J05A, L01B, L01A, H03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9871:
+First visit
+Diagnoses: [@Angiodysplasia of intestine with hemorrhage@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Cirrhosis of liver without mention of alcohol@, @Autoimmune hepatitis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Nontoxic uninodular goiter@, @Unspecified essential hypertension@, @Internal hemorrhoids without mention of complication@, @Other specified disorders of stomach and duodenum@, @Unspecified disorder of kidney and ureter@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Endoscopic destruction of other lesion or tissue of large intestine@, @Other endoscopy of small intestine@]
+Medications: [C03A, A04A, C02D, C09A, N05B, A10A, N06A, N05C, C07A, B05C, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Biliary cirrhosis@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Acute posthemorrhagic anemia@, @Other and unspecified coagulation defects@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Portal hypertension@]
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Other endoscopy of small intestine@, @Transfusion of packed cells@]
+Medications: [C09C, A10B, D04A, C09A, J01M, A10A, N05C, N02A, A12B, C07A, B05C, N02B, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified vascular insufficiency of intestine@, @Chronic diastolic heart failure@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Acute posthemorrhagic anemia@, @Unspecified hemorrhoids with other complication@, @Cirrhosis of liver without mention of alcohol@, @Hypotension, unspecified@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Autoimmune hepatitis@, @Congestive heart failure, unspecified@, @Benign essential hypertension@, @Nontoxic uninodular goiter@, @Depressive disorder, not elsewhere classified@, @Long-term (current) use of insulin@]
+Procedures: [@Flexible sigmoidoscopy@]
+Medications: [C03A, H04A, D06A, C08C, A04A, J01D, C09A, N05B, J01M, A10A, N06A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #4535:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Cardiogenic shock@, @Mitral valve disorders@, @Secondary malignant neoplasm of other specified sites@, @Secondary and unspecified malignant neoplasm of lymph nodes of inguinal region and lower limb@, @Personal history of malignant melanoma of skin@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Nonspecific abnormal electrocardiogram [ECG] [EKG]@, @Shortness of breath@]
+Procedures: [@Open heart valvuloplasty of mitral valve without replacement@, @Combined right and left heart cardiac catheterization@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Implant of pulsation balloon@, @Nonoperative removal of heart assist system@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [M01A, A10B, N07A, D04A, A02A, C02D, J01D, C09A, C01C, J01M, N01A, A10A, N05C, C10A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Secondary and unspecified malignant neoplasm of lymph nodes of inguinal region and lower limb@, @Secondary malignant neoplasm of other specified sites@, @Pulmonary collapse@, @Personal history of malignant melanoma of skin@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Effusion of joint, lower leg@, @Personal history of tobacco use@, @Obesity, unspecified@]
+Procedures: [@Regional lymph node excision@, @Radical excision of skin lesion@]
+Medications: [A10B, C01E, D04A, C09A, N05C, N02A, C07A, N02B]
+
+Patient #12776:
+First visit
+Diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Septic shock@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Dehydration@, @Infection with microorganisms resistant to penicillins@, @Severe sepsis@, @Anemia, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+Medications: [R06A, J01C, C01C, A07A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Septic shock@, @Urinary tract infection, site not specified@, @Dehydration@, @Infection with microorganisms resistant to penicillins@, @Streptococcal septicemia@, @Severe sepsis@, @Metabolic encephalopathy@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [S01E, C01C, A07A, A12A, N02A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A07E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A07E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A07E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A07E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #9871:**
+- **First Visit:** This patient presents with a complex set of gastrointestinal and liver-related conditions, including intestinal angiodysplasia with bleeding, esophageal varices, and cirrhosis. They also have autoimmune hepatitis and type II diabetes managed with insulin. Procedures focused on endoscopic interventions for gastrointestinal issues. The medication regimen includes antihypertensives, antidiabetics, and antidepressants.
+- **Second Visit:** The focus shifts to complications from liver disease, such as biliary cirrhosis and esophageal varices with bleeding, alongside acute anemia. The patient undergoes further endoscopic procedures and a blood transfusion. The medication list remains similar, with the addition of antibiotics.
+- **Third Visit:** The patient continues to struggle with liver and cardiovascular issues, including heart failure and portal hypertension. The procedures are less invasive, focusing on diagnostic endoscopy. The medication list includes antihypertensives and antidiabetics, with some antibiotics.
+
+**Patient #4535:**
+- **First Visit:** This patient has significant cardiovascular issues, including a recent heart attack and heart failure, alongside a history of malignant melanoma and diabetes. They underwent extensive cardiac procedures, including bypass surgery and valve repair. Medications include antidiabetics, antihypertensives, and anticoagulants.
+- **Second Visit:** The focus is on managing cancer-related conditions, with a history of melanoma and secondary malignant neoplasms. The patient also has hypertension and diabetes. Surgical interventions include lymph node excision and skin lesion removal. The medication regimen remains focused on managing cardiovascular and diabetic conditions.
+
+**Patient #12776:**
+- **First Visit:** This patient is dealing with severe infections, including septicemia and septic shock, leading to acute kidney failure. They also have heart failure and dehydration. Procedures include venous catheterization and heart ultrasound. Medications focus on antibiotics and supportive care.
+- **Second Visit:** The patient continues to battle severe infections, with additional complications like metabolic encephalopathy. The treatment remains focused on managing sepsis and its complications, with similar procedures and medications as the first visit.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #12776** is the most plausible candidate for receiving A07E. This patient is dealing with severe infections and septic shock, which aligns with the potential use of A07E for managing gastrointestinal complications that can arise in the context of severe infections. The patient's condition may benefit from the gastrointestinal protective effects of A07E.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #12776:
+First visit:
+Original diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Septic shock@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Dehydration@, @Infection with microorganisms resistant to penicillins@, @Severe sepsis@, @Anemia, unspecified@]
+New diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Septic shock@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Dehydration@, @Infection with microorganisms resistant to penicillins@, @Severe sepsis@, @Anemia, unspecified@, @Viral pneumonia, unspecified@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+New procedures: [@Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@, @Diagnostic ultrasound of abdomen and retroperitoneum@]
+Original medications: [R06A, J01C, C01C, A07A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A07E, R06A, J01C, C01C, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Septic shock@, @Urinary tract infection, site not specified@, @Dehydration@, @Infection with microorganisms resistant to penicillins@, @Streptococcal septicemia@, @Severe sepsis@, @Metabolic encephalopathy@]
+New diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Septic shock@, @Urinary tract infection, site not specified@, @Dehydration@, @Infection with microorganisms resistant to penicillins@, @Streptococcal septicemia@, @Severe sepsis@, @Metabolic encephalopathy@, @Pneumocystosis@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Venous catheterization, not elsewhere classified@, @Therapeutic photopheresis@]
+Original medications: [S01E, C01C, A07A, A12A, N02A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [A07E, S01E, C01C, A12A, N02A, B05C, A01A, A12C, B01A, A06A, A02B]
+---

@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01A.
+- We also have a list of medical variables possibly associated with C01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute venous embolism and thrombosis of subclavian veins@, @Rheumatic aortic stenosis@, @Closed fracture of T1-T6 level with unspecified spinal cord injury@, @Unspecified erythematous condition@, @Diabetes with hyperosmolarity, type II or unspecified type, not stated as uncontrolled@, @Diverticulosis of small intestine (without mention of hemorrhage)@, @Chronic pulmonary embolism@, @Embolism and thrombosis of thoracic aorta@, @Personal history of poliomyelitis@, @Incomplete bladder emptying@].
+Procedures: [@Aspiration of bursa@, @Creation of conduit between left ventricle and aorta@, @Cisternal puncture@, @Implantation or replacement of cardiac resynchronization defibrillator pulse generator only [CRT-D]@, @Other and open repair of indirect inguinal hernia with graft or prosthesis@, @Removal of residual root@, @Total ureterectomy@, @Other nonoperative measurements and examinations@, @Other diagnostic procedures on liver@, @Replacement of cast on lower limb@].
+Medications: [M01C, C03D, C03C, B01A, C03B, M04A, B02B, C07A, C05A, C01B, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #27242:
+First visit
+Diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Acute kidney failure, unspecified@, @End stage renal disease@, @Thrombocytopenia, unspecified@, @Other non-autoimmune hemolytic anemias@, @Urinary tract infection, site not specified@, @Obesity, unspecified@, @Other and unspecified hyperlipidemia@, @Anemia in chronic kidney disease@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Leukocytosis, unspecified@]
+Procedures: [@Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [V03A, C01D, C02D, N05A, J01M, C10A, C03C, C07A, B05C, N02B, B01A]
+
+Patient #7476:
+First visit
+Diagnoses: [@Staphylococcal septicemia, unspecified@, @Acute kidney failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Acute and subacute bacterial endocarditis@, @Ulcer of other part of foot@, @Subendocardial infarction, initial episode of care@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Atrial fibrillation@]
+Procedures: [@Other arthrotomy, hand and finger@, @Other arthrotomy, wrist@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [M01A, N07B, C05A, C08C, C01D, B02B, A07E, A02A, N05A, C09A, C01C, R01A, J01M, N01A, A10A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Ulcer of other part of foot@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Tobacco use disorder@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Old myocardial infarction@]
+Procedures: [@Other endoscopy of small intestine@]
+Medications: [A11C, C08C, A07E, D04A, N03A, C09A, J01M, N02A, N02B, A12C, A02B]
+
+Patient #1084:
+First visit
+Diagnoses: [@Calculus of kidney@, @Unspecified septicemia@, @Hydronephrosis@, @Hypopotassemia@, @Pyelonephritis, unspecified@, @Pure hypercholesterolemia@, @Unspecified sleep apnea@]
+Procedures: [@Percutaneous nephrostomy without fragmentation@]
+Medications: [M03B, D06A, J01C, N03A, N06A, C10A, A07A, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Bladder neck obstruction@, @Personal history of malignant neoplasm of prostate@, @Late effect of radiation@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Obstructive sleep apnea (adult)(pediatric)@]
+Procedures: [@Radical cystectomy@, @Formation of cutaneous uretero-ileostomy@]
+Medications: [M01A, D01A, D04A, N01A, N05C, A07A, N02A, A12B, B05C, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Poisoning by other sedatives and hypnotics@, @Drug-induced delirium@, @Drug withdrawal@, @Other and unspecified hyperlipidemia@, @Lumbago@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Opioid type dependence, unspecified@, @Benign essential hypertension@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Spinal tap@]
+Medications: [N07B, B03B, N05B, J01M, N01A, N06A, N05C, C10A, A07A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #27242:**
+  This patient is dealing with severe kidney issues, including end-stage renal disease and acute kidney failure. They also have hypertension-related kidney disease and anemia linked to their chronic kidney condition. Their treatment includes hemodialysis and venous catheterization for dialysis. They are also managing obesity and hyperlipidemia. The presence of thrombocytopenia and leukocytosis suggests possible blood-related complications. Their medication regimen includes drugs for hypertension, cholesterol, and blood thinning, indicating a complex cardiovascular profile.
+
+- **Patient #7476:**
+  Initially, this patient presented with severe infections, including staphylococcal septicemia and bacterial endocarditis, alongside acute kidney failure. They also had a subendocardial infarction and atrial fibrillation, pointing to significant cardiac issues. Their treatment involved mechanical ventilation and cardiac ultrasound, reflecting the severity of their condition. In a subsequent visit, the focus shifted to chronic conditions like duodenal and gastric ulcers, diabetes, and hypertension. They also have a history of myocardial infarction and tobacco use disorder, which complicates their cardiovascular health.
+
+- **Patient #1084:**
+  This patient has a history of kidney stones and associated complications like hydronephrosis and pyelonephritis. They also have hypercholesterolemia and hypertension, suggesting cardiovascular risk factors. Over multiple visits, they have dealt with bladder neck obstruction and a history of prostate cancer, leading to procedures like radical cystectomy. They also have sleep apnea and a history of drug-related issues, including poisoning and withdrawal. Their medication list reflects management of cholesterol, hypertension, and mental health conditions.
+
+2. Selection of the Most Suitable Patient:
+
+Patient #7476 is the most suitable candidate for receiving C01A. This decision is based on their significant cardiac issues, including atrial fibrillation and a history of myocardial infarction, which could benefit from the cardiovascular effects of C01A. Additionally, their complex medical history with infections and ulcers suggests a need for comprehensive cardiovascular management.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #7476:
+First visit:
+Original diagnoses: [@Staphylococcal septicemia, unspecified@, @Acute kidney failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Acute and subacute bacterial endocarditis@, @Ulcer of other part of foot@, @Subendocardial infarction, initial episode of care@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Atrial fibrillation@]
+New diagnoses: [@Chronic pulmonary embolism@, @Diabetes with hyperosmolarity, type II or unspecified type, not stated as uncontrolled@]
+Original procedures: [@Other arthrotomy, hand and finger@, @Other arthrotomy, wrist@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+New procedures: [@Implantation or replacement of cardiac resynchronization defibrillator pulse generator only [CRT-D]@]
+Original medications: [M01A, N07B, C05A, C08C, C01D, B02B, A07E, A02A, N05A, C09A, C01C, R01A, J01M, N01A, A10A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01A, C03D]
+
+Second visit:
+Original diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Ulcer of other part of foot@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Tobacco use disorder@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Old myocardial infarction@]
+New diagnoses: [@Embolism and thrombosis of thoracic aorta@]
+Original procedures: [@Other endoscopy of small intestine@]
+New procedures: [@Other diagnostic procedures on liver@]
+Original medications: [A11C, C08C, A07E, D04A, N03A, C09A, J01M, N02A, N02B, A12C, A02B]
+New medications: [C01A, M04A]
+---

@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D01A.
+- We also have a list of medical variables possibly associated with D01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Perforation of esophagus@, @Tumor lysis syndrome@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Other specified congenital anomalies of brain@, @Acute post-thoracotomy pain@, @Accidents occurring in public building@, @Accidental fall from commode@, @Other stomatitis and mucositis (ulcerative)@, @Candidal esophagitis@, @Candidiasis of other urogenital sites@].
+Procedures: [@Other transplant of liver@, @Total hepatectomy@, @Repair of other bile ducts@, @Pancreatic transplant, not otherwise specified@, @Other repair of esophagus@, @Re-entry operation (aorta)@, @Upper GI series@, @Ligation of thoracic duct@, @Nephrostomy@, @Allogeneic bone marrow transplant without purging@].
+Medications: [C03X, L01D, J02A, P02B, M01C, A12C, J05A, L01B, B02A, J01X, L04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #3748:
+First visit
+Diagnoses: [@Dissection of aorta, abdominal@, @Atrial flutter@, @Acute kidney failure, unspecified@, @Alkalosis@, @Other primary cardiomyopathies@, @Thrombocytopenia, unspecified@, @Unspecified essential hypertension@, @Personal history of other diseases of circulatory system@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Other iatrogenic hypotension@, @Anemia, unspecified@]
+Procedures: [@Diagnostic ultrasound of heart@, @Arterial catheterization@, @Other electric countershock of heart@, @Pulmonary artery wedge monitoring@, @Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@]
+Medications: [C05A, B03B, C01D, C02D, N05A, C01C, N06A, N05C, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Dissection of aorta, thoracic@, @Atrial fibrillation@, @Unspecified pleural effusion@, @Aortic valve disorders@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Open heart valvuloplasty of aortic valve without replacement@, @Resection of vessel with replacement, thoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [N07A, D04A, N01A, A10A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #25069:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Atrial fibrillation@, @Multiple involvement of mitral and aortic valves@, @Rheumatic heart failure (congestive)@, @Coronary atherosclerosis of native coronary artery@, @Other chronic pulmonary heart diseases@, @Pure hypercholesterolemia@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [D04A, C01C, C10A, C07A, B05C, A01A, N02B, A02B]
+Second visit
+Diagnoses: [@Sinoatrial node dysfunction@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Other specified forms of chronic ischemic heart disease@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Unspecified disorder of kidney and ureter@]
+Procedures: [@Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [B02B, N05A, C09A, N01A, C10A, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A02B]
+Third visit
+Diagnoses: [@Rheumatic heart failure (congestive)@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Atrial fibrillation@, @Mitral valve insufficiency and aortic valve insufficiency@, @Diseases of tricuspid valve@, @Coronary atherosclerosis of native coronary artery@, @Sinoatrial node dysfunction@, @Automatic implantable cardiac defibrillator in situ@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Other nonoperative cardiac and vascular measurements@, @Arterial catheterization@, @Injection or infusion of nesiritide@]
+Medications: [J01F, D10A, D07A, C01D, B02B, A07E, A04A, N05A, C09A, C01C, N05B, R01A, J01M, N05C, R03A, C10A, C03C, N02A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #9718:
+First visit
+Diagnoses: [@Idiopathic normal pressure hydrocephalus (INPH)@, @Chronic obstructive asthma, unspecified@, @Urinary incontinence, unspecified@, @Osteoporosis, unspecified@, @Kyphosis (acquired) (postural)@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Unspecified essential hypertension@, @Old myocardial infarction@]
+Procedures: [@Ventricular shunt to abdominal cavity and organs@]
+Medications: [R05D, C09C, D07A, A04A, A02A, N03A, R03A, C10A, A12B, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Mitral valve disorders@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Other convulsions@, @Cardiogenic shock@, @Atrial fibrillation@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Acute respiratory failure@]
+Procedures: [@Temporary tracheostomy@, @Open and other replacement of mitral valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Insertion of drug-eluting coronary artery stent(s)@, @Implant of pulsation balloon@, @Combined right and left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Transfusion of platelets@, @Transfusion of other serum@, @Transfusion of packed cells@, @Fiber-optic bronchoscopy@]
+Medications: [M03A, N07A, A02A, J01C, C02D, N05A, C01C, N01A, A10A, N05C, R03A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Intracerebral hemorrhage@, @Malignant essential hypertension@, @Idiopathic normal pressure hydrocephalus (INPH)@, @Chronic airway obstruction, not elsewhere classified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Presence of cerebrospinal fluid drainage device@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [N02B, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #3748:**
+During their first visit, this patient presented with significant cardiovascular issues, including aortic dissection and atrial flutter, alongside acute kidney failure and unspecified anemia. They underwent various cardiovascular procedures such as heart ultrasounds and catheterizations, and were treated with a range of medications targeting cardiovascular, psychiatric, and metabolic conditions. In the second visit, the patient experienced complications like pleural effusion and cerebrovascular issues post-surgery, necessitating complex cardiac procedures. The medication regimen remained focused on cardiovascular and psychiatric management.
+
+**Patient #25069:**
+Initially, this patient showed signs of acute kidney failure, anemia due to chronic blood loss, and multiple heart conditions, including atrial fibrillation and rheumatic heart failure. A blood transfusion was performed to manage anemia. By the second visit, the patient developed sinoatrial node dysfunction and congestive heart failure, requiring interventions like defibrillator implantation and mechanical ventilation. The medication list expanded to include treatments for heart failure and hypertension. In the third visit, chronic bronchitis and valve insufficiencies were noted, with additional cardiac monitoring and medication adjustments to manage heart and respiratory conditions.
+
+**Patient #9718:**
+This patient initially dealt with neurological and respiratory issues, including normal pressure hydrocephalus and asthma, alongside urinary incontinence and osteoporosis. A ventricular shunt was placed to manage hydrocephalus. In the second visit, the patient suffered a myocardial infarction and heart failure, leading to extensive cardiac procedures, including valve replacement and stent insertion. The medication regimen was adjusted to address acute cardiac and respiratory conditions. By the third visit, the patient experienced intracerebral hemorrhage and malignant hypertension, necessitating mechanical ventilation and continued management of neurological and cardiovascular conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #9718** is the most plausible candidate for receiving D01A. This decision is based on the presence of multiple complex conditions, including neurological and cardiovascular issues, which align with the potential complications associated with D01A, such as candidal infections and gastrointestinal issues. The patient's history of intracerebral hemorrhage and malignant hypertension also suggests a need for careful management, which D01A might influence.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #9718:
+
+First visit:
+Original diagnoses: [@Idiopathic normal pressure hydrocephalus (INPH)@, @Chronic obstructive asthma, unspecified@, @Urinary incontinence, unspecified@, @Osteoporosis, unspecified@, @Kyphosis (acquired) (postural)@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Unspecified essential hypertension@, @Old myocardial infarction@]
+New diagnoses: [@Candidal esophagitis@, @Candidiasis of other urogenital sites@]
+Original procedures: [@Ventricular shunt to abdominal cavity and organs@]
+New procedures: []
+Original medications: [R05D, C09C, D07A, A04A, A02A, N03A, R03A, C10A, A12B, N02B, B01A, A06A]
+New medications: [D01A]
+
+Second visit:
+Original diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Mitral valve disorders@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Other convulsions@, @Cardiogenic shock@, @Atrial fibrillation@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Acute respiratory failure@]
+New diagnoses: [@Other stomatitis and mucositis (ulcerative)@]
+Original procedures: [@Temporary tracheostomy@, @Open and other replacement of mitral valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Insertion of drug-eluting coronary artery stent(s)@, @Implant of pulsation balloon@, @Combined right and left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Transfusion of platelets@, @Transfusion of other serum@, @Transfusion of packed cells@, @Fiber-optic bronchoscopy@]
+New procedures: []
+Original medications: [M03A, N07A, A02A, J01C, C02D, N05A, C01C, N01A, A10A, N05C, R03A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [D01A]
+
+Third visit:
+Original diagnoses: [@Intracerebral hemorrhage@, @Malignant essential hypertension@, @Idiopathic normal pressure hydrocephalus (INPH)@, @Chronic airway obstruction, not elsewhere classified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Presence of cerebrospinal fluid drainage device@]
+New diagnoses: []
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: []
+Original medications: [N02B, A02B]
+New medications: [D01A]
+---

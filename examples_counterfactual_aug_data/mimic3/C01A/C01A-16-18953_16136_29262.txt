@@ -1,0 +1,135 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01A.
+- We also have a list of medical variables possibly associated with C01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute venous embolism and thrombosis of subclavian veins@, @Rheumatic aortic stenosis@, @Closed fracture of T1-T6 level with unspecified spinal cord injury@, @Unspecified erythematous condition@, @Diabetes with hyperosmolarity, type II or unspecified type, not stated as uncontrolled@, @Diverticulosis of small intestine (without mention of hemorrhage)@, @Chronic pulmonary embolism@, @Embolism and thrombosis of thoracic aorta@, @Personal history of poliomyelitis@, @Incomplete bladder emptying@].
+Procedures: [@Aspiration of bursa@, @Creation of conduit between left ventricle and aorta@, @Cisternal puncture@, @Implantation or replacement of cardiac resynchronization defibrillator pulse generator only [CRT-D]@, @Other and open repair of indirect inguinal hernia with graft or prosthesis@, @Removal of residual root@, @Total ureterectomy@, @Other nonoperative measurements and examinations@, @Other diagnostic procedures on liver@, @Replacement of cast on lower limb@].
+Medications: [M01C, C03D, C03C, B01A, C03B, M04A, B02B, C07A, C05A, C01B, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #18953:
+First visit
+Diagnoses: [@Malignant neoplasm of other parts of bronchus or lung@, @Iatrogenic pneumothorax@, @Other thalassemia@, @Urinary tract infection, site not specified@, @Personal history of irradiation, presenting hazards to health@, @Personal history of tobacco use@, @Other specified cardiac dysrhythmias@, @Unspecified disorder of kidney and ureter@]
+Procedures: [@Other repair of chest wall@, @Regional lymph node excision@, @Insertion of intercostal catheter for drainage@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@, @Thoracentesis@, @Transfusion of packed cells@]
+Medications: [N01B, A03F, D04A, J01D, N05B, J01M, N05C, A12A, C03C, N02A, C07A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of main bronchus@, @Acute respiratory failure@, @Pulmonary collapse@, @Acute posthemorrhagic anemia@, @Pneumonia, organism unspecified@, @Other thalassemia@]
+Procedures: [@Closed endoscopic biopsy of lung@, @Endoscopic excision or destruction of lesion or tissue of lung@, @Other lavage of bronchus and trachea@, @Fiber-optic bronchoscopy@, @Other intubation of respiratory tract@, @Other bronchoscopy@, @Other radiotherapeutic procedure@, @Transfusion of packed cells@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@]
+Medications: [M03A, C01B, J01C, N05B, R01A, J01M, N01A, N05C, R03A, A07A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #16136:
+First visit
+Diagnoses: [@Other and unspecified cerebral laceration and contusion, without mention of open intracranial wound, with brief [less than one hour] loss of consciousness@, @Other convulsions@, @Accidental fall on or from other stairs or steps@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [C02D, N03A, N01A, A12A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with brief [less than one hour] loss of consciousness@, @Other convulsions@, @Accidental fall on or from other stairs or steps@]
+Procedures: [@Incision of cerebral meninges@]
+Medications: [N05A, N03A, R03A, A12B, C07A, N02B, A12C, B01A, A02B]
+
+Patient #29262:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Unspecified essential hypertension@, @Cardiomegaly@, @Other and unspecified hyperlipidemia@, @Osteoporosis, unspecified@, @Depressive disorder, not elsewhere classified@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+Medications: [M01A, C09C, N07A, A03F, C01D, J01D, C01C, N01A, A10A, N06A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Atrioventricular block, complete@, @Acute on chronic diastolic heart failure@, @Iatrogenic pneumothorax@, @Aortic valve disorders@, @Heart valve replaced by transplant@, @Congestive heart failure, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Osteoporosis, unspecified@, @Personal history of tobacco use@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@]
+Medications: [C03B, C09C, C08C, A02A, J01D, R01A, R03A, C10A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #18953:**
+- **First Visit:** This patient has a history of lung cancer and related complications, including pneumothorax and cardiac dysrhythmias. They have undergone procedures such as chest wall repair and lymph node excision, and have been treated with a variety of medications, including those for cardiac issues and infections.
+- **Second Visit:** The patient's condition has progressed to include acute respiratory failure and anemia, likely due to their lung cancer. They have undergone extensive respiratory procedures, including bronchoscopy and mechanical ventilation, and continue to receive a broad spectrum of medications, including those for cardiac support.
+
+**Patient #16136:**
+- **First Visit:** This patient experienced a traumatic brain injury with brief loss of consciousness, resulting in convulsions. They required respiratory support and venous catheterization, and were treated with anticonvulsants and medications for blood pressure management.
+- **Second Visit:** The patient suffered a subdural hemorrhage following their initial injury, again with brief loss of consciousness. They underwent a procedure on the cerebral meninges and continued on similar medications, focusing on seizure control and cardiovascular stability.
+
+**Patient #29262:**
+- **First Visit:** This patient has a complex cardiac history, including aortic valve disorders and hypertension, alongside conditions like hyperlipidemia and osteoporosis. They have undergone significant cardiac procedures, such as valve replacement, and are on a comprehensive regimen of heart-related medications.
+- **Second Visit:** The patient's cardiac issues have evolved to include heart failure and atrioventricular block. They have received additional cardiac device implants and continue to manage their condition with a wide range of cardiovascular medications.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #29262** is the most plausible candidate for receiving C01A. This patient has a significant cardiac history, including heart failure and aortic valve disorders, which are conditions where C01A (a cardiac medication) could be beneficial. The presence of heart failure and the need for cardiac support align with the potential therapeutic effects of C01A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #29262:
+
+First visit:
+Original diagnoses: [@Aortic valve disorders@, @Unspecified essential hypertension@, @Cardiomegaly@, @Other and unspecified hyperlipidemia@, @Osteoporosis, unspecified@, @Depressive disorder, not elsewhere classified@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of venous thrombosis and embolism@]
+New diagnoses: [@Chronic pulmonary embolism@]
+Original procedures: [@Open and other replacement of aortic valve with tissue graft@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+New procedures: [@Implantation or replacement of cardiac resynchronization defibrillator pulse generator only [CRT-D]@]
+Original medications: [M01A, C09C, N07A, A03F, C01D, J01D, C01C, N01A, A10A, N06A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [C01A, M01C]
+
+Second visit:
+Original diagnoses: [@Atrioventricular block, complete@, @Acute on chronic diastolic heart failure@, @Iatrogenic pneumothorax@, @Aortic valve disorders@, @Heart valve replaced by transplant@, @Congestive heart failure, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Osteoporosis, unspecified@, @Personal history of tobacco use@, @Percutaneous transluminal coronary angioplasty status@]
+New diagnoses: [@Embolism and thrombosis of thoracic aorta@]
+Original procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@]
+New procedures: [@Creation of conduit between left ventricle and aorta@]
+Original medications: [C03B, C09C, C08C, A02A, J01D, R01A, R03A, C10A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A]
+New medications: [C01A, B01A]
+
+---

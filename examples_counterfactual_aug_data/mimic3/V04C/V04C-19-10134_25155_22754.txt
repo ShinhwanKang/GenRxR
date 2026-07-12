@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (V04C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed V04C.
+- We also have a list of medical variables possibly associated with V04C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Adjustment disorder with mixed anxiety and depressed mood@, @Disorders of bursae and tendons in shoulder region, unspecified@, @Nausea alone@, @Incisional ventral hernia with obstruction@, @Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Peritoneal abscess@, @Fistula of intestine, excluding rectum and anus@, @Peritoneal adhesions (postoperative) (postinfection)@, @Other diseases of lung, not elsewhere classified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@].
+Procedures: [@Retroperitoneal fistulogram@, @Debridement of nail, nail bed, or nail fold@, @Closure of fistula of small intestine, except duodenum@, @Other open incisional hernia repair with graft or prosthesis@, @Percutaneous aspiration of gallbladder@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@, @Cholecystectomy@, @Other lysis of peritoneal adhesions@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@].
+Medications: [N01B, A07D, M01A, D06A, C01E, D04A, A04A, J01C, C02D, J01D, N05A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10134:
+First visit
+Diagnoses: [@Paroxysmal ventricular tachycardia@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@, @Chronic kidney disease, unspecified@, @Peripheral vascular complications, not elsewhere classified@, @Intermediate coronary syndrome@, @Acidosis@, @Volume depletion, unspecified@, @Aneurysm of artery of lower extremity@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of other medications@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Other nonspecific abnormal serum enzyme levels@, @Anemia in chronic kidney disease@, @Intestinal infection due to other organism, not elsewhere classified@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Cardiac mapping@, @Catheter based invasive electrophysiologic testing@, @Injection or infusion of other therapeutic or prophylactic substance@, @Magnetic resonance imaging of chest and myocardium@]
+Medications: [G04B, C02A, B03B, H03A, C01D, N03A, A10A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @Acute respiratory failure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute posthemorrhagic anemia@, @End stage renal disease@, @Atrial flutter@, @Other shock without mention of trauma@, @Congestive heart failure, unspecified@, @Spinal stenosis, unspecified region@, @Other cataract@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Aortocoronary bypass status@, @Renal dialysis status@, @Other acquired absence of organ@, @Long-term (current) use of insulin@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@]
+Medications: [C01B, C01C, N05C, A07A, N02A, B05C, A01A, A06A, A02B]
+
+Patient #25155:
+First visit
+Diagnoses: [@Thoracic aneurysm without mention of rupture@, @Coronary atherosclerosis of native coronary artery@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Other specified cardiac dysrhythmias@, @Other and unspecified agents primarily affecting the cardiovascular system causing adverse effects in therapeutic use@, @Other antihypertensive agents causing adverse effects in therapeutic use@, @Other and unspecified hyperlipidemia@, @Peripheral vascular disease, unspecified@, @Venous (peripheral) insufficiency, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Macular degeneration (senile), unspecified@, @Unspecified hearing loss@, @Diverticulosis of colon (without mention of hemorrhage)@, @Sciatica@, @Unspecified hemorrhoids without mention of complication@, @Personal history of colonic polyps@]
+Procedures: [@Endovascular implantation of graft in thoracic aorta@, @Aortography@, @Arteriography of other specified sites@]
+Medications: [C03A, C09C, A10B, N07A, C08C, C01D, J01D, C09A, N01A, A10A, N05C, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Thoracic aneurysm without mention of rupture@, @Other chronic pulmonary heart diseases@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Tobacco use disorder@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@, @Intraoperative cardiac pacemaker@]
+Medications: [N07A, D04A, C02D, C09A, N01A, A10A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, A06A, A02B]
+
+Patient #22754:
+First visit
+Diagnoses: [@Subdural hemorrhage@, @Acute diastolic heart failure@, @Acute kidney failure with lesion of tubular necrosis@, @Pneumonia, organism unspecified@, @Urinary tract infection, site not specified@, @Acquired coagulation factor deficiency@, @Acute and subacute necrosis of liver@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hyperosmolality and/or hypernatremia@, @Atrial fibrillation@, @Mitral valve disorders@, @Delirium due to conditions classified elsewhere@, @Hydantoin derivatives causing adverse effects in therapeutic use@, @History of fall@, @Adult failure to thrive@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Incision of cerebral meninges@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of coagulation factors@, @Transfusion of other serum@]
+Medications: [C03A, M04A, A10B, H03A, C01D, B02B, C02D, N05A, N03A, C09A, J01M, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Rheumatic heart failure (congestive)@, @Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure, unspecified@, @Hypopotassemia@, @Unspecified pleural effusion@, @Chronic kidney disease, unspecified@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Asbestosis@, @Abdominal aneurysm without mention of rupture@, @Gout, unspecified@, @Unspecified essential hypertension@, @Esophageal reflux@, @Mitral valve insufficiency and aortic valve insufficiency@, @Anemia of other chronic disease@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Thoracentesis@]
+Medications: [H03A, C02D, N05A, N03A, C09A, N06A, A07A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Unspecified pleural effusion@, @Acute respiratory failure@, @Infection with microorganisms resistant to penicillins@, @Atrial fibrillation@, @Mitral valve disorders@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other persistent mental disorders due to conditions classified elsewhere@, @Anemia, unspecified@, @Unspecified acquired hypothyroidism@, @Gout, unspecified@, @Depressive disorder, not elsewhere classified@, @Esophageal reflux@, @Abdominal aneurysm without mention of rupture@]
+Procedures: [@Spinal tap@, @Venous catheterization, not elsewhere classified@, @Thoracentesis@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [H03A, B02B, C02D, N05A, N03A, N01A, N06A, N05C, A07A, A12A, C03C, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing V04C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving V04C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received V04C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [V04C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10134:**
+During the first visit, this patient presented with a complex cardiovascular profile, including heart failure, coronary artery disease, and a history of myocardial infarction. They also had chronic kidney disease and diabetes, which complicates their cardiovascular management. Procedures focused on cardiac interventions, including electrophysiologic testing and imaging. Medications were primarily for cardiovascular and renal support. In the second visit, the patient experienced acute respiratory failure and complications related to renal dialysis, indicating a progression to end-stage renal disease. The focus remained on managing heart failure and diabetes, with additional support for respiratory and renal issues.
+
+**Patient #25155:**
+Initially, this patient dealt with cardiovascular issues such as a thoracic aneurysm and coronary artery disease, alongside chronic kidney disease and diabetes. Procedures were vascular-focused, including graft implantation. Medications aimed at managing hypertension and hyperlipidemia. In the second visit, the patient's cardiovascular condition persisted, with additional pulmonary heart disease and hypertension. Surgical interventions were more invasive, involving open heart surgery and pacemaker placement, indicating a severe progression of cardiovascular disease.
+
+**Patient #22754:**
+The first visit revealed acute conditions like subdural hemorrhage and pneumonia, alongside chronic issues such as heart failure and kidney disease. The patient also had liver necrosis and coagulation problems, requiring nutritional and transfusion support. In the second visit, respiratory issues and kidney failure persisted, with additional concerns like pleural effusion and anemia. The third visit continued to show heart failure and respiratory failure, with infections and mental health disorders complicating the clinical picture. The patient's treatment involved respiratory support and infection management.
+
+2. Selection of the Most Suitable Patient:
+Patient #22754 is the most plausible candidate for receiving V04C. This patient has a complex medical history involving heart failure, respiratory issues, and infections, which align with the potential benefits of V04C, particularly if it targets metabolic or nutritional support that could aid in managing these conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #22754:
+First visit:
+Original diagnoses: [@Subdural hemorrhage@, @Acute diastolic heart failure@, @Acute kidney failure with lesion of tubular necrosis@, @Pneumonia, organism unspecified@, @Urinary tract infection, site not specified@, @Acquired coagulation factor deficiency@, @Acute and subacute necrosis of liver@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hyperosmolality and/or hypernatremia@, @Atrial fibrillation@, @Mitral valve disorders@, @Delirium due to conditions classified elsewhere@, @Hydantoin derivatives causing adverse effects in therapeutic use@, @History of fall@, @Adult failure to thrive@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@]
+New diagnoses: [@Adjustment disorder with mixed anxiety and depressed mood@, @Nausea alone@]
+Original procedures: [@Incision of cerebral meninges@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of coagulation factors@, @Transfusion of other serum@]
+New procedures: [@Parenteral infusion of concentrated nutritional substances@]
+Original medications: [C03A, M04A, A10B, H03A, C01D, B02B, C02D, N05A, N03A, C09A, J01M, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [V04C, A04A]
+
+Second visit:
+Original diagnoses: [@Rheumatic heart failure (congestive)@, @Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure, unspecified@, @Hypopotassemia@, @Unspecified pleural effusion@, @Chronic kidney disease, unspecified@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Asbestosis@, @Abdominal aneurysm without mention of rupture@, @Gout, unspecified@, @Unspecified essential hypertension@, @Esophageal reflux@, @Mitral valve insufficiency and aortic valve insufficiency@, @Anemia of other chronic disease@, @Unspecified acquired hypothyroidism@]
+New diagnoses: [@Other diseases of lung, not elsewhere classified@]
+Original procedures: [@Thoracentesis@]
+New procedures: [@Other lysis of peritoneal adhesions@]
+Original medications: [H03A, C02D, N05A, N03A, C09A, N06A, A07A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A02B]
+New medications: [V04C, J01C]
+
+Third visit:
+Original diagnoses: [@Congestive heart failure, unspecified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Unspecified pleural effusion@, @Acute respiratory failure@, @Infection with microorganisms resistant to penicillins@, @Atrial fibrillation@, @Mitral valve disorders@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other persistent mental disorders due to conditions classified elsewhere@, @Anemia, unspecified@, @Unspecified acquired hypothyroidism@, @Gout, unspecified@, @Depressive disorder, not elsewhere classified@, @Esophageal reflux@, @Abdominal aneurysm without mention of rupture@]
+New diagnoses: [@Peritoneal abscess@]
+Original procedures: [@Spinal tap@, @Venous catheterization, not elsewhere classified@, @Thoracentesis@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+New procedures: [@Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@]
+Original medications: [H03A, B02B, C02D, N05A, N03A, N01A, N06A, N05C, A07A, A12A, C03C, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+New medications: [V04C, J01D]
+---

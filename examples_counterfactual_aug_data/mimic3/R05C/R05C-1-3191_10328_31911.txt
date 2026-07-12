@@ -1,0 +1,126 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R05C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R05C.
+- We also have a list of medical variables possibly associated with R05C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@, @Tracheoesophageal fistula@, @Family history of stroke (cerebrovascular)@, @Head injury, unspecified@, @Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Asthma, unspecified type, with status asthmaticus@, @Other stomatitis and mucositis (ulcerative)@, @Poisoning by antiallergic and antiemetic drugs@, @Unspecified congenital anomaly of heart@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@].
+Procedures: [@Closure of gastrostomy@, @Upper GI series@, @Biopsy of joint structure, other specified sites@, @Allogeneic bone marrow transplant without purging@, @Closed reduction of fracture without internal fixation, femur@, @Subtalar fusion@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@].
+Medications: [M01C, L01A, R05D, L01C, R01A, R03A, P01A, C03X, C03B, A06A, C03C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #3191:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Congestive heart failure, unspecified@, @Systemic lupus erythematosus@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Open and other replacement of aortic valve@, @Extracorporeal circulation auxiliary to open heart surgery@, @Injection or infusion of nesiritide@]
+Medications: [M04A, A10B, C01A, N07A, D07A, C01D, C02D, N03A, C01C, R01A, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #10328:
+First visit
+Diagnoses: [@Myasthenia gravis without (acute) exacerbation@, @Acidosis@, @Acute posthemorrhagic anemia@, @Irritable bowel syndrome@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Other total excision of thymus@, @Transfusion of packed cells@]
+Medications: [R06A, L04A, D10A, D07A, D04A, J01D, N03A, N06A, A07A, N02A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Myasthenia gravis with (acute) exacerbation@, @Other specified cardiac dysrhythmias@, @Diarrhea@, @Unspecified essential hypertension@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Injection or infusion of immunoglobulin@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [A07D, A03B, N07A, J01E, A07E, D04A, A02A, N03A, C09A, N05B, N01A, N06A, N05C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #31911:
+First visit
+Diagnoses: [@Regional enteritis of unspecified site@, @Unspecified fall@, @Gout, unspecified@, @Personal history of malignant melanoma of skin@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Knee joint replacement@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Alcohol abuse, unspecified@, @Ileostomy status@]
+Procedures: [@Insertion or replacement of skull tongs or halo traction device@, @Spinal traction using skull device@]
+Medications: [C02C, A11D, C02A, M04A, B03B, A04A, C02D, N05B, R01A, N06A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Calculus of gallbladder with acute cholecystitis, without mention of obstruction@, @Acute pancreatitis@, @Thrombocytopenia, unspecified@, @Sepsis@, @Dehydration@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Ileostomy status@, @Regional enteritis of unspecified site@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Gout, unspecified@, @Hypotension, unspecified@, @Other and unspecified hyperlipidemia@, @Personal history of malignant melanoma of skin@, @Knee joint replacement@]
+Procedures: [@Percutaneous aspiration of gallbladder@, @Endoscopic sphincterotomy and papillotomy@, @Endoscopic insertion of stent (tube) into bile duct@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+Medications: [C02C, A10B, C01E, A04A, C02D, N05A, R01A, J01M, N06A, N05C, R03A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R05C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R05C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R05C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R05C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #3191:**
+  This patient has a complex cardiovascular profile, with significant conditions such as aortic valve disorders and congestive heart failure. They have undergone major cardiac procedures, including valve replacement and extracorporeal circulation. Additionally, they manage systemic lupus erythematosus and asthma. Their medication regimen is extensive, focusing on cardiovascular, respiratory, and autoimmune management. The presence of asthma suggests a potential benefit from R05C, which is often used for respiratory conditions.
+
+- **Patient #10328:**
+  This patient presents with neuromuscular and respiratory challenges, notably myasthenia gravis, which exacerbated into acute respiratory failure requiring mechanical ventilation. They also manage conditions like acidosis and anemia, with treatments including thymus excision and blood transfusions. The presence of depressive disorders and irritable bowel syndrome adds complexity to their care. The respiratory issues could justify the use of R05C, especially during exacerbations.
+
+- **Patient #31911:**
+  This patient has a diverse medical history, including diabetes, hypertension, and a history of malignant melanoma. They have experienced acute conditions like septicemia and acute kidney failure, requiring interventions like gallbladder aspiration and bile duct stenting. The presence of regional enteritis and gout further complicates their profile. While they have respiratory issues, they are not as prominent as in the other patients, making R05C less immediately relevant.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #10328** is the most suitable candidate for receiving R05C. This decision is based on their acute respiratory failure and myasthenia gravis exacerbation, which indicate significant respiratory compromise. R05C, often used for respiratory conditions, could potentially benefit this patient by managing symptoms or preventing further exacerbations.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10328:
+First visit:
+Original diagnoses: [@Myasthenia gravis without (acute) exacerbation@, @Acidosis@, @Acute posthemorrhagic anemia@, @Irritable bowel syndrome@, @Depressive disorder, not elsewhere classified@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Other total excision of thymus@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [R06A, L04A, D10A, D07A, D04A, J01D, N03A, N06A, A07A, N02A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [R05C]
+
+Second visit:
+Original diagnoses: [@Acute respiratory failure@, @Myasthenia gravis with (acute) exacerbation@, @Other specified cardiac dysrhythmias@, @Diarrhea@, @Unspecified essential hypertension@, @Iron deficiency anemia, unspecified@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Injection or infusion of immunoglobulin@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [A07D, A03B, N07A, J01E, A07E, D04A, A02A, N03A, C09A, N05B, N01A, N06A, N05C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [R05C]
+---

@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01X.
+- We also have a list of medical variables possibly associated with J01X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Other specified congenital anomalies of brain@, @Vascular disorders of male genital organs@, @Rheumatic aortic stenosis@, @Closed fracture of shaft of humerus@, @Accidental fall from commode@, @Asthma, unspecified type, with status asthmaticus@, @Infection with microorganisms without mention of resistance to multiple drugs@, @Acute myeloid leukemia, in remission@].
+Procedures: [@Injection or infusion of oxazolidinone class of antibiotics@, @Closure of fistula of large intestine@, @Closed reduction of fracture without internal fixation, humerus@, @Removal of ocular contents with synchronous implant into scleral shell@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Excision of cyst of epididymis@, @Ureterotomy@].
+Medications: [J01A, M01C, J02A, A12C, J01G, A16A, C03X, D01A, L01B, D06B, D06A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #1136:
+First visit
+Diagnoses: [@Diastolic heart failure, unspecified@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Primary pulmonary hypertension@, @Congestive heart failure, unspecified@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Hemodialysis@]
+Medications: [C02A, V03A, C08C, C01D, C02D, C10A, A12A, C07A, B01A]
+Second visit
+Diagnoses: [@Intestinal infection due to Clostridium difficile@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Unspecified protein-calorie malnutrition@, @Thrombocytopenia, unspecified@, @Pneumonia, organism unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Hemorrhage of gastrointestinal tract, unspecified@, @Candidiasis of mouth@, @Atherosclerosis of renal artery@, @Esophageal reflux@, @Personal history of malignant neoplasm of large intestine@, @Acute kidney failure, unspecified@]
+Procedures: [@Injection or infusion of nesiritide@, @Venous catheterization, not elsewhere classified@, @Closed [endoscopic] biopsy of large intestine@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [D11A, S01E, C05A, C01D, B02B, C01B, C02D, C09A, R01A, N06A, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #31136:
+First visit
+Diagnoses: [@Acute pancreatitis@, @Chronic lymphoid leukemia, without mention of having achieved remission@, @Cholangitis@, @Calculus of bile duct without mention of cholecystitis, without mention of obstruction@, @Unspecified acquired hypothyroidism@, @Leukocytopenia, unspecified@, @Other specified disorders of biliary tract@]
+Procedures: [@Endoscopic removal of stone(s) from biliary tract@, @Endoscopic sphincterotomy and papillotomy@]
+Medications: [H03A, A12A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Unspecified pleural effusion@, @Unspecified disease of pericardium@, @Chronic lymphoid leukemia, without mention of having achieved remission@, @Thrombocytopenia, unspecified@, @Unspecified acquired hypothyroidism@, @Gout, unspecified@, @Hypotension, unspecified@, @Hypoxemia@, @Personal history of tuberculosis@]
+Procedures: [@Closed [endoscopic] biopsy of bronchus@, @Spinal tap@]
+Medications: [D06B, J02A, J01F, M04A, D01A, J01E, H03A, A04A, A02A, J01D, N05A, N05B, R01A, N05C, A07A, A12A, N02A, A12B, A01A, N02B, A12C, A06A]
+Third visit
+Diagnoses: [@Fever, unspecified@, @Systemic inflammatory response syndrome, unspecified@, @Chronic lymphoid leukemia, without mention of having achieved remission@, @Hyposmolality and/or hyponatremia@, @Acquired hemolytic anemia, unspecified@, @Unspecified acquired hypothyroidism@, @Hypovolemia@, @Tachycardia, unspecified@]
+Procedures: [@Biopsy of bone marrow@, @Spinal tap@]
+Medications: [P01A, D01A, B03B, H03A, J01D, N05B, J01M, A07A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #16755:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Congestive heart failure, unspecified@, @Postinflammatory pulmonary fibrosis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Primary pulmonary hypertension@, @Pneumonia, organism unspecified@, @End stage renal disease@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Syncope and collapse@, @Unspecified sleep apnea@, @Closed fracture of surgical neck of humerus@, @Unspecified fall@, @Malignant neoplasm of ovary@, @Sinoatrial node dysfunction@, @Hypotension, unspecified@, @Unspecified acquired hypothyroidism@, @Delirium due to conditions classified elsewhere@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Encounter for palliative care@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Hemodialysis@, @Non-invasive mechanical ventilation@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Other immobilization, pressure, and attention to wound@]
+Medications: [N04B, A11C, M01A, C01A, V03A, H03A, J01C, N05A, N03A, R01A, N01A, A10A, N06A, N05C, R03A, C10A, A07A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other staphylococcal septicemia@, @Cellulitis and abscess of leg, except foot@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congestive heart failure, unspecified@, @End stage renal disease@, @Ulcer of ankle@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Anemia in chronic kidney disease@, @Restless legs syndrome (RLS)@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@, @Osteoporosis, unspecified@, @Other and unspecified hyperlipidemia@, @Old myocardial infarction@, @Other dependence on machines, supplemental oxygen@, @Aortocoronary bypass status@]
+Procedures: [@Hemodialysis@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Incision with removal of foreign body or device from skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@]
+Medications: [N04B, C01A, V03A, H03A, J01D, N01A, A10A, N06A, N05C, A07A, A12B, C07A, B05C, N02B, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #1136:**
+During the first visit, this patient is grappling with severe cardiovascular and renal issues, including heart failure and end-stage renal disease, necessitating hemodialysis. The patient's history of colon cancer adds complexity to their management. By the second visit, the patient has developed additional complications such as infections, malnutrition, and anemia, alongside persistent heart and kidney issues. The treatment approach includes nutritional support and blood transfusions, reflecting the severity of their condition.
+
+**Patient #31136:**
+Initially, this patient presents with gastrointestinal and hematological conditions, including acute pancreatitis and chronic lymphoid leukemia, which are managed through procedures like endoscopic stone removal. The second visit reveals respiratory and cardiac complications, including pneumonia and pleural effusion, alongside persistent leukemia. The third visit continues to show systemic inflammatory responses and electrolyte imbalances, with leukemia still being a significant concern. The complexity of their conditions suggests a need for comprehensive management.
+
+**Patient #16755:**
+This patient initially presents with respiratory failure and heart issues, alongside chronic kidney disease and diabetes, requiring mechanical ventilation and hemodialysis. The presence of a malignant ovarian tumor and a history of myocardial infarction further complicates their health status. By the second visit, the patient faces infections and complications related to vascular devices, with ongoing kidney and heart issues. The management strategy includes mechanical ventilation and wound care, indicating severe and multifaceted health challenges.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #31136** is the most suitable candidate for receiving J01X. This decision is based on the presence of chronic lymphoid leukemia and recurrent infections, which could potentially benefit from the antimicrobial properties of J01X. The patient's history of respiratory and systemic infections further supports the potential benefit of this medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #31136:
+
+First visit:
+Original diagnoses: [@Acute pancreatitis@, @Chronic lymphoid leukemia, without mention of having achieved remission@, @Cholangitis@, @Calculus of bile duct without mention of cholecystitis, without mention of obstruction@, @Unspecified acquired hypothyroidism@, @Leukocytopenia, unspecified@, @Other specified disorders of biliary tract@]
+New diagnoses: [@Infection with microorganisms without mention of resistance to multiple drugs@]
+Original procedures: [@Endoscopic removal of stone(s) from biliary tract@, @Endoscopic sphincterotomy and papillotomy@]
+New procedures: [@Injection or infusion of oxazolidinone class of antibiotics@]
+Original medications: [H03A, A12A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01X, D06B]
+
+Second visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Unspecified pleural effusion@, @Unspecified disease of pericardium@, @Chronic lymphoid leukemia, without mention of having achieved remission@, @Thrombocytopenia, unspecified@, @Unspecified acquired hypothyroidism@, @Gout, unspecified@, @Hypotension, unspecified@, @Hypoxemia@, @Personal history of tuberculosis@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Closed [endoscopic] biopsy of bronchus@, @Spinal tap@]
+New procedures: [@Excision of lesion or tissue of spleen@]
+Original medications: [D06B, J02A, J01F, M04A, D01A, J01E, H03A, A04A, A02A, J01D, N05A, N05B, R01A, N05C, A07A, A12A, N02A, A12B, A01A, N02B, A12C, A06A]
+New medications: [J01X, J01A]
+
+Third visit:
+Original diagnoses: [@Fever, unspecified@, @Systemic inflammatory response syndrome, unspecified@, @Chronic lymphoid leukemia, without mention of having achieved remission@, @Hyposmolality and/or hyponatremia@, @Acquired hemolytic anemia, unspecified@, @Unspecified acquired hypothyroidism@, @Hypovolemia@, @Tachycardia, unspecified@]
+New diagnoses: [@Acute myeloid leukemia, in remission@]
+Original procedures: [@Biopsy of bone marrow@, @Spinal tap@]
+New procedures: [@Excision of lesion of adrenal gland@]
+Original medications: [P01A, D01A, B03B, H03A, J01D, N05B, J01M, A07A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01X, L01B]
+---

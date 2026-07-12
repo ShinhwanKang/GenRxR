@@ -1,0 +1,140 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01C.
+- We also have a list of medical variables possibly associated with L01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@, @Fever presenting with conditions classified elsewhere@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Ankylosing spondylitis@, @Other specified aplastic anemias@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Unspecified disorder of adrenal glands@, @Genital herpes, unspecified@, @Hodgkin's disease, unspecified type, unspecified site, extranodal and solid organ sites@].
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Biopsy of uvula and soft palate@, @Open biopsy of thyroid gland@, @Closed [needle] biopsy of tongue@, @Closed [percutaneous] [needle] biopsy of lung@, @Percutaneous vertebroplasty@, @Blepharorrhaphy@, @Injection of other agent into spinal canal@, @Teleradiotherapy using photons@, @Endoscopic excision or destruction of lesion or tissue of lung@].
+Medications: [L01X, L01D, L01B, P01A, M04A, A04A, D06B, B05C, A01A, J02A, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #29334:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Paralytic ileus@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Cardiac pacemaker in situ@, @Anxiety state, unspecified@, @Other chronic pain@, @Cervicalgia@, @Pain in joint, shoulder region@, @Rheumatoid arthritis@, @Esophageal reflux@, @Gout, unspecified@, @Body Mass Index between 19-24, adult@, @Personal history of tobacco use@]
+Procedures: [@Thoracoscopic decortication of lung@, @Injection into thoracic cavity@, @Insertion of intercostal catheter for drainage@, @Thoracentesis@, @Insertion of other (naso-)gastric tube@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [G04C, M04A, A03F, A04A, C01B, A02A, J01C, N05B, R01A, J01M, R03A, C10A, A12A, C03C, N02A, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Atrial fibrillation@, @Personal history of hodgkin's disease@, @Other iatrogenic hypotension@]
+Procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Left heart cardiac catheterization@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+Medications: [M04A, A03B, D06A, N07A, A03F, C08C, C01D, C01B, A02A, C01C, N05B, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #6958:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to cardiac device, implant, and graft@, @Acute and subacute bacterial endocarditis@, @Acute kidney failure with lesion of tubular necrosis@, @Bacteremia@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acidosis@, @Hyposmolality and/or hyponatremia@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Excision of intervertebral disc@, @Other exploration and decompression of spinal canal@, @Other myectomy@, @Biopsy of bone, other bones@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Diagnostic ultrasound of heart@, @Systemic arterial pressure monitoring@, @Pulmonary artery wedge monitoring@, @Venous catheterization, not elsewhere classified@]
+Medications: [A07D, C09C, D10A, D06A, N07A, C05A, V03A, C08C, D04A, A02A, J01C, C02D, N05A, C09A, C01C, N05B, J01M, N01A, A10A, N06A, N05C, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hypertensive heart and chronic kidney disease, unspecified, with heart failure and with chronic kidney disease stage I through stage IV, or unspecified@, @Acute on chronic diastolic heart failure@, @Acute kidney failure with lesion of tubular necrosis@, @Pneumonia, organism unspecified@, @Hypoxemia@, @Coronary atherosclerosis of native coronary artery@, @Chronic kidney disease, unspecified@, @Congestive heart failure, unspecified@, @Anemia of other chronic disease@, @Other chronic pulmonary heart diseases@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Heart valve replaced by other means@, @Dysthymic disorder@, @Gout, unspecified@, @Other and unspecified hyperlipidemia@, @Long-term (current) use of insulin@]
+Procedures: [@Pulmonary artery wedge monitoring@]
+Medications: [C02C, C03B, C03A, A07D, C02A, D11A, M04A, A03B, V03A, C08C, B03B, C01D, A04A, A02A, C02D, J01D, N05A, C09A, N05B, J01M, A10A, N06A, N05C, C10A, C03C, A12B, C07A, B05C, A01A, B01A, A06A]
+
+Patient #9457:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Aortic valve disorders@, @Hyposmolality and/or hyponatremia@, @Defibrination syndrome@, @Acute kidney failure, unspecified@, @Hypopotassemia@, @Unspecified septicemia@, @Severe sepsis@, @Acidosis@, @Intestinal infection due to Clostridium difficile@, @Acute respiratory failure@, @Penicillins causing adverse effects in therapeutic use@, @Bariatric surgery status@, @Mitral valve disorders@, @Unspecified acquired hypothyroidism@, @Anemia of other chronic disease@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@]
+Medications: [A03F, H03A, J01C, N05B, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Sepsis@, @Pneumonia, organism unspecified@, @Gastroparesis@, @Intestinal bypass or anastomosis status@, @Unspecified acquired hypothyroidism@, @Unspecified essential hypertension@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@]
+Medications: [R05D, H03A, N05B, N06A, A07A, B05C, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Aortic valve disorders@, @Pneumonitis due to inhalation of food or vomitus@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Mitral valve disorders@, @Unspecified acquired hypothyroidism@, @Depressive disorder, not elsewhere classified@, @Gastroparesis@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [R05D, D06A, H03A, A04A, C01C, J01M, A10A, A07A, B05C, A01A, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #29334:**
+- **First Visit:** This patient presents with a range of cardiovascular and respiratory issues, including atrial fibrillation and pneumonitis. They have a history of hypertension and hyperlipidemia, alongside chronic pain and anxiety. Procedures indicate respiratory interventions and nutritional support, while medications suggest management of cardiovascular, gastrointestinal, and pain conditions.
+- **Second Visit:** The patient's condition has progressed to include a subendocardial infarction and heart failure, with a history of Hodgkin's disease. They underwent coronary bypass surgery and other heart-related procedures. Medications reflect ongoing cardiovascular management and pain relief.
+
+**Patient #6958:**
+- **First Visit:** This patient suffers from severe cardiac and renal complications, including bacterial endocarditis and acute kidney failure. They have undergone significant cardiac surgeries and dialysis, indicating critical heart and kidney management. Medications are focused on cardiovascular, renal, and infection control.
+- **Second Visit:** The patient's condition includes heart and kidney disease with heart failure and pneumonia. They continue to experience chronic kidney issues and anemia. Medications remain focused on managing heart, kidney, and metabolic conditions.
+
+**Patient #9457:**
+- **First Visit:** The patient has acute respiratory and renal issues, including septicemia and acute kidney failure. They have undergone mechanical ventilation and blood transfusions, indicating severe systemic involvement. Medications are aimed at managing infections and metabolic imbalances.
+- **Second Visit:** The patient continues to experience infections and hypothyroidism, with a history of gastroparesis. Procedures suggest ongoing nutritional support. Medications focus on infection control and metabolic management.
+- **Third Visit:** The patient has recurrent septicemia and heart valve disorders, with ongoing hypothyroidism and depressive symptoms. Procedures and medications indicate continued support for infections and metabolic conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #29334** is the most plausible candidate for receiving L01C. This patient has a history of Hodgkin's disease, which is a condition potentially associated with L01C treatment. The presence of cardiovascular issues and a history of cancer treatment suggests that L01C could be beneficial in managing potential cancer-related complications or recurrences.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #29334:
+
+First visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Paralytic ileus@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Cardiac pacemaker in situ@, @Anxiety state, unspecified@, @Other chronic pain@, @Cervicalgia@, @Pain in joint, shoulder region@, @Rheumatoid arthritis@, @Esophageal reflux@, @Gout, unspecified@, @Body Mass Index between 19-24, adult@, @Personal history of tobacco use@]
+New diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@]
+Original procedures: [@Thoracoscopic decortication of lung@, @Injection into thoracic cavity@, @Insertion of intercostal catheter for drainage@, @Thoracentesis@, @Insertion of other (naso-)gastric tube@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [G04C, M04A, A03F, A04A, C01B, A02A, J01C, N05B, R01A, J01M, R03A, C10A, A12A, C03C, N02A, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+New medications: [L01C, L01X]
+
+Second visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Atrial fibrillation@, @Personal history of hodgkin's disease@, @Other iatrogenic hypotension@]
+New diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Left heart cardiac catheterization@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+New procedures: []
+Original medications: [M04A, A03B, D06A, N07A, A03F, C08C, C01D, C01B, A02A, C01C, N05B, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01C, L01D]
+
+---

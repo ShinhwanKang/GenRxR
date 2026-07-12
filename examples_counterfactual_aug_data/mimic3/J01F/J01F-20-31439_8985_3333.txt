@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01F).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01F.
+- We also have a list of medical variables possibly associated with J01F (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Intravenous anesthetics causing adverse effects in therapeutic use@, @Open wound of other and multiple sites of face, without mention of complication@, @Alcohol-induced persisting amnestic disorder@, @Influenza with other respiratory manifestations@, @Closed fracture of metacarpal bone(s), site unspecified@, @Alcohol abuse, episodic@, @Pneumonia due to Legionnaires' disease@, @Fracture of calcaneus, closed@, @Stomatitis and mucositis, unspecified@, @Bronchitis, not specified as acute or chronic@].
+Procedures: [@Injection of hemorrhoids@, @Other enucleation of eyeball@, @Removal of ocular contents with synchronous implant into scleral shell@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Small bowel series@, @Open biopsy of rectum@, @Other diagnostic procedures on liver@].
+Medications: [M01C, P01A, R01A, L01A, P03A, P01B, A07E, L01B, J04A, R03A, J02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #31439:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Human immunodeficiency virus [HIV] disease@, @Septic shock@, @Cardiogenic shock@, @Acute kidney failure, unspecified@, @Acute pancreatitis@, @Chronic kidney disease, unspecified@, @Congestive heart failure, unspecified@, @Chronic hepatitis C without mention of hepatic coma@, @Secondary cardiomyopathy, unspecified@, @Acute and subacute necrosis of liver@, @Hyperpotassemia@, @Chronic airway obstruction, not elsewhere classified@, @Opioid abuse, unspecified@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Severe sepsis@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [R05D, N07B, C01A, J01E, N05B, R01A, J01M, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Hyperpotassemia@, @Chronic hepatitis C without mention of hepatic coma@, @Chronic airway obstruction, not elsewhere classified@, @Paroxysmal ventricular tachycardia@, @Secondary cardiomyopathy, unspecified@, @Congestive heart failure, unspecified@, @Human immunodeficiency virus [HIV] disease@, @Mitral valve disorders@, @Opioid type dependence, continuous@, @Chronic kidney disease, unspecified@, @Other specified cardiac dysrhythmias@, @Cardiotonic glycosides and drugs of similar action causing adverse effects in therapeutic use@, @Surgical or other procedure not carried out because of contraindication@]
+Procedures: [@Venous cutdown@]
+Medications: [C03A, J05A, N07B, J01E, C01C, N05B, N05C, C03C, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Human immunodeficiency virus [HIV] disease@, @Pneumonia, organism unspecified@, @Secondary cardiomyopathy, unspecified@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Opioid type dependence, continuous@, @Chronic hepatitis C without mention of hepatic coma@, @Chronic airway obstruction, not elsewhere classified@, @Diseases of tricuspid valve@, @Chronic kidney disease, unspecified@, @Paroxysmal ventricular tachycardia@]
+Procedures: [@Pulmonary artery wedge monitoring@]
+Medications: [C03B, J05A, N07B, C01A, J01E, A04A, C01B, C09A, C01C, R03A, A12A, C03C, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #8985:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of bronchus and lung@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [A04A, N02B]
+Second visit
+Diagnoses: [@Cerebral artery occlusion, unspecified with cerebral infarction@, @Pneumonia due to escherichia coli [E. coli]@, @Pneumonia due to Pseudomonas@, @Atrial fibrillation@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Congestive heart failure, unspecified@, @Other respiratory abnormalities@]
+Procedures: [@Arterial catheterization@, @Diagnostic ultrasound of heart@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R05D, C05A, R05C, C08C, D07A, B03B, A07E, C01B, N05A, N03A, R01A, J01M, N06A, N05C, R03A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #3333:
+First visit
+Diagnoses: [@Malignant neoplasm of upper lobe, bronchus or lung@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Secondary malignant neoplasm of pleura@, @Secondary malignant neoplasm of other specified sites@]
+Procedures: [@Regional lymph node excision@, @Resection of vessel with replacement, thoracic vessels@, @Fiber-optic bronchoscopy@, @Transfusion of packed cells@]
+Medications: [M01A, J01D, C01C, N01A, N05C, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Unspecified pleural effusion@, @Removal of other organ (partial) (total) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Personal history of irradiation, presenting hazards to health@, @Personal history of malignant neoplasm of bronchus and lung@, @Adjustment disorder with mixed anxiety and depressed mood@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [D10A, C01E, J01E, D07A, A07E, N05B, J01M, N06A, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01F, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01F.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01F.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01F, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #31439:**
+This patient has a complex medical history, primarily characterized by severe infections and cardiovascular issues. The first visit highlights critical conditions such as septicemia, septic shock, and severe sepsis, alongside chronic conditions like HIV and chronic kidney disease. The patient underwent intensive procedures like mechanical ventilation and endotracheal intubation. Medications include antibiotics and cardiovascular drugs. In the second visit, acute kidney failure and hyperpotassemia were prominent, with continued management of HIV and heart failure. The third visit showed pneumonia and ongoing cardiac and respiratory issues, with treatments focusing on managing heart failure and chronic infections.
+
+**Patient #8985:**
+This patient has a history of respiratory and cardiac conditions, including pneumonia and congestive heart failure. The first visit involved acute respiratory failure and mechanical ventilation. The second visit revealed complications like cerebral artery occlusion and pneumonia due to specific bacteria, indicating a need for targeted antibiotic therapy. The patient also has a history of hypertension and chronic bronchitis, with treatments addressing these chronic conditions.
+
+**Patient #3333:**
+This patient has a significant oncological history, with primary and secondary malignant neoplasms affecting the lungs and lymph nodes. The first visit involved surgical interventions for cancer management, including lymph node excision and bronchoscopy. The second visit focused on complications such as pneumonia and pleural effusion, with a background of prior irradiation and psychological adjustment disorders. Treatments included antibiotics and supportive care for cancer-related complications.
+
+2. Selection of the Most Suitable Patient:
+Patient #8985 is the most plausible candidate for receiving J01F. This patient has a history of pneumonia caused by specific bacteria, which could potentially benefit from the targeted antibiotic therapy provided by J01F. The presence of respiratory and cardiac conditions further supports the need for effective infection management.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #8985:
+
+First visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of bronchus and lung@, @Personal history of malignant neoplasm of large intestine@]
+New diagnoses: [@Pneumonia due to Legionnaires' disease@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+New procedures: []
+Original medications: [A04A, N02B]
+New medications: [J01F, R01A]
+
+Second visit:
+Original diagnoses: [@Cerebral artery occlusion, unspecified with cerebral infarction@, @Pneumonia due to escherichia coli [E. coli]@, @Pneumonia due to Pseudomonas@, @Atrial fibrillation@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Congestive heart failure, unspecified@, @Other respiratory abnormalities@]
+New diagnoses: [@Bronchitis, not specified as acute or chronic@]
+Original procedures: [@Arterial catheterization@, @Diagnostic ultrasound of heart@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [R05D, C05A, R05C, C08C, D07A, B03B, A07E, C01B, N05A, N03A, R01A, J01M, N06A, N05C, R03A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [J01F, L01A]
+---

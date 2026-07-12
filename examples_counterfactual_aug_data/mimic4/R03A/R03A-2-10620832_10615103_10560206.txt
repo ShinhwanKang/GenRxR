@@ -1,0 +1,132 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R03A.
+- We also have a list of medical variables possibly associated with R03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@, @Asthma, unspecified type, with (acute) exacerbation@, @Delusional disorder@, @Contusion of lung without mention of open wound into thorax@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Acute and chronic respiratory failure@, @Acute respiratory failure following trauma and surgery@, @Other diseases of trachea and bronchus@, @Chronic obstructive asthma, unspecified@, @Pulmonary insufficiency following trauma and surgery@].
+Procedures: [@Removal of intraluminal foreign body from trachea and bronchus without incision@, @Truncal vagotomy@, @Administration of inhaled nitric oxide@, @Percutaneous ablation of lung lesion or tissue@, @Excision or destruction of lesion or tissue of mediastinum@, @Endoscopic removal of bronchial device(s) or substances@, @Removal of gastrostomy tube@, @Excision of Left Main Bronchus, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Other pyloroplasty@, @Extraction of Trachea, Via Natural or Artificial Opening Endoscopic, Diagnostic@].
+Medications: [R01A, R03D, M03A, G03X, J01G, R05C, J01F, D07A, S01E, A02B, J01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10620832:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Hyposmolality and/or hyponatremia@, @Alkalosis@, @Obesity, unspecified@, @Tobacco use disorder@, @Unspecified essential hypertension@, @Hyperpotassemia@, @Long-term (current) use of aspirin@, @Body Mass Index 37.0-37.9, adult@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@]
+Medications: [C09C, D11A, R01A, C01D, D07A, C08C, C02D, C09A, C03C, J01D, A02A, C07A, A01A, A02B, B05C, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Unspecified essential hypertension@, @Tobacco use disorder@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Arteriography of other intra-abdominal arteries@, @Aortography@, @Arteriography of other specified sites@]
+Medications: [C02A, D01A, A11D, C09C, N05C, B03B, C08C, C02D, C01E, N05B, J01D, C07A, A12A, A01A, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10615103:
+First visit
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Other shock without mention of trauma@, @Acute kidney failure, unspecified@, @Secondary malignant neoplasm of lung@, @Acidosis@, @Malignant neoplasm of kidney, except pelvis@, @Disorders of magnesium metabolism@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Paralysis agitans@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Nausea alone@, @Antineoplastic chemotherapy induced anemia@, @Pain in joint, shoulder region@, @Pain in limb@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Accidents occurring in residential institution@]
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Central venous catheter placement with guidance@]
+Medications: [G02C, A03B, C01C, N05C, N05A, N03A, N05B, A12B, C03C, J01D, A01A, A02B, N02A, B05C, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Acute kidney failure, unspecified@, @Secondary malignant neoplasm of lung@, @Acidosis@, @Malignant neoplasm of kidney, except pelvis@, @Thrombocytopenia, unspecified@, @Disorders of magnesium metabolism@, @Examination of participant in clinical trial@, @Rash and other nonspecific skin eruption@, @Nausea alone@, @Hypotension, unspecified@, @Nonspecific abnormal results of function study of liver@, @Anemia, unspecified@, @Disorders of phosphorus metabolism@, @Unspecified pruritic disorder@, @Diarrhea@, @Hypocalcemia@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Old myocardial infarction@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Paralysis agitans@, @Personal history of tobacco use@, @Dyspepsia and other specified disorders of function of stomach@]
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Central venous catheter placement with guidance@]
+Medications: [G02C, A03B, C01C, N05C, D04A, N05A, N03A, N05B, A12B, J01D, A01A, A02B, B05C, A12C, N02B, A06A]
+Third visit
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Other shock without mention of trauma@, @Oliguria and anuria@, @Acute kidney failure, unspecified@, @Secondary malignant neoplasm of lung@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Malignant neoplasm of kidney, except pelvis@, @Acquired absence of kidney@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Percutaneous transluminal coronary angioplasty status@, @Paralysis agitans@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Unspecified pruritic disorder@, @Dermatitis due to drugs and medicines taken internally@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Disorders of magnesium metabolism@, @Disorders of phosphorus metabolism@, @Nausea alone@, @Other iatrogenic hypotension@, @Diarrhea@, @Antineoplastic chemotherapy induced anemia@]
+Procedures: [@Central venous catheter placement with guidance@, @High-dose infusion interleukin-2 [IL-2]@]
+Medications: [G02C, A03B, C01C, N05C, D04A, N05A, N03A, N05B, A12B, C03C, J01D, C07A, A01A, A02B, B05C, A12C, N02B, A06A]
+
+Patient #10560206:
+First visit
+Diagnoses: [@Postprocedural hematoma of skin and subcutaneous tissue following other procedure@, @Infection following a procedure, superficial incisional surgical site, initial encounter@, @Removal of other organ (partial) (total) as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place or not applicable@, @Malignant neoplasm of endometrium@, @Nonspecific elevation of levels of transaminase and lactic acid dehydrogenase [LDH]@, @Hyperlipidemia, unspecified@, @Encounter for screening for other viral diseases@]
+Procedures: [@Extirpation of Matter from Abdomen Subcutaneous Tissue and Fascia, Open Approach@]
+Medications: [J01E, M01A, C01E, A12A, N02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10620832:**
+During the first visit, this patient experienced acute respiratory failure, likely exacerbated by obesity and tobacco use disorder, necessitating mechanical ventilation and endotracheal intubation. Hypertension and electrolyte imbalances were also present. Medications included antihypertensives, diuretics, and antibiotics. In the second visit, the focus shifted to cardiovascular interventions, with procedures like angioplasty and stenting, reflecting ongoing management of vascular issues. The medication regimen continued to support cardiovascular health and manage hypertension.
+
+**Patient #10615103:**
+This patient has a complex oncological history, with recurrent visits for antineoplastic immunotherapy. The first visit highlighted acute kidney failure and secondary lung cancer, alongside cardiovascular concerns like coronary atherosclerosis and past myocardial infarction. Procedures included high-dose interleukin-2 therapy and central venous catheter placement. Medications were primarily for cancer treatment and symptom management. Subsequent visits maintained the focus on cancer and its complications, with additional concerns like thrombocytopenia and hypotension. The medication list remained consistent, supporting cancer therapy and managing side effects.
+
+**Patient #10560206:**
+The clinical picture for this patient revolves around post-surgical complications, including hematoma and infection following a procedure. The presence of endometrial cancer suggests recent surgical intervention, possibly related to cancer treatment. Hyperlipidemia and elevated liver enzymes were noted, with medications addressing infection, pain, and cardiovascular health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10620832** is the most plausible candidate for receiving R03A. This patient has a history of acute respiratory failure and tobacco use disorder, which are directly relevant to the use of R03A, a medication class often prescribed for respiratory conditions such as asthma and COPD. The patient's respiratory issues and the need for mechanical ventilation indicate potential benefits from bronchodilator therapy.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10620832:
+
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Hyposmolality and/or hyponatremia@, @Alkalosis@, @Obesity, unspecified@, @Tobacco use disorder@, @Unspecified essential hypertension@, @Hyperpotassemia@, @Long-term (current) use of aspirin@, @Body Mass Index 37.0-37.9, adult@]
+New diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@, @Obstructive chronic bronchitis with (acute) exacerbation@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@]
+New procedures: [@Administration of inhaled nitric oxide@]
+Original medications: [C09C, D11A, R01A, C01D, D07A, C08C, C02D, C09A, C03C, J01D, A02A, C07A, A01A, A02B, B05C, A12C, B01A, A06A]
+New medications: [R03A, R03D]
+
+Second visit:
+Original diagnoses: [@Unspecified essential hypertension@, @Tobacco use disorder@]
+New diagnoses: [@Chronic obstructive asthma, unspecified@]
+Original procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Arteriography of other intra-abdominal arteries@, @Aortography@, @Arteriography of other specified sites@]
+New procedures: []
+Original medications: [C02A, D01A, A11D, C09C, N05C, B03B, C08C, C02D, C01E, N05B, J01D, C07A, A12A, A01A, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [R03A]
+
+---

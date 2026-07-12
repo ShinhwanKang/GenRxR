@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A07D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A07D.
+- We also have a list of medical variables possibly associated with A07D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Diaper or napkin rash@, @Other specified congenital anomalies of brain@, @Closed fracture of vault of skull with subarachnoid, subdural, and extradural hemorrhage, with loss of consciousness of unspecified duration@, @Other stomatitis and mucositis (ulcerative)@, @Other severe protein-calorie malnutrition@, @Viral pneumonia, unspecified@, @Retinal hemorrhage@, @Regional enteritis of small intestine@, @Injury to spleen without mention of open wound into cavity, unspecified injury@, @Amphetamine or related acting sympathomimetic abuse, unspecified@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Allogeneic bone marrow transplant without purging@, @Other destruction of lesion of liver@, @Partial shoulder replacement@, @Removal of ocular contents with synchronous implant into scleral shell@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Other incision of bone without division, other bones@].
+Medications: [V04C, M01C, L01A, A16A, C03X, L01D, A03A, P03A, L01B, B02A, J02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7679:
+First visit
+Diagnoses: [@Other specified conditions originating in the perinatal period@, @Anemia of prematurity@, @Chronic respiratory disease arising in the perinatal period@, @Other specified hypoglycemia@, @Retrolental fibroplasia@, @Allergic gastroenteritis and colitis@, @Esophageal reflux@, @Other specified disorders of biliary tract@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Abnormal coagulation profile@, @Ostium secundum type atrial septal defect@, @Septicemia [sepsis] of newborn@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [N06B, H04A, B02B, J01C, C02D, J01D, A07A, C03C, A01A, B01A]
+Second visit
+Diagnoses: [@Single liveborn, born in hospital, delivered without mention of cesarean section@, @Extreme immaturity, 500-749 grams@, @Respiratory distress syndrome in newborn@, @Neonatal jaundice associated with preterm delivery@, @Intraventricular hemorrhage, grade II@, @Chronic respiratory disease arising in the perinatal period@, @24 completed weeks of gestation@, @Patent ductus arteriosus@, @Primary apnea of newborn@, @Neonatal bradycardia@, @Anemia of prematurity@, @Retrolental fibroplasia@, @Observation for suspected infectious condition@]
+Procedures: [@Other surgical occlusion of vessels, thoracic vessels@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Other phototherapy@, @Spinal tap@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [N06B, A11C, B02B, J01C, C01C, R03A, A07A, C03C, B05C, N02B, B01A, A06A]
+
+Patient #30129:
+First visit
+Diagnoses: [@Pneumococcal septicemia [Streptococcus pneumoniae septicemia]@, @Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]@, @Septic shock@, @Acute kidney failure, unspecified@, @Paralytic ileus@, @Unspecified protein-calorie malnutrition@, @Aspergillosis@, @Herpes simplex with other specified complications@, @Other pulmonary insufficiency, not elsewhere classified@, @Hyperosmolality and/or hypernatremia@, @Acute diastolic heart failure@, @Severe sepsis@, @Chronic airway obstruction, not elsewhere classified@, @Anemia, unspecified@, @Unspecified glaucoma@, @Congestive heart failure, unspecified@]
+Procedures: [@Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [D06B, J02A, S01E, R05C, A03F, J01C, J01D, C01C, N05B, R01A, J01M, N01A, N05C, R03A, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute respiratory failure@, @Pneumonia due to Staphylococcus, unspecified@, @Acute kidney failure, unspecified@, @Cellulitis and abscess of leg, except foot@, @Urinary tract infection, site not specified@, @Ventilator associated pneumonia@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Severe sepsis@, @Unspecified essential hypertension@, @Other specified cardiac dysrhythmias@, @Unspecified disorder of adrenal glands@, @Congestive heart failure, unspecified@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [M03A, S01E, C01D, C02D, J01D, N05A, C01C, N05B, R01A, N01A, N05C, R03A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #17863:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Acute respiratory failure@, @Septic shock@, @Pneumonia, organism unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute kidney failure, unspecified@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@, @Venous catheterization for renal dialysis@, @Transfusion of packed cells@]
+Medications: [D06A, D04A, J01D, A10A, N05C, A07A, B05C, A01A, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Unspecified septicemia@, @Sepsis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Alzheimer's disease@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Venous catheterization for renal dialysis@, @Hemodialysis@, @Injection or infusion of oxazolidinone class of antibiotics@]
+Medications: [J01X, N05A, C01C, J01M, A10A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other septicemia due to gram-negative organisms@, @Septic shock@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute and chronic cholecystitis@, @Paroxysmal ventricular tachycardia@, @Disseminated candidiasis@, @Severe sepsis@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Long-term (current) use of insulin@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Cholecystectomy@, @Injection or infusion of oxazolidinone class of antibiotics@, @Infusion of vasopressor agent@, @Hemodialysis@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Pulmonary artery wedge monitoring@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@]
+Medications: [J02A, J01X, C01A, D06A, D01A, C05A, C01C, N05B, A10A, N05C, A12A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A07D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A07D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A07D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A07D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #7679:**
+- **First Visit:** This newborn patient is dealing with several complications typical of premature birth, including anemia, respiratory issues, and gastrointestinal problems. They have undergone mechanical ventilation and nutritional support. The presence of allergic gastroenteritis and esophageal reflux suggests gastrointestinal sensitivity, which might be relevant for A07D, a medication often used for gastrointestinal conditions.
+- **Second Visit:** The patient continues to face challenges related to extreme prematurity, such as respiratory distress and jaundice. They have undergone various interventions, including mechanical ventilation and phototherapy. The ongoing issues with anemia and gastrointestinal sensitivity remain pertinent.
+
+**Patient #30129:**
+- **First Visit:** This patient presents with severe infections, including septicemia and pneumonia, leading to septic shock and acute kidney failure. They have undergone tracheostomy and mechanical ventilation. The presence of paralytic ileus and malnutrition indicates gastrointestinal concerns, which could be relevant for A07D.
+- **Second Visit:** The patient continues to struggle with infections and respiratory failure, alongside cardiac and renal complications. The presence of hypertension and gastrointestinal issues, such as cellulitis and abscess, suggests ongoing systemic challenges.
+
+**Patient #17863:**
+- **First Visit:** This patient is dealing with severe infections and respiratory failure, alongside chronic kidney disease and diabetes. They have undergone mechanical ventilation and dialysis. The presence of septic shock and severe sepsis indicates critical systemic infections.
+- **Second Visit:** The patient continues to face infections and complications from dialysis. Alzheimer's disease and diabetes are notable chronic conditions. The presence of sepsis and vascular device-related infections suggests ongoing systemic and procedural challenges.
+- **Third Visit:** The patient experiences recurrent infections and heart failure, alongside chronic kidney disease and diabetes. They have undergone cholecystectomy and other intensive interventions. The presence of severe sepsis and gastrointestinal issues, such as cholecystitis, indicates ongoing systemic and digestive challenges.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #30129** is the most plausible candidate for receiving A07D. The presence of paralytic ileus and unspecified protein-calorie malnutrition suggests gastrointestinal issues that could benefit from A07D, which is often used for gastrointestinal conditions. Additionally, the patient's severe infections and systemic challenges could potentially be alleviated by addressing underlying gastrointestinal concerns.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #30129:
+First visit:
+Original diagnoses: [@Pneumococcal septicemia [Streptococcus pneumoniae septicemia]@, @Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]@, @Septic shock@, @Acute kidney failure, unspecified@, @Paralytic ileus@, @Unspecified protein-calorie malnutrition@, @Aspergillosis@, @Herpes simplex with other specified complications@, @Other pulmonary insufficiency, not elsewhere classified@, @Hyperosmolality and/or hypernatremia@, @Acute diastolic heart failure@, @Severe sepsis@, @Chronic airway obstruction, not elsewhere classified@, @Anemia, unspecified@, @Unspecified glaucoma@, @Congestive heart failure, unspecified@]
+New diagnoses: [@Other severe protein-calorie malnutrition@, @Regional enteritis of small intestine@]
+Original procedures: [@Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+New procedures: [@Other destruction of lesion of liver@]
+Original medications: [D06B, J02A, S01E, R05C, A03F, J01C, J01D, C01C, N05B, R01A, J01M, N01A, N05C, R03A, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A07D, L01A]
+
+Second visit:
+Original diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute respiratory failure@, @Pneumonia due to Staphylococcus, unspecified@, @Acute kidney failure, unspecified@, @Cellulitis and abscess of leg, except foot@, @Urinary tract infection, site not specified@, @Ventilator associated pneumonia@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Severe sepsis@, @Unspecified essential hypertension@, @Other specified cardiac dysrhythmias@, @Unspecified disorder of adrenal glands@, @Congestive heart failure, unspecified@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@]
+New diagnoses: [@Viral pneumonia, unspecified@]
+Original procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+New procedures: [@Excision of lesion or tissue of spleen@]
+Original medications: [M03A, S01E, C01D, C02D, J01D, N05A, C01C, N05B, R01A, N01A, N05C, R03A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A07D, L01B]
+---

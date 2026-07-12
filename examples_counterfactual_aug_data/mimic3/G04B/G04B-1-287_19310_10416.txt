@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G04B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G04B.
+- We also have a list of medical variables possibly associated with G04B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Family history of stroke (cerebrovascular)@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Closed fracture of mandible, unspecified site@, @Struck accidentally by falling object@, @Body Mass Index 45.0-49.9, adult@, @Accidental fall from commode@, @Alcohol-induced persisting amnestic disorder@, @Irradiation cystitis@, @Brachial neuritis or radiculitis NOS@, @Staphylococcal meningitis@].
+Procedures: [@Other bunionectomy@, @Other repair or plastic operations on bone, tarsals and metatarsals@, @Achillotenotomy@, @Suture of laceration of scrotum and tunica vaginalis@, @Total ureterectomy@, @Magnetic resonance imaging of chest and myocardium@, @Control of (postoperative) hemorrhage of bladder@, @Other excision, fusion and repair of toes@, @Repair of hammer toe@, @Monitoring of cardiac output by oxygen consumption technique@].
+Medications: [G03X, C03X, A16A, B02A, A03A, G04C, P01B, M03B, N04B, L01X, C03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #287:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of other parts of nervous system@, @Secondary malignant neoplasm of bone and bone marrow@, @Secondary malignant neoplasm of other respiratory organs@, @Rheumatoid arthritis@]
+Procedures: [@Excision of lesion or tissue of cerebral meninges@, @Excision of lesion of skull@, @Ethmoidectomy@, @Frontal sinusectomy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [B03B, C02D, N05A, N01A, A12A, N02A, A12B, C07A, B05C, N02B, B01A, A02B]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Intracranial abscess@, @Chronic airway obstruction, not elsewhere classified@, @Infection and inflammatory reaction due to other internal prosthetic device, implant, and graft@, @Bacteremia@, @Rheumatoid arthritis@, @Other disorders of neurohypophysis@]
+Procedures: [@Reopening of craniotomy site@, @Other myectomy@, @Spinal tap@, @Venous catheterization, not elsewhere classified@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [D06A, B03B, C02D, A12A, C07A, B05C, A01A, N02B, B01A, A02B]
+
+Patient #19310:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute respiratory failure@, @Nutritional marasmus@, @Atrial fibrillation@, @Dehydration@, @Foreign body in larynx@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Vascular dementia, uncomplicated@, @Myoclonus@, @Late effects of cerebrovascular disease, aphasia@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Non-invasive mechanical ventilation@]
+Medications: [C02A, J01F, C02D, N03A, R01A, N01A, N06A, N05C, R03A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Intracerebral hemorrhage@, @Urinary tract infection, site not specified@, @Other convulsions@, @Pressure ulcer, buttock@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Myoclonus@]
+Procedures: [@Transfusion of other serum@]
+Medications: [C02D, N03A, A12B, N02B, A12C, A02B]
+Third visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute respiratory failure@, @Other staphylococcal septicemia@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Other amyloidosis@, @Other alteration of consciousness@, @Dehydration@, @Cholangitis@, @Pressure ulcer, lower back@, @Calculus of gallbladder with acute cholecystitis, without mention of obstruction@, @Hemorrhage complicating a procedure@, @Unspecified protein-calorie malnutrition@, @Acquired coagulation factor deficiency@, @Unspecified essential hypertension@, @Late effects of cerebrovascular disease, aphasia@, @Neurogenic bladder NOS@, @Other late effects of cerebrovascular disease@, @Myoclonus@, @Urinary incontinence, unspecified@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Candidiasis of other urogenital sites@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous aspiration of gallbladder@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@]
+Medications: [M03A, C02A, D01A, A03F, C01D, B02B, J01C, C02D, J01D, R01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #10416:
+First visit
+Diagnoses: [@Atrial flutter@, @Other primary cardiomyopathies@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Primary pulmonary hypertension@, @Congestive heart failure, unspecified@, @Alcohol abuse, unspecified@, @Atrial fibrillation@, @Procedure not carried out for other reasons@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Atrial cardioversion@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+Medications: [G02C, C01A, B03B, N05B, C07A, B01A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of liver, secondary@, @Other convulsions@, @Cholangitis@, @Atrial fibrillation@, @Alcoholic cardiomyopathy@, @Personal history of malignant neoplasm of large intestine@, @Obstruction of bile duct@, @Other iatrogenic hypotension@, @Unspecified sedatives and hypnotics causing adverse effects in therapeutic use@]
+Procedures: [@Endoscopic sphincterotomy and papillotomy@, @Replacement of stent (tube) in biliary or pancreatic duct@]
+Medications: [C01A, J01C, A01A, N02B, A12C, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G04B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G04B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G04B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G04B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #287:**
+  During their first visit, this patient presented with multiple secondary malignant neoplasms affecting the nervous system, bone, and respiratory organs, alongside rheumatoid arthritis. They underwent complex surgical procedures involving the brain and sinuses and required mechanical ventilation. Medications included treatments for pain, inflammation, and cardiovascular support. In the second visit, the patient developed infections, including an intracranial abscess and bacteremia, likely related to previous surgeries. Rheumatoid arthritis persisted, and they received further interventions such as reopening of the craniotomy site and spinal tap. The medication regimen was adjusted to address infections and inflammation.
+
+- **Patient #19310:**
+  Initially, this patient suffered from respiratory complications, including pneumonitis and acute respiratory failure, compounded by nutritional deficiencies and atrial fibrillation. Procedures focused on respiratory support and nutritional supplementation. The medication list was extensive, addressing cardiovascular, neurological, and respiratory issues. In the second visit, the patient experienced an intracerebral hemorrhage and urinary tract infection, with additional concerns like hypertension and convulsions. The third visit saw a recurrence of respiratory failure and infections, alongside complications like gallbladder issues and pressure ulcers. Treatments continued to focus on managing infections, cardiovascular health, and nutritional support.
+
+- **Patient #10416:**
+  The first visit highlighted cardiovascular issues, including atrial flutter and heart failure, with a history of alcohol abuse. Procedures were primarily cardiac-focused, such as catheterization and cardioversion. Medications targeted heart conditions and anxiety. In the second visit, the patient faced liver cancer, cholangitis, and atrial fibrillation, with a history of intestinal cancer. Procedures included endoscopic interventions for bile duct obstruction. The medication regimen was adjusted to manage infections and cardiovascular symptoms.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient: Patient #19310**
+  This patient is the most plausible candidate for receiving G04B due to their complex medical history involving urinary tract infections and neurogenic bladder, conditions that could potentially benefit from medications targeting the genitourinary system. The presence of multiple comorbidities, including hypertension and atrial fibrillation, further supports the potential utility of G04B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19310:
+First visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute respiratory failure@, @Nutritional marasmus@, @Atrial fibrillation@, @Dehydration@, @Foreign body in larynx@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Vascular dementia, uncomplicated@, @Myoclonus@, @Late effects of cerebrovascular disease, aphasia@]
+New diagnoses: [@Body Mass Index 45.0-49.9, adult@, @Neurogenic bladder NOS@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Non-invasive mechanical ventilation@]
+New procedures: [@Monitoring of cardiac output by oxygen consumption technique@]
+Original medications: [C02A, J01F, C02D, N03A, R01A, N01A, N06A, N05C, R03A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G04B, C03A]
+
+Second visit:
+Original diagnoses: [@Intracerebral hemorrhage@, @Urinary tract infection, site not specified@, @Other convulsions@, @Pressure ulcer, buttock@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Myoclonus@]
+New diagnoses: [@Alcohol-induced persisting amnestic disorder@]
+Original procedures: [@Transfusion of other serum@]
+New procedures: []
+Original medications: [C02D, N03A, A12B, N02B, A12C, A02B]
+New medications: [G04B]
+
+Third visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute respiratory failure@, @Other staphylococcal septicemia@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Other amyloidosis@, @Other alteration of consciousness@, @Dehydration@, @Cholangitis@, @Pressure ulcer, lower back@, @Calculus of gallbladder with acute cholecystitis, without mention of obstruction@, @Hemorrhage complicating a procedure@, @Unspecified protein-calorie malnutrition@, @Acquired coagulation factor deficiency@, @Unspecified essential hypertension@, @Late effects of cerebrovascular disease, aphasia@, @Neurogenic bladder NOS@, @Other late effects of cerebrovascular disease@, @Myoclonus@, @Urinary incontinence, unspecified@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Candidiasis of other urogenital sites@]
+New diagnoses: [@Irradiation cystitis@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous aspiration of gallbladder@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@]
+New procedures: [@Control of (postoperative) hemorrhage of bladder@]
+Original medications: [M03A, C02A, D01A, A03F, C01D, B02B, J01C, C02D, J01D, R01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G04B, G04C]
+---

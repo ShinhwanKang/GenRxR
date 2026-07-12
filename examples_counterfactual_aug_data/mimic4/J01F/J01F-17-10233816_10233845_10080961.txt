@@ -1,0 +1,132 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01F).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01F.
+- We also have a list of medical variables possibly associated with J01F (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Helicobacter pylori [H. pylori]@, @Acute bronchitis@, @Influenza with other respiratory manifestations@, @Chronic obstructive asthma with (acute) exacerbation@, @Bacterial pneumonia, unspecified@, @Asthma, unspecified type, with (acute) exacerbation@, @Pneumonia, organism unspecified@, @Bronchiectasis without acute exacerbation@, @Human immunodeficiency virus [HIV] disease@, @Malignant neoplasm of other parts of bronchus or lung@].
+Procedures: [@Biopsy of anus@, @Drainage of Lumbar Vertebral Joint, Percutaneous Approach, Diagnostic@, @Change Pressure Dressing on Neck@, @Manual reduction of rectal prolapse@, @Drainage of Right Hip Joint, Percutaneous Approach@, @Fluoroscopy of Right Jugular Veins using High Osmolar Contrast, Guidance@, @Excision of Multiple Parathyroid Glands, Open Approach@, @Release Ileum, Percutaneous Endoscopic Approach@, @Extraction of Trachea, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Repair Chest Wall, External Approach@].
+Medications: [P01A, R01A, D06B, J05A, G03A, J02A, M03A, R03A, J01A, L01D, A12C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10233816:
+First visit
+Diagnoses: [@Malignant neoplasm of thyroid gland@, @Asthma, unspecified type, unspecified@, @Anemia, unspecified@, @Personal history of tobacco use@]
+Procedures: [@Complete thyroidectomy@, @Radical neck dissection, unilateral@]
+Medications: [H03A, J01M, R03A, J01D, B05C, N02B, B01A, A06A]
+
+Patient #10233845:
+First visit
+Diagnoses: [@Acute on chronic diastolic (congestive) heart failure@, @Pleural effusion in other conditions classified elsewhere@, @Other secondary pulmonary hypertension@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Hypoxemia@, @Ventricular premature depolarization@, @Obesity, unspecified@, @Nonrheumatic mitral (valve) insufficiency@, @Essential (primary) hypertension@, @Left bundle-branch block, unspecified@, @Unspecified asthma, uncomplicated@, @Obstructive sleep apnea (adult) (pediatric)@, @Hyperlipidemia, unspecified@, @Body mass index [BMI] 36.0-36.9, adult@, @Elevated white blood cell count, unspecified@]
+Procedures: [@Drainage of Right Pleural Cavity, Percutaneous Approach, Diagnostic@, @Drainage of Right Pleural Cavity, Percutaneous Approach@]
+Medications: [R05D, C03C, A01A, B05C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Rheumatic disorders of both mitral and tricuspid valves@, @Acute on chronic systolic (congestive) heart failure@, @Cardiomyopathy, unspecified@, @Acute posthemorrhagic anemia@, @Persistent atrial fibrillation@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Pulmonary hypertension, unspecified@, @Hyperlipidemia, unspecified@, @Morbid (severe) obesity due to excess calories@, @Body mass index [BMI] 38.0-38.9, adult@, @Unspecified osteoarthritis, unspecified site@, @Unspecified asthma, uncomplicated@, @Gastro-esophageal reflux disease without esophagitis@, @Obstructive sleep apnea (adult) (pediatric)@, @Thrombocytopenia, unspecified@, @Hypertensive heart disease with heart failure@]
+Procedures: [@Replacement of Mitral Valve with Zooplastic Tissue, Open Approach@, @Performance of Cardiac Output, Continuous@, @Restoration of Cardiac Rhythm, Single@]
+Medications: [R01A, C01D, N01A, C01B, R03A, C03C, A10A, C07A, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10080961:
+First visit
+Diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Complications of transplanted kidney@, @Acidosis@, @End stage renal disease@, @Secondary hyperparathyroidism (of renal origin)@, @Renal dialysis status@, @Other and unspecified hyperlipidemia@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@]
+Procedures: [@Other kidney transplantation@, @Incision of peritoneum@, @Repair of blood vessel with tissue patch graft@, @Transplant from live non-related donor@, @Removal of peritoneal drainage device@]
+Medications: [L04A, J05A, D11A, J01E, D07A, C08C, C02D, D04A, N05B, C10A, A07A, C07A, A02B, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Complications of transplanted kidney@, @Acute kidney failure with lesion of tubular necrosis@, @Secondary hyperparathyroidism (of renal origin)@, @End stage renal disease@, @Acidosis@, @Hydronephrosis@, @Peripheral vascular complications, not elsewhere classified@, @Hematoma complicating a procedure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Urinary tract infection, site not specified@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other and unspecified hyperlipidemia@, @Long-term (current) use of anticoagulants@, @Oliguria and anuria@, @Hyperpotassemia@, @Disorders of phosphorus metabolism@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in residential institution@]
+Procedures: [@Closed [percutaneous] [needle] biopsy of kidney@, @Venous catheterization for renal dialysis@, @Angioplasty of other non-coronary vessel(s)@, @Hemodialysis@, @Other endovascular procedures on other vessels@, @Procedure on single vessel@, @Arteriography of femoral and other lower extremity arteries@, @Arteriography of other intra-abdominal arteries@, @Injection or infusion of thrombolytic agent@, @Arteriography of renal arteries@, @Injection or infusion of other therapeutic or prophylactic substance@]
+Medications: [J05A, V03A, D11A, J01E, J01C, N01A, C07A, A02B, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Anemia of other chronic disease@, @End stage renal disease@, @Secondary hyperparathyroidism (of renal origin)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hyposmolality and/or hyponatremia@, @Kidney replaced by transplant@, @Hypovolemia@, @Other nonspecific findings on examination of urine@, @Other and unspecified hyperlipidemia@, @Diarrhea@, @Fever, unspecified@, @Abnormal coagulation profile@, @Renal dialysis status@, @Long-term (current) use of anticoagulants@, @Anticoagulants causing adverse effects in therapeutic use@]
+Procedures: [@Hemodialysis@]
+Medications: [J05A, V03A, R05D, D11A, J01E, C10A, C07A, A02B, A12C, N02B, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01F, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01F.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01F.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01F, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10233816:**
+This patient has a history of thyroid cancer, which led to the complete removal of the thyroid gland and a radical neck dissection. Additionally, they have asthma and anemia, with a personal history of tobacco use. The treatment regimen includes medications for thyroid hormone replacement, asthma management, and antibiotics for potential infections. Given the presence of asthma, there is a potential justification for considering J01F, especially if bacterial infections exacerbate respiratory issues.
+
+**Patient #10233845:**
+This patient presents with complex cardiac issues, including heart failure, pulmonary hypertension, and mitral valve disorders. They also have obesity, hypertension, and asthma, which complicate their condition. The patient has undergone procedures to manage pleural effusions and mitral valve replacement. Their medication regimen is extensive, addressing heart conditions, asthma, and other comorbidities. The presence of asthma and respiratory complications could warrant the use of J01F if bacterial infections are suspected to contribute to exacerbations.
+
+**Patient #10080961:**
+This patient has severe renal issues, including end-stage renal disease and complications from a kidney transplant. They have undergone multiple procedures related to kidney transplantation and dialysis. The patient also deals with metabolic imbalances and cardiovascular issues. Their medication regimen includes immunosuppressants and antibiotics. The focus on renal and transplant-related complications makes the use of J01F less immediately relevant unless there is a specific bacterial infection that needs targeting.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10233845** is the most suitable candidate for receiving J01F. This decision is based on their complex cardiac and respiratory conditions, including asthma and pulmonary hypertension, which could be exacerbated by bacterial infections. The presence of asthma and the potential for respiratory infections make them a plausible candidate for J01F, especially if bacterial pneumonia or bronchitis is suspected.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10233845:
+
+First visit:
+Original diagnoses: [@Acute on chronic diastolic (congestive) heart failure@, @Pleural effusion in other conditions classified elsewhere@, @Other secondary pulmonary hypertension@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Hypoxemia@, @Ventricular premature depolarization@, @Obesity, unspecified@, @Nonrheumatic mitral (valve) insufficiency@, @Essential (primary) hypertension@, @Left bundle-branch block, unspecified@, @Unspecified asthma, uncomplicated@, @Obstructive sleep apnea (adult) (pediatric)@, @Hyperlipidemia, unspecified@, @Body mass index [BMI] 36.0-36.9, adult@, @Elevated white blood cell count, unspecified@]
+New diagnoses: [@Bacterial pneumonia, unspecified@]
+Original procedures: [@Drainage of Right Pleural Cavity, Percutaneous Approach, Diagnostic@, @Drainage of Right Pleural Cavity, Percutaneous Approach@]
+New procedures: []
+Original medications: [R05D, C03C, A01A, B05C, N02B, B01A, A06A]
+New medications: [J01F]
+
+Second visit:
+Original diagnoses: [@Rheumatic disorders of both mitral and tricuspid valves@, @Acute on chronic systolic (congestive) heart failure@, @Cardiomyopathy, unspecified@, @Acute posthemorrhagic anemia@, @Persistent atrial fibrillation@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Pulmonary hypertension, unspecified@, @Hyperlipidemia, unspecified@, @Morbid (severe) obesity due to excess calories@, @Body mass index [BMI] 38.0-38.9, adult@, @Unspecified osteoarthritis, unspecified site@, @Unspecified asthma, uncomplicated@, @Gastro-esophageal reflux disease without esophagitis@, @Obstructive sleep apnea (adult) (pediatric)@, @Thrombocytopenia, unspecified@, @Hypertensive heart disease with heart failure@]
+New diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@]
+Original procedures: [@Replacement of Mitral Valve with Zooplastic Tissue, Open Approach@, @Performance of Cardiac Output, Continuous@, @Restoration of Cardiac Rhythm, Single@]
+New procedures: []
+Original medications: [R01A, C01D, N01A, C01B, R03A, C03C, A10A, C07A, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+New medications: [J01F]
+
+---

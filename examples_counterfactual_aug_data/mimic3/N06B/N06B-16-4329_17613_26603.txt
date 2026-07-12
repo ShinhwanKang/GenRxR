@@ -1,0 +1,144 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N06B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N06B.
+- We also have a list of medical variables possibly associated with N06B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Allergic gastroenteritis and colitis@, @Persistent fetal circulation@, @Vascular disorders of male genital organs@, @Subarachnoid hemorrhage following injury without mention of open intracranial wound, with loss of consciousness of unspecified duration@, @Superficial injury of cornea@, @Contusion of orbital tissues@, @Atresia and stenosis of small intestine@, @Hypospadias@, @Other specified perinatal disorders of digestive system@, @Reaction to spinal or lumbar puncture@].
+Procedures: [@Manual rupture of joint adhesions@, @Percutaneous aspiration of prostate@, @Insertion or replacement of external ventricular drain [EVD]@, @Reopening of laminectomy site@, @Insertion of catheter(s) into cranial cavity or tissue@, @Spinal blood patch@, @Other surgical collapse of lung@, @Excision of bone for graft, tibia and fibula@, @Other local excision or destruction of lesion of joint, ankle@, @Lumbar and lumbosacral fusion of the posterior column, posterior technique@].
+Medications: [M01C, G03X, A03A, R01B, L01B, N04B, H03B, N06D, G02C, M03B, A07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #4329:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Acidosis@, @Acute kidney failure, unspecified@, @Other convulsions@, @Urinary tract infection, site not specified@, @Chronic kidney disease, unspecified@, @Anemia of other chronic disease@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Transfusion of packed cells@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01C, N05A, C09A, J01M, A10A, C10A, A07A, A12A, C03C, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure with lesion of tubular necrosis@, @Intestinal infection due to Clostridium difficile@, @Other convulsions@, @Mitral valve disorders@, @Congestive heart failure, unspecified@, @Diseases of tricuspid valve@, @Dehydration@, @Acidosis@, @Schizoaffective disorder, unspecified@, @Other late effects of cerebrovascular disease@, @Chronic kidney disease, unspecified@, @Aortocoronary bypass status@, @Other and unspecified hyperlipidemia@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [A10B, N05A, N03A, C09A, R01A, J01M, N06A, R03A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Anemia, unspecified@, @Aortocoronary bypass status@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Injection or infusion of other therapeutic or prophylactic substance@, @Arteriography of cerebral arteries@]
+Medications: [C03D, A03B, A02A, N05A, N03A, N05B, C10A, C03C, A12B, C07A, B05C, A01A, N02B, B01A]
+
+Patient #17613:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other emphysema@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Intermediate coronary syndrome@, @Unspecified essential hypertension@, @Atherosclerosis of renal artery@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Polyneuropathy in diabetes@, @Family history of ischemic heart disease@, @Personal history of malignant neoplasm of esophagus@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M01A, D10A, A10B, N07A, A03F, C01D, A04A, C02D, J01D, C09A, C01C, N01A, A10A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Esophageal reflux@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of esophagus@, @Emphysema (subcutaneous) (surgical) resulting from procedure@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C01E, D01A, A03F, C01B, A07A, A12A, N02A, C07A, B05C, A01A, B01A, A02B]
+Third visit
+Diagnoses: [@Malignant neoplasm of cardia@, @Urinary tract infection, site not specified@, @Barrett's esophagus@, @Hypoxemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Anemia, unspecified@]
+Procedures: [@Partial esophagectomy@, @Other pyloroplasty@, @Other enterostomy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N01B, G04B, M01A, A03F, C01D, D04A, J01D, R01A, N01A, R03A, A12A, C03C, N02A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #26603:
+First visit
+Diagnoses: [@Other shock without mention of trauma@, @Liver replaced by transplant@, @Opioid type dependence, continuous@, @Unspecified viral hepatitis C without hepatic coma@, @Diarrhea@, @Nausea with vomiting@, @Personal history of malignant neoplasm of liver@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [J05A, D11A, H04A, J01E, J01C, N03A, A10A, N06A, B05C, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Combinations of opioid type drug with any other drug dependence, continuous@, @Peritoneal adhesions (postoperative) (postinfection)@, @Portal hypertension@, @Esophageal varices without mention of bleeding@, @Unspecified essential hypertension@, @Other abnormal glucose@, @Other hamartoses, not elsewhere classified@, @Ostium secundum type atrial septal defect@, @Posttraumatic stress disorder@, @Depressive disorder, not elsewhere classified@, @Cirrhosis of liver without mention of alcohol@, @Unspecified viral hepatitis C without hepatic coma@, @Alcoholic cirrhosis of liver@, @Alcohol abuse, unspecified@, @Malignant neoplasm of liver, not specified as primary or secondary@]
+Procedures: [@Other transplant of liver@, @Other lysis of peritoneal adhesions@, @Transplant from cadaver@, @Transfusion of packed cells@, @Transfusion of platelets@, @Venous catheterization, not elsewhere classified@]
+Medications: [A11D, J05A, D11A, N07B, C03D, S01E, D01A, J01E, B03B, N05A, C09A, N01A, A10A, N06A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N06B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N06B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N06B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N06B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #4329:**
+  - **First Visit:** This patient presents with a complex medical history, including severe infections like septicemia, acute kidney failure, and chronic conditions such as diabetes and hypertension. The patient has undergone procedures like blood transfusions and catheterizations, indicating severe systemic issues. Medications include antibiotics, antipsychotics, and cardiovascular drugs, reflecting the need for comprehensive management of infections and chronic diseases.
+  - **Second Visit:** The patient's condition has evolved to include complications like Clostridium difficile infection and mitral valve disorders, alongside persistent kidney issues and mental health challenges such as schizoaffective disorder. Treatments continue to focus on managing infections and cardiovascular health, with additional support for mental health.
+  - **Third Visit:** The focus shifts towards cardiovascular interventions, with procedures like angioplasty and stenting. The patient continues to struggle with diabetes-related renal issues and heart failure, requiring a complex medication regimen including antihypertensives and antidiabetics.
+
+- **Patient #17613:**
+  - **First Visit:** This patient has significant cardiovascular issues, including coronary artery disease and hypertension, alongside diabetes and a history of esophageal cancer. Surgical interventions like coronary bypasses suggest severe heart disease. The medication regimen includes cardiovascular drugs, antidiabetics, and cancer-related treatments.
+  - **Second Visit:** Postoperative complications dominate this visit, with infections and procedural reactions. The patient continues to manage chronic conditions like hypertension and diabetes, with medications adjusted to address these complications.
+  - **Third Visit:** The patient's condition includes cancer of the esophagus and related complications, alongside persistent diabetes and hypertension. Surgical procedures focus on managing esophageal issues, and medications continue to address cardiovascular and metabolic health.
+
+- **Patient #26603:**
+  - **First Visit:** This patient deals with liver complications, opioid dependence, and diabetes, with a history of liver transplant and hepatitis C. The focus is on managing liver function and metabolic health, with medications addressing these areas.
+  - **Second Visit:** The patient faces complications related to liver disease, including portal hypertension and cirrhosis, alongside mental health issues like PTSD and depression. The treatment plan includes liver transplant procedures and medications for mental health and metabolic conditions.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #26603
+- **Reasoning:** This patient presents with depressive disorder and PTSD, conditions that could potentially benefit from the prescription of N06B, which is often used for mood disorders. The patient's complex liver issues and history of opioid dependence suggest a need for careful management of mental health, making them a plausible candidate for N06B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #26603:
+First visit:
+Original diagnoses: [@Other shock without mention of trauma@, @Liver replaced by transplant@, @Opioid type dependence, continuous@, @Unspecified viral hepatitis C without hepatic coma@, @Diarrhea@, @Nausea with vomiting@, @Personal history of malignant neoplasm of liver@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Depressive disorder, not elsewhere classified@]
+New diagnoses: [@Other shock without mention of trauma@, @Liver replaced by transplant@, @Opioid type dependence, continuous@, @Unspecified viral hepatitis C without hepatic coma@, @Diarrhea@, @Nausea with vomiting@, @Personal history of malignant neoplasm of liver@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Depressive disorder, not elsewhere classified@, @Reaction to spinal or lumbar puncture@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Venous catheterization, not elsewhere classified@, @Spinal blood patch@]
+Original medications: [J05A, D11A, H04A, J01E, J01C, N03A, A10A, N06A, B05C, A01A, N02B, A12C, B01A, A06A]
+New medications: [N06B, J05A, D11A, H04A, J01E, J01C, N03A, A10A, N06A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Second visit:
+Original diagnoses: [@Combinations of opioid type drug with any other drug dependence, continuous@, @Peritoneal adhesions (postoperative) (postinfection)@, @Portal hypertension@, @Esophageal varices without mention of bleeding@, @Unspecified essential hypertension@, @Other abnormal glucose@, @Other hamartoses, not elsewhere classified@, @Ostium secundum type atrial septal defect@, @Posttraumatic stress disorder@, @Depressive disorder, not elsewhere classified@, @Cirrhosis of liver without mention of alcohol@, @Unspecified viral hepatitis C without hepatic coma@, @Alcoholic cirrhosis of liver@, @Alcohol abuse, unspecified@, @Malignant neoplasm of liver, not specified as primary or secondary@]
+New diagnoses: [@Combinations of opioid type drug with any other drug dependence, continuous@, @Peritoneal adhesions (postoperative) (postinfection)@, @Portal hypertension@, @Esophageal varices without mention of bleeding@, @Unspecified essential hypertension@, @Other abnormal glucose@, @Other hamartoses, not elsewhere classified@, @Ostium secundum type atrial septal defect@, @Posttraumatic stress disorder@, @Depressive disorder, not elsewhere classified@, @Cirrhosis of liver without mention of alcohol@, @Unspecified viral hepatitis C without hepatic coma@, @Alcoholic cirrhosis of liver@, @Alcohol abuse, unspecified@, @Malignant neoplasm of liver, not specified as primary or secondary@, @Allergic gastroenteritis and colitis@]
+Original procedures: [@Other transplant of liver@, @Other lysis of peritoneal adhesions@, @Transplant from cadaver@, @Transfusion of packed cells@, @Transfusion of platelets@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Other transplant of liver@, @Other lysis of peritoneal adhesions@, @Transplant from cadaver@, @Transfusion of packed cells@, @Transfusion of platelets@, @Venous catheterization, not elsewhere classified@, @Manual rupture of joint adhesions@]
+Original medications: [A11D, J05A, D11A, N07B, C03D, S01E, D01A, J01E, B03B, N05A, C09A, N01A, A10A, N06A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N06B, A11D, J05A, D11A, N07B, C03D, S01E, D01A, J01E, B03B, N05A, C09A, N01A, A10A, N06A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+---

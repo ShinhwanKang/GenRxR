@@ -1,0 +1,150 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D04A.
+- We also have a list of medical variables possibly associated with D04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Need for desensitization to allergens@, @Unspecified adjustment reaction@, @Diplopia@, @Flail chest@, @Traumatic subcutaneous emphysema@, @Toxic shock syndrome@, @Closed fracture of patella@, @Atrioventricular block, unspecified@, @Encounter for antineoplastic immunotherapy@, @Accidental fall from ladder@].
+Procedures: [@Immunization for allergy@, @Transplant from live non-related donor@, @Allogeneic hematopoietic stem cell transpant without purging@, @Transplant from live related donor@, @Intrathoracic esophagogastrostomy@, @Autologous hematopoietic stem cell transplant without purging@, @Total ostectomy, other bones@, @Therapeutic photopheresis@, @Control of epistaxis by other means@, @Other incision of perirenal or periureteral tissue@].
+Medications: [A16A, V04C, N01B, L01D, L01C, L01A, B02A, L01B, P02B, M01C, J02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #19793:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Other pulmonary insufficiency, not elsewhere classified@, @Unspecified septicemia@, @Septic shock@, @Hyperosmolality and/or hypernatremia@, @Atrial fibrillation@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [D01A, A02A, N06A, A12B, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Septic shock@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Dehydration@, @Subendocardial infarction, initial episode of care@, @Paroxysmal ventricular tachycardia@, @Atrial flutter@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Osteoporosis, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [A04A, C01B, J01C, C01C, R01A, J01M, N05C, R03A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Atrial fibrillation@, @Hyperosmolality and/or hypernatremia@, @Acidosis@, @Alkalosis@, @Acute kidney failure, unspecified@, @Retention of urine, unspecified@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Hypopotassemia@, @Other abnormal blood chemistry@, @Coronary atherosclerosis of native coronary artery@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Urinary tract infection, site not specified@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Prophylactic vaccination against influenza@]
+Medications: [C05A, J01C, C09A, C01C, R01A, A10A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #18764:
+First visit
+Diagnoses: [@Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Chronic airway obstruction, not elsewhere classified@, @Other iatrogenic hypotension@, @Atherosclerosis of renal artery@, @Unspecified essential hypertension@, @Other dependence on machines, supplemental oxygen@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@]
+Medications: [C01C, R01A, N06A, N05C, R03A, C10A, B05C, A01A, B01A, A06A]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Chronic obstructive asthma, unspecified@, @Other and unspecified angina pectoris@, @Atherosclerosis of renal artery@, @Coronary atherosclerosis of native coronary artery@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Endarterectomy, lower limb arteries@, @Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@, @Arteriography of renal arteries@]
+Medications: [D11A, A02A, C09A, N05B, R01A, J01M, A10A, N06A, R03A, C10A, C03C, C07A, A01A, N02B, A12C, B01A, A06A]
+
+Patient #13536:
+First visit
+Diagnoses: [@Unspecified causes of encephalitis, myelitis, and encephalomyelitis@, @Other convulsions@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Complications of transplanted kidney@, @Acute kidney failure, unspecified@, @Malignant neoplasm of liver, primary@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other chronic pulmonary heart diseases@, @Chronic glomerulonephritis with unspecified pathological lesion in kidney@]
+Procedures: [@Spinal tap@]
+Medications: [C02C, A11C, L04A, C09C, J01E, C08C, A07E, J01C, C02D, N03A, C09A, A10A, C10A, C03C, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of liver, primary@, @Kidney replaced by transplant@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified sleep apnea@]
+Procedures: [@Partial hepatectomy@, @Total splenectomy@, @Transfusion of packed cells@]
+Medications: [C02C, A11C, J01E, C08C, C01D, A07E, J01M, A10A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Complications of transplanted kidney@, @Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Acidosis@, @Unspecified essential hypertension@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Anemia, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [J05A, D11A, J01E, C08C, C01D, A07E, C02D, J01M, A10A, A07A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #19793:**
+- **First Visit:** The patient experienced respiratory complications, including pneumonitis from inhalation and pulmonary insufficiency, alongside septicemia and septic shock. They also had atrial fibrillation and electrolyte imbalances like hypernatremia. Treatment involved venous catheterization and a range of medications for infection, heart conditions, and electrolyte management.
+- **Second Visit:** The patient's condition worsened with acute respiratory failure and methicillin-susceptible pneumonia. Cardiovascular issues persisted with congestive heart failure and hypertension. Procedures included mechanical ventilation and endotracheal intubation. Medications were adjusted to address infections, heart conditions, and mental health.
+- **Third Visit:** The patient faced metabolic disturbances such as acidosis and alkalosis, acute kidney failure, and continued heart issues. They also had a urinary tract infection and severe sepsis. Treatment included vaccinations and venous catheterization, with medications targeting heart, kidney, and infection management.
+
+**Patient #18764:**
+- **First Visit:** This patient dealt with vascular issues, including carotid artery stenosis and renal artery atherosclerosis, alongside chronic airway obstruction and diabetes. They received angioplasty and stent insertion for vascular management, with medications for heart, respiratory, and diabetes control.
+- **Second Visit:** Vascular complications persisted, with atherosclerosis affecting extremities and renal arteries. Diabetes and hyperlipidemia were ongoing concerns. Procedures included endarterectomy and various angiographies. Medications were aimed at managing vascular, respiratory, and metabolic conditions.
+
+**Patient #13536:**
+- **First Visit:** The patient had severe renal issues, including end-stage renal disease and complications from a kidney transplant, alongside a malignant liver neoplasm. They also experienced neurological symptoms like convulsions. Treatment involved a spinal tap and medications for kidney, liver, and neurological conditions.
+- **Second Visit:** The focus was on managing the malignant liver neoplasm and renal transplant complications. Procedures included partial hepatectomy and splenectomy, with medications for kidney and liver support.
+- **Third Visit:** The patient faced infections like E. coli septicemia and urinary tract infections, alongside heart failure and anemia. Procedures included catheterizations, with medications for infection, heart, and metabolic management.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #19793** is the most plausible candidate for receiving D04A. This patient has a history of severe infections and respiratory issues, which aligns with the potential need for desensitization to allergens and immunotherapy, both associated with D04A. The presence of atrial fibrillation and electrolyte imbalances also suggests a complex clinical picture where D04A could be beneficial.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19793:
+First visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Other pulmonary insufficiency, not elsewhere classified@, @Unspecified septicemia@, @Septic shock@, @Hyperosmolality and/or hypernatremia@, @Atrial fibrillation@, @Other persistent mental disorders due to conditions classified elsewhere@]
+New diagnoses: [@Need for desensitization to allergens@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Immunization for allergy@]
+Original medications: [D01A, A02A, N06A, A12B, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [D04A]
+
+Second visit:
+Original diagnoses: [@Unspecified septicemia@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Septic shock@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Dehydration@, @Subendocardial infarction, initial episode of care@, @Paroxysmal ventricular tachycardia@, @Atrial flutter@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Osteoporosis, unspecified@]
+New diagnoses: [@Unspecified adjustment reaction@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [A04A, C01B, J01C, C01C, R01A, J01M, N05C, R03A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D04A]
+
+Third visit:
+Original diagnoses: [@Atrial fibrillation@, @Hyperosmolality and/or hypernatremia@, @Acidosis@, @Alkalosis@, @Acute kidney failure, unspecified@, @Retention of urine, unspecified@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Hypopotassemia@, @Other abnormal blood chemistry@, @Coronary atherosclerosis of native coronary artery@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Urinary tract infection, site not specified@]
+New diagnoses: [@Diplopia@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Prophylactic vaccination against influenza@]
+New procedures: []
+Original medications: [C05A, J01C, C09A, C01C, R01A, A10A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D04A]
+---

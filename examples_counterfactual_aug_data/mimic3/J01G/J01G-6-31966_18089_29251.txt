@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01G).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01G.
+- We also have a list of medical variables possibly associated with J01G (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Vascular disorders of male genital organs@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Superficial injury of cornea@, @Postmenopausal bleeding@, @Vomiting alone@, @Late effects of cerebrovascular disease, hemiplegia affecting nondominant side@, @Arthropathy, unspecified, lower leg@, @Pneumonia due to Pseudomonas@].
+Procedures: [@Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Other enucleation of eyeball@, @Partial substernal thyroidectomy@, @Closed [endoscopic] biopsy of trachea@, @Suture of laceration of scrotum and tunica vaginalis@, @Puncture of nasal sinus for aspiration or lavage@, @Biopsy of uvula and soft palate@, @Gastric gavage@, @Biopsy of bone, humerus@].
+Medications: [M01C, J01A, A07A, A12C, B05C, J02A, L01C, L01D, J01X, P01A, D06A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #31966:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Delirium due to conditions classified elsewhere@, @Localization-related (focal) (partial) epilepsy and epileptic syndromes with complex partial seizures, without mention of intractable epilepsy@, @Sepsis@, @Orthostatic hypotension@, @Malignant neoplasm of prostate@, @Obstructive sleep apnea (adult)(pediatric)@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Cardiac pacemaker in situ@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [L04A, D11A, J01F, S01E, C01E, J01D, N03A, C01C, R01A, N06A, R03A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #18089:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Other primary cardiomyopathies@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of one coronary artery@, @Extracorporeal circulation auxiliary to open heart surgery@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@, @Implant of pulsation balloon@, @Atrial cardioversion@, @Transfusion of packed cells@]
+Medications: [G03C, C01A, N07A, A02A, C02D, C09A, C01C, N01A, A10A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Atrial flutter@, @Other primary cardiomyopathies@, @Atrial fibrillation@, @Unspecified pleural effusion@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Diseases of tricuspid valve@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Transfusion of other serum@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [B02B, A02A, R03A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #29251:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Acute pancreatitis@, @Atrial fibrillation@, @Delirium due to conditions classified elsewhere@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Other and unspecified hyperlipidemia@, @Personal history of other diseases of circulatory system@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Combined right and left heart cardiac catheterization@, @Other operations on heart and pericardium@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous intra-arterial blood gas monitoring@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [A03B, N07A, A03F, H03A, C01D, C01B, C02D, J01D, N05A, C09A, C01C, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pleurisy without mention of effusion or current tuberculosis@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Congestive heart failure, unspecified@, @Long-term (current) use of anticoagulants@, @Atrial fibrillation@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Dehydration@, @Unspecified acquired hypothyroidism@, @Pure hypercholesterolemia@, @Heart valve replaced by transplant@, @Thoracoscopic surgical procedure converted to open procedure@]
+Procedures: [@Decortication of lung@, @Other pleural biopsy@, @Fiber-optic bronchoscopy@, @Other esophagoscopy@, @Insertion of intercostal catheter for drainage@, @Thoracentesis@, @Diagnostic ultrasound of other sites of thorax@, @Transfusion of packed cells@, @Injection of anesthetic into spinal canal for analgesia@]
+Medications: [N01B, G04C, H03A, C01B, J01C, J01D, C09A, N01A, N06A, R03A, C10A, A12A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01G, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01G.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01G.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01G, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #31966:**
+This patient has a complex medical history characterized by severe infections and neurological issues. They have been diagnosed with septicemia and pneumonia, which have led to acute kidney failure and delirium. The presence of a cardiac pacemaker indicates a history of cardiac issues, and they also suffer from obstructive sleep apnea and prostate cancer. The treatment history includes a variety of medications, notably antibiotics and cardiovascular drugs, which suggest ongoing management of infections and heart conditions. Given the recurrent infections and potential for severe bacterial causes, the introduction of J01G, an antibiotic, could be considered beneficial.
+
+**Patient #18089:**
+Initially, this patient presented with significant cardiac issues, including a heart attack and cardiomyopathy, alongside atrial fibrillation and hypertension. They underwent extensive cardiac procedures, such as coronary artery bypass and catheterization, and received medications targeting heart function and blood pressure. In a subsequent visit, the patient developed postoperative infections and cellulitis, complicating their cardiac conditions. The management included further cardiac interventions and infection control. The presence of infections and the need for broad-spectrum antibiotics make this patient a potential candidate for J01G.
+
+**Patient #29251:**
+This patient has a history of cardiovascular and metabolic disorders, including aortic valve issues, coronary artery disease, and hyperlipidemia. They have also experienced acute pancreatitis and atrial fibrillation. The treatment involved significant cardiac surgeries and management of metabolic conditions. In a later visit, they developed kidney failure and urinary tract infections, alongside dehydration and heart failure. The combination of infections and complex cardiac history suggests a need for comprehensive antibiotic therapy, potentially including J01G.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: Patient #18089**
+
+**Reasoning:**
+Patient #18089 is the most suitable candidate for J01G due to their history of postoperative infections and cellulitis, which complicate their cardiac conditions. The presence of these infections, combined with the need for effective antibiotic therapy to manage potential complications, aligns well with the use of J01G.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #18089:
+
+**First visit:**
+- Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Other primary cardiomyopathies@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@]
+- New diagnoses: [@Pneumonia due to Pseudomonas@]
+- Original procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of one coronary artery@, @Extracorporeal circulation auxiliary to open heart surgery@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@, @Implant of pulsation balloon@, @Atrial cardioversion@, @Transfusion of packed cells@]
+- New procedures: [@Closed [endoscopic] biopsy of trachea@]
+- Original medications: [G03C, C01A, N07A, A02A, C02D, C09A, C01C, N01A, A10A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+- New medications: [J01G, J01A]
+
+**Second visit:**
+- Original diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Atrial flutter@, @Other primary cardiomyopathies@, @Atrial fibrillation@, @Unspecified pleural effusion@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Diseases of tricuspid valve@]
+- New diagnoses: [@Late effects of cerebrovascular disease, hemiplegia affecting nondominant side@]
+- Original procedures: [@Excisional debridement of wound, infection, or burn@, @Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Transfusion of other serum@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+- New procedures: [@Biopsy of uvula and soft palate@]
+- Original medications: [B02B, A02A, R03A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+- New medications: [J01G, J01X]
+---

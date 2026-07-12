@@ -1,0 +1,140 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R05C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R05C.
+- We also have a list of medical variables possibly associated with R05C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Traumatic subarachnoid hemorrhage with loss of consciousness of unspecified duration, initial encounter@, @Other diseases of bronchus, not elsewhere classified@, @Dementia in conditions classified elsewhere with behavioral disturbance@, @Secondary malignant neoplasm of adrenal gland@, @Other specified diseases of upper respiratory tract@, @Other diseases of trachea and bronchus@, @Suicide and self-inflicted poisoning by analgesics, antipyretics, and antirheumatics@, @Pressure ulcer, stage I@, @Asthma, unspecified type, with (acute) exacerbation@, @Chronic obstructive asthma with (acute) exacerbation@].
+Procedures: [@Endoscopic removal of bronchial device(s) or substances@, @Revision of Tracheostomy Device in Trachea, Via Natural or Artificial Opening Endoscopic@, @Revision of Tracheostomy Device in Trachea, External Approach@, @Other operations on larynx@, @Destruction of Right Upper Lung Lobe, Via Natural or Artificial Opening Endoscopic@, @Biopsy of heart@, @Drainage of Left Lung, Via Natural or Artificial Opening, Diagnostic@, @Excision of Trachea, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision or destruction of lesion of chest wall@, @Excision of lesion or tissue of diaphragm@].
+Medications: [J01A, J01G, R01A, R01B, R05D, R03A, R03D, M03A, L01C, J01F, A03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10351360:
+First visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Benign neoplasm of colon@, @Asthma, unspecified type, unspecified@, @Loss of weight@, @Diverticulosis of colon (without mention of hemorrhage)@, @Other specified disorders of stomach and duodenum@, @Family history of malignant neoplasm of gastrointestinal tract@, @Iron deficiency anemia secondary to blood loss (chronic)@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Endoscopic polypectomy of large intestine@, @Closed [endoscopic] biopsy of large intestine@]
+Medications: [A04A, A02B, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Benign neoplasm of colon@, @Duodenitis, without mention of hemorrhage@, @Asthma, unspecified type, unspecified@, @Esophageal reflux@, @Anemia of other chronic disease@, @Loss of weight@, @Body Mass Index between 19-24, adult@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Other total gastrectomy@, @Parenteral infusion of concentrated nutritional substances@, @Other and unspecified partial excision of large intestine@, @Venous catheterization, not elsewhere classified@]
+Medications: [N05A, H04A, A04A, A10A, A02A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10339460:
+First visit
+Diagnoses: [@Malignant neoplasm of unspecified site of left female breast@, @Secondary malignant neoplasm of other specified sites@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Secondary malignant neoplasm of left lung@, @Secondary malignant neoplasm of right lung@, @Secondary malignant neoplasm of bone@, @Malignant neoplasm of unspecified site of right female breast@, @Gastro-esophageal reflux disease without esophagitis@, @Chronic kidney disease, stage 3 (moderate)@, @Anemia in neoplastic disease@, @Polyneuropathy, unspecified@]
+Procedures: [@Beam Radiation of Spinal Cord using Photons 1 - 10 MeV@]
+Medications: [A12A, A02B, A12C]
+Second visit
+Diagnoses: [@Pathologic fracture of vertebrae@, @Secondary malignant neoplasm of bone and bone marrow@, @Secondary malignant neoplasm of lung@, @Spinal stenosis, lumbar region, without neurogenic claudication@, @Malignant neoplasm of breast (female), unspecified@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Family history of malignant neoplasm of prostate@, @Personal history of other infectious and parasitic diseases@]
+Procedures: [@Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Lumbar and lumbosacral fusion of the posterior column, posterior technique@, @Repair of vertebral fracture@, @Biopsy of bone, other bones@, @Fusion or refusion of 4-8 vertebrae@]
+Medications: [N05B, A02A, A12A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Pathologic fracture of vertebrae@, @Unspecified septicemia@, @Sepsis@, @Secondary malignant neoplasm of bone and bone marrow@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of breast (female), unspecified@, @Urinary incontinence, unspecified@, @Retention of urine, unspecified@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Osteoporosis, unspecified@, @Rash and other nonspecific skin eruption@]
+Procedures: [@Removal of implanted devices from bone, other bones@, @Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Refusion of dorsal and dorsolumbar spine, posterior column, posterior technique@, @Repair of vertebral fracture@, @Other repair of cerebral meninges@, @Fusion or refusion of 2-3 vertebrae@]
+Medications: [J01M, N05B, A12B, J01D, A07A, A02A, A12A, A01A, N02A, A12C, N02B, A06A]
+
+Patient #10619258:
+First visit
+Diagnoses: [@Atrioventricular block, second degree@, @Postprocedural hematoma of skin and subcutaneous tissue following other procedure@, @Essential (primary) hypertension@, @Do not resuscitate@, @Old myocardial infarction@, @Personal history of malignant neoplasm of prostate@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place in hospital as the place of occurrence of the external cause@, @History of falling@]
+Procedures: [@Insertion of Pacemaker, Dual Chamber into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Atrium, Percutaneous Approach@, @Insertion of Pacemaker Lead into Right Ventricle, Percutaneous Approach@]
+Medications: [A02A, B01A]
+Second visit
+Diagnoses: [@Gastrointestinal hemorrhage, unspecified@, @Acute posthemorrhagic anemia@, @Essential (primary) hypertension@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Do not resuscitate@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Hypotension, unspecified@, @Hypoglycemia, unspecified@, @Volume depletion, unspecified@, @Dorsalgia, unspecified@, @Other chronic pain@, @Presence of cardiac pacemaker@, @Old myocardial infarction@, @Dependence on wheelchair@, @Personal history of other malignant neoplasm of skin@]
+Procedures: [@Inspection of Lower Intestinal Tract, Via Natural or Artificial Opening Endoscopic@]
+Medications: [N07A, A12C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R05C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R05C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R05C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R05C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10351360:**
+- **First Visit:** This patient presents with gastrointestinal issues, including unspecified hemorrhage and benign colon neoplasm. They also have asthma and a history of weight loss, which may suggest a chronic condition. Procedures focused on gastrointestinal diagnostics and treatment, such as endoscopic biopsies and polypectomy. Medications include treatments for nausea, acid-related disorders, and pain management.
+- **Second Visit:** The focus remains on gastrointestinal health, with a history of benign colon neoplasm and duodenitis. Asthma persists, and the patient now has esophageal reflux and chronic anemia. Procedures include significant gastrointestinal surgeries and nutritional support. Medications continue to address gastrointestinal issues, with added anticoagulants and nutritional supplements.
+
+**Patient #10339460:**
+- **First Visit:** This patient has a complex history of multiple secondary malignant neoplasms, including those affecting the liver, lungs, and bones, alongside breast cancer. They also have chronic kidney disease and anemia related to cancer. Treatment includes radiation therapy, and medications focus on managing gastrointestinal symptoms and nutritional support.
+- **Second Visit:** The patient continues to deal with cancer-related complications, including pathologic fractures and spinal issues. Hypertension and hyperlipidemia are also present. Procedures focus on spinal stabilization and biopsies, while medications address pain, gastrointestinal issues, and cardiovascular health.
+- **Third Visit:** Cancer remains a significant concern, with ongoing issues like sepsis and urinary complications. Osteoporosis and skin eruptions are noted. Procedures involve spinal repair and device removal, while medications continue to manage pain, infections, and gastrointestinal symptoms.
+
+**Patient #10619258:**
+- **First Visit:** This patient has cardiovascular issues, including a history of myocardial infarction and atrioventricular block, necessitating pacemaker insertion. They have hypertension and a history of prostate cancer. Medications are minimal, focusing on acid-related disorders and anticoagulation.
+- **Second Visit:** The patient experiences gastrointestinal bleeding and anemia, alongside dementia and coronary artery disease. They have hypotension and are dependent on a wheelchair. Procedures are limited, focusing on gastrointestinal inspection. Medications include treatments for neurological symptoms and nutritional support.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10351360** is the most suitable candidate for receiving R05C. This patient has asthma, which aligns with the respiratory focus of R05C. The presence of asthma and gastrointestinal issues suggests that R05C could be beneficial in managing respiratory symptoms, potentially improving overall health outcomes.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10351360:
+
+First visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Benign neoplasm of colon@, @Asthma, unspecified type, unspecified@, @Loss of weight@, @Diverticulosis of colon (without mention of hemorrhage)@, @Other specified disorders of stomach and duodenum@, @Family history of malignant neoplasm of gastrointestinal tract@, @Iron deficiency anemia secondary to blood loss (chronic)@]
+New diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@]
+Original procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Endoscopic polypectomy of large intestine@, @Closed [endoscopic] biopsy of large intestine@]
+New procedures: []
+Original medications: [A04A, A02B, A12C, N02B, B01A, A06A]
+New medications: [R05C]
+
+Second visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Benign neoplasm of colon@, @Duodenitis, without mention of hemorrhage@, @Asthma, unspecified type, unspecified@, @Esophageal reflux@, @Anemia of other chronic disease@, @Loss of weight@, @Body Mass Index between 19-24, adult@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@]
+Original procedures: [@Other total gastrectomy@, @Parenteral infusion of concentrated nutritional substances@, @Other and unspecified partial excision of large intestine@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [N05A, H04A, A04A, A10A, A02A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [R05C]
+
+---

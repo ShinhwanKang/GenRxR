@@ -1,0 +1,140 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C08C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C08C.
+- We also have a list of medical variables possibly associated with C08C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Urge incontinence@, @Encounter for antineoplastic immunotherapy@, @Late effects of cerebrovascular disease, dysarthria@, @Acute post-thoracotomy pain@, @Glaucoma stage, unspecified@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Other specified peripheral vascular diseases@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Proteinuria@, @Body Mass Index 36.0-36.9, adult@].
+Procedures: [@Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Re-entry operation (aorta)@, @Insertion or replacement of external ventricular drain [EVD]@, @Resection of vessel with replacement, upper limb vessels@, @Percutaneous vertebroplasty@, @Partial shoulder replacement@, @Operations on chordae tendineae@, @Other enucleation of eyeball@, @Other surgical occlusion of vessels, aorta, abdominal@, @Local excision of lesion or tissue of bone, unspecified site@].
+Medications: [C09X, C02A, C07A, C02D, C09C, V03A, C01D, A11C, R01B, L04A, H05B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7853:
+First visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Urinary tract infection, site not specified@, @Congestive heart failure, unspecified@, @Septic shock@, @Acute kidney failure, unspecified@, @Acidosis@, @Acute and subacute necrosis of liver@, @Severe sepsis@, @Asthma, unspecified type, unspecified@, @Polymyalgia rheumatica@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Depressive disorder, not elsewhere classified@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [G03C, D06A, D07A, H03A, B02B, A07E, D04A, J01C, J01M, A10A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other septicemia due to gram-negative organisms@, @Septic shock@, @Acute kidney failure, unspecified@, @Pneumonia due to Klebsiella pneumoniae@, @Acidosis@, @Pulmonary collapse@, @Candidiasis of mouth@, @Cellulitis and abscess of leg, except foot@, @Severe sepsis@]
+Procedures: [@Arthrocentesis@, @Venous catheterization, not elsewhere classified@, @Central venous pressure monitoring@]
+Medications: [D10A, A10B, H03A, B02B, A07E, J01C, C01C, N05B, R01A, J01M, A10A, N06A, R03A, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Calculus of gallbladder with acute cholecystitis, without mention of obstruction@, @Urinary tract infection, site not specified@, @Acidosis@, @Acute kidney failure, unspecified@, @Severe sepsis@, @Polymyalgia rheumatica@, @Depressive disorder, not elsewhere classified@, @Asthma, unspecified type, unspecified@, @Anemia, unspecified@, @Other specified cardiac dysrhythmias@, @Candidiasis of skin and nails@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Percutaneous aspiration of gallbladder@]
+Medications: [J02A, D06A, D01A, B03B, H03A, B02B, A07E, D04A, J01D, N05A, C01C, R01A, A10A, N06A, R03A, A07A, A12A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #14348:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Cardiac arrest@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Other complications due to other vascular device, implant, and graft@, @Paroxysmal ventricular tachycardia@, @Hyposmolality and/or hyponatremia@, @Chronic total occlusion of artery of the extremities@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Right bundle branch block@, @Coronary atherosclerosis of native coronary artery@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Unspecified acquired hypothyroidism@, @Old myocardial infarction@, @Atrial fibrillation@, @Personal history of malignant neoplasm of kidney@, @Acquired absence of kidney@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Cardiopulmonary resuscitation, not otherwise specified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [C03D, H04A, C05A, C01D, A04A, C01B, J01C, C02D, J01D, C09A, R01A, J01M, N01A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Hematoma complicating a procedure@, @Pneumonitis due to inhalation of food or vomitus@, @Acute posthemorrhagic anemia@, @Coronary atherosclerosis of native coronary artery@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Peripheral vascular disease, unspecified@, @Personal history of malignant neoplasm of kidney@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Transfusion of packed cells@]
+Medications: [A03B, N05A, C09A, J01M, N01A, N06A, C10A, C03C, A12B, C07A, B05C, A01A, B01A, A06A, A02B]
+
+Patient #6206:
+First visit
+Diagnoses: [@Mechanical complication of tracheostomy@, @Mediastinitis@, @Mechanical complication due to other implant and internal device, not elsewhere classified@, @Acidosis@, @Other respiratory abnormalities@, @Emphysema (subcutaneous) (surgical) resulting from procedure@, @Surgical operation with formation of external stoma causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Revision of tracheostomy@, @Local excision or destruction of lesion or tissue of trachea@, @Replacement of laryngeal or tracheal stent@, @Replacement of tracheostomy tube@, @Other bronchoscopy@, @Laryngoscopy and other tracheoscopy@, @Bronchoscopy through artificial stoma@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N07A, J01C, N01A, R03A, N02A, A12B, A01A, A12C]
+Second visit
+Diagnoses: [@Mechanical complication of tracheostomy@, @Pneumonitis due to inhalation of food or vomitus@, @Chronic respiratory failure@, @Unspecified intestinal obstruction@, @Hyperosmolality and/or hypernatremia@, @Other specified disorders of esophagus@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Disorder of bone and cartilage, unspecified@, @Tracheostomy status@, @Flatulence, eructation, and gas pain@, @Unspecified hearing loss@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other endoscopy of small intestine@, @Parenteral infusion of concentrated nutritional substances@, @Other lavage of bronchus and trachea@, @Replacement of tracheostomy tube@]
+Medications: [R05C, C01B, J01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other tracheostomy complications@, @Chronic respiratory failure@, @Attention to tracheostomy@, @Gastrostomy status@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [A12B, A12C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C08C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C08C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C08C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C08C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #7853:**
+This patient has a complex medical history characterized by recurrent septicemia and severe sepsis, often accompanied by acute kidney failure and acidosis. They also have chronic conditions such as congestive heart failure, diabetes, and asthma. The patient has undergone procedures like venous catheterization and gallbladder aspiration, indicating significant medical interventions. Medications include a range of antibiotics, cardiovascular drugs, and treatments for diabetes and asthma. The presence of coronary atherosclerosis and heart failure suggests potential cardiovascular instability, which might be relevant for considering C08C, a calcium channel blocker.
+
+**Patient #14348:**
+This patient presents with significant cardiovascular issues, including atherosclerosis, cardiac arrest, and myocardial infarction. They have a history of coronary artery disease and chronic kidney disease, with interventions such as coronary stenting and cardiac catheterization. The medication regimen includes antihypertensives and cholesterol-lowering drugs, indicating management of cardiovascular risk factors. The combination of coronary artery disease and chronic kidney disease could make this patient a candidate for C08C, as it may help manage hypertension and provide renal protection.
+
+**Patient #6206:**
+The patient has a history of respiratory complications, primarily related to tracheostomy issues and chronic respiratory failure. They have experienced mechanical complications and mediastinitis, requiring multiple procedures to manage tracheostomy and respiratory function. Medications focus on respiratory support and managing infections. Given the focus on respiratory and mechanical complications, C08C, primarily used for cardiovascular conditions, may not be directly applicable here.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #14348** is the most suitable candidate for receiving C08C. This decision is based on their significant cardiovascular issues, including coronary artery disease and hypertension, which are conditions where calcium channel blockers like C08C can be beneficial. Additionally, the presence of chronic kidney disease suggests a potential benefit from C08C's renal protective effects.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #14348:
+
+First visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Cardiac arrest@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Other complications due to other vascular device, implant, and graft@, @Paroxysmal ventricular tachycardia@, @Hyposmolality and/or hyponatremia@, @Chronic total occlusion of artery of the extremities@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Right bundle branch block@, @Coronary atherosclerosis of native coronary artery@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Unspecified acquired hypothyroidism@, @Old myocardial infarction@, @Atrial fibrillation@, @Personal history of malignant neoplasm of kidney@, @Acquired absence of kidney@]
+New diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@]
+Original procedures: [@Other (peripheral) vascular shunt or bypass@, @Cardiopulmonary resuscitation, not otherwise specified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: []
+Original medications: [C03D, H04A, C05A, C01D, A04A, C01B, J01C, C02D, J01D, C09A, R01A, J01M, N01A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C08C]
+
+Second visit:
+Original diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Hematoma complicating a procedure@, @Pneumonitis due to inhalation of food or vomitus@, @Acute posthemorrhagic anemia@, @Coronary atherosclerosis of native coronary artery@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Peripheral vascular disease, unspecified@, @Personal history of malignant neoplasm of kidney@]
+New diagnoses: [@Other specified peripheral vascular diseases@]
+Original procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [A03B, N05A, C09A, J01M, N01A, N06A, C10A, C03C, A12B, C07A, B05C, A01A, B01A, A06A, A02B]
+New medications: [C08C]
+
+---

@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01F).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01F.
+- We also have a list of medical variables possibly associated with J01F (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Intravenous anesthetics causing adverse effects in therapeutic use@, @Open wound of other and multiple sites of face, without mention of complication@, @Alcohol-induced persisting amnestic disorder@, @Influenza with other respiratory manifestations@, @Closed fracture of metacarpal bone(s), site unspecified@, @Alcohol abuse, episodic@, @Pneumonia due to Legionnaires' disease@, @Fracture of calcaneus, closed@, @Stomatitis and mucositis, unspecified@, @Bronchitis, not specified as acute or chronic@].
+Procedures: [@Injection of hemorrhoids@, @Other enucleation of eyeball@, @Removal of ocular contents with synchronous implant into scleral shell@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Small bowel series@, @Open biopsy of rectum@, @Other diagnostic procedures on liver@].
+Medications: [M01C, P01A, R01A, L01A, P03A, P01B, A07E, L01B, J04A, R03A, J02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #19984:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Amyotrophic lateral sclerosis@, @Pneumonia, organism unspecified@, @Atrial fibrillation@, @Acute kidney failure with lesion of tubular necrosis@, @Blood in stool@, @Hypovolemia@, @Hyperosmolality and/or hypernatremia@, @Dependence on respirator, status@, @Inhalation and ingestion of other object causing obstruction of respiratory tract or suffocation@, @Foreign body in main bronchus@, @Gastrostomy status@, @Hypotension, unspecified@, @Infection with microorganisms resistant to penicillins@, @Other and unspecified hyperlipidemia@, @Penicillins causing adverse effects in therapeutic use@, @Anemia, unspecified@, @Acute conjunctivitis, unspecified@, @Diarrhea@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Non-invasive mechanical ventilation@, @Other lavage of bronchus and trachea@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+Medications: [D06B, D10A, C01B, J01C, N05A, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Dehydration@, @Atrial fibrillation@, @Amyotrophic lateral sclerosis@, @Acute kidney failure, unspecified@, @Chronic respiratory failure@, @Pneumonia, organism unspecified@, @Hypotension, unspecified@, @Tracheostomy status@, @Gastrostomy status@, @Diarrhea@, @Penicillins causing adverse effects in therapeutic use@, @Hyperosmolality and/or hypernatremia@, @Hypercalcemia@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [N05A, R01A, A12A, C07A, A01A, N02B, B01A, A02B]
+Third visit
+Diagnoses: [@Attention to gastrostomy@, @Amyotrophic lateral sclerosis@, @Dehydration@, @Atrial fibrillation@, @Chronic respiratory failure@, @Tracheostomy status@, @Depressive disorder, not elsewhere classified@, @Constipation, unspecified@, @Hypotension, unspecified@, @Anemia, unspecified@]
+Procedures: [@Other endoscopy of small intestine@, @Replacement of gastrostomy tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [C01B, N05A, R01A, N01A, R03A, N02A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #42851:
+First visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Blood in stool@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of malignant neoplasm of bladder@]
+Procedures: [@Other partial resection of small intestine@, @Small-to-small intestinal anastomosis@, @Excision or destruction of peritoneal tissue@, @Other endoscopy of small intestine@, @Arteriography of other intra-abdominal arteries@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Endoscopic control of gastric or duodenal bleeding@]
+Medications: [B03B, C01B, C09A, N06A, N05C, C10A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #15428:
+First visit
+Diagnoses: [@Other specified disorders of biliary tract@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Seroma complicating a procedure@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Non-healing surgical wound@, @Unspecified pleural effusion@, @Congestive heart failure, unspecified@, @Unspecified protein-calorie malnutrition@, @Chronic cholecystitis@, @Long-term (current) use of steroids@, @Unspecified essential hypertension@, @Percutaneous transluminal coronary angioplasty status@, @Knee joint replacement@, @Rheumatoid arthritis@]
+Procedures: [@Percutaneous aspiration of gallbladder@, @Parenteral infusion of concentrated nutritional substances@, @Insertion of (naso-)intestinal tube@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Nonexcisional debridement of wound, infection or burn@, @Transfusion of other serum@]
+Medications: [L01B, D01A, C05A, B03B, B02B, A07E, C01B, A02A, N05A, R01A, J01M, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Abdominal aneurysm without mention of rupture@, @Incisional ventral hernia with obstruction@, @Congestive heart failure, unspecified@, @Acute pancreatitis@, @Acute posthemorrhagic anemia@, @Urinary tract infection, site not specified@, @Disruption of external operation (surgical) wound@, @Chronic airway obstruction, not elsewhere classified@, @Hypovolemia@, @Other specified cardiac dysrhythmias@, @Other iatrogenic hypotension@, @Rheumatoid arthritis@, @Long-term (current) use of steroids@, @Long-term (current) use of other medications@, @Percutaneous transluminal coronary angioplasty status@, @Knee joint replacement@]
+Procedures: [@Resection of vessel with replacement, aorta, abdominal@, @Incisional hernia repair@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Parenteral infusion of concentrated nutritional substances@, @Nonexcisional debridement of wound, infection or burn@, @Diagnostic ultrasound of heart@, @Perioperative autologous transfusion of whole blood or blood components@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [L01B, N06B, J01X, S01E, D01A, C05A, B03B, A07E, A04A, J01D, N05A, N05B, R01A, J01M, N01A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01F, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01F.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01F.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01F, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #19984:
+This patient has a complex medical history, primarily characterized by respiratory and neurological issues. The initial visit revealed acute respiratory failure and pneumonia, requiring significant respiratory support, including mechanical ventilation and tracheostomy. They also have amyotrophic lateral sclerosis, a progressive neurological disorder, and atrial fibrillation, a common cardiac arrhythmia. Subsequent visits showed chronic respiratory failure and ongoing issues with dehydration and hypotension, indicating a fragile health status. The patient has experienced adverse effects from penicillins, suggesting a need for alternative antibiotics, which could make J01F relevant if it addresses their resistant infections.
+
+Patient #42851:
+This patient has a history of cardiovascular issues, including coronary artery disease and a past myocardial infarction, along with essential hypertension. They have undergone coronary angioplasty and have a history of bladder cancer. The presence of acute anemia and gastrointestinal bleeding suggests ongoing management of complex conditions. The medical history does not prominently feature infections or conditions that would directly suggest the need for J01F, an antibiotic class.
+
+Patient #15428:
+This patient presents with a mix of cardiovascular, respiratory, and autoimmune conditions. They have atrial fibrillation, chronic airway obstruction, and rheumatoid arthritis, alongside a history of surgical complications and malnutrition. The second visit highlights acute pancreatitis and a urinary tract infection, indicating potential infection management needs. The presence of chronic steroid use could predispose them to infections, making them a potential candidate for J01F if infections are resistant or recurrent.
+
+2. Selection of the Most Suitable Patient:
+Patient #19984 is the most plausible candidate for receiving J01F. This decision is based on their history of pneumonia and respiratory failure, combined with infections resistant to penicillins. The need for alternative antibiotics to manage resistant infections aligns with the potential benefits of prescribing J01F.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19984:
+
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Amyotrophic lateral sclerosis@, @Pneumonia, organism unspecified@, @Atrial fibrillation@, @Acute kidney failure with lesion of tubular necrosis@, @Blood in stool@, @Hypovolemia@, @Hyperosmolality and/or hypernatremia@, @Dependence on respirator, status@, @Inhalation and ingestion of other object causing obstruction of respiratory tract or suffocation@, @Foreign body in main bronchus@, @Gastrostomy status@, @Hypotension, unspecified@, @Infection with microorganisms resistant to penicillins@, @Other and unspecified hyperlipidemia@, @Penicillins causing adverse effects in therapeutic use@, @Anemia, unspecified@, @Acute conjunctivitis, unspecified@, @Diarrhea@]
+New diagnoses: [@Pneumonia due to Legionnaires' disease@]
+Original procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Non-invasive mechanical ventilation@, @Other lavage of bronchus and trachea@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [D06B, D10A, C01B, J01C, N05A, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01F]
+
+Second visit:
+Original diagnoses: [@Dehydration@, @Atrial fibrillation@, @Amyotrophic lateral sclerosis@, @Acute kidney failure, unspecified@, @Chronic respiratory failure@, @Pneumonia, organism unspecified@, @Hypotension, unspecified@, @Tracheostomy status@, @Gastrostomy status@, @Diarrhea@, @Penicillins causing adverse effects in therapeutic use@, @Hyperosmolality and/or hypernatremia@, @Hypercalcemia@]
+New diagnoses: [@Bronchitis, not specified as acute or chronic@]
+Original procedures: [@Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: []
+Original medications: [N05A, R01A, A12A, C07A, A01A, N02B, B01A, A02B]
+New medications: [J01F]
+
+Third visit:
+Original diagnoses: [@Attention to gastrostomy@, @Amyotrophic lateral sclerosis@, @Dehydration@, @Atrial fibrillation@, @Chronic respiratory failure@, @Tracheostomy status@, @Depressive disorder, not elsewhere classified@, @Constipation, unspecified@, @Hypotension, unspecified@, @Anemia, unspecified@]
+New diagnoses: []
+Original procedures: [@Other endoscopy of small intestine@, @Replacement of gastrostomy tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: []
+Original medications: [C01B, N05A, R01A, N01A, R03A, N02A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [J01F]
+---

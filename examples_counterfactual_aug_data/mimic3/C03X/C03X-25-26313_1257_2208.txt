@@ -1,0 +1,150 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03X.
+- We also have a list of medical variables possibly associated with C03X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other hemochromatosis@, @Unspecified nonpsychotic mental disorder@, @Opioid abuse, in remission@, @Other pancytopenia@, @Awaiting organ transplant status@, @Cocaine abuse, in remission@, @Hepatorenal syndrome@, @Other diuretics causing adverse effects in therapeutic use@, @Other fluid overload@, @Personal history of alcoholism@].
+Procedures: [@Transjugular liver biopsy@, @Percutaneous abdominal drainage@, @Central venous catheter placement with guidance@, @Injection or infusion of oxazolidinone class of antibiotics@, @Thoracentesis@, @Venous catheterization for renal dialysis@, @Enteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Other endoscopy of small intestine@, @Parenteral infusion of concentrated nutritional substances@].
+Medications: [C03D, A04A, H04A, D01A, C01C, J02A, G04B, L04A, A07D, R05D, M03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #26313:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of genital organs@, @Secondary malignant neoplasm of other specified sites@, @Secondary malignant neoplasm of large intestine and rectum@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Secondary malignant neoplasm of other urinary organs@, @Unspecified pleural effusion@, @Anemia, unspecified@]
+Procedures: [@Anterior resection of rectum with synchronous colostomy@, @Radical cystectomy@, @Open biopsy of large intestine@, @Other appendectomy@, @Transfusion of packed cells@, @Formation of cutaneous uretero-ileostomy@, @Other incision of skin and subcutaneous tissue@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [M01A, D06A, C01E, D04A, J01C, J01D, N05B, N01A, N05C, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Streptococcal septicemia@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Hydronephrosis@, @Malignant neoplasm of liver, secondary@, @Septic shock@, @Acute posthemorrhagic anemia@, @Severe sepsis@, @Obstruction of bile duct@, @Personal history of malignant neoplasm of large intestine@, @Hypovolemia@]
+Procedures: [@Percutaneous nephrostomy without fragmentation@, @Endoscopic retrograde cholangiopancreatography [ERCP]@, @Other percutaneous procedures on biliary tract@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@, @Incision with removal of foreign body or device from skin and subcutaneous tissue@]
+Medications: [A07D, B02B, J01C, J01D, N05A, R01A, N01A, R03A, A07A, A12A, N02A, B05C, N02B, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Secondary malignant neoplasm of small intestine including duodenum@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Acute vascular insufficiency of intestine@, @Other postoperative infection@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Hemorrhage complicating a procedure@, @Other suppurative peritonitis@, @Acute kidney failure, unspecified@, @Hydronephrosis@, @Other specified intestinal obstruction@, @Cardiac complications, not elsewhere classified@, @Paroxysmal ventricular tachycardia@, @Acidosis@, @Hyperosmolality and/or hypernatremia@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other partial resection of small intestine@, @Biopsy of peritoneum@, @Open and other right hemicolectomy@, @Temporary ileostomy@, @Percutaneous nephrostomy without fragmentation@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Other bronchoscopy@]
+Medications: [J02A, A07D, M03A, A03B, D06A, C01B, J01C, C02D, N05A, C01C, N05B, R01A, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #1257:
+First visit
+Diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Pneumonia, organism unspecified@, @Anemia, unspecified@, @Osteoporosis, unspecified@, @Anxiety state, unspecified@]
+Procedures: [@Non-invasive mechanical ventilation@, @Venous catheterization, not elsewhere classified@]
+Medications: [A07D, R05D, J01F, J01E, R05C, D07A, A07E, A04A, A02A, C09A, N05B, R01A, R03A, A07A, N02A, A12B, B05C, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Pulmonary collapse@, @Coronary atherosclerosis of native coronary artery@, @Takotsubo syndrome@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [R03D, R05D, N07B, A03B, C05A, R05C, D07A, C01D, A07E, A02A, N03A, C09A, C01C, N05B, R01A, J01M, N01A, N06A, N05C, R03A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #2208:
+First visit
+Diagnoses: [@Other septicemia due to gram-negative organisms@, @Acute myocardial infarction of anterolateral wall, initial episode of care@, @Septic shock@, @Blood in stool@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Ulcer of heel and midfoot@, @Pressure ulcer, lower back@, @Severe sepsis@, @Multiple sclerosis@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Bipolar disorder, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Atherosclerosis of native arteries of the extremities with ulceration@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+Medications: [J01X, J01E, H03A, J01D, C09A, A10A, R03A, C10A, A07A, C07A, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Pressure ulcer, heel@, @Pressure ulcer, lower back@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Unspecified essential hypertension@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@, @Atherosclerosis of native arteries of the extremities, unspecified@, @Presence of cerebrospinal fluid drainage device@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Hypovolemia@, @Tachycardia, unspecified@, @Anemia, unspecified@, @Gastrostomy status@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Gastroparesis@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Abnormal coagulation profile@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Insertion of other (naso-)gastric tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [C02A, J01E, A03F, H03A, A04A, J01D, C09A, A10A, N05C, R03A, C10A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Septic shock@, @Acute respiratory failure@, @Diastolic heart failure, unspecified@, @Malignant neoplasm of other parts of bronchus or lung@, @Severe sepsis@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Presence of cerebrospinal fluid drainage device@, @Bipolar disorder, unspecified@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pressure ulcer, lower back@, @Pressure ulcer, unspecified stage@, @Pressure ulcer, stage II@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Cardiopulmonary resuscitation, not otherwise specified@]
+Medications: [C02A, A03F, H03A, J01D, N05A, C09A, C01C, A10A, R03A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #26313:**
+- **First Visit:** This patient presents with multiple secondary malignant neoplasms affecting various organs, including the genital organs, large intestine, and peritoneum, alongside anemia and pleural effusion. Treatment has involved extensive surgical procedures such as rectal resection and cystectomy, accompanied by blood transfusions and mechanical ventilation. The patient's medication regimen includes pain management, antibiotics, and cardiovascular support.
+- **Second Visit:** The patient experiences severe infections, including streptococcal septicemia and septic shock, leading to acute anemia and liver malignancy. Procedures focus on managing biliary obstructions and infections, with continued reliance on transfusions. The medication list reflects ongoing infection control and supportive care.
+- **Third Visit:** The clinical picture is dominated by further metastatic spread, severe sepsis, and acute kidney failure. Procedures include nephrostomy and nutritional support, indicating significant organ dysfunction. The medication profile suggests management of cardiovascular complications and infection control.
+
+**Patient #1257:**
+- **First Visit:** This patient deals with chronic respiratory issues, including obstructive bronchitis and pneumonia, alongside anemia and anxiety. Non-invasive ventilation and catheterization are part of the treatment strategy. Medications include bronchodilators, antibiotics, and anxiety management.
+- **Second Visit:** The focus shifts to cardiovascular concerns, with coronary atherosclerosis and Takotsubo syndrome being prominent. Cardiac catheterization and arteriography are performed, and medications are adjusted to address heart conditions and maintain respiratory support.
+
+**Patient #2208:**
+- **First Visit:** The patient has a complex medical history, including septicemia, myocardial infarction, and multiple chronic conditions such as Alzheimer's and hypertension. Treatment involves heart monitoring and infection management, with medications targeting cardiovascular health and infection control.
+- **Second Visit:** Complications include pneumonia and urinary infections, with a focus on managing pressure ulcers and diabetes-related issues. Procedures involve ventilation and nutritional support, reflecting the patient's deteriorating condition.
+- **Third Visit:** The patient's condition worsens with acute respiratory failure and heart failure, alongside ongoing Alzheimer's and dementia. Cardiopulmonary resuscitation is required, and medications continue to address heart and infection issues.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #26313** is the most plausible candidate for receiving C03X. The patient has a history of severe fluid retention issues, such as pleural effusion and hydronephrosis, which could benefit from diuretic therapy. Additionally, the presence of cardiac complications and acute kidney failure suggests that managing fluid balance could be critical.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #26313:
+First visit:
+Original diagnoses: [@Secondary malignant neoplasm of genital organs@, @Secondary malignant neoplasm of other specified sites@, @Secondary malignant neoplasm of large intestine and rectum@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Secondary malignant neoplasm of other urinary organs@, @Unspecified pleural effusion@, @Anemia, unspecified@]
+New diagnoses: [@Other fluid overload@]
+Original procedures: [@Anterior resection of rectum with synchronous colostomy@, @Radical cystectomy@, @Open biopsy of large intestine@, @Other appendectomy@, @Transfusion of packed cells@, @Formation of cutaneous uretero-ileostomy@, @Other incision of skin and subcutaneous tissue@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: [@Central venous catheter placement with guidance@]
+Original medications: [M01A, D06A, C01E, D04A, J01C, J01D, N05B, N01A, N05C, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [C03X, C03D]
+
+Second visit:
+Original diagnoses: [@Streptococcal septicemia@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Hydronephrosis@, @Malignant neoplasm of liver, secondary@, @Septic shock@, @Acute posthemorrhagic anemia@, @Severe sepsis@, @Obstruction of bile duct@, @Personal history of malignant neoplasm of large intestine@, @Hypovolemia@]
+New diagnoses: [@Other diuretics causing adverse effects in therapeutic use@]
+Original procedures: [@Percutaneous nephrostomy without fragmentation@, @Endoscopic retrograde cholangiopancreatography [ERCP]@, @Other percutaneous procedures on biliary tract@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@, @Incision with removal of foreign body or device from skin and subcutaneous tissue@]
+New procedures: []
+Original medications: [A07D, B02B, J01C, J01D, N05A, R01A, N01A, R03A, A07A, A12A, N02A, B05C, N02B, A12C, B01A, A02B]
+New medications: [C03X]
+
+Third visit:
+Original diagnoses: [@Secondary malignant neoplasm of small intestine including duodenum@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Acute vascular insufficiency of intestine@, @Other postoperative infection@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Hemorrhage complicating a procedure@, @Other suppurative peritonitis@, @Acute kidney failure, unspecified@, @Hydronephrosis@, @Other specified intestinal obstruction@, @Cardiac complications, not elsewhere classified@, @Paroxysmal ventricular tachycardia@, @Acidosis@, @Hyperosmolality and/or hypernatremia@]
+New diagnoses: [@Awaiting organ transplant status@]
+Original procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other partial resection of small intestine@, @Biopsy of peritoneum@, @Open and other right hemicolectomy@, @Temporary ileostomy@, @Percutaneous nephrostomy without fragmentation@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Other bronchoscopy@]
+New procedures: []
+Original medications: [J02A, A07D, M03A, A03B, D06A, C01B, J01C, C02D, N05A, C01C, N05B, R01A, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03X]
+---

@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01E.
+- We also have a list of medical variables possibly associated with C01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of one or more phalanges of foot@, @Closed fracture of eight or more ribs@, @Lyme Disease@, @Superficial injury of cornea@, @Assault by other and unspecified firearm@, @Closed fracture of shaft of clavicle@, @Other specified congenital anomalies of brain@, @Closed fracture of unspecified part of upper end of humerus@, @Injury to liver with open wound into cavity, laceration, unspecified@, @Accidental puncture or laceration of dura during a procedure@].
+Procedures: [@Other surgical occlusion of vessels, upper limb vessels@, @High-dose infusion interleukin-2 [IL-2]@, @Closed [percutaneous] [needle] biopsy of mediastinum@, @Other repair of nasal sinus@, @Refusion of dorsal and dorsolumbar spine, anterior column, anterior technique@, @Other incision of bone without division, other bones@, @Intravascular imaging, other specified vessel(s)@, @Intravascular imaging of intrathoracic vessels@, @Respiratory medication administered by nebulizer@, @Removal of spinal neurostimulator lead(s)@].
+Medications: [V04C, M01A, A16A, N02B, N07A, G03X, L01D, L01A, P03A, J01A, A03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #31361:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Urinary tract infection, site not specified@, @Sepsis@, @Unspecified acquired hypothyroidism@, @Pure hypercholesterolemia@, @Mononeuritis of unspecified site@, @Paralysis agitans@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [N04B, S01E, N07A, H03A, A02A, J01C, N03A, N06A, C07A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Hemorrhage of gastrointestinal tract, unspecified@, @Dehydration@, @Other specified cardiac dysrhythmias@, @Mononeuritis of lower limb, unspecified@, @Paralysis agitans@, @Unspecified acquired hypothyroidism@, @Cervical spondylosis without myelopathy@]
+Procedures: [@Other endoscopy of small intestine@]
+Medications: [N04B, M03B, J01F, H03A, D04A, A04A, J01D, N03A, J01M, A07A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #5937:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute and chronic respiratory failure@, @Polymyositis@, @Acute pancreatitis@, @Other septicemia due to gram-negative organisms@, @Sepsis@, @Atrial fibrillation@, @Hyperpotassemia@, @Acute kidney failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Lung involvement in other diseases classified elsewhere@, @Tracheostomy status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Painful respiration@, @Anemia, unspecified@, @Bronchiectasis without acute exacerbation@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Insertion of intercostal catheter for drainage@, @Venous catheterization, not elsewhere classified@, @Bronchoscopy through artificial stoma@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D11A, J01E, A07E, J01D, N05A, N03A, R01A, N06A, N05C, R03A, C10A, A07A, C03C, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Unspecified chronic bronchitis@, @Polymyositis@, @Lung involvement in other diseases classified elsewhere@, @Atrial fibrillation@, @Chronic kidney disease, unspecified@, @Tracheostomy status@, @Attention to other artificial opening of digestive tract@, @Esophageal reflux@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Dysthymic disorder@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [D11A, J01E, A07E, J01D, N05A, N03A, R01A, N06A, N05C, R03A, C10A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Acidosis@, @Postinflammatory pulmonary fibrosis@, @Acute kidney failure with lesion of tubular necrosis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Pressure ulcer, lower back@, @Atrial fibrillation@, @Pneumonia due to other gram-negative bacteria@, @Acute posthemorrhagic anemia@, @Urinary tract infection, site not specified@, @Congestive heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Herpes zoster without mention of complication@, @Esophageal reflux@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Tracheostomy status@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@, @Venous catheterization for renal dialysis@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@]
+Medications: [J02A, M03A, D11A, J01E, R05C, D07A, A07E, J01C, J01D, N05A, C01C, N05B, R01A, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #25487:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Atrial fibrillation@, @Thrombocytopenia, unspecified@, @Unspecified essential hypertension@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@]
+Medications: [N07A, C02D, C01C, N01A, N06A, N05C, C10A, A12A, N02A, B05C, A01A, N02B, A06A, A02B]
+Second visit
+Diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Septic shock@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Immune thrombocytopenic purpura@, @Severe sepsis@, @Chronic kidney disease, unspecified@, @Aortocoronary bypass status@, @Chronic airway obstruction, not elsewhere classified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Depressive disorder, not elsewhere classified@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N06D, J01F, C01A, A03F, D07A, D04A, C01B, A02A, J01D, N05A, C01C, R01A, N06A, N05C, R03A, A07A, A12A, C03C, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Closed fracture of upper end of tibia alone@, @Immune thrombocytopenic purpura@, @Orthostatic hypotension@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Anemia, unspecified@, @Depressive disorder, not elsewhere classified@, @Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Personal history of other diseases of circulatory system@, @Insomnia, unspecified@]
+Procedures: [@Open reduction of fracture with internal fixation, tibia and fibula@, @Transfusion of packed cells@, @Transfusion of platelets@]
+Medications: [N06D, D04A, J01D, N03A, C01C, N06A, C10A, A12A, N02A, A12B, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #31361:**
+During the first visit, this patient presented with a range of conditions including septicemia, urinary tract infection, and sepsis, alongside chronic issues like hypothyroidism and Parkinson's disease. The treatment involved venous catheterization and a variety of medications targeting infections, neurological conditions, and cardiovascular health. In the second visit, the patient experienced pneumonia and gastrointestinal bleeding, with dehydration and cardiac dysrhythmias also noted. The treatment included endoscopy and a similar medication regimen, indicating ongoing management of chronic and acute conditions.
+
+**Patient #5937:**
+This patient has a complex medical history, with the first visit marked by respiratory failure, polymyositis, and acute kidney failure, among other serious conditions. The treatment was intensive, involving mechanical ventilation and nutritional support. The second visit continued to address respiratory and kidney issues, with additional focus on hypertension and mental health. The third visit saw further complications, including pulmonary fibrosis and heart failure, necessitating dialysis and continued respiratory support. The patient's medication regimen reflects the need for comprehensive management of multiple organ systems.
+
+**Patient #25487:**
+Initially, this patient dealt with coronary artery disease and atrial fibrillation, undergoing significant cardiac procedures like bypass surgery. The second visit was complicated by septicemia and respiratory failure, requiring mechanical ventilation and addressing kidney function. The third visit introduced new challenges, including a fracture and cognitive decline, alongside ongoing cardiovascular and mental health issues. The treatment approach included orthopedic surgery and transfusions, with medications targeting cardiovascular, mental health, and pain management.
+
+2. Selection of the Most Suitable Patient:
+Patient #25487 is the most plausible candidate for receiving C01E. This patient has a history of coronary artery disease and atrial fibrillation, conditions that could benefit from the cardiovascular effects of C01E. The presence of ongoing cardiovascular issues and a history of cardiac procedures makes this patient a suitable candidate for this medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #25487:
+First visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Atrial fibrillation@, @Thrombocytopenia, unspecified@, @Unspecified essential hypertension@]
+New diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Atrial fibrillation@, @Thrombocytopenia, unspecified@, @Unspecified essential hypertension@]
+Original procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@]
+New procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@]
+Original medications: [N07A, C02D, C01C, N01A, N06A, N05C, C10A, A12A, N02A, B05C, A01A, N02B, A06A, A02B]
+New medications: [C01E, N07A, C02D, C01C, N01A, N06A, N05C, C10A, A12A, N02A, B05C, A01A, N02B, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Septic shock@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Immune thrombocytopenic purpura@, @Severe sepsis@, @Chronic kidney disease, unspecified@, @Aortocoronary bypass status@, @Chronic airway obstruction, not elsewhere classified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Depressive disorder, not elsewhere classified@, @Other persistent mental disorders due to conditions classified elsewhere@]
+New diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Septic shock@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Immune thrombocytopenic purpura@, @Severe sepsis@, @Chronic kidney disease, unspecified@, @Aortocoronary bypass status@, @Chronic airway obstruction, not elsewhere classified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Depressive disorder, not elsewhere classified@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@]
+Original medications: [N06D, J01F, C01A, A03F, D07A, D04A, C01B, A02A, J01D, N05A, C01C, R01A, N06A, N05C, R03A, A07A, A12A, C03C, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [C01E, N06D, J01F, C01A, A03F, D07A, D04A, C01B, A02A, J01D, N05A, C01C, R01A, N06A, N05C, R03A, A07A, A12A, C03C, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Closed fracture of upper end of tibia alone@, @Immune thrombocytopenic purpura@, @Orthostatic hypotension@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Anemia, unspecified@, @Depressive disorder, not elsewhere classified@, @Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Personal history of other diseases of circulatory system@, @Insomnia, unspecified@]
+New diagnoses: [@Closed fracture of upper end of tibia alone@, @Immune thrombocytopenic purpura@, @Orthostatic hypotension@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Anemia, unspecified@, @Depressive disorder, not elsewhere classified@, @Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Personal history of other diseases of circulatory system@, @Insomnia, unspecified@]
+Original procedures: [@Open reduction of fracture with internal fixation, tibia and fibula@, @Transfusion of packed cells@, @Transfusion of platelets@]
+New procedures: [@Open reduction of fracture with internal fixation, tibia and fibula@, @Transfusion of packed cells@, @Transfusion of platelets@]
+Original medications: [N06D, D04A, J01D, N03A, C01C, N06A, C10A, A12A, N02A, A12B, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01E, N06D, D04A, J01D, N03A, C01C, N06A, C10A, A12A, N02A, A12B, N02B, A12C, B01A, A06A, A02B]
+---

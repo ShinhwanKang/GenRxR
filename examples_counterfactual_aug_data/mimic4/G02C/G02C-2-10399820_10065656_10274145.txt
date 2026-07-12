@@ -1,0 +1,136 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G02C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G02C.
+- We also have a list of medical variables possibly associated with G02C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Poisoning by benzodiazepine-based tranquilizers@, @Suicide and self-inflicted poisoning by tranquilizers and other psychotropic agents@, @Secondary malignant neoplasm of adrenal gland@, @Other shock without mention of trauma@, @Other psychoactive substance abuse, uncomplicated@, @Major depressive affective disorder, recurrent episode, unspecified@, @Unspecified pruritic disorder@, @Antineoplastic chemotherapy induced anemia@, @Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@].
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Other excision of joint, shoulder@, @Supplement Right Knee Joint with Liner, Patellar Surface, Open Approach@, @Other operations on joint structures@, @Introduction of High-dose Interleukin-2 into Central Vein, Percutaneous Approach@, @Release Omentum, Percutaneous Endoscopic Approach@, @Release Rectum, Percutaneous Endoscopic Approach@, @Excision of Left Upper Arm Skin, External Approach, Diagnostic@, @Biopsy of joint structure, knee@, @Revision of knee replacement, tibial component@].
+Medications: [B03A, A03B, L01A, D04A, N02B, A03A, C01C, N05B, J01D, N02C, A02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10399820:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other cardiac and vascular devices, implants and grafts, initial encounter@, @Sepsis, unspecified organism@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Ileus, unspecified@, @Urinary tract infection, site not specified@, @Presence of cardiac pacemaker@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Contact with and (suspected) exposure to COVID-19@, @Personal history of malignant melanoma of skin@, @Long term (current) use of anticoagulants@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Unspecified atrial fibrillation@, @Essential (primary) hypertension@, @Obstructive sleep apnea (adult) (pediatric)@, @Iron deficiency anemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Benign prostatic hyperplasia without lower urinary tract symptoms@, @Personal history of nicotine dependence@, @Enterococcus as the cause of diseases classified elsewhere@, @Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere@, @Spinal stenosis, lumbar region without neurogenic claudication@]
+Procedures: [@Ultrasonography of Heart with Aorta, Transesophageal@, @Insertion of Pacemaker, Dual Chamber into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Atrium, Percutaneous Approach@, @Removal of Cardiac Lead from Heart, Percutaneous Approach@, @Removal of Cardiac Rhythm Related Device from Trunk Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Ventricle, Percutaneous Approach@, @Performance of Cardiac Pacing, Continuous@, @Insertion of Infusion Device into Right Subclavian Vein, Percutaneous Approach@]
+Medications: [C02D, C07A, A12A, N02A]
+Second visit
+Diagnoses: [@Non-ST elevation (NSTEMI) myocardial infarction@, @Polyneuropathy, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Family history of ischemic heart disease and other diseases of the circulatory system@, @Nicotine dependence, other tobacco product, uncomplicated@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@]
+Procedures: [@Dilation of Coronary Artery, One Artery with Drug-eluting Intraluminal Device, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@]
+Medications: [C01D, C10A, A01A, A02B, A12C, B01A, A06A]
+
+Patient #10065656:
+First visit
+Diagnoses: [@Abdominal pain, other specified site@, @Nausea with vomiting@, @Diarrhea@, @Fever, unspecified@, @Anorexia@, @Headache@]
+Procedures: [@Laparoscopic appendectomy@]
+Medications: [A12A, N02A, N02B, A06A]
+
+Patient #10274145:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Severe sepsis@, @Diastolic heart failure, unspecified@, @Acute osteomyelitis, ankle and foot@, @Other and unspecified coagulation defects@, @Acute kidney failure, unspecified@, @Arthropathy associated with neurological disorders@, @Long-term (current) use of insulin@, @Background diabetic retinopathy@, @Polyneuropathy in diabetes@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Other and unspecified hyperlipidemia@, @Ulcer of other part of foot@, @Other bone involvement in diseases classified elsewhere@, @Anemia in chronic kidney disease@, @Insulin pump status@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Essential thrombocythemia@]
+Procedures: [@Other amputation below knee@, @Revision of amputation stump@, @Central venous catheter placement with guidance@]
+Medications: [B02B, J01C, C01E, H04A, A12B, C03C, C10A, A10A, A07A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Sepsis, unspecified organism@, @Type 1 diabetes mellitus with diabetic nephropathy@, @Acute kidney failure, unspecified@, @Acidosis@, @Type 1 diabetes mellitus with diabetic neuropathy, unspecified@, @Chronic kidney disease, stage 3 (moderate)@, @Cellulitis of right lower limb@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic diastolic (congestive) heart failure@, @Influenza due to unidentified influenza virus with other respiratory manifestations@, @Long term (current) use of insulin@, @Presence of insulin pump (external) (internal)@, @Type 1 diabetes mellitus with hyperglycemia@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Personal history of nicotine dependence@, @Presence of aortocoronary bypass graft@, @Mixed hyperlipidemia@, @Acquired absence of left leg below knee@, @Acquired absence of right leg below knee@, @Type 1 diabetes mellitus with diabetic peripheral angiopathy without gangrene@, @Streptococcus, group B, as the cause of diseases classified elsewhere@]
+Procedures: [@Drainage of Right Lower Leg Skin, External Approach, Diagnostic@]
+Medications: [R05D, J01C, C03C, J01D, A07A, A02B, B05C, N02B, B01A]
+Third visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Acute on chronic diastolic heart failure@, @Ulcer of heel and midfoot@, @Cellulitis and abscess of foot, except toes@, @Bacteremia@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified angina pectoris@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Diabetes with other specified manifestations, type I [juvenile type], not stated as uncontrolled@, @Arthropathy associated with neurological disorders@, @Other bone involvement in diseases classified elsewhere@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Background diabetic retinopathy@, @Long-term (current) use of insulin@, @Insulin pump status@, @Congestive heart failure, unspecified@, @Other and unspecified hyperlipidemia@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@, @Personal history of tobacco use@, @Anemia of other chronic disease@, @Esophageal reflux@, @Other chronic pulmonary heart diseases@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Unspecified hearing loss@]
+Procedures: [@(Aorto)coronary bypass of four or more coronary arteries@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Venous catheterization, not elsewhere classified@]
+Medications: [N07A, A03B, C09C, C01C, A03F, R01A, C01D, N01A, R03A, H04A, A12B, C03C, C10A, A04A, N06A, A10A, A07A, A02A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G02C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G02C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G02C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G02C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10399820:**
+During the first visit, this patient presented with a complex cardiovascular history, including a pacemaker and coronary artery disease, alongside infectious complications like sepsis and urinary tract infections. The patient also has a history of melanoma and uses anticoagulants. Procedures focused on managing cardiac devices and infections. Medications included antihypertensives and pain management.
+
+In the second visit, the patient experienced a non-ST elevation myocardial infarction, with ongoing issues such as gastro-esophageal reflux and nicotine dependence. Treatment involved coronary artery dilation and medications for heart disease and cholesterol management.
+
+**Patient #10065656:**
+This patient was admitted with gastrointestinal symptoms such as abdominal pain, nausea, vomiting, and diarrhea, accompanied by fever and headache. The primary intervention was a laparoscopic appendectomy, and medications addressed pain and electrolyte balance.
+
+**Patient #10274145:**
+The first visit involved severe sepsis and heart failure, with complications from diabetes, including kidney failure and neuropathy. The patient also had a history of coronary artery disease and underwent procedures for amputation and catheter placement. Medications included insulin and treatments for heart and kidney conditions.
+
+During the second visit, the patient faced recurrent sepsis and complications from type 1 diabetes, such as nephropathy and neuropathy, alongside chronic kidney disease. Treatment focused on managing heart failure and diabetes-related complications.
+
+In the third visit, the patient experienced an acute heart event and kidney failure, with ongoing diabetes complications. The patient underwent coronary bypass surgery and received medications for heart disease, diabetes, and infection management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10399820** is the most plausible candidate for receiving G02C. This decision is based on the patient's complex cardiovascular history and recurrent infections, which align with potential benefits from G02C, a medication often associated with managing conditions like shock and psychoactive substance abuse, which could be relevant given the patient's history of nicotine dependence and cardiac complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10399820:
+First visit:
+Original diagnoses: [@Infection and inflammatory reaction due to other cardiac and vascular devices, implants and grafts, initial encounter@, @Sepsis, unspecified organism@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Ileus, unspecified@, @Urinary tract infection, site not specified@, @Presence of cardiac pacemaker@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Contact with and (suspected) exposure to COVID-19@, @Personal history of malignant melanoma of skin@, @Long term (current) use of anticoagulants@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Unspecified atrial fibrillation@, @Essential (primary) hypertension@, @Obstructive sleep apnea (adult) (pediatric)@, @Iron deficiency anemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Benign prostatic hyperplasia without lower urinary tract symptoms@, @Personal history of nicotine dependence@, @Enterococcus as the cause of diseases classified elsewhere@, @Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere@, @Spinal stenosis, lumbar region without neurogenic claudication@]
+New diagnoses: [@Other shock without mention of trauma@, @Major depressive affective disorder, recurrent episode, unspecified@]
+Original procedures: [@Ultrasonography of Heart with Aorta, Transesophageal@, @Insertion of Pacemaker, Dual Chamber into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Atrium, Percutaneous Approach@, @Removal of Cardiac Lead from Heart, Percutaneous Approach@, @Removal of Cardiac Rhythm Related Device from Trunk Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Ventricle, Percutaneous Approach@, @Performance of Cardiac Pacing, Continuous@, @Insertion of Infusion Device into Right Subclavian Vein, Percutaneous Approach@]
+New procedures: [@High-dose infusion interleukin-2 [IL-2]@]
+Original medications: [C02D, C07A, A12A, N02A]
+New medications: [G02C, B03A]
+
+Second visit:
+Original diagnoses: [@Non-ST elevation (NSTEMI) myocardial infarction@, @Polyneuropathy, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Family history of ischemic heart disease and other diseases of the circulatory system@, @Nicotine dependence, other tobacco product, uncomplicated@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@]
+New diagnoses: [@Unspecified pruritic disorder@]
+Original procedures: [@Dilation of Coronary Artery, One Artery with Drug-eluting Intraluminal Device, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@]
+New procedures: [@Biopsy of joint structure, knee@]
+Original medications: [C01D, C10A, A01A, A02B, A12C, B01A, A06A]
+New medications: [G02C, N05B]
+---

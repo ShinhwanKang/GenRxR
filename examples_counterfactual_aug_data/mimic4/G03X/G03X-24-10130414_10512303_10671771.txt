@@ -1,0 +1,150 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G03X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G03X.
+- We also have a list of medical variables possibly associated with G03X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Hypogammaglobulinemia, unspecified@, @Calculus of ureter@, @Unspecified accident@, @Stricture and stenosis of esophagus@, @Systemic lupus erythematosus@, @Postinflammatory pulmonary fibrosis@, @Diverticulitis of colon (without mention of hemorrhage)@, @Other dependence on machines, supplemental oxygen@, @Postprocedural fever@, @Polymyalgia rheumatica@].
+Procedures: [@Division of joint capsule, ligament, or cartilage, foot and toe@, @Other repair of diaphragm@, @Other repair and plastic operations on trachea@, @Other skin graft to other sites@, @Other repair and plastic operations on bronchus@, @Application of other wound dressing@, @Laparoscopic repair of diaphragmatic hernia, abdominal approach@, @Other local excision or destruction of lesion or tissue of skin and subcutaneous tissue@, @Laparoscopic sigmoidectomy@, @Laparoscopic procedures for creation of esophagogastric sphincteric competence@].
+Medications: [N02C, N06A, C08C, G04B, C09C, N02B, A12A, C10A, A04A, N02A, J01X].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10130414:
+First visit
+Diagnoses: [@Traumatic subdural hemorrhage with loss of consciousness of unspecified duration, initial encounter@, @Compression of brain@, @Aphasia@, @Unspecified atrial fibrillation@, @Other specified disorders of brain@, @Cerebral aneurysm, nonruptured@, @Essential (primary) hypertension@, @Arthropathic psoriasis, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Bacteriuria@, @Nontoxic single thyroid nodule@, @Presence of coronary angioplasty implant and graft@, @Encounter for adjustment and management of other part of cardiac pacemaker@, @Coma scale, eyes open, spontaneous, at arrival to emergency department@, @Coma scale, best verbal response, oriented, at arrival to emergency department@, @Coma scale, best motor response, obeys commands, at arrival to emergency department@, @Contact with and (suspected) exposure to other viral communicable diseases@, @Unspecified fall, initial encounter@]
+Procedures: [@Drainage of Intracranial Subdural Space with Drainage Device, Open Approach@, @Restriction of Left Internal Carotid Artery with Intraluminal Device, Percutaneous Approach@, @Restriction of Left External Carotid Artery with Intraluminal Device, Percutaneous Approach@, @Fluoroscopy of Left External Carotid Artery using Other Contrast@, @Fluoroscopy of Left Internal Carotid Artery using Other Contrast@]
+Medications: [C02D, J01D, A02B, N02A, A12C]
+Second visit
+Diagnoses: [@Traumatic subdural hemorrhage without loss of consciousness, initial encounter@, @Chronic atrial fibrillation, unspecified@, @Traumatic subarachnoid hemorrhage without loss of consciousness, initial encounter@, @Unspecified atrial fibrillation@, @Other specified places as the place of occurrence of the external cause@, @Presence of cardiac pacemaker@, @Unspecified asthma, uncomplicated@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Essential (primary) hypertension@, @Fall on same level from slipping, tripping and stumbling without subsequent striking against object, initial encounter@, @Coma scale, best motor response, obeys commands, at arrival to emergency department@, @Coma scale, eyes open, spontaneous, at arrival to emergency department@, @Coma scale, best verbal response, oriented, at arrival to emergency department@]
+Procedures: [@Transfusion of Nonautologous 4-Factor Prothrombin Complex Concentrate into Vein, Percutaneous Approach@]
+Medications: [C02D, N02A, A12C]
+
+Patient #10512303:
+First visit
+Diagnoses: [@Benign neoplasm of cerebral meninges@, @Multiple myeloma, without mention of having achieved remission@, @Unspecified essential hypertension@]
+Procedures: [@Excision of lesion or tissue of cerebral meninges@]
+Medications: [D06A, C02D, N03A, A12B, A04A, A07A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Multiple myeloma, without mention of having achieved remission@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Other pancytopenia@, @Other pulmonary insufficiency, not elsewhere classified@, @Acquired coagulation factor deficiency@, @Acute posthemorrhagic anemia@, @Hematoma complicating a procedure@, @Intestinal infection due to Clostridium difficile@, @Acidosis@, @Unspecified essential hypertension@, @Disorder of bone and cartilage, unspecified@, @Unspecified disorder of autonomic nervous system@]
+Procedures: [@Biopsy of bone marrow@, @Injection or infusion of cancer chemotherapeutic substance@, @Aspiration of skin and subcutaneous tissue@]
+Medications: [L01X, D06B, A03B, M04A, B03B, N01A, C01B, N03A, N05B, A12B, C03C, C10A, J01D, A07A, A02A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Cervicalgia@, @Multiple myeloma, without mention of having achieved remission@, @Urinary tract infection, site not specified@, @Nausea with vomiting@, @Benign neoplasm of cerebral meninges@, @Spinal stenosis, unspecified region@]
+Procedures: [@Computerized axial tomography of head@, @Magnetic resonance imaging of brain and brain stem@, @Other nonoperative respiratory measurements@, @Other x-ray of facial bones@, @Other computerized axial tomography@]
+Medications: [C03D, B03B, N01A, J01M, N05A, A12B, A04A, A01A, A02B, N02A, B01A, A06A]
+
+Patient #10671771:
+First visit
+Diagnoses: [@Nonrheumatic aortic (valve) stenosis@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Hypothyroidism, unspecified@, @Left bundle-branch block, unspecified@, @Pulmonary hypertension, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Unspecified glaucoma@, @Encounter for examination for normal comparison and control in clinical research program@]
+Procedures: [@Replacement of Aortic Valve with Zooplastic Tissue, Percutaneous Approach@, @Cerebral Embolic Filtration, Dual Filter in Innominate Artery and Left Common Carotid Artery, Percutaneous Approach, New Technology Group 2@]
+Medications: [C02D, A02A, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G03X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G03X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G03X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G03X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #10130414:**
+
+- **First Visit:** This patient presented with significant neurological issues, including traumatic brain injuries and subdural hemorrhage, which led to a loss of consciousness. They also have a history of cardiovascular problems, such as atrial fibrillation and hypertension, alongside atherosclerotic heart disease. The presence of a thyroid nodule and bacteriuria were noted. Procedures focused on managing intracranial pressure and carotid artery issues. Medications included antihypertensives and pain management drugs.
+  
+- **Second Visit:** The patient returned with ongoing atrial fibrillation and additional brain trauma, including subarachnoid hemorrhage. Cardiovascular conditions persisted, and asthma was noted. The patient experienced a fall, and their care included a transfusion. Medications remained consistent with previous treatment, focusing on cardiovascular and pain management.
+
+**Patient #10512303:**
+
+- **First Visit:** This patient has a complex oncological and hematological profile, with multiple myeloma and a benign brain tumor. Hypertension is also present. Surgical intervention was performed on the brain, and a wide range of medications were used, including chemotherapy and supportive care for nausea and pain.
+
+- **Second Visit:** The patient's condition worsened with pneumonia, acute kidney failure, and pancytopenia, likely related to their cancer treatment. Additional complications included anemia and a procedural hematoma. Medications expanded to address these acute issues, including antibiotics and treatments for anemia and coagulation.
+
+- **Third Visit:** The patient continued to struggle with multiple myeloma and experienced cervical pain and urinary tract infection. Imaging procedures were employed to monitor their condition. Medications remained extensive, addressing pain, infection, and cancer-related symptoms.
+
+**Patient #10671771:**
+
+- **First Visit:** This patient has significant cardiovascular issues, including aortic stenosis and chronic kidney disease linked to hypertension. They underwent aortic valve replacement and cerebral embolic filtration. Other conditions include hypothyroidism and glaucoma. Medications focused on managing hypertension and preventing blood clots.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: #10512303**
+
+**Reasoning:** Patient #10512303 is the most suitable candidate for receiving G03X due to their complex oncological and hematological conditions, including multiple myeloma and associated complications. The potential benefits of G03X, which may include hormonal or immunomodulatory effects, could be relevant in managing their systemic issues and improving their overall treatment response.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #10512303:
+
+First visit:
+Original diagnoses: [@Benign neoplasm of cerebral meninges@, @Multiple myeloma, without mention of having achieved remission@, @Unspecified essential hypertension@]
+New diagnoses: [@Hypogammaglobulinemia, unspecified@]
+Original procedures: [@Excision of lesion or tissue of cerebral meninges@]
+New procedures: []
+Original medications: [D06A, C02D, N03A, A12B, A04A, A07A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+New medications: [G03X, N06A]
+
+Second visit:
+Original diagnoses: [@Multiple myeloma, without mention of having achieved remission@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Other pancytopenia@, @Other pulmonary insufficiency, not elsewhere classified@, @Acquired coagulation factor deficiency@, @Acute posthemorrhagic anemia@, @Hematoma complicating a procedure@, @Intestinal infection due to Clostridium difficile@, @Acidosis@, @Unspecified essential hypertension@, @Disorder of bone and cartilage, unspecified@, @Unspecified disorder of autonomic nervous system@]
+New diagnoses: [@Systemic lupus erythematosus@]
+Original procedures: [@Biopsy of bone marrow@, @Injection or infusion of cancer chemotherapeutic substance@, @Aspiration of skin and subcutaneous tissue@]
+New procedures: []
+Original medications: [L01X, D06B, A03B, M04A, B03B, N01A, C01B, N03A, N05B, A12B, C03C, C10A, J01D, A07A, A02A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [G03X, C08C]
+
+Third visit:
+Original diagnoses: [@Cervicalgia@, @Multiple myeloma, without mention of having achieved remission@, @Urinary tract infection, site not specified@, @Nausea with vomiting@, @Benign neoplasm of cerebral meninges@, @Spinal stenosis, unspecified region@]
+New diagnoses: [@Polymyalgia rheumatica@]
+Original procedures: [@Computerized axial tomography of head@, @Magnetic resonance imaging of brain and brain stem@, @Other nonoperative respiratory measurements@, @Other x-ray of facial bones@, @Other computerized axial tomography@]
+New procedures: []
+Original medications: [C03D, B03B, N01A, J01M, N05A, A12B, A04A, A01A, A02B, N02A, B01A, A06A]
+New medications: [G03X, J01X]
+---

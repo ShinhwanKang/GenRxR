@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A12A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A12A.
+- We also have a list of medical variables possibly associated with A12A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Abdominal aneurysm, ruptured@, @Contusion of lung without mention of open wound into thorax@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring driver of motor vehicle other than motorcycle@, @Other specified bacterial infections in conditions classified elsewhere and of unspecified site, other anaerobes@, @Stricture or kinking of ureter@, @Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Rupture of artery@, @Closed fracture of seventh cervical vertebra@, @Benign neoplasm of heart@, @Acute appendicitis with generalized peritonitis@].
+Procedures: [@Extracorporeal circulation auxiliary to open heart surgery@, @Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @(Aorto)coronary bypass of three coronary arteries@, @Open and other replacement of aortic valve with tissue graft@, @(Aorto)coronary bypass of one coronary artery@, @Open and other replacement of mitral valve with tissue graft@, @Open heart valvuloplasty of mitral valve without replacement@, @Annuloplasty@, @Temporary ileostomy@].
+Medications: [B05C, A12C, N07A, N01A, A02B, P02B, M01C, V04C, C01C, A06A, N01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #8156:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Rheumatic heart failure (congestive)@, @Diseases of tricuspid valve@, @Atrial fibrillation@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Mitral valve insufficiency and aortic valve insufficiency@, @Other and unspecified hyperlipidemia@, @Other persistent mental disorders due to conditions classified elsewhere@, @Acute myocardial infarction of other anterior wall, subsequent episode of care@]
+Procedures: [@Hemodialysis@]
+Medications: [C09A, R01A, J01M, R03A, C10A, A07A, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Closed fracture of first cervical vertebra@, @Pneumonitis due to inhalation of food or vomitus@, @Acute respiratory failure@, @Atrial fibrillation@, @End stage renal disease@, @Unspecified fall@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Closed fracture of second cervical vertebra@, @Chronic airway obstruction, not elsewhere classified@, @Acute myocardial infarction of unspecified site, subsequent episode of care@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified hearing loss@]
+Procedures: [@Hemodialysis@, @Transfusion of packed cells@]
+Medications: [N06D, C05A, V03A, C08C, D04A, C02D, N05A, C09A, R01A, C10A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #23706:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Acute systolic heart failure@, @Congestive heart failure, unspecified@, @Obstructive chronic bronchitis with acute bronchitis@, @Unspecified schizophrenia, unspecified@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Unspecified essential hypertension@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [D10A, C08C, D07A, A07E, A02A, C02D, N05A, C09A, R01A, N06A, N05C, R03A, C10A, A07A, C03C, A12B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Acute on chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Obstructive chronic bronchitis with acute bronchitis@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Obstructive sleep apnea (adult)(pediatric)@]
+Procedures: [@Non-invasive mechanical ventilation@]
+Medications: [J01F, C08C, D07A, A07E, A02A, C02D, J01D, N05A, C09A, R01A, N06A, R03A, C03C, A12B, B05C, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@, @Acute on chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Unspecified schizophrenia, unspecified@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Esophageal reflux@]
+Procedures: [@Non-invasive mechanical ventilation@]
+Medications: [D06B, J01F, D10A, C08C, C01D, A07E, A02A, C02D, J01D, N05A, C09A, R01A, N06A, R03A, C10A, C03C, A12B, B01A, A06A, A02B]
+
+Patient #3742:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of other digestive organs and spleen@, @Secondary malignant neoplasm of lung@, @Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Embolism and thrombosis of other specified artery@, @Malignant neoplasm of liver, secondary@, @Other specified cardiac dysrhythmias@, @Personal history of malignant neoplasm of large intestine@, @Unspecified essential hypertension@, @Herpes simplex without mention of complication@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Other radiotherapeutic procedure@, @Other endoscopy of small intestine@, @Transfusion of packed cells@]
+Medications: [A04A, N03A, N05C, A12B, C07A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of liver, secondary@, @Cyst and pseudocyst of pancreas@, @Other specified complications of procedures not elsewhere classified@, @Pneumonia, organism unspecified@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Partial hepatectomy@, @Internal drainage of pancreatic cyst@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [C01B, J01M, N06A, A07A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A12A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A12A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A12A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A12A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #8156:**
+- **First Visit:** This patient presents with a complex cardiovascular profile, including rheumatic heart failure, atrial fibrillation, and a history of myocardial infarction. They also suffer from end-stage renal disease requiring hemodialysis and have hyperlipidemia. The combination of heart and kidney issues suggests a high cardiovascular risk profile.
+- **Second Visit:** The patient continues to experience significant cardiovascular and renal issues, with acute respiratory failure and chronic airway obstruction complicating their condition. They have sustained cervical vertebra fractures from a fall, indicating potential frailty or balance issues. The continuation of hemodialysis and the addition of blood transfusions highlight ongoing severe health challenges.
+
+**Patient #23706:**
+- **First Visit:** This patient has acute respiratory and heart failure, alongside chronic bronchitis and sleep apnea, indicating severe respiratory compromise. They also have schizophrenia and hypertension, which complicate their overall health management. Mechanical ventilation was necessary, underscoring the severity of their respiratory condition.
+- **Second Visit:** The respiratory and cardiac issues persist, with a shift to non-invasive ventilation suggesting some stabilization. The presence of hyperlipidemia and hypertension continues to be a concern, alongside sleep apnea and esophageal reflux.
+- **Third Visit:** The patient experiences exacerbations of asthma and heart failure, with ongoing respiratory and psychiatric issues. The management of hypercholesterolemia and hypertension remains critical, as does addressing their sleep apnea and reflux.
+
+**Patient #3742:**
+- **First Visit:** This patient has a history of secondary malignant neoplasms affecting the digestive system and lungs, alongside gastrointestinal bleeding and anemia. They also have cardiac dysrhythmias and a history of hypertension. The treatment includes endoscopic procedures and blood transfusions, indicating active management of their cancer and related complications.
+- **Second Visit:** The focus shifts to managing complications from cancer, including liver metastases and pancreatic cysts. The patient also deals with atrial fibrillation and pneumonia, complicating their recovery. Surgical interventions and transfusions are part of their treatment plan.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #23706** is the most suitable candidate for receiving A12A. This decision is based on their complex cardiovascular and respiratory conditions, which include heart failure, hypertension, and chronic respiratory issues. The potential benefits of A12A, which may address aspects of their metabolic or cardiovascular health, align with their clinical needs.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #23706:
+
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Acute systolic heart failure@, @Congestive heart failure, unspecified@, @Obstructive chronic bronchitis with acute bronchitis@, @Unspecified schizophrenia, unspecified@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Unspecified essential hypertension@]
+New diagnoses: [@Acute respiratory failure@, @Acute systolic heart failure@, @Congestive heart failure, unspecified@, @Obstructive chronic bronchitis with acute bronchitis@, @Unspecified schizophrenia, unspecified@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Unspecified essential hypertension@, @Benign neoplasm of heart@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+New procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Original medications: [D10A, C08C, D07A, A07E, A02A, C02D, N05A, C09A, R01A, N06A, N05C, R03A, C10A, A07A, C03C, A12B, A12C, B01A, A02B]
+New medications: [A12A, D10A, C08C, D07A, A07E, A02A, C02D, N05A, C09A, R01A, N06A, N05C, R03A, C10A, A07A, C03C, A12B, A12C, B01A, A02B]
+
+Second visit:
+Original diagnoses: [@Acute and chronic respiratory failure@, @Acute on chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Obstructive chronic bronchitis with acute bronchitis@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Obstructive sleep apnea (adult)(pediatric)@]
+New diagnoses: [@Acute and chronic respiratory failure@, @Acute on chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Obstructive chronic bronchitis with acute bronchitis@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Obstructive sleep apnea (adult)(pediatric)@, @Rupture of artery@]
+Original procedures: [@Non-invasive mechanical ventilation@]
+New procedures: [@Non-invasive mechanical ventilation@]
+Original medications: [J01F, C08C, D07A, A07E, A02A, C02D, J01D, N05A, C09A, R01A, N06A, R03A, C03C, A12B, B05C, N02B, B01A, A06A, A02B]
+New medications: [A12A, J01F, C08C, D07A, A07E, A02A, C02D, J01D, N05A, C09A, R01A, N06A, R03A, C03C, A12B, B05C, N02B, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@, @Acute on chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Unspecified schizophrenia, unspecified@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Esophageal reflux@]
+New diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@, @Acute on chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Unspecified schizophrenia, unspecified@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Esophageal reflux@, @Acute appendicitis with generalized peritonitis@]
+Original procedures: [@Non-invasive mechanical ventilation@]
+New procedures: [@Non-invasive mechanical ventilation@]
+Original medications: [D06B, J01F, D10A, C08C, C01D, A07E, A02A, C02D, J01D, N05A, C09A, R01A, N06A, R03A, C10A, C03C, A12B, B01A, A06A, A02B]
+New medications: [A12A, D06B, J01F, D10A, C08C, C01D, A07E, A02A, C02D, J01D, N05A, C09A, R01A, N06A, R03A, C10A, C03C, A12B, B01A, A06A, A02B]
+---

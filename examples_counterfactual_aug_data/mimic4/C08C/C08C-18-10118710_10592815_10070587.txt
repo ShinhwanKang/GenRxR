@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C08C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C08C.
+- We also have a list of medical variables possibly associated with C08C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic kidney disease, Stage V@, @Acute alcoholic intoxication in alcoholism, unspecified@, @Diabetes with other specified manifestations, type II or unspecified type, uncontrolled@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Infantile cerebral palsy, unspecified@, @Insulins and antidiabetic agents causing adverse effects in therapeutic use@, @Hallucinations@, @Head injury, unspecified@, @Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@].
+Procedures: [@Other repair of heart and pericardium@, @Skeletal x-ray of ankle and foot@, @Extirpation of Matter from Left Lower Leg Subcutaneous Tissue and Fascia, Open Approach@, @Other fusion of foot@, @Local excision of lesion or tissue of bone, tibia and fibula@, @Other and open repair of indirect inguinal hernia@, @Cricopharyngeal myotomy@, @Other repair of esophagus@, @Destruction of Rectum, Via Natural or Artificial Opening Endoscopic@, @Division of joint capsule, ligament, or cartilage, foot and toe@].
+Medications: [G03X, A11C, C07A, C09C, C09A, L01D, C10A, H05B, C03A, V03A, C02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10118710:
+First visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Diverticulosis of colon (without mention of hemorrhage)@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Cervical spondylosis without myelopathy@, @Esophageal reflux@, @Benign essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Nontoxic uninodular goiter@, @Obstructive sleep apnea (adult)(pediatric)@, @Gastroparesis@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Closed [endoscopic] biopsy of large intestine@]
+Medications: [R05D, C09C, A03F, N05B, H04A, C10A, A04A, N06A, A02B, B05C, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Iron deficiency anemia secondary to blood loss (chronic)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obstructive sleep apnea (adult)(pediatric)@, @Cervical spondylosis without myelopathy@, @Benign essential hypertension@, @Pure hypercholesterolemia@, @Nontoxic uninodular goiter@, @Esophageal reflux@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Long-term (current) use of insulin@]
+Procedures: [@Laparoscopic right hemicolectomy@]
+Medications: [C09C, A10B, C03A, H04A, A12B, C10A, A04A, N06A, C07A, A12A, A02B, N02A, B05C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Secondary malignant neoplasm of bone@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Hypo-osmolality and hyponatremia@, @Family history of malignant neoplasm of breast@, @Constipation, unspecified@, @Type 2 diabetes mellitus without complications@, @Anemia in neoplastic disease@, @Body mass index [BMI] 31.0-31.9, adult@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Neoplasm related pain (acute) (chronic)@]
+Procedures: [@Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@]
+Medications: [C09C, H04A, N06A, A10A, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10592815:
+First visit
+Diagnoses: [@Acute cholecystitis@, @Laparoscopic surgical procedure converted to open procedure@, @Peritoneal adhesions (postoperative) (postinfection)@, @Anemia, unspecified@, @Unspecified essential hypertension@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Solitary pulmonary nodule@, @Hematuria, unspecified@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Personal history of tobacco use@]
+Procedures: [@Cholecystectomy@]
+Medications: [C09C, R05C, C03A, M01A, J01C, R03A, A12B, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Obstruction of bile duct@, @Acute pancreatitis@, @Benign essential hypertension@, @Peripheral vascular disease, unspecified@, @Esophageal reflux@, @Loss of weight@, @Unspecified vitamin D deficiency@]
+Procedures: [@Endoscopic sphincterotomy and papillotomy@, @Other puncture of vein@, @Other digestive tract x-ray@, @Endoscopic insertion of stent (tube) into bile duct@]
+Medications: [A04A, A12C]
+
+Patient #10070587:
+First visit
+Diagnoses: [@Ventricular tachycardia@, @Postprocedural hematoma of skin and subcutaneous tissue following other procedure@, @Ventricular fibrillation@, @Other specified cardiac arrhythmias@, @Hypertensive heart disease with heart failure@, @Paroxysmal atrial fibrillation@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Hyperlipidemia, unspecified@, @Type 2 diabetes mellitus without complications@, @Encounter for adjustment and management of other part of cardiac pacemaker@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Gastro-esophageal reflux disease without esophagitis@, @Depression, unspecified@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Dysphagia, unspecified@]
+Procedures: [@Insertion of Cardiac Resynchronization Defibrillator Pulse Generator into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Defibrillator Lead into Right Ventricle, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@, @Insertion of Defibrillator Lead into Coronary Vein, Percutaneous Approach@, @Removal of Cardiac Rhythm Related Device from Trunk Subcutaneous Tissue and Fascia, Open Approach@]
+Medications: [A02B, B05C, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Cerebral infarction due to embolism of unspecified cerebral artery@, @Cerebral edema@, @Supraventricular tachycardia@, @Tubulo-interstitial nephritis, not specified as acute or chronic@, @Acute kidney failure, unspecified@, @Sick sinus syndrome@, @Abnormal electrocardiogram [ECG] [EKG]@, @Abnormal coagulation profile@, @Unspecified atrial fibrillation@, @Long term (current) use of anticoagulants@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Major depressive disorder, single episode, unspecified@, @Fatty (change of) liver, not elsewhere classified@, @Gastro-esophageal reflux disease without esophagitis@, @Low back pain@, @Unspecified osteoarthritis, unspecified site@, @Personal history of pneumonia (recurrent)@, @Unspecified cataract@, @Personal history of colonic polyps@, @Hypomagnesemia@]
+Procedures: [@Insertion of Pacemaker, Dual Chamber into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Atrium, Percutaneous Approach@, @Insertion of Pacemaker Lead into Right Ventricle, Percutaneous Approach@]
+Medications: [C02D, C01B, A12B, A02B, N02A, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C08C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C08C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C08C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C08C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10118710:**
+- **First Visit:** This patient presents with gastrointestinal bleeding and anemia, likely due to chronic blood loss. They also have a history of type II diabetes, hypertension, and obstructive sleep apnea. The patient underwent endoscopic procedures to investigate gastrointestinal issues. Medications include antihypertensives and treatments for diabetes and hyperlipidemia.
+- **Second Visit:** The patient's diabetes is now noted as controlled, and they continue to manage hypertension and hyperlipidemia. A laparoscopic hemicolectomy was performed, indicating possible complications from diverticulosis. The medication regimen remains similar, with the addition of insulin.
+- **Third Visit:** The patient now has secondary malignancies in the bone and liver, along with chronic kidney disease and anemia related to cancer. Diabetes is still present but without complications, and hypertension persists. The patient underwent a bile duct dilation procedure, reflecting ongoing gastrointestinal issues.
+
+**Patient #10592815:**
+- **First Visit:** This patient experienced acute cholecystitis, resulting in a cholecystectomy. They have hypertension and a history of tobacco use, with complications from steroid use. The presence of a solitary pulmonary nodule and hematuria is noted. Medications include antihypertensives and diuretics.
+- **Second Visit:** The patient developed bile duct obstruction and acute pancreatitis, likely related to previous gallbladder issues. Weight loss and vitamin D deficiency are noted. Procedures included endoscopic interventions to address bile duct issues, and medications focus on managing gastrointestinal symptoms.
+
+**Patient #10070587:**
+- **First Visit:** This patient has a complex cardiac history, including ventricular tachycardia and fibrillation, requiring defibrillator placement. They also have hypertension, diabetes, and hyperlipidemia. The patient experiences gastroesophageal reflux and depression. Medications include anticoagulants and treatments for heart conditions.
+- **Second Visit:** The patient suffered a cerebral infarction and cerebral edema, with ongoing cardiac issues such as supraventricular tachycardia. Kidney function is compromised, with acute kidney failure noted. The patient continues to manage hypertension and depression, with a focus on cardiac and anticoagulant therapies.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10118710** is the most plausible candidate for receiving C08C. This patient has a history of hypertension and chronic kidney disease, which are relevant conditions for prescribing C08C, a calcium channel blocker often used to manage hypertension and protect kidney function.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10118710:
+First visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Diverticulosis of colon (without mention of hemorrhage)@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Cervical spondylosis without myelopathy@, @Esophageal reflux@, @Benign essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Nontoxic uninodular goiter@, @Obstructive sleep apnea (adult)(pediatric)@, @Gastroparesis@]
+New diagnoses: [@Chronic kidney disease, Stage V@]
+Original procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Closed [endoscopic] biopsy of large intestine@]
+New procedures: []
+Original medications: [R05D, C09C, A03F, N05B, H04A, C10A, A04A, N06A, A02B, B05C, A12C, N02B, A06A]
+New medications: [C08C, C09C, A03F, N05B, H04A, C10A, A04A, N06A, A02B, B05C, A12C, N02B, A06A]
+
+Second visit:
+Original diagnoses: [@Iron deficiency anemia secondary to blood loss (chronic)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obstructive sleep apnea (adult)(pediatric)@, @Cervical spondylosis without myelopathy@, @Benign essential hypertension@, @Pure hypercholesterolemia@, @Nontoxic uninodular goiter@, @Esophageal reflux@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Long-term (current) use of insulin@]
+New diagnoses: []
+Original procedures: [@Laparoscopic right hemicolectomy@]
+New procedures: []
+Original medications: [C09C, A10B, C03A, H04A, A12B, C10A, A04A, N06A, C07A, A12A, A02B, N02A, B05C, N02B, B01A, A06A]
+New medications: [C08C, C09C, A10B, C03A, H04A, A12B, C10A, A04A, N06A, C07A, A12A, A02B, N02A, B05C, N02B, B01A, A06A]
+
+Third visit:
+Original diagnoses: [@Secondary malignant neoplasm of bone@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Hypo-osmolality and hyponatremia@, @Family history of malignant neoplasm of breast@, @Constipation, unspecified@, @Type 2 diabetes mellitus without complications@, @Anemia in neoplastic disease@, @Body mass index [BMI] 31.0-31.9, adult@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Neoplasm related pain (acute) (chronic)@]
+New diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@]
+Original procedures: [@Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@]
+New procedures: []
+Original medications: [C09C, H04A, N06A, A10A, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [C08C, C09C, H04A, N06A, A10A, N02A, B05C, A12C, N02B, B01A, A06A]
+---

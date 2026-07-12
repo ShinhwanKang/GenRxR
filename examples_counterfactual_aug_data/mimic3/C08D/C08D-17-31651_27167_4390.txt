@@ -1,0 +1,132 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C08D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C08D.
+- We also have a list of medical variables possibly associated with C08D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Unspecified circulatory system disorder@, @Bimalleolar fracture, closed@, @Accidental poisoning by agents primarily affecting cardiovascular system@, @Other cataract@, @Other hemoptysis@, @Malignant neoplasm of ampulla of vater@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Cocaine dependence, unspecified@, @Lichenification and lichen simplex chronicus@, @Other specified hemiplegia and hemiparesis affecting unspecified side@].
+Procedures: [@Closed [endoscopic] [needle] biopsy of nasal sinus@, @Other diagnostic procedures on rectum, rectosigmoid and perirectal tissue@, @Suture of laceration of chest wall@, @Implantation of automatic cardioverter/defibrillator pulse generator only@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Insertion of sternal fixation device with rigid plates@, @Intracardiac echocardiography@, @Application of other cast@, @Replacement of automatic cardioverter/defibrillator pulse generator only@, @Closed [percutaneous] [needle] biopsy of thyroid gland@].
+Medications: [R01B, L01C, A02B, R03D, A06A, P01A, D06B, C01B, J04A, S01E, C03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #31651:
+First visit
+Diagnoses: [@Mitral valve disorders@, @Acidosis@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Atrial fibrillation@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Open heart valvuloplasty of mitral valve without replacement@, @Left heart cardiac catheterization@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@]
+Medications: [H04A, N07A, A03F, C01D, A04A, C01B, A02A, C01C, N05B, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Acute and subacute bacterial endocarditis@, @Mitral valve disorders@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Severe sepsis@, @Rupture of chordae tendineae@, @Subarachnoid hemorrhage@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Thrombocytopenia, unspecified@, @Pulmonary collapse@, @Infection with microorganisms resistant to penicillins@, @Other iatrogenic hypotension@, @Anemia of other chronic disease@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Other disorders of neurohypophysis@]
+Procedures: [@Arteriography of cerebral arteries@, @Magnetic resonance imaging of brain and brain stem@, @Transfusion of platelets@, @Injection of antibiotic@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+Medications: [D06A, R05C, J01C, C02D, N03A, C01C, N05B, R01A, N01A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, A02B]
+
+Patient #27167:
+First visit
+Diagnoses: [@Diverticulosis of colon with hemorrhage@, @Acute posthemorrhagic anemia@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Congestive heart failure, unspecified@, @Diseases of tricuspid valve@, @Abnormal coagulation profile@, @Benign neoplasm of colon@, @Internal hemorrhoids without mention of complication@, @Osteoarthrosis, localized, not specified whether primary or secondary, pelvic region and thigh@, @Loss of weight@, @Anorexia@, @Dysthymic disorder@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Irritable bowel syndrome@]
+Procedures: [@Colonoscopy@]
+Medications: [C05A, N05B, N06A, B05C, N02B, A12C, A02B]
+Second visit
+Diagnoses: [@Diverticulitis of colon (without mention of hemorrhage)@, @Other specified septicemias@, @Severe sepsis@, @Acute kidney failure, unspecified@, @Septic shock@, @Subendocardial infarction, initial episode of care@, @Other postoperative infection@, @Urinary tract infection, site not specified@, @Abscess of intestine@, @Benign neoplasm of colon@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Atrial fibrillation@, @Depressive disorder, not elsewhere classified@, @Unspecified essential hypertension@, @Hip joint replacement@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Open and other left hemicolectomy@, @Exteriorization of small intestine@, @Other electric countershock of heart@]
+Medications: [R05D, M01A, A03B, C05A, J01E, A03F, B02B, A04A, C01B, A02A, J01C, J01D, C01C, J01M, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #4390:
+First visit
+Diagnoses: [@Urinary tract infection, site not specified@, @Paroxysmal ventricular tachycardia@, @Mixed acid-base balance disorder@, @Congestive heart failure, unspecified@, @Long-term (current) use of insulin@, @Unspecified acquired hypothyroidism@, @Automatic implantable cardiac defibrillator in situ@, @Obesity, unspecified@, @Depressive disorder, not elsewhere classified@, @Peripheral vascular disease, unspecified@, @Personal history of tobacco use@, @Obstructive sleep apnea (adult)(pediatric)@, @Do not resuscitate status@, @Rheumatoid arthritis@, @Benign essential hypertension@, @Thrombocytopenia, unspecified@, @Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Background diabetic retinopathy@, @Knee joint replacement@, @Calculus of ureter@, @Acute respiratory failure@, @Septicemia due to escherichia coli [E. coli]@, @Sepsis@, @Hydronephrosis@, @Pulmonary collapse@, @Chronic systolic heart failure@, @Obesity hypoventilation syndrome@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Ureteral catheterization@, @Other cystoscopy@, @Retrograde pyelogram@, @Central venous catheter placement with guidance@, @Venous catheterization, not elsewhere classified@]
+Medications: [R06A, M01A, C09C, C03D, H04A, D07A, H03A, A04A, J01C, J01D, N03A, A10A, N06A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Hypovolemia@, @Automatic implantable cardiac defibrillator in situ@, @Polyneuropathy in diabetes@, @Long-term (current) use of insulin@, @Unspecified acquired hypothyroidism@, @Obesity, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Rheumatoid arthritis@, @Precipitous drop in hematocrit@, @Other nonspecific abnormal serum enzyme levels@, @Unspecified pruritic disorder@]
+Procedures: [@Total knee replacement@]
+Medications: [C09C, C01E, H03A, J01D, A10A, N06A, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C08D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C08D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C08D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C08D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #31651:**
+During the first visit, this patient presented with a range of cardiovascular issues, including mitral valve disorders and atrial fibrillation, alongside metabolic concerns like hypercholesterolemia. The patient underwent significant cardiac procedures, such as mitral valve surgery and coronary arteriography, and was on a complex medication regimen addressing heart rhythm and cholesterol. In the second visit, the patient's condition worsened with bacterial endocarditis and severe sepsis, requiring intensive interventions like mechanical ventilation and platelet transfusions. The patient's cardiac and respiratory conditions, alongside hypertension and cholesterol issues, suggest a complex cardiovascular profile.
+
+**Patient #27167:**
+Initially, this patient dealt with gastrointestinal bleeding due to diverticulosis, anemia, and atrial fibrillation, with a history of anticoagulant use. The patient also had heart failure and hypertension, managed with medications for blood pressure and mood disorders. In the second visit, the patient experienced severe infections, including sepsis and septic shock, and underwent significant gastrointestinal surgery. The cardiovascular and gastrointestinal conditions, coupled with anticoagulant use, highlight a complex interplay of chronic and acute issues.
+
+**Patient #4390:**
+This patient initially had a mix of cardiovascular and metabolic disorders, including heart failure, diabetes with complications, and obesity, alongside respiratory issues like sleep apnea. The presence of an implantable cardiac defibrillator indicates severe cardiac concerns. In the second visit, the patient's condition focused on heart failure and diabetes management, with surgical interventions like knee replacement. The combination of heart failure, diabetes, and respiratory issues suggests a high-risk cardiovascular profile.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #31651** is the most plausible candidate for receiving C08D. The patient's complex cardiovascular conditions, including atrial fibrillation, mitral valve disorders, and severe episodes like bacterial endocarditis and sepsis, indicate potential benefit from a medication like C08D, which is often used for heart-related issues.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #31651:
+
+First visit:
+Original diagnoses: [@Mitral valve disorders@, @Acidosis@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Atrial fibrillation@, @Other specified cardiac dysrhythmias@]
+New diagnoses: [@Unspecified circulatory system disorder@]
+Original procedures: [@Open heart valvuloplasty of mitral valve without replacement@, @Left heart cardiac catheterization@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@]
+New procedures: [@Intracardiac echocardiography@]
+Original medications: [H04A, N07A, A03F, C01D, A04A, C01B, A02A, C01C, N05B, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [C08D, R01B]
+
+Second visit:
+Original diagnoses: [@Acute and subacute bacterial endocarditis@, @Mitral valve disorders@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Severe sepsis@, @Rupture of chordae tendineae@, @Subarachnoid hemorrhage@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Thrombocytopenia, unspecified@, @Pulmonary collapse@, @Infection with microorganisms resistant to penicillins@, @Other iatrogenic hypotension@, @Anemia of other chronic disease@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Other disorders of neurohypophysis@]
+New diagnoses: [@Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@]
+Original procedures: [@Arteriography of cerebral arteries@, @Magnetic resonance imaging of brain and brain stem@, @Transfusion of platelets@, @Injection of antibiotic@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+New procedures: [@Replacement of automatic cardioverter/defibrillator pulse generator only@]
+Original medications: [D06A, R05C, J01C, C02D, N03A, C01C, N05B, R01A, N01A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, A02B]
+New medications: [C08D, J04A]
+
+---

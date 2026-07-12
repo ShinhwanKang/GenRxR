@@ -1,0 +1,135 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A04A.
+- We also have a list of medical variables possibly associated with A04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other digestive system complications@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Tumor lysis syndrome@, @Acute pain due to trauma@, @Other and unspecified alcohol dependence, episodic@, @Assault by other and unspecified firearm@, @Malignant ascites@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Other specified congenital anomalies of brain@].
+Procedures: [@Injection of other agent into spinal canal@, @Endovascular embolization or occlusion of vessel(s) of head or neck using bare coils@, @Suture of laceration of diaphragm@, @Insertion of skull plate@, @Autologous hematopoietic stem cell transplant without purging@, @Biopsy of bone, tibia and fibula@, @Other computerized axial tomography@, @Blepharorrhaphy@, @Removal of (cement) spacer@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@].
+Medications: [L01D, C03X, V04C, L01C, C09X, J01A, L01B, L01A, H04A, A06A, P02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9688:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Hematoma complicating a procedure@, @Chronic airway obstruction, not elsewhere classified@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified disorder of kidney and ureter@, @Unspecified essential hypertension@, @Morbid obesity@]
+Procedures: [@Implant of pulsation balloon@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Percutaneous cystostomy@, @Transfusion of packed cells@]
+Medications: [N06D, A07E, J01C, N05A, C09A, N05B, N06A, R03A, C10A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other iatrogenic hypotension@, @Unspecified disorder of kidney and ureter@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Morbid obesity@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [N06D, A03B, A07E, D04A, C09A, R01A, N06A, N05C, R03A, C10A, C07A, B05C, A01A, N02B, B01A, A02B]
+
+Patient #25739:
+First visit
+Diagnoses: [@Acute cholecystitis@, @Hemorrhage of gastrointestinal tract, unspecified@, @Urinary tract infection, site not specified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Acute respiratory failure@, @Diverticulitis of colon (without mention of hemorrhage)@, @Morbid obesity@, @Unspecified essential hypertension@]
+Procedures: [@Percutaneous aspiration of gallbladder@, @Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Transfusion of other serum@, @Flexible sigmoidoscopy@, @Arterial catheterization@]
+Medications: [B02B, N01A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Infection of colostomy or enterostomy@, @Urinary tract infection, site not specified@, @Cellulitis and abscess of trunk@, @Anticoagulants causing adverse effects in therapeutic use@, @Critical illness myopathy@]
+Procedures: [@Incision of abdominal wall@, @Open biopsy of soft tissue@, @Closed biopsy of skin and subcutaneous tissue@, @Interruption of the vena cava@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of oxazolidinone class of antibiotics@, @Other immobilization, pressure, and attention to wound@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous abdominal drainage@, @Parenteral infusion of concentrated nutritional substances@, @Endoscopy of large intestine through artificial stoma@]
+Medications: [M01A, D10A, J01X, D01A, N05C, A07A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #13355:
+First visit
+Diagnoses: [@Other and unspecified postsurgical nonabsorption@, @Unspecified protein-calorie malnutrition@, @Mechanical complication of other vascular device, implant, and graft@, @Arteritis, unspecified@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Injection or infusion of thrombolytic agent@, @Phlebography of veins of head and neck using contrast material@, @Venous catheterization, not elsewhere classified@]
+Medications: [D06A, A03F, B02B, D04A, N06A, N05C, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Unspecified septicemia@, @Defibrination syndrome@, @Other and unspecified postsurgical nonabsorption@, @Urinary tract infection, site not specified@, @Embolism and thrombosis of iliac artery@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Injection or infusion of thrombolytic agent@, @Other incision with drainage of skin and subcutaneous tissue@, @Replacement of cystostomy tube@]
+Medications: [G04B, B02B, D04A, J01C, J01M, N05C, A12A, N02A, A12B, B05C, N02B, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other septicemia due to gram-negative organisms@, @Other and unspecified postsurgical nonabsorption@, @Malnutrition of moderate degree@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Home accidents@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of thrombolytic agent@]
+Medications: [D04A, R01A, R03A, A12A, N02A, B05C, A01A, A12C, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #9688:**
+During the first visit, this patient presented with significant cardiovascular issues, including coronary artery disease and hypertension, alongside complications such as diabetes and obesity. They underwent various cardiac procedures, including stent insertions and catheterizations, and received medications primarily targeting heart conditions, hypertension, and diabetes. In the second visit, the patient continued to deal with coronary artery disease and hypertension, with the addition of adverse drug effects and a history of myocardial infarction. The treatment focus remained on managing cardiovascular health and diabetes.
+
+**Patient #25739:**
+Initially, this patient faced acute gastrointestinal and respiratory issues, including cholecystitis and respiratory failure, compounded by obesity and hypertension. They underwent procedures for gallbladder drainage and mechanical ventilation, with medications addressing pain, hypertension, and nutritional support. In the second visit, the focus shifted to infections and complications from previous surgeries, with treatments involving biopsies and wound care, alongside medications for infections and nutritional support.
+
+**Patient #13355:**
+This patient initially dealt with complications from vascular devices and malnutrition, requiring nutritional support and thrombolytic therapy. In the second visit, they faced infections and septicemia, alongside complications from surgical procedures, necessitating angioplasty and stent insertions, with continued nutritional and thrombolytic support. The third visit involved ongoing infections and malnutrition, with procedures focusing on nutritional support and thrombolytic therapy.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #25739** is the most plausible candidate for receiving A04A. This patient has a history of gastrointestinal issues, including cholecystitis and diverticulitis, which are relevant to the potential use of A04A, typically prescribed for gastrointestinal conditions. The presence of infections and postoperative complications further supports the potential benefit of A04A in managing digestive system complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #25739:
+
+First visit:
+Original diagnoses: [@Acute cholecystitis@, @Hemorrhage of gastrointestinal tract, unspecified@, @Urinary tract infection, site not specified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Acute respiratory failure@, @Diverticulitis of colon (without mention of hemorrhage)@, @Morbid obesity@, @Unspecified essential hypertension@]
+New diagnoses: [@Acute cholecystitis@, @Hemorrhage of gastrointestinal tract, unspecified@, @Urinary tract infection, site not specified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Acute respiratory failure@, @Diverticulitis of colon (without mention of hemorrhage)@, @Morbid obesity@, @Unspecified essential hypertension@, @Other digestive system complications@]
+Original procedures: [@Percutaneous aspiration of gallbladder@, @Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Transfusion of other serum@, @Flexible sigmoidoscopy@, @Arterial catheterization@]
+New procedures: [@Percutaneous aspiration of gallbladder@, @Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Transfusion of other serum@, @Flexible sigmoidoscopy@, @Arterial catheterization@, @Other computerized axial tomography@]
+Original medications: [B02B, N01A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A04A, B02B, N01A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Other postoperative infection@, @Infection of colostomy or enterostomy@, @Urinary tract infection, site not specified@, @Cellulitis and abscess of trunk@, @Anticoagulants causing adverse effects in therapeutic use@, @Critical illness myopathy@]
+New diagnoses: [@Other postoperative infection@, @Infection of colostomy or enterostomy@, @Urinary tract infection, site not specified@, @Cellulitis and abscess of trunk@, @Anticoagulants causing adverse effects in therapeutic use@, @Critical illness myopathy@, @Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Incision of abdominal wall@, @Open biopsy of soft tissue@, @Closed biopsy of skin and subcutaneous tissue@, @Interruption of the vena cava@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of oxazolidinone class of antibiotics@, @Other immobilization, pressure, and attention to wound@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous abdominal drainage@, @Parenteral infusion of concentrated nutritional substances@, @Endoscopy of large intestine through artificial stoma@]
+New procedures: [@Incision of abdominal wall@, @Open biopsy of soft tissue@, @Closed biopsy of skin and subcutaneous tissue@, @Interruption of the vena cava@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of oxazolidinone class of antibiotics@, @Other immobilization, pressure, and attention to wound@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous abdominal drainage@, @Parenteral infusion of concentrated nutritional substances@, @Endoscopy of large intestine through artificial stoma@, @Biopsy of bone, tibia and fibula@]
+Original medications: [M01A, D10A, J01X, D01A, N05C, A07A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [A04A, M01A, D10A, J01X, D01A, N05C, A07A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+---

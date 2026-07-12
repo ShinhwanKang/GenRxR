@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C09X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C09X.
+- We also have a list of medical variables possibly associated with C09X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Systemic lupus erythematosus@, @Other specified peripheral vascular diseases@, @Chronic glomerulonephritis in diseases classified elsewhere@, @Other disorders of bone and cartilage@, @Abdominal pain, other specified site@, @Abdominal pain, unspecified site@, @End stage renal disease@, @Extrinsic asthma, unspecified@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@].
+Procedures: [@Removal of transplanted or rejected kidney@, @Injection of anesthetic into peripheral nerve for analgesia@, @Incision of peritoneum@, @Removal of peritoneal drainage device@, @Peritoneal dialysis@, @Hemodialysis@, @Phlebography of other specified sites using contrast material@, @Exploratory laparotomy@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Non-invasive mechanical ventilation@].
+Medications: [C02A, C02D, A07E, C08C, C07A, B01A, N02A, A04A, A11C, V03A, N03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #2512:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Other complications due to other cardiac device, implant, and graft@, @Acute respiratory failure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Diastolic heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Anemia in chronic kidney disease@, @Tobacco use disorder@, @Disorders of phosphorus metabolism@, @Family history of ischemic heart disease@, @Peripheral vascular disease, unspecified@, @Old myocardial infarction@, @Other left bundle branch block@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Injection or infusion of platelet inhibitor@, @Coronary arteriography using two catheters@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Arterial catheterization@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Transfusion of packed cells@]
+Medications: [C03B, C03A, M03A, A03B, V03A, R05C, C01D, J01C, C02D, N05C, R03A, C10A, A07A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hematoma complicating a procedure@, @Acidosis@, @Coronary atherosclerosis of native coronary artery@, @Personal history of tobacco use@, @Family history of ischemic heart disease@]
+Procedures: [@Aorta-iliac-femoral bypass@, @Arteriography of femoral and other lower extremity arteries@, @Venous catheterization, not elsewhere classified@]
+Medications: [C02A, N07B, D10A, V03A, C01D, A02A, J01C, C02D, N05B, J01M, N06A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Hematoma complicating a procedure@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Other complications due to other vascular device, implant, and graft@, @Acute posthemorrhagic anemia@, @Other specified complications of procedures not elsewhere classified@, @Cellulitis and abscess of trunk@, @Unspecified essential hypertension@, @Peripheral vascular disease, unspecified@]
+Procedures: [@Reopening of recent laparotomy site@, @Suture of artery@, @Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@]
+Medications: [C02A, A03B, D04A, J01C, C02D, J01M, N01A, N06A, N05C, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #1973:
+First visit
+Diagnoses: [@Unspecified intracranial hemorrhage@, @Chronic airway obstruction, not elsewhere classified@, @Heart valve replaced by transplant@, @Atrial fibrillation@, @Hypoxemia@, @Other and unspecified coagulation defects@, @Urinary tract infection, site not specified@, @Other amyloidosis@, @Cardiac pacemaker in situ@, @Long-term (current) use of anticoagulants@, @Osteoporosis, unspecified@, @Other and unspecified hyperlipidemia@, @Iron deficiency anemia, unspecified@, @Unspecified circulatory system disorder@, @Hemiplegia, unspecified, affecting nondominant side@]
+Procedures: [@Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous [endoscopic] gastrostomy [PEG]@]
+Medications: [N06B, G04B, A11D, C05A, J01E, B03B, B02B, A02A, C02D, N03A, N05B, R01A, R03A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Mitral valve stenosis and aortic valve stenosis@, @Atrial fibrillation@, @Pulmonary collapse@, @Mechanical complication due to cardiac pacemaker (electrode)@, @Asthma, unspecified type, unspecified@, @Gout, unspecified@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Open and other replacement of mitral valve with tissue graft@, @Pulmonary artery wedge monitoring@]
+Medications: [G04B, C01A, C01E, N07A, B02B, D04A, A02A, C02D, N05A, N05B, N01A, A10A, C10A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #19641:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Hyperpotassemia@, @Cardiac arrest@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Anemia of other chronic disease@, @Ulcerative colitis, unspecified@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Atrial cardioversion@, @Closed biopsy of skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [A07D, D06A, D04A, N05A, N05B, N01A, N06A, N05C, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Bacteremia@, @Other colostomy and enterostomy complication@, @Infection of colostomy or enterostomy@, @Cellulitis and abscess of trunk@, @Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Acute kidney failure, unspecified@, @Fistula of intestine, excluding rectum and anus@, @Hypotension, unspecified@]
+Procedures: [@Temporary ileostomy@, @Closure of stoma of small intestine@, @Multiple segmental resection of small intestine@, @Other lysis of peritoneal adhesions@, @Pulmonary artery wedge monitoring@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Other irrigation of (naso-)gastric tube@, @Other endoscopy of small intestine@, @Insertion of other (naso-)gastric tube@]
+Medications: [A10B, J01C, C01C, R01A, N01A, A10A, N05C, R03A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C09X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C09X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C09X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C09X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #2512:
+This patient has a complex cardiovascular history, including heart failure, coronary artery disease, and a history of myocardial infarction. They also have chronic kidney disease at an advanced stage, which is a key consideration for prescribing C09X. The patient has undergone multiple cardiovascular procedures, such as coronary angioplasty and stent placements, and has been on various cardiovascular medications. Across visits, the patient has experienced complications related to vascular devices and procedures, acute kidney failure, and peripheral vascular disease, indicating a high cardiovascular risk profile.
+
+Patient #1973:
+This patient has a history of heart valve issues, atrial fibrillation, and chronic airway obstruction. They have undergone significant cardiac procedures, including valve replacements, and have a cardiac pacemaker. The patient is on long-term anticoagulants and has a history of hyperlipidemia and hypertension. The presence of essential hypertension and cardiac dysrhythmias makes them a potential candidate for C09X, which could help manage blood pressure and reduce cardiovascular risk.
+
+Patient #19641:
+This patient has acute kidney failure and a history of cardiac arrest and heart failure. They also have atrial fibrillation and chronic anemia. Gastrointestinal issues, including colitis and complications from ostomy procedures, are prominent in their history. The patient has undergone procedures related to respiratory support and gastrointestinal interventions. While they have cardiovascular issues, the primary focus seems to be on managing kidney and gastrointestinal complications.
+
+2. Selection of the Most Suitable Patient:
+Patient #2512 is the most plausible candidate for receiving C09X. This decision is based on their advanced chronic kidney disease, hypertension, and significant cardiovascular history, including heart failure and coronary artery disease. C09X, which is likely an antihypertensive medication, could help manage their blood pressure and potentially slow the progression of kidney disease.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #2512:
+First visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Other complications due to other cardiac device, implant, and graft@, @Acute respiratory failure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Diastolic heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Anemia in chronic kidney disease@, @Tobacco use disorder@, @Disorders of phosphorus metabolism@, @Family history of ischemic heart disease@, @Peripheral vascular disease, unspecified@, @Old myocardial infarction@, @Other left bundle branch block@]
+New diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Injection or infusion of platelet inhibitor@, @Coronary arteriography using two catheters@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Arterial catheterization@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Transfusion of packed cells@]
+New procedures: [@Peritoneal dialysis@]
+Original medications: [C03B, C03A, M03A, A03B, V03A, R05C, C01D, J01C, C02D, N05C, R03A, C10A, A07A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [C09X, C02A]
+
+Second visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hematoma complicating a procedure@, @Acidosis@, @Coronary atherosclerosis of native coronary artery@, @Personal history of tobacco use@, @Family history of ischemic heart disease@]
+New diagnoses: [@End stage renal disease@]
+Original procedures: [@Aorta-iliac-femoral bypass@, @Arteriography of femoral and other lower extremity arteries@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Exploratory laparotomy@]
+Original medications: [C02A, N07B, D10A, V03A, C01D, A02A, J01C, C02D, N05B, J01M, N06A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C09X, C08C]
+
+Third visit:
+Original diagnoses: [@Hematoma complicating a procedure@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Other complications due to other vascular device, implant, and graft@, @Acute posthemorrhagic anemia@, @Other specified complications of procedures not elsewhere classified@, @Cellulitis and abscess of trunk@, @Unspecified essential hypertension@, @Peripheral vascular disease, unspecified@]
+New diagnoses: [@Systemic lupus erythematosus@]
+Original procedures: [@Reopening of recent laparotomy site@, @Suture of artery@, @Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@]
+New procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Original medications: [C02A, A03B, D04A, J01C, C02D, J01M, N01A, N06A, N05C, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [C09X, N03A]
+---

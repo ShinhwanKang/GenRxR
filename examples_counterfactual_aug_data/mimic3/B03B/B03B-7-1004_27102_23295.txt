@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (B03B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed B03B.
+- We also have a list of medical variables possibly associated with B03B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Unarmed fight or brawl@, @Closed fracture of metacarpal bone(s), site unspecified@, @Unspecified nonpsychotic mental disorder@, @Fracture of calcaneus, closed@, @Alcoholic fatty liver@, @Supraventricular premature beats@, @Closed fracture of patella@, @Alcoholic gastritis, without mention of hemorrhage@, @Amphetamine or related acting sympathomimetic abuse, unspecified@, @Other and unspecified alcohol dependence, episodic@].
+Procedures: [@Allogeneic hematopoietic stem cell transpant without purging@, @Combined alcohol and drug detoxification@, @Ankle fusion@, @Closed reduction of fracture with internal fixation, phalanges of hand@, @Allogeneic bone marrow transplant without purging@, @Other surgical occlusion of vessels, lower limb veins@, @Other surgical occlusion of vessels, upper limb vessels@, @Revision of hip replacement, not otherwise specified@, @Other miscellaneous procedures@, @Phacoemulsification and aspiration of cataract@].
+Medications: [A11D, A16A, P03A, M01C, L01B, L01A, L01D, C03X, D06B, N07B, P01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #1004:
+First visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Peripheral vascular complications, not elsewhere classified@, @Arterial embolism and thrombosis of lower extremity@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Nephrogenic diabetes insipidus@, @Urinary tract infection, site not specified@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Polycystic kidney, unspecified type@, @Bipolar disorder, unspecified@, @Third or oculomotor nerve palsy, partial@, @Long-term (current) use of steroids@, @Raynaud's syndrome@]
+Procedures: [@Clipping of aneurysm@, @Angioplasty of other non-coronary vessel(s)@, @Endarterectomy, lower limb arteries@, @Other incision of soft tissue@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Arteriography of cerebral arteries@, @Arteriography of other intra-abdominal arteries@, @Arteriography of femoral and other lower extremity arteries@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on four or more vessels@, @Insertion of one vascular stent@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Arterial catheterization@]
+Medications: [C02D, J01D, N03A, C01C, J01M, N01A, A10A, R03A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Hemorrhage complicating a procedure@, @Hyperosmolality and/or hypernatremia@, @Acidosis@, @Portal vein thrombosis@, @Hepatic infarction@, @Acute and subacute necrosis of liver@, @Nephrogenic diabetes insipidus@, @Anticoagulants causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Polycystic kidney, unspecified type@, @Bipolar I disorder, most recent episode (or current) unspecified@, @Other and unspecified hyperlipidemia@, @Cerebral artery occlusion, unspecified with cerebral infarction@, @Arterial embolism and thrombosis of lower extremity@, @Hyperpotassemia@]
+Procedures: [@Endarterectomy, lower limb arteries@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Procedure on three vessels@]
+Medications: [A04A, J01C, J01D, N03A, C01C, N01A, A10A, A07A, A12A, B05C, A12C, A06A, A02B]
+
+Patient #27102:
+First visit
+Diagnoses: [@Septicemia due to pseudomonas@, @Acute on chronic diastolic heart failure@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Hydronephrosis@, @Secondary malignant neoplasm of other specified sites@, @Sepsis@, @Urinary complications, not elsewhere classified@, @Surgical operation with formation of external stoma causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Malignant neoplasm of prostate@, @Lumbago@, @Coronary atherosclerosis of native coronary artery@, @Esophageal reflux@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Replacement of nephrostomy tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Central venous catheter placement with guidance@]
+Medications: [R03D, M03A, D11A, H04A, D01A, C01B, J01C, N03A, R01A, J01M, N05C, R03A, C10A, A07A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Chronic diastolic heart failure@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Pure hypercholesterolemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Chronic kidney disease, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Esophageal reflux@, @Coronary atherosclerosis of native coronary artery@, @Chronic airway obstruction, not elsewhere classified@, @Retention of urine, unspecified@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C02C, C03B, R03D, A10B, J01D, N03A, C09A, N06A, R03A, C10A, C03C, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Calculus of gallbladder with acute cholecystitis, without mention of obstruction@, @Chronic diastolic heart failure@, @Other specified bacterial infections in conditions classified elsewhere and of unspecified site, other specified bacteria@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Chronic obstructive asthma, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Malignant neoplasm of prostate@, @Personal history of antineoplastic chemotherapy@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Backache, unspecified@, @Esophageal reflux@, @Obstructive sleep apnea (adult)(pediatric)@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@]
+Procedures: [@Percutaneous aspiration of gallbladder@]
+Medications: [C02C, R03D, J01C, N03A, N06A, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #23295:
+First visit
+Diagnoses: [@Unspecified essential hypertension@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@]
+Medications: [C08C, A02A, C02D, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Neoplasm of uncertain behavior of brain and spinal cord@, @Other convulsions@, @Unspecified essential hypertension@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Other repair of cerebral meninges@]
+Medications: [D06A, C08C, D04A, C02D, N03A, A07A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing B03B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving B03B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received B03B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [B03B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. **Summaries of Each Patient:**
+
+   **Patient #1004:**
+   - **First Visit:** This patient presents with a complex cardiovascular profile, including a nonruptured cerebral aneurysm and peripheral vascular complications. They have undergone various vascular procedures such as aneurysm clipping and stent insertions. The patient also has chronic conditions like nephrogenic diabetes insipidus and bipolar disorder, and they are on long-term steroid therapy. These factors contribute to a high-risk profile for vascular events.
+   - **Second Visit:** The patient experienced acute kidney failure and complications related to previous procedures, including hemorrhage and hyperosmolality. There is a history of liver necrosis and portal vein thrombosis, indicating significant hepatic involvement. The patient continues to manage bipolar disorder and hypertension, with a complex medication regimen.
+
+   **Patient #27102:**
+   - **First Visit:** This patient has a history of severe infections, including septicemia and pyelonephritis, alongside chronic heart failure and obstructive sleep apnea. They have undergone procedures like nephrostomy tube replacement and mechanical ventilation. The patient also deals with prostate cancer and coronary artery disease, requiring a comprehensive management approach.
+   - **Second Visit:** The patient continues to battle infections and acute kidney failure, with ongoing heart failure and diabetes management. Chronic conditions such as coronary artery disease and obstructive sleep apnea persist, necessitating careful monitoring and treatment adjustments.
+   - **Third Visit:** The patient now faces gallbladder issues, alongside chronic heart failure and coronary artery disease. Their medical history includes prostate cancer and diabetes, with ongoing management of hypertension and hyperlipidemia.
+
+   **Patient #23295:**
+   - **First Visit:** This patient has a relatively straightforward medical history with essential hypertension being the primary concern. They have undergone a brain lesion excision, suggesting neurological involvement.
+   - **Second Visit:** The patient now presents with a neoplasm of uncertain behavior in the brain and experiences convulsions. Hypertension remains a concern, and they have undergone further brain-related procedures, indicating a need for ongoing neurological assessment.
+
+2. **Selection of the Most Suitable Patient:**
+
+   **Patient #1004** is the most plausible candidate for receiving B03B. This is due to their complex vascular profile, including cerebral and peripheral vascular conditions, which might benefit from the hematological support that B03B can provide. The patient's history of liver issues and bipolar disorder also aligns with potential benefits from B03B.
+
+3. **Generate Counterfactual Data for the Selected Patient:**
+
+   ---
+   Counterfactual Data for Patient #1004:
+   First visit:
+   Original diagnoses: [@Cerebral aneurysm, nonruptured@, @Peripheral vascular complications, not elsewhere classified@, @Arterial embolism and thrombosis of lower extremity@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Nephrogenic diabetes insipidus@, @Urinary tract infection, site not specified@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Polycystic kidney, unspecified type@, @Bipolar disorder, unspecified@, @Third or oculomotor nerve palsy, partial@, @Long-term (current) use of steroids@, @Raynaud's syndrome@]
+   New diagnoses: [@Supraventricular premature beats@, @Unspecified nonpsychotic mental disorder@]
+   Original procedures: [@Clipping of aneurysm@, @Angioplasty of other non-coronary vessel(s)@, @Endarterectomy, lower limb arteries@, @Other incision of soft tissue@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Arteriography of cerebral arteries@, @Arteriography of other intra-abdominal arteries@, @Arteriography of femoral and other lower extremity arteries@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on four or more vessels@, @Insertion of one vascular stent@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Arterial catheterization@]
+   New procedures: [@Allogeneic hematopoietic stem cell transpant without purging@]
+   Original medications: [C02D, J01D, N03A, C01C, J01M, N01A, A10A, R03A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+   New medications: [B03B, A11D]
+
+   Second visit:
+   Original diagnoses: [@Acute kidney failure, unspecified@, @Hemorrhage complicating a procedure@, @Hyperosmolality and/or hypernatremia@, @Acidosis@, @Portal vein thrombosis@, @Hepatic infarction@, @Acute and subacute necrosis of liver@, @Nephrogenic diabetes insipidus@, @Anticoagulants causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Polycystic kidney, unspecified type@, @Bipolar I disorder, most recent episode (or current) unspecified@, @Other and unspecified hyperlipidemia@, @Cerebral artery occlusion, unspecified with cerebral infarction@, @Arterial embolism and thrombosis of lower extremity@, @Hyperpotassemia@]
+   New diagnoses: [@Alcoholic fatty liver@]
+   Original procedures: [@Endarterectomy, lower limb arteries@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Procedure on three vessels@]
+   New procedures: [@Combined alcohol and drug detoxification@]
+   Original medications: [A04A, J01C, J01D, N03A, C01C, N01A, A10A, A07A, A12A, B05C, A12C, A06A, A02B]
+   New medications: [B03B, P03A]
+   ---

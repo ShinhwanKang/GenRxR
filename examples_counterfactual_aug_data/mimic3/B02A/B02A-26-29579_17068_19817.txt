@@ -1,0 +1,129 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (B02A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed B02A.
+- We also have a list of medical variables possibly associated with B02A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Open wound of chest (wall), without mention of complication@, @Traumatic shock@, @Other diseases of vocal cords@, @Open wound of tooth (broken) (fractured) (due to trauma), without mention of complication@, @Von Willebrand's disease@, @Person awaiting admission to adequate facility elsewhere@, @Opioid abuse, in remission@, @Right bundle branch block and left anterior fascicular block@, @Esophageal varices with bleeding@, @Unspecified disorder of liver@].
+Procedures: [@Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Wide excision of lesion of lip@, @Attachment of pedicle or flap graft to lip and mouth@, @Removal of both testes at same operative episode@, @Closed [percutaneous] [needle] biopsy of prostate@, @Other local excision or destruction of lesion or tissue of anus@, @Unilateral vulvectomy@, @Re-entry operation (aorta)@, @Endoscopic retrograde pancreatography [ERP]@, @Open biopsy of cranial or peripheral nerve or ganglion@].
+Medications: [P03A, A16A, L01D, A03A, L01B, J02A, D06B, J05A, D01A, D04A, A07D].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #29579:
+First visit
+Diagnoses: [@Pathologic fracture of neck of femur@, @Acute respiratory failure@, @Secondary malignant neoplasm of bone and bone marrow@, @Chronic systolic heart failure@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Atrial fibrillation@, @Gout, unspecified@, @Other specified forms of chronic ischemic heart disease@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Biopsy of bone, other bones@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@]
+Medications: [M04A, C01E, C05A, V03A, C01B, N05B, N06A, R03A, C10A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Peritoneal abscess@, @Cellulitis and abscess of trunk@, @Persistent postoperative fistula@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Acute on chronic diastolic heart failure@, @Atrial flutter@, @Congestive heart failure, unspecified@, @Diabetes with other specified manifestations, type II or unspecified type, uncontrolled@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@]
+Procedures: [@Other laparotomy@, @Temporary colostomy@, @Application or administration of an adhesion barrier substance@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Hemodialysis@, @Rigid proctosigmoidoscopy@]
+Medications: [G04C, M04A, A10B, C05A, V03A, C01B, J01C, J01D, C01C, N05B, A10A, N06A, N05C, C10A, A07A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #17068:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Persistent postoperative fistula@, @Other postoperative infection@, @Cellulitis and abscess of trunk@, @Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Combined systolic and diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of large intestine@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Percutaneous abdominal drainage@, @Transfusion of packed cells@]
+Medications: [C02A, J01X, D01A, D07A, C01D, A07E, D04A, J01C, C02D, J01D, N05A, C09A, N01A, N06A, N05C, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Accidental puncture or laceration during a procedure, not elsewhere classified@, @Other postoperative infection@, @Unspecified septicemia@, @Accidental cut, puncture, perforation or hemorrhage during surgical operation@, @Peritoneal adhesions (postoperative) (postinfection)@, @Other specified noninflammatory disorders of vagina@, @Personal history of malignant neoplasm of large intestine@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Other partial resection of small intestine@, @Temporary tracheostomy@, @Other lysis of peritoneal adhesions@, @Other gastrostomy@, @Injection or infusion of oxazolidinone class of antibiotics@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [J01X, S01E, D01A, D04A, C01B, J01C, C02D, C01C, N01A, A10A, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #19817:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Hip joint replacement@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Injection or infusion of nesiritide@]
+Medications: [R06A, A11D, M01A, N07A, B03B, C01D, D04A, A02A, C02D, J01D, C01C, N01A, A10A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Portal vein thrombosis@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Acute posthemorrhagic anemia@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Depressive disorder, not elsewhere classified@, @Pure hypercholesterolemia@, @Hypoxemia@, @Obesity, unspecified@, @Heart valve replaced by transplant@, @Hip joint replacement@]
+Procedures: [@Other endoscopy of small intestine@, @Percutaneous abdominal drainage@, @Transfusion of packed cells@]
+Medications: [C03D, B02B, J01M, N06A, R03A, C03C, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing B02A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving B02A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received B02A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [B02A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #29579:**
+During the first visit, this patient presented with severe conditions including a fractured femur, acute respiratory failure, and secondary bone cancer. They also have chronic conditions such as heart failure, diabetes, and end-stage renal disease, requiring procedures like bone biopsy and mechanical ventilation. The second visit showed complications from surgery, including infections and a persistent fistula, alongside worsening heart and kidney conditions. The patient continued to require dialysis and nutritional support. The presence of chronic heart failure and potential bleeding risks due to renal disease could make B02A relevant, especially if bleeding complications arise.
+
+**Patient #17068:**
+Initially, this patient experienced a heart attack and post-surgical infections, compounded by chronic duodenal ulcers and anemia due to blood loss. They have a history of cancer and hypertension, necessitating procedures like gastric bleeding control and blood transfusions. In the second visit, the patient faced surgical complications and infections, with a history of cancer and hypertension persisting. The presence of anemia and potential bleeding from ulcers might make B02A a consideration if bleeding becomes more significant.
+
+**Patient #19817:**
+This patient has aortic valve disorders and heart failure, alongside conditions like esophageal reflux and hypertension. They underwent aortic valve replacement surgery. In the second visit, they were diagnosed with liver cirrhosis and esophageal varices, which led to bleeding and anemia. The presence of esophageal varices with bleeding and liver cirrhosis makes this patient a strong candidate for B02A, as it could help manage bleeding risks associated with these conditions.
+
+2. Selection of the Most Suitable Patient:
+Patient #19817 is the most suitable candidate for receiving B02A. This decision is based on the presence of esophageal varices with bleeding and liver cirrhosis, which are conditions directly associated with bleeding risks. B02A, being an antihemorrhagic, could be beneficial in managing these bleeding complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19817:
+First visit:
+Original diagnoses: [@Aortic valve disorders@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Hip joint replacement@]
+New diagnoses: [@Von Willebrand's disease@]
+Original procedures: [@Open and other replacement of aortic valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Injection or infusion of nesiritide@]
+New procedures: [@Endoscopic retrograde pancreatography [ERP]@]
+Original medications: [R06A, A11D, M01A, N07A, B03B, C01D, D04A, A02A, C02D, J01D, C01C, N01A, A10A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [B02A]
+
+Second visit:
+Original diagnoses: [@Alcoholic cirrhosis of liver@, @Portal vein thrombosis@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Acute posthemorrhagic anemia@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Depressive disorder, not elsewhere classified@, @Pure hypercholesterolemia@, @Hypoxemia@, @Obesity, unspecified@, @Heart valve replaced by transplant@, @Hip joint replacement@]
+New diagnoses: [@Traumatic shock@]
+Original procedures: [@Other endoscopy of small intestine@, @Percutaneous abdominal drainage@, @Transfusion of packed cells@]
+New procedures: [@Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@]
+Original medications: [C03D, B02B, J01M, N06A, R03A, C03C, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+New medications: [B02A]
+---

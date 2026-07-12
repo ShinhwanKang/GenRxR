@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D06B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D06B.
+- We also have a list of medical variables possibly associated with D06B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute lymphoid leukemia, without mention of having achieved remission@, @Tumor lysis syndrome@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Open wound of chest (wall), without mention of complication@, @Rheumatic aortic stenosis@, @Herpetic gingivostomatitis@, @Complications of transplanted bone marrow@, @Chronic graft-versus-host disease@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Therapeutic photopheresis@, @Allogeneic bone marrow transplant without purging@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Ventricular shunt to thoracic cavity@, @Insertion of vessel-to-vessel cannula@, @Lysis of adhesions of trachea or larynx@, @Perineal prostatectomy@, @Other repair and reconstruction of skin and subcutaneous tissue@, @Biopsy of uvula and soft palate@].
+Medications: [L01D, L01A, L01B, J02A, P01A, L01C, B02A, L01X, J01E, J01G, J05A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #26648:
+First visit
+Diagnoses: [@Complications of transplanted liver@, @Cirrhosis of liver without mention of alcohol@, @Hematemesis@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Acute kidney failure, unspecified@, @Portal hypertension@, @Diarrhea@, @Disorder of bone and cartilage, unspecified@, @Personal history of noncompliance with medical treatment, presenting hazards to health@]
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Percutaneous abdominal drainage@, @Transfusion of packed cells@]
+Medications: [L04A, C03D, A07E, N05A, J01M, N05C, A07A, C03C, N02A, A12B, C07A, B05C, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Complications of transplanted liver@, @Portal vein thrombosis@, @Hematoma complicating a procedure@, @Cirrhosis of liver without mention of alcohol@, @Chronic kidney disease, unspecified@, @Hepatorenal syndrome@, @Umbilical hernia with obstruction@, @Urinary tract infection, site not specified@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Peritoneal adhesions (postoperative) (postinfection)@, @Dissection of other artery@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Tobacco use disorder@, @Portal hypertension@, @Long-term (current) use of steroids@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@]
+Procedures: [@Other transplant of liver@, @Other kidney transplantation@, @Other lysis of peritoneal adhesions@, @Other intra-abdominal vascular shunt or bypass@, @Other open umbilical herniorrhaphy@, @Reopening of recent laparotomy site@, @Open biopsy of liver@, @Transplant from cadaver@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@]
+Medications: [J05A, D11A, D01A, J01E, R05C, D07A, B02B, A07E, J01D, C01C, R01A, N01A, A10A, R03A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #32181:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Gout, unspecified@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@]
+Medications: [J01G, A03F, B03B, J01D, C09A, N06A, R03A, C10A, A07A, A12A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Unspecified septicemia@, @Sepsis@, @Other retroperitoneal abscess@, @Fistula of stomach or duodenum@, @Obstruction of bile duct@, @Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Acute posthemorrhagic anemia@, @Unspecified essential hypertension@, @Gout, unspecified@, @Dermatitis due to drugs and medicines taken internally@]
+Procedures: [@Choledochoenterostomy@, @Other gastroenterostomy without gastrectomy@, @Closure of fistula of duodenum@, @Other partial resection of small intestine@, @Incision of abdominal wall@, @Other lysis of peritoneal adhesions@, @Other enterostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J01G, A03F, D04A, A04A, C01B, J01C, J01D, N01A, N05C, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute pancreatitis@, @Acute respiratory failure@, @Other retroperitoneal abscess@, @Peritoneal abscess@, @Other postoperative infection@, @Delirium due to conditions classified elsewhere@, @Acute kidney failure, unspecified@, @Tobacco use disorder@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Other inflammatory disorders of male genital organs@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Chronic cholecystitis@, @Thrombocytopenia, unspecified@]
+Procedures: [@Other excision or destruction of lesion or tissue of pancreas or pancreatic duct@, @Temporary tracheostomy@, @Cholecystectomy@, @Excision or destruction of peritoneal tissue@, @Other enterostomy@, @Other gastrostomy@, @Incision and drainage of scrotum and tunica vaginalis@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [M03A, C01A, D01A, C08C, B03B, B02B, A04A, J01C, C02D, J01D, N05A, C09A, C01C, R01A, N01A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #6176:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Methicillin resistant pneumonia due to Staphylococcus aureus@, @Pneumonia due to Pseudomonas@, @Thrombocytopenia, unspecified@, @Anemia, unspecified@, @Depressive disorder, not elsewhere classified@, @Pressure ulcer, other site@, @Pressure ulcer, unspecified stage@, @Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@, @Unspecified sleep apnea@, @Esophageal reflux@, @Backache, unspecified@, @Obesity, unspecified@, @Tracheostomy status@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of bronchus and lung@, @Personal history of malignant neoplasm of larynx@, @Do not resuscitate status@]
+Procedures: [@Central venous catheter placement with guidance@]
+Medications: [J01F, H03A, A04A, J01D, N03A, R01A, N06A, R03A, A07A, N02A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of upper lobe, bronchus or lung@, @Iatrogenic pneumothorax@, @Chronic obstructive asthma, unspecified@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Thoracoscopic surgical procedure converted to open procedure@, @Obstructive sleep apnea (adult)(pediatric)@, @Unspecified acquired hypothyroidism@, @Esophageal reflux@, @Personal history of malignant neoplasm of larynx@]
+Procedures: [@Regional lymph node excision@, @Suture of artery@, @Fiber-optic bronchoscopy@]
+Medications: [N01B, H03A, D04A, N05B, J01M, R03A, A12A, N02A, C07A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D06B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D06B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D06B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D06B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #26648:**
+  - **First Visit:** This patient has significant liver issues, including complications from a liver transplant, cirrhosis, and portal hypertension. They also experience acute kidney failure and gastrointestinal bleeding. Their treatment involves endoscopic procedures and blood transfusions, with a medication regimen that includes immunosuppressants and diuretics.
+  - **Second Visit:** The patient's condition has progressed to include chronic kidney disease and hepatorenal syndrome. They have undergone additional transplants and vascular procedures. The medication list has expanded to include antiviral and steroid treatments, reflecting the complexity of their condition.
+
+- **Patient #32181:**
+  - **First Visit:** The patient presents with respiratory complications from aspiration, hypertension, and hypercholesterolemia. They receive nutritional support through enteral infusion and are on a diverse medication regimen addressing cardiovascular and respiratory issues.
+  - **Second Visit:** The patient develops severe infections, including sepsis and abscesses, requiring surgical interventions like choledochoenterostomy. Their medication list includes antibiotics and treatments for hypertension and gout.
+  - **Third Visit:** The patient's condition deteriorates with acute pancreatitis and respiratory failure. They have multiple abscesses and infections, necessitating further surgical and nutritional interventions. Their medications now include treatments for heart failure and atrial fibrillation.
+
+- **Patient #6176:**
+  - **First Visit:** This patient has complex respiratory issues, including pneumonia and asthma, alongside thrombocytopenia and anemia. They have a history of cancer and are on long-term anticoagulants. Their treatment includes antibiotics and respiratory therapies.
+  - **Second Visit:** The patient has a malignant lung neoplasm and experiences complications from surgical procedures. They continue to manage chronic respiratory and thyroid conditions, with a focus on cancer treatment and respiratory support.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #6176** is the most suitable candidate for receiving D06B. This decision is based on their history of cancer and complex respiratory conditions, which align with the potential benefits of D06B, particularly if it is an antineoplastic or immunosuppressive agent. Their history of malignant neoplasms and current respiratory challenges make them a plausible candidate for this medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #6176:
+First visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Methicillin resistant pneumonia due to Staphylococcus aureus@, @Pneumonia due to Pseudomonas@, @Thrombocytopenia, unspecified@, @Anemia, unspecified@, @Depressive disorder, not elsewhere classified@, @Pressure ulcer, other site@, @Pressure ulcer, unspecified stage@, @Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@, @Unspecified sleep apnea@, @Esophageal reflux@, @Backache, unspecified@, @Obesity, unspecified@, @Tracheostomy status@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of bronchus and lung@, @Personal history of malignant neoplasm of larynx@, @Do not resuscitate status@]
+New diagnoses: [@Chronic graft-versus-host disease@]
+Original procedures: [@Central venous catheter placement with guidance@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [J01F, H03A, A04A, J01D, N03A, R01A, N06A, R03A, A07A, N02A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [D06B, L01A]
+
+Second visit:
+Original diagnoses: [@Malignant neoplasm of upper lobe, bronchus or lung@, @Iatrogenic pneumothorax@, @Chronic obstructive asthma, unspecified@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Thoracoscopic surgical procedure converted to open procedure@, @Obstructive sleep apnea (adult)(pediatric)@, @Unspecified acquired hypothyroidism@, @Esophageal reflux@, @Personal history of malignant neoplasm of larynx@]
+New diagnoses: [@Complications of transplanted bone marrow@]
+Original procedures: [@Regional lymph node excision@, @Suture of artery@, @Fiber-optic bronchoscopy@]
+New procedures: [@Autologous hematopoietic stem cell transplant without purging@]
+Original medications: [N01B, H03A, D04A, N05B, J01M, R03A, A12A, N02A, C07A, A12C, B01A, A06A, A02B]
+New medications: [D06B, L01D]
+---

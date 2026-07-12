@@ -1,0 +1,135 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C08C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C08C.
+- We also have a list of medical variables possibly associated with C08C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Urge incontinence@, @Encounter for antineoplastic immunotherapy@, @Late effects of cerebrovascular disease, dysarthria@, @Acute post-thoracotomy pain@, @Glaucoma stage, unspecified@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Other specified peripheral vascular diseases@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Proteinuria@, @Body Mass Index 36.0-36.9, adult@].
+Procedures: [@Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Re-entry operation (aorta)@, @Insertion or replacement of external ventricular drain [EVD]@, @Resection of vessel with replacement, upper limb vessels@, @Percutaneous vertebroplasty@, @Partial shoulder replacement@, @Operations on chordae tendineae@, @Other enucleation of eyeball@, @Other surgical occlusion of vessels, aorta, abdominal@, @Local excision of lesion or tissue of bone, unspecified site@].
+Medications: [C09X, C02A, C07A, C02D, C09C, V03A, C01D, A11C, R01B, L04A, H05B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #4688:
+First visit
+Diagnoses: [@Acute pancreatitis@, @Cardiac complications, not elsewhere classified@, @Subendocardial infarction, initial episode of care@, @Intestinal infection due to Clostridium difficile@, @Congestive heart failure, unspecified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Hematemesis@, @Peritoneal adhesions (postoperative) (postinfection)@]
+Procedures: [@Distal pancreatectomy@, @Total splenectomy@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Other lysis of peritoneal adhesions@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Thoracentesis@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Pulmonary artery wedge monitoring@]
+Medications: [A07D, C02A, N07B, C09C, C05A, D04A, J01C, C02D, N05A, N03A, C01C, N05B, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Hemorrhage complicating a procedure@, @Acute posthemorrhagic anemia@, @Unspecified procedure as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Unspecified essential hypertension@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Transfusion of packed cells@]
+Medications: [C02A, N07B, A10B, A02A, C02D, N05A, N03A, N05B, J01M, A10A, N06A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, A12C, B01A, A06A]
+
+Patient #15996:
+First visit
+Diagnoses: [@Other specified diseases of pericardium@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Other respiratory abnormalities@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Other chronic pulmonary heart diseases@, @Unspecified acquired hypothyroidism@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Pericardiotomy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Non-invasive mechanical ventilation@, @Venous catheterization, not elsewhere classified@, @Systemic arterial pressure monitoring@, @Transfusion of other serum@]
+Medications: [M04A, C01D, B02B, A02A, N01A, C03C, A12B, C07A, B05C, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Bacteremia@, @Systolic heart failure, unspecified@, @Acute kidney failure, unspecified@, @Alkalosis@, @Hemorrhage of gastrointestinal tract, unspecified@, @Cellulitis and abscess of upper arm and forearm@, @Atrial fibrillation@, @Congestive heart failure, unspecified@]
+Procedures: [@Transfusion of packed cells@, @Injection or infusion of nesiritide@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01F, M04A, C05A, C01D, B02B, A04A, J01C, N05A, N05B, R01A, J01M, A10A, N05C, R03A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #22849:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to indwelling urinary catheter@, @Unspecified septicemia@, @Severe sepsis@, @Acute kidney failure, unspecified@, @Multiple sclerosis@, @Hyposmolality and/or hyponatremia@, @Pressure ulcer, heel@, @Pressure ulcer, other site@, @Urinary tract infection, site not specified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Esophageal reflux@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [M03B, J01D, N03A, A07A, N02A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Calculus of gallbladder with acute cholecystitis, without mention of obstruction@, @Urinary tract infection, site not specified@, @Bacteremia@, @Pulmonary collapse@, @Unspecified pleural effusion@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Multiple sclerosis@, @Acute kidney failure, unspecified@, @Retention of urine, unspecified@, @Pathologic fracture of vertebrae@, @Acidosis@, @Hypoxemia@, @Pressure ulcer, lower back@, @Pressure ulcer, other site@, @Malnutrition of mild degree@, @Paralytic ileus@, @Hydronephrosis@, @Hypovolemia@, @Thrombocytopenia, unspecified@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in other specified places@, @Trigeminal neuralgia@, @Anemia of other chronic disease@, @Essential thrombocythemia@, @Other ureteric obstruction@, @Disorder of bone and cartilage, unspecified@, @Osteoporosis, unspecified@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Carrier or suspected carrier of other specified bacterial diseases@, @Infection with microorganisms resistant to penicillins@, @Constipation, unspecified@]
+Procedures: [@Percutaneous aspiration of gallbladder@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Thoracentesis@]
+Medications: [J01X, C01E, B02B, J01D, N03A, C01C, A07A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Urinary tract infection, site not specified@, @Multiple sclerosis@, @Other specified retention of urine@, @Acute respiratory failure@, @Ulcer of other part of foot@, @Acute kidney failure, unspecified@, @Septic shock@]
+Procedures: [@Spinal tap@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [D06B, M03B, L04A, C01E, A03F, N03A, C01C, N05B, A12A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C08C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C08C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C08C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C08C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. **Summaries of Each Patient:**
+
+   - **Patient #4688:**
+     During the first visit, this patient experienced acute pancreatitis and cardiac complications, including a heart attack and heart failure. They underwent several procedures, such as a distal pancreatectomy and coronary interventions, and received extensive supportive care, including mechanical ventilation and nutritional support. Medications included treatments for cardiovascular issues and infections. In the second visit, the patient presented with peripheral artery disease and heart failure, alongside chronic kidney disease and hypertension. They required vascular procedures and blood transfusions, with medications focusing on cardiovascular and renal management.
+
+   - **Patient #15996:**
+     The first visit involved heart-related conditions such as pericardial disease and atrial fibrillation, alongside respiratory and thyroid issues. The patient underwent procedures like pericardiotomy and mechanical ventilation, receiving medications for heart and respiratory support. In the second visit, the patient suffered from bacteremia and heart failure, with acute kidney failure and gastrointestinal bleeding. Treatments included blood transfusions and medications for infection and heart rhythm management.
+
+   - **Patient #22849:**
+     Initially, this patient dealt with infections related to urinary catheters and sepsis, alongside kidney failure and multiple sclerosis. They underwent catheterization and received medications for infection and neurological conditions. The second visit included gallbladder issues and further infections, with respiratory complications and multiple sclerosis persisting. Procedures included gallbladder aspiration and thoracentesis. By the third visit, the patient faced septicemia and acute respiratory failure, with ongoing kidney issues and multiple sclerosis, requiring intensive respiratory support and transfusions.
+
+2. **Selection of the Most Suitable Patient:**
+
+   - **Patient #4688** is the most plausible candidate for receiving C08C. This patient has a history of cardiovascular issues, including heart failure and hypertension, which are relevant to the use of C08C. The presence of chronic kidney disease and peripheral artery disease further supports the potential benefit of C08C, as it can help manage hypertension and improve cardiovascular outcomes.
+
+3. **Generate Counterfactual Data for the Selected Patient:**
+
+   ---
+   Counterfactual Data for Patient #4688:
+   
+   First visit:
+   Original diagnoses: [@Acute pancreatitis@, @Cardiac complications, not elsewhere classified@, @Subendocardial infarction, initial episode of care@, @Intestinal infection due to Clostridium difficile@, @Congestive heart failure, unspecified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Hematemesis@, @Peritoneal adhesions (postoperative) (postinfection)@]
+   New diagnoses: [@Glaucoma stage, unspecified@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@]
+   Original procedures: [@Distal pancreatectomy@, @Total splenectomy@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Other lysis of peritoneal adhesions@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Thoracentesis@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Pulmonary artery wedge monitoring@]
+   New procedures: [@Re-entry operation (aorta)@]
+   Original medications: [A07D, C02A, N07B, C09C, C05A, D04A, J01C, C02D, N05A, N03A, C01C, N05B, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+   New medications: [C08C, C09X]
+
+   Second visit:
+   Original diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Hemorrhage complicating a procedure@, @Acute posthemorrhagic anemia@, @Unspecified procedure as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Unspecified essential hypertension@, @Iron deficiency anemia, unspecified@]
+   New diagnoses: [@Proteinuria@]
+   Original procedures: [@Other (peripheral) vascular shunt or bypass@, @Transfusion of packed cells@]
+   New procedures: [@Percutaneous vertebroplasty@]
+   Original medications: [C02A, N07B, A10B, A02A, C02D, N05A, N03A, N05B, J01M, A10A, N06A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, A12C, B01A, A06A]
+   New medications: [C08C, C02A]
+   ---

@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01X.
+- We also have a list of medical variables possibly associated with J01X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Other specified congenital anomalies of brain@, @Vascular disorders of male genital organs@, @Rheumatic aortic stenosis@, @Closed fracture of shaft of humerus@, @Accidental fall from commode@, @Asthma, unspecified type, with status asthmaticus@, @Infection with microorganisms without mention of resistance to multiple drugs@, @Acute myeloid leukemia, in remission@].
+Procedures: [@Injection or infusion of oxazolidinone class of antibiotics@, @Closure of fistula of large intestine@, @Closed reduction of fracture without internal fixation, humerus@, @Removal of ocular contents with synchronous implant into scleral shell@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Excision of cyst of epididymis@, @Ureterotomy@].
+Medications: [J01A, M01C, J02A, A12C, J01G, A16A, C03X, D01A, L01B, D06B, D06A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #22587:
+First visit
+Diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Atrial fibrillation@, @Gout, unspecified@, @Unspecified essential hypertension@, @Automatic implantable cardiac defibrillator in situ@, @Aortocoronary bypass status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@, @Arthrocentesis@]
+Medications: [G04C, D11A, M04A, A10B, B03B, A07E, J01C, J01M, N05C, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Other postoperative infection@, @Pulmonary collapse@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Gout, unspecified@, @Polycystic kidney, unspecified type@, @Fitting and adjustment of cardiac pacemaker@, @Obesity, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Transfusion of packed cells@]
+Medications: [G04C, M01A, D11A, A10B, N07A, B03B, A07E, C02D, J01D, C01C, R01A, J01M, N01A, A10A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #4833:
+First visit
+Diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Acute kidney failure with lesion of tubular necrosis@, @Cardiac arrest@, @Atrial fibrillation@, @Chronic kidney disease, unspecified@, @Rhabdomyolysis@, @Defibrination syndrome@, @Thrombocytopenia, unspecified@, @Acidosis@, @Hyperpotassemia@, @Unspecified pleural effusion@, @Myelopathy in other diseases classified elsewhere@, @Other musculoskeletal symptoms referable to limbs@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypocalcemia@, @Regional enteritis of large intestine@, @Knee joint replacement@, @Other chronic nonalcoholic liver disease@, @Long-term (current) use of insulin@, @Severe sepsis@]
+Procedures: [@Other exploration and decompression of spinal canal@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Cardiopulmonary resuscitation, not otherwise specified@, @Infusion of vasopressor agent@, @Other electric countershock of heart@]
+Medications: [C03B, J02A, C05A, V03A, B02B, A07E, C01B, J01C, C01C, N05B, R01A, A10A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Atrial fibrillation@, @Chronic kidney disease, unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Thrombocytopenia, unspecified@, @Mitral valve disorders@, @Acidosis@, @Hyperosmolality and/or hypernatremia@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Severe sepsis@, @Chronic obstructive asthma, unspecified@, @Other chronic pulmonary heart diseases@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Swelling, mass, or lump in chest@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Right bundle branch block and left anterior fascicular block@, @Infection with microorganisms resistant to penicillins@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@, @Closed [endoscopic] biopsy of bronchus@]
+Medications: [C05A, V03A, D07A, B02B, A07E, J01C, C02D, R01A, J01M, A10A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #27639:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Hydronephrosis@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anemia, unspecified@, @Other specified anomalies of kidney@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [N06D, A07A, A12B, B05C, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Acute respiratory failure@, @Septic shock@, @Pneumonia, organism unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure, unspecified@, @Acute systolic heart failure@, @Urinary tract infection, site not specified@, @Severe sepsis@, @Cardiac arrest@, @Congestive heart failure, unspecified@, @Unspecified essential hypertension@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Cardiopulmonary resuscitation, not otherwise specified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N06D, D06A, A04A, A02A, C02D, C09A, C01C, J01M, N05C, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #22587:**
+  - **First Visit:** This patient presents with a history of cardiovascular issues, including atrial fibrillation and hypertension, alongside diabetes and gout. They have undergone significant cardiac procedures such as aortocoronary bypass and have an implantable cardiac defibrillator. Their current treatment includes a variety of medications for managing cardiovascular health, diabetes, and infections.
+  - **Second Visit:** The patient's cardiovascular concerns persist, with coronary artery disease and hypertension being prominent. They also have complications like obesity and prostate hypertrophy. The treatment plan continues to focus on cardiovascular and metabolic health, with additional procedures like coronary artery bypass.
+
+- **Patient #4833:**
+  - **First Visit:** This patient is experiencing severe systemic infections, including septicemia, and complications like acute kidney failure and cardiac arrest. They have a complex medical history involving chronic kidney disease and severe sepsis. Management includes intensive procedures like mechanical ventilation and hemodialysis, with medications addressing infections and cardiovascular stability.
+  - **Second Visit:** The patient continues to battle severe infections and sepsis, alongside chronic conditions like atrial fibrillation and chronic kidney disease. The treatment remains intensive, with ongoing mechanical ventilation and cardiovascular support, indicating a critical and complex medical state.
+
+- **Patient #27639:**
+  - **First Visit:** The patient is dealing with systemic infections and kidney-related issues, including septicemia and acute kidney failure. They also have diabetes and mental health concerns. Their treatment involves supportive care and managing infections and metabolic conditions.
+  - **Second Visit:** The patient's condition has escalated to include respiratory failure and septic shock, alongside ongoing kidney and heart issues. The management is intensive, involving mechanical ventilation and resuscitation, highlighting the severity of their health status.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #4833** is the most suitable candidate for receiving J01X. This decision is based on their severe systemic infections and sepsis, which align with the potential benefits of J01X, an antibiotic class. Their complex medical history, including chronic kidney disease and atrial fibrillation, suggests a need for robust infection management, making J01X a plausible addition to their treatment regimen.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #4833:
+
+First visit:
+Original diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Acute kidney failure with lesion of tubular necrosis@, @Cardiac arrest@, @Atrial fibrillation@, @Chronic kidney disease, unspecified@, @Rhabdomyolysis@, @Defibrination syndrome@, @Thrombocytopenia, unspecified@, @Acidosis@, @Hyperpotassemia@, @Unspecified pleural effusion@, @Myelopathy in other diseases classified elsewhere@, @Other musculoskeletal symptoms referable to limbs@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypocalcemia@, @Regional enteritis of large intestine@, @Knee joint replacement@, @Other chronic nonalcoholic liver disease@, @Long-term (current) use of insulin@, @Severe sepsis@]
+New diagnoses: [@Infection with microorganisms without mention of resistance to multiple drugs@]
+Original procedures: [@Other exploration and decompression of spinal canal@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Cardiopulmonary resuscitation, not otherwise specified@, @Infusion of vasopressor agent@, @Other electric countershock of heart@]
+New procedures: [@Injection or infusion of oxazolidinone class of antibiotics@]
+Original medications: [C03B, J02A, C05A, V03A, B02B, A07E, C01B, J01C, C01C, N05B, R01A, A10A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, A12C, B01A, A02B]
+New medications: [J01X, L01B]
+
+Second visit:
+Original diagnoses: [@Atrial fibrillation@, @Chronic kidney disease, unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Thrombocytopenia, unspecified@, @Mitral valve disorders@, @Acidosis@, @Hyperosmolality and/or hypernatremia@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Severe sepsis@, @Chronic obstructive asthma, unspecified@, @Other chronic pulmonary heart diseases@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Swelling, mass, or lump in chest@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Right bundle branch block and left anterior fascicular block@, @Infection with microorganisms resistant to penicillins@]
+New diagnoses: [@Acute myeloid leukemia, in remission@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@, @Closed [endoscopic] biopsy of bronchus@]
+New procedures: [@Excision of lesion or tissue of spleen@]
+Original medications: [C05A, V03A, D07A, B02B, A07E, J01C, C02D, R01A, J01M, A10A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01X, M01C]
+---

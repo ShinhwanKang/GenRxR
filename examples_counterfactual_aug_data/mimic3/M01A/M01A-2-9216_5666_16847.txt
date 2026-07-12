@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (M01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed M01A.
+- We also have a list of medical variables possibly associated with M01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tracheoesophageal fistula@, @Closed fracture of unspecified part of upper end of humerus@, @Asthma, unspecified type, with status asthmaticus@, @Congenital insufficiency of aortic valve@, @Acquired cardiac septal defect@, @Adhesive pericarditis@, @Benign neoplasm of heart@, @Rupture of chordae tendineae@, @Malignant neoplasm of lower third of esophagus@, @Secondary malignant neoplasm of genital organs@].
+Procedures: [@Anastomosis of small intestine to rectal stump@, @Bilateral nephrectomy@, @Open and other replacement of pulmonary valve with tissue graft@, @Other skeletal x-ray of pelvis and hip@, @Removal of ocular contents with synchronous implant into scleral shell@, @Radical vulvectomy@, @Closure of fistula of diaphragm@, @Suture of laceration of scrotum and tunica vaginalis@, @Thymectomy, not otherwise specified@, @Local excision of other lesion or tissue of esophagus@].
+Medications: [V04C, N07A, N02A, A06A, A12A, C01E, N01A, N02B, B05C, N01B, G03X].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9216:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Dehydration@, @Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Gastroparesis@, @Background diabetic retinopathy@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Anemia in chronic kidney disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C02A, C09C, A03F, B02B, D04A, A04A, C02D, N05A, N05B, A10A, C07A, B05C, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Acute posthemorrhagic anemia@, @Acute gastritis, with hemorrhage@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Dehydration@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Gastroparesis@, @Esophagitis, unspecified@, @Background diabetic retinopathy@, @Pure hypercholesterolemia@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@]
+Medications: [C02A, C09C, A03F, B03B, D04A, A04A, A10A, C10A, A12B, C07A, B05C, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Other specified gastritis, with hemorrhage@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Acute kidney failure, unspecified@, @Rhabdomyolysis@, @Gastroparesis@, @Polyneuropathy in diabetes@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [C09C, A03F, B03B, D04A, A04A, A02A, N05A, A10A, N02A, C07A, B05C, A12C, A06A, A02B]
+
+Patient #5666:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute respiratory failure@, @Cardiac arrest@, @Defibrination syndrome@, @Acidosis@, @Acute and subacute necrosis of liver@, @Cirrhosis of liver without mention of alcohol@, @Acute kidney failure, unspecified@, @Hemorrhage of gastrointestinal tract, unspecified@, @Severe sepsis@, @Metabolic encephalopathy@, @Portal hypertension@, @Unspecified osteomyelitis, other specified sites@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other endoscopy of small intestine@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@, @Infusion of vasopressor agent@]
+Medications: [J01C, C01C, N05C, A07A, A12A, B05C, A01A, A06A, A02B]
+Second visit
+Diagnoses: [@Angiodysplasia of stomach and duodenum with hemorrhage@, @Cirrhosis of liver without mention of alcohol@, @Hepatitis, unspecified@, @Acute vascular insufficiency of intestine@, @Acute posthemorrhagic anemia@, @Hepatic encephalopathy@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@]
+Medications: [C03D, N05B, C03C, A12B, C07A, B05C, A12C, A06A, A02B]
+
+Patient #16847:
+First visit
+Diagnoses: [@Acute and subacute necrosis of liver@, @Acute kidney failure with other specified pathological lesion in kidney@, @Hepatic encephalopathy@, @Cellulitis and abscess of leg, except foot@, @Chronic hepatitis C without mention of hepatic coma@, @Acute pancreatitis@, @Unspecified protein-calorie malnutrition@]
+Procedures: [@Closed biopsy of skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@]
+Medications: [D06B, A07D, J05A, J01F, C03D, D06A, C01E, D01A, C05A, B02B, D04A, C01B, J01C, N05B, J01M, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, B05C, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Human immunodeficiency virus [HIV] disease@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Disseminated candidiasis@, @Other specified alveolar and parietoalveolar pneumonopathies@, @Acute respiratory failure@, @Urinary tract infection, site not specified@]
+Procedures: [@Insertion of endotracheal tube@, @Other local excision or destruction of lesion or tissue of lung@, @Transpleural thoracoscopy@, @Closed (percutaneous) [needle] biopsy of liver@, @Hemodialysis@, @Closed [endoscopic] biopsy of bronchus@, @Closed biopsy of skin and subcutaneous tissue@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [J02A, C03A, J05A, J01F, C03D, D06A, D01A, C05A, J01E, V03A, D07A, B02B, A07E, D04A, A02A, J01C, N05A, C01C, N05B, R01A, J01M, N01A, N06A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing M01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving M01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received M01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [M01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #9216:**
+This patient has a complex medical history primarily involving diabetes and its complications, including neurological, renal, and ophthalmic manifestations. They also suffer from chronic kidney disease, hypertension, and anemia. Across their visits, acute kidney failure and gastrointestinal issues such as gastritis and gastroparesis are recurrent. Treatments have included venous catheterization and blood transfusions, with medications addressing diabetes, hypertension, and anemia. The patient's chronic pain or inflammation management could potentially benefit from M01A, especially considering their recurrent kidney issues and anemia.
+
+**Patient #5666:**
+This patient presents with severe systemic conditions, including septicemia, septic shock, and acute respiratory failure, leading to cardiac arrest and liver issues. They have undergone invasive procedures like mechanical ventilation and endotracheal intubation. Their medication regimen includes antibiotics, diuretics, and treatments for liver and gastrointestinal conditions. M01A might be considered if inflammation or pain management becomes a priority, but the patient's critical condition and liver issues may complicate this.
+
+**Patient #16847:**
+The patient has a history of liver and kidney issues, complicated by infections such as HIV and septicemia. They have undergone various biopsies and mechanical ventilation. Their medication profile is extensive, addressing infections, liver conditions, and respiratory issues. Given their complex infectious and hepatic profile, introducing M01A could be challenging due to potential liver-related contraindications.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #9216** is the most plausible candidate for receiving M01A. This patient deals with chronic pain and inflammation due to diabetes-related complications and kidney disease. M01A could potentially help manage these symptoms, improving their quality of life.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #9216:
+
+First visit:
+Original diagnoses: [@Acute kidney failure, unspecified@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Dehydration@, @Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Gastroparesis@, @Background diabetic retinopathy@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Anemia in chronic kidney disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [C02A, C09C, A03F, B02B, D04A, A04A, C02D, N05A, N05B, A10A, C07A, B05C, A12C, A06A, A02B]
+New medications: [M01A, V04C]
+
+Second visit:
+Original diagnoses: [@Acute kidney failure, unspecified@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Acute posthemorrhagic anemia@, @Acute gastritis, with hemorrhage@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Dehydration@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Gastroparesis@, @Esophagitis, unspecified@, @Background diabetic retinopathy@, @Pure hypercholesterolemia@, @Iron deficiency anemia, unspecified@]
+New diagnoses: []
+Original procedures: [@Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [C02A, C09C, A03F, B03B, D04A, A04A, A10A, C10A, A12B, C07A, B05C, A12C, B01A, A02B]
+New medications: [M01A, N07A]
+
+Third visit:
+Original diagnoses: [@Other specified gastritis, with hemorrhage@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Acute kidney failure, unspecified@, @Rhabdomyolysis@, @Gastroparesis@, @Polyneuropathy in diabetes@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Iron deficiency anemia, unspecified@]
+New diagnoses: []
+Original procedures: [@Transfusion of packed cells@]
+New procedures: []
+Original medications: [C09C, A03F, B03B, D04A, A04A, A02A, N05A, A10A, N02A, C07A, B05C, A12C, A06A, A02B]
+New medications: [M01A, N02B]
+---

@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N02A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N02A.
+- We also have a list of medical variables possibly associated with N02A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of pubis@, @Closed fracture of one rib@, @Accidental fall from ladder@, @Pleurodynia@, @Traumatic pneumothorax without mention of open wound into thorax@, @Suicide and self-inflicted injury by cutting and piercing instrument@, @Unspecified acute appendicitis@, @Hallucinations@, @Head injury, unspecified@, @Contusion of lung without mention of open wound into thorax@].
+Procedures: [@Repair of vertebral fracture@, @Fasciotomy@, @Removal of implanted devices from bone, femur@, @Insertion or replacement of (cement) spacer@, @Lumbar and lumbosacral fusion of the anterior column, posterior technique@, @Thoracoscopic lobectomy of lung@, @Closed reduction of fracture without internal fixation, tibia and fibula@, @Removal of (cement) spacer@, @Other destruction of lesion of liver@, @Open heart valvuloplasty of mitral valve without replacement@].
+Medications: [C09X, N01B, G03X, A04A, L01D, L01A, N02C, G02C, P01B, N07A, J01D].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10494199:
+First visit
+Diagnoses: [@Post term pregnancy, delivered, with or without mention of antepartum condition@, @Other current conditions classifiable elsewhere of mother, delivered, with or without mention of antepartum condition@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@, @Carrier or suspected carrier of group B streptococcus@]
+Procedures: [@Medical induction of labor@, @Other artificial rupture of membranes@, @Repair of other current obstetric laceration@]
+Medications: [J07A, C01E, A02A, A12A, N02B, A06A]
+Second visit
+Diagnoses: [@Post term pregnancy, delivered, with or without mention of antepartum condition@, @Transient hypertension of pregnancy, delivered , with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@]
+Procedures: [@Repair of other current obstetric laceration@, @Other artificial rupture of membranes@]
+Medications: [J07A, R05D, C05A, C01E, A02A, N02B, A06A]
+
+Patient #10385370:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Chronic total occlusion of coronary artery@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Coronary arteriography using two catheters@]
+Medications: [C02C, C03A, C01D, C08C, C01E, C09A, A12B, C10A, N06A, A02A, C07A, A01A, N02B, B01A]
+Second visit
+Diagnoses: [@Hypertensive heart disease with heart failure@, @Acute diastolic (congestive) heart failure@, @Other persistent atrial fibrillation@, @Unspecified atrial flutter@, @Elevation of levels of liver transaminase levels@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Benign prostatic hyperplasia without lower urinary tract symptoms@, @Rash and other nonspecific skin eruption@, @Hyperlipidemia, unspecified@, @Presence of coronary angioplasty implant and graft@, @Personal history of nicotine dependence@, @Long term (current) use of anticoagulants@]
+Procedures: [@Ultrasonography of Heart with Aorta, Transesophageal@, @Restoration of Cardiac Rhythm, Single@]
+Medications: [C07A, A12C]
+Third visit
+Diagnoses: [@Occlusion and stenosis of left carotid artery@, @Essential (primary) hypertension@, @Personal history of nicotine dependence@, @Unspecified atrial fibrillation@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Patient room in hospital as the place of occurrence of the external cause@, @Hypokalemia@, @Hypomagnesemia@, @Hyperlipidemia, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+Procedures: [@Dilation of Left Internal Carotid Artery with Drug-eluting Intraluminal Device, Percutaneous Approach@]
+Medications: [C03B, G04C, C01D, C08C, C02D, A02A, C07A, A12A, A02B, A12C, B01A, A06A]
+
+Patient #10180134:
+First visit
+Diagnoses: [@Non-ST elevation (NSTEMI) myocardial infarction@, @End stage renal disease@, @Cardiac tamponade@, @Cardiogenic shock@, @Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease@, @Pleural effusion, not elsewhere classified@, @Pericardial effusion (noninflammatory)@, @Acute posthemorrhagic anemia@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Hyperlipidemia, unspecified@, @Old myocardial infarction@, @Dependence on renal dialysis@, @Nicotine dependence, cigarettes, uncomplicated@, @Hypoxemia@, @Encounter for immunization@, @Benign prostatic hyperplasia without lower urinary tract symptoms@, @Bacteriuria@, @Surgical operation with anastomosis, bypass or graft as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Coronary angioplasty status@, @Family history of ischemic heart disease and other diseases of the circulatory system@]
+Procedures: [@Bypass Coronary Artery, One Artery from Left Internal Mammary, Open Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@, @Bypass Coronary Artery, Three Arteries from Aorta with Autologous Venous Tissue, Open Approach@, @Excision of Left Saphenous Vein, Percutaneous Endoscopic Approach@, @Excision of Right Saphenous Vein, Percutaneous Endoscopic Approach@, @Drainage of Pericardial Cavity, Open Approach@, @Performance of Cardiac Output, Continuous@, @Drainage of Left Pleural Cavity with Drainage Device, Open Approach@, @Fluoroscopy of Left Internal Mammary Bypass Graft using Other Contrast@, @Fluoroscopy of Multiple Coronary Artery Bypass Grafts using Other Contrast@, @Performance of Urinary Filtration, Multiple@]
+Medications: [A03B, V03A, R05C, R01A, N05C, C01D, N01A, C08C, C02D, D04A, C01B, H04A, C03C, C10A, A10A, A07A, A02A, C07A, A01A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Myocardial infarction type 2@, @Acute on chronic systolic (congestive) heart failure@, @End stage renal disease@, @Acute respiratory failure with hypoxia@, @Supraventricular tachycardia@, @Hypertensive heart and chronic kidney disease with heart failure and with stage 5 chronic kidney disease, or end stage renal disease@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Old myocardial infarction@, @Dependence on renal dialysis@, @Presence of aortocoronary bypass graft@, @Tobacco use@, @Insomnia, unspecified@, @Anemia, unspecified@, @Hyperlipidemia, unspecified@, @Benign prostatic hyperplasia without lower urinary tract symptoms@]
+Procedures: [@Fluoroscopy of Multiple Coronary Arteries using Other Contrast@, @Fluoroscopy of Left Internal Mammary Bypass Graft using Other Contrast@, @Fluoroscopy of Multiple Coronary Artery Bypass Grafts using Other Contrast@, @Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@]
+Medications: [A11C, C02D, C01B, A02A, A12C, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N02A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N02A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N02A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N02A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #10494199:
+This patient recently experienced childbirth, with conditions related to post-term pregnancy and perineal lacerations. The medical interventions included labor induction and repair of obstetric lacerations. Medications were primarily focused on managing pain, hypertension, and gastrointestinal issues. Given the context of childbirth and associated pain, prescribing N02A, an analgesic, could be considered appropriate for managing post-delivery pain.
+
+Patient #10385370:
+This patient has a complex cardiovascular history with coronary artery disease, hypertension, and hyperlipidemia. They underwent multiple cardiac procedures, including angioplasty and stent placements. Medications were aimed at managing heart conditions, blood pressure, and cholesterol levels. The patient also has a history of heart failure and atrial fibrillation. Given the extensive cardiovascular issues, N02A might be considered for pain management, especially post-procedural, but caution is advised due to potential cardiovascular side effects.
+
+Patient #10180134:
+This patient presents with severe cardiovascular and renal conditions, including myocardial infarction, end-stage renal disease, and heart failure. They underwent coronary bypass surgery and other cardiac interventions. Medications included treatments for heart conditions, hypertension, and renal support. Given the severity of the conditions and the presence of renal disease, prescribing N02A could be risky due to potential renal side effects and interactions with existing medications.
+
+2. Selection of the Most Suitable Patient:
+Patient #10494199 is the most plausible candidate for receiving N02A. The patient recently delivered a baby and experienced perineal lacerations, conditions that can cause significant pain. N02A, being an analgesic, could be beneficial for managing post-delivery pain, especially considering the absence of severe comorbidities that contraindicate its use.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10494199:
+First visit:
+Original diagnoses: [@Post term pregnancy, delivered, with or without mention of antepartum condition@, @Other current conditions classifiable elsewhere of mother, delivered, with or without mention of antepartum condition@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@, @Carrier or suspected carrier of group B streptococcus@]
+New diagnoses: [@Post term pregnancy, delivered, with or without mention of antepartum condition@, @Other current conditions classifiable elsewhere of mother, delivered, with or without mention of antepartum condition@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@, @Carrier or suspected carrier of group B streptococcus@, @Pleurodynia@]
+Original procedures: [@Medical induction of labor@, @Other artificial rupture of membranes@, @Repair of other current obstetric laceration@]
+New procedures: [@Medical induction of labor@, @Other artificial rupture of membranes@, @Repair of other current obstetric laceration@]
+Original medications: [J07A, C01E, A02A, A12A, N02B, A06A]
+New medications: [N02A, J07A, C01E, A02A, A12A, N02B, A06A]
+
+Second visit:
+Original diagnoses: [@Post term pregnancy, delivered, with or without mention of antepartum condition@, @Transient hypertension of pregnancy, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@]
+New diagnoses: [@Post term pregnancy, delivered, with or without mention of antepartum condition@, @Transient hypertension of pregnancy, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Pleurodynia@]
+Original procedures: [@Repair of other current obstetric laceration@, @Other artificial rupture of membranes@]
+New procedures: [@Repair of other current obstetric laceration@, @Other artificial rupture of membranes@]
+Original medications: [J07A, R05D, C05A, C01E, A02A, N02B, A06A]
+New medications: [N02A, J07A, R05D, C05A, C01E, A02A, N02B, A06A]
+---

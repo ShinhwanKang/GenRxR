@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (P01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed P01A.
+- We also have a list of medical variables possibly associated with P01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Vascular disorders of male genital organs@, @Lyme Disease@, @Amphetamine or related acting sympathomimetic abuse, unspecified@, @Encounter for antineoplastic immunotherapy@, @Acute myeloid leukemia, in remission@, @Poisoning by heroin@, @Tumor lysis syndrome@, @Peripheral stem cells replaced by transplant@, @Alcoholic liver damage, unspecified@, @Mucositis (ulcerative) due to antineoplastic therapy@].
+Procedures: [@Open and other multiple segmental resection of large intestine@, @Removal of nail, nail bed, or nail fold@, @Blepharorrhaphy@, @Injection of other agent into spinal canal@, @Biopsy of pericardium@, @Incision and drainage of scrotum and tunica vaginalis@, @Diagnostic ultrasound of peripheral vascular system@, @Biopsy of bone marrow@, @Biopsy of heart@, @Open total intra-abdominal colectomy@].
+Medications: [A16A, L01A, L01C, L01D, J02A, D06B, L01B, A07E, A06A, P01B, J05A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #30671:
+First visit
+Diagnoses: [@Congenital insufficiency of aortic valve@, @Hemorrhage complicating a procedure@]
+Procedures: [@Open and other replacement of aortic valve@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous intra-arterial blood gas monitoring@, @Transfusion of platelets@, @Transfusion of other serum@]
+Medications: [M01A, C01E, N07A, A03F, C01D, C02D, J01D, C01C, N01A, A10A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute pericarditis, unspecified@, @Hemorrhage complicating a procedure@, @Hemopericardium@, @Long-term (current) use of anticoagulants@, @Heart valve replaced by other means@, @Anemia of other chronic disease@]
+Procedures: [@Thoracoscopic decortication of lung@, @Right heart cardiac catheterization@, @Other incision of pleura@, @Coronary arteriography using a single catheter@, @Pericardiocentesis@, @Thoracentesis@]
+Medications: [A03B, C01E, R05C, B03B, N05C, A12A, N02A, A01A, N02B, A12C, B01A, A06A]
+
+Patient #10375:
+First visit
+Diagnoses: [@Abdominal aneurysm without mention of rupture@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified essential hypertension@]
+Procedures: [@Endovascular implantation of other graft in abdominal aorta@, @Endarterectomy, lower limb arteries@, @Procedure on single vessel@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of oxazolidinone class of antibiotics@]
+Medications: [J01X, D04A, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute pancreatitis@, @Calculus of gallbladder and bile duct without cholecystitis, with obstruction@, @Acute respiratory failure@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Disseminated candidiasis@, @Urinary tract infection, site not specified@, @Unspecified pleural effusion@, @Atrial fibrillation@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, unspecified@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Temporary tracheostomy@, @Endoscopic sphincterotomy and papillotomy@, @Endoscopic removal of stone(s) from biliary tract@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Injection or infusion of oxazolidinone class of antibiotics@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Diagnostic ultrasound of heart@, @Spinal tap@, @Venous catheterization, not elsewhere classified@, @Other bronchoscopy@, @Thoracentesis@]
+Medications: [J02A, J01X, D01A, D04A, J01C, C02D, J01D, N05A, C01C, N05B, R01A, N01A, N06A, N05C, R03A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Diverticulosis of colon with hemorrhage@, @Atrial fibrillation@, @Cerebral artery occlusion, unspecified with cerebral infarction@, @Urinary tract infection, site not specified@, @Acute posthemorrhagic anemia@, @Coronary atherosclerosis of native coronary artery@, @Personal history of malignant neoplasm of large intestine@, @Unspecified essential hypertension@, @Infection with microorganisms with resistance to multiple drugs@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@]
+Procedures: [@Transfusion of packed cells@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Other endoscopy of small intestine@, @Colonoscopy@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [N06B, B02B, C01B, C02D, J01D, N05B, J01M, N06A, N05C, A07A, A12A, C03C, A12B, C07A, B05C, A01A, A12C, A06A, A02B]
+
+Patient #7138:
+First visit
+Diagnoses: [@Diabetes with other specified manifestations, type II or unspecified type, uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acidosis@, @Injury to bladder and urethra, without mention of open wound into cavity@, @End stage renal disease@, @Anemia in chronic kidney disease@, @Alcoholic cirrhosis of liver@, @Other and unspecified alcohol dependence, in remission@, @Thrombocytopenia, unspecified@, @Unspecified accident@, @Accidents occurring in residential institution@, @Reaction to spinal or lumbar puncture@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@]
+Procedures: [@Spinal tap@]
+Medications: [A11C, B03B, J01D, C09A, A10A, N02A, A12B, C07A, B05C, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Portal hypertension@, @Unspecified disorder of kidney and ureter@, @Anemia, unspecified@, @Alcoholic cirrhosis of liver@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Acquired coagulation factor deficiency@, @Other and unspecified alcohol dependence, unspecified@]
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Percutaneous abdominal drainage@]
+Medications: [C03D, B03B, J01M, C07A, B05C, A12C, A02B]
+Third visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Portal hypertension@, @Other specified intestinal malabsorption@, @Alcohol abuse, in remission@, @Benign neoplasm of colon@, @Other specified disorders of intestine@]
+Procedures: [@Transfusion of packed cells@, @Other endoscopy of small intestine@, @Endoscopic excision or destruction of lesion or tissue of esophagus@, @Colonoscopy@]
+Medications: [C03D, B03B, B02B, N05C, C07A, B05C, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing P01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving P01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received P01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [P01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #30671:**
+During the first visit, this patient underwent significant cardiac procedures, including aortic valve replacement and extracorporeal circulation, due to congenital aortic valve insufficiency and procedural hemorrhage. The patient was treated with a variety of medications, including those for heart conditions and pain management. In the second visit, the patient experienced complications such as acute pericarditis and hemopericardium, likely related to previous cardiac interventions. The patient continued to be on anticoagulants, indicating ongoing management of cardiovascular issues.
+
+**Patient #10375:**
+This patient has a history of cardiovascular issues, including an abdominal aneurysm and atrial fibrillation, managed through endovascular procedures and medications for hypertension and infection. The second visit was marked by acute pancreatitis and respiratory failure, alongside infections related to vascular devices, necessitating intensive interventions like mechanical ventilation and nutritional support. In the third visit, the patient dealt with diverticulosis with hemorrhage and cerebral artery occlusion, requiring blood transfusions and further vascular management. The patient’s history of malignancy suggests a complex medical background.
+
+**Patient #7138:**
+This patient has chronic conditions related to diabetes and kidney disease, with complications like acidosis and anemia. Alcoholic cirrhosis and portal hypertension are prominent, leading to procedures addressing esophageal varices and abdominal issues. The second visit continued to focus on liver-related complications and anemia management. By the third visit, the patient faced ongoing liver cirrhosis and intestinal malabsorption, with interventions focusing on gastrointestinal and hematological stability.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #7138** is the most plausible candidate for receiving P01A. This patient’s chronic liver and gastrointestinal issues, combined with a history of alcohol dependence and anemia, align with the potential benefits of P01A, which is often associated with managing complex systemic conditions and infections.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #7138:
+First visit:
+Original diagnoses: [@Diabetes with other specified manifestations, type II or unspecified type, uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acidosis@, @Injury to bladder and urethra, without mention of open wound into cavity@, @End stage renal disease@, @Anemia in chronic kidney disease@, @Alcoholic cirrhosis of liver@, @Other and unspecified alcohol dependence, in remission@, @Thrombocytopenia, unspecified@, @Unspecified accident@, @Accidents occurring in residential institution@, @Reaction to spinal or lumbar puncture@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@]
+New diagnoses: [@Alcoholic liver damage, unspecified@]
+Original procedures: [@Spinal tap@]
+New procedures: [@Diagnostic ultrasound of peripheral vascular system@]
+Original medications: [A11C, B03B, J01D, C09A, A10A, N02A, A12B, C07A, B05C, A12C, B01A, A06A, A02B]
+New medications: [P01A, L01A]
+
+Second visit:
+Original diagnoses: [@Portal hypertension@, @Unspecified disorder of kidney and ureter@, @Anemia, unspecified@, @Alcoholic cirrhosis of liver@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Acquired coagulation factor deficiency@, @Other and unspecified alcohol dependence, unspecified@]
+New diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Percutaneous abdominal drainage@]
+New procedures: [@Biopsy of bone marrow@]
+Original medications: [C03D, B03B, J01M, C07A, B05C, A12C, A02B]
+New medications: [P01A, L01C]
+
+Third visit:
+Original diagnoses: [@Alcoholic cirrhosis of liver@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Portal hypertension@, @Other specified intestinal malabsorption@, @Alcohol abuse, in remission@, @Benign neoplasm of colon@, @Other specified disorders of intestine@]
+New diagnoses: [@Acute myeloid leukemia, in remission@]
+Original procedures: [@Transfusion of packed cells@, @Other endoscopy of small intestine@, @Endoscopic excision or destruction of lesion or tissue of esophagus@, @Colonoscopy@]
+New procedures: [@Biopsy of heart@]
+Original medications: [C03D, B03B, B02B, N05C, C07A, B05C, A12C, A06A, A02B]
+New medications: [P01A, L01D]
+---

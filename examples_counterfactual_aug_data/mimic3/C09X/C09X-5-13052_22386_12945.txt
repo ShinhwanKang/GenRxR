@@ -1,0 +1,114 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C09X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C09X.
+- We also have a list of medical variables possibly associated with C09X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Systemic lupus erythematosus@, @Other specified peripheral vascular diseases@, @Chronic glomerulonephritis in diseases classified elsewhere@, @Other disorders of bone and cartilage@, @Abdominal pain, other specified site@, @Abdominal pain, unspecified site@, @End stage renal disease@, @Extrinsic asthma, unspecified@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@].
+Procedures: [@Removal of transplanted or rejected kidney@, @Injection of anesthetic into peripheral nerve for analgesia@, @Incision of peritoneum@, @Removal of peritoneal drainage device@, @Peritoneal dialysis@, @Hemodialysis@, @Phlebography of other specified sites using contrast material@, @Exploratory laparotomy@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Non-invasive mechanical ventilation@].
+Medications: [C02A, C02D, A07E, C08C, C07A, B01A, N02A, A04A, A11C, V03A, N03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #13052:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Mitral valve insufficiency and aortic valve stenosis@, @Chronic airway obstruction, not elsewhere classified@, @Rheumatic heart failure (congestive)@, @Atrial fibrillation@, @Other chronic pulmonary heart diseases@, @Coronary atherosclerosis of native coronary artery@, @Iron deficiency anemia, unspecified@, @Personal history of tobacco use@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Open and other replacement of aortic valve with tissue graft@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of one coronary artery@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [R03D, C01E, N07A, C05A, A07E, D04A, R01A, N01A, A10A, N06A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #22386:
+First visit
+Diagnoses: [@Acute kidney failure with lesion of tubular necrosis@, @Peritoneal abscess@, @Acute on chronic diastolic heart failure@, @Incisional ventral hernia with obstruction@, @Pulmonary collapse@, @Cardiac complications, not elsewhere classified@, @Intestinal infection due to Clostridium difficile@, @Infection and inflammatory reaction due to other internal prosthetic device, implant, and graft@, @Other respiratory complications@, @Acidosis@, @Mitral valve disorders@, @Hypoxemia@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Anemia, unspecified@, @Chronic kidney disease, unspecified@, @Pure hypercholesterolemia@, @Other specified diseases of hair and hair follicles@, @Chronic obstructive asthma, unspecified@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of tobacco use@, @Dermatitis due to drugs and medicines taken internally@, @Leukocytosis, unspecified@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@]
+Procedures: [@Open and other left hemicolectomy@, @Incisional hernia repair@, @Central venous catheter placement with guidance@]
+Medications: [H04A, R05C, A03F, C08C, C01D, D04A, A04A, C09A, R01A, J01M, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #12945:
+First visit
+Diagnoses: [@Cerebral embolism with cerebral infarction@, @Acute respiratory failure@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Pneumonia, organism unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Subendocardial infarction, initial episode of care@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Senile dementia, uncomplicated@, @Personal history of malignant neoplasm of breast@, @Anemia, unspecified@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous [endoscopic] gastrostomy [PEG]@]
+Medications: [S01E, C05A, A04A, C09A, C01C, N05B, R01A, N01A, R03A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Supraventricular premature beats@, @Anemia, unspecified@, @Other persistent mental disorders due to conditions classified elsewhere@, @Coronary atherosclerosis of native coronary artery@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+Medications: [B03B, C01D, C09A, C10A, C03C, C07A, A01A, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C09X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C09X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C09X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C09X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #13052:**
+This patient has a complex cardiac history, including a heart attack, valve issues, and heart failure, alongside chronic lung disease and anemia. They have undergone significant cardiac procedures, such as valve replacement and coronary artery bypass surgery. Their medication regimen includes treatments for heart conditions, respiratory issues, and anemia. Given the presence of heart failure and coronary artery disease, introducing C09X could potentially help manage their cardiovascular risk.
+
+**Patient #22386:**
+This patient presents with acute kidney failure and chronic kidney disease, complicated by heart failure and respiratory issues. They have undergone surgeries for hernia repair and central venous catheter placement. Their medication list includes treatments for heart conditions, respiratory issues, and diabetes. The presence of chronic kidney disease and heart failure makes them a potential candidate for C09X, which could help manage blood pressure and renal function.
+
+**Patient #12945:**
+This patient has experienced a stroke, heart failure, and respiratory failure, with a history of coronary artery disease and anemia. They have been treated with mechanical ventilation and nutritional support via a gastrostomy. Their medications address heart conditions, cholesterol, and anemia. In the second visit, the focus is on heart failure and coronary artery disease. Given their cardiovascular issues, C09X could be beneficial in managing their heart failure and reducing further cardiovascular risk.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #22386** is the most plausible candidate for receiving C09X. This decision is based on their combination of chronic kidney disease and heart failure, conditions that C09X can help manage by controlling blood pressure and potentially slowing the progression of renal disease.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #22386:
+First visit:
+Original diagnoses: [@Acute kidney failure with lesion of tubular necrosis@, @Peritoneal abscess@, @Acute on chronic diastolic heart failure@, @Incisional ventral hernia with obstruction@, @Pulmonary collapse@, @Cardiac complications, not elsewhere classified@, @Intestinal infection due to Clostridium difficile@, @Infection and inflammatory reaction due to other internal prosthetic device, implant, and graft@, @Other respiratory complications@, @Acidosis@, @Mitral valve disorders@, @Hypoxemia@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Anemia, unspecified@, @Chronic kidney disease, unspecified@, @Pure hypercholesterolemia@, @Other specified diseases of hair and hair follicles@, @Chronic obstructive asthma, unspecified@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of tobacco use@, @Dermatitis due to drugs and medicines taken internally@, @Leukocytosis, unspecified@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@]
+New diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@]
+Original procedures: [@Open and other left hemicolectomy@, @Incisional hernia repair@, @Central venous catheter placement with guidance@]
+New procedures: [@Peritoneal dialysis@, @Hemodialysis@]
+Original medications: [H04A, R05C, A03F, C08C, C01D, D04A, A04A, C09A, R01A, J01M, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C09X, C02A, C02D]
+---

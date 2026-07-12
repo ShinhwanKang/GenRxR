@@ -1,0 +1,140 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (B03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed B03A.
+- We also have a list of medical variables possibly associated with B03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Delusional disorder@, @Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Herpes zoster without mention of complication@, @Closed fracture of one rib@, @Paranoid type schizophrenia, unspecified@, @Swelling, mass, or lump in chest@, @Other specified disorders of liver@, @Sarcoidosis@, @Secondary thrombocytopenia@, @Other lymphedema@].
+Procedures: [@Hip bearing surface, metal-on-metal@, @Upper GI series@, @Barium swallow@, @Small bowel series@, @Bone graft, femur@, @Quadricepsplasty@, @Percutaneous cardiopulmonary bypass@, @Wide excision or destruction of lesion or tissue of bony palate@, @Other plastic repair of palate@, @Other excision of mouth@].
+Medications: [G02C, N01B, N02C, N06B, A05A, A11C, G04B, A02B, A06A, H03B, N06D].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10227305:
+First visit
+Diagnoses: [@Body Mass Index 50.0-59.9, adult@, @Cellulitis and abscess of trunk@, @Asthma, unspecified type, unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group B@, @Morbid obesity@]
+Procedures: [@Excisional debridement of wound, infection, or burn@]
+Medications: [D10A, D06A, M01A, J01C, C01E, J01M, J01D, A07A, A12A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Body mass index [BMI] 50.0-59.9, adult@, @Obesity complicating childbirth@, @Morbid (severe) obesity due to excess calories@, @Other specified complications of labor and delivery@, @Sciatica, unspecified side@, @37 weeks gestation of pregnancy@, @Single live birth@]
+Procedures: [@Extraction of Products of Conception, Low, Open Approach@, @Insertion of Contraceptive Device into Uterus, Via Natural or Artificial Opening@]
+Medications: [M03B, D06A, A03F, M01A, C01E, N05B, A04A, A02A, A12A, N02A, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Transient hypertension of pregnancy, delivered , with or without mention of antepartum condition@, @Body Mass Index 50.0-59.9, adult@, @Outcome of delivery, single liveborn@, @Other and unspecified noninfectious gastroenteritis and colitis@, @Other current conditions classifiable elsewhere of mother, delivered, with or without mention of antepartum condition@, @Obesity complicating pregnancy, childbirth, or the puerperium, delivered, with or without mention of antepartum condition@, @Obesity, unspecified@, @Asthma, unspecified type, unspecified@, @Sciatica@, @Secondary uterine inertia, delivered, with or without mention of antepartum condition@]
+Procedures: [@Low cervical cesarean section@, @Excision or destruction of lesion of fallopian tube@, @Medical induction of labor@]
+Medications: [G03A, J07A, M01A, C01E, A02A, A12A, N02A, N02B, B01A, A06A]
+
+Patient #10323739:
+First visit
+Diagnoses: [@Chronic viral hepatitis B without delta-agent@, @Immune thrombocytopenic purpura@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Hemoptysis@, @Hypo-osmolality and hyponatremia@, @Contact with and (suspected) exposure to COVID-19@, @Hypoxemia@, @Fatty (change of) liver, not elsewhere classified@]
+Procedures: [@Extirpation of Matter from Inferior Vena Cava, Percutaneous Approach@, @Extirpation of Matter from Left Common Iliac Vein, Percutaneous Approach@, @Extirpation of Matter from Right Common Iliac Vein, Percutaneous Approach@, @Extirpation of Matter from Left Femoral Vein, Percutaneous Approach@, @Extirpation of Matter from Right Femoral Vein, Percutaneous Approach@, @Dilation of Inferior Vena Cava, Percutaneous Approach@, @Dilation of Left Common Iliac Vein, Percutaneous Approach@, @Dilation of Right Common Iliac Vein, Percutaneous Approach@, @Dilation of Right Femoral Vein, Percutaneous Approach@, @Introduction of Other Thrombolytic into Peripheral Vein, Percutaneous Approach@]
+Medications: [A12A, A01A, B05C, B01A]
+Second visit
+Diagnoses: [@Immune thrombocytopenic purpura@, @Chronic viral hepatitis B without delta-agent@, @Iron deficiency anemia, unspecified@, @Nontraumatic hematoma of soft tissue@, @Personal history of other venous thrombosis and embolism@, @Long term (current) use of anticoagulants@, @Personal history of pulmonary embolism@]
+Procedures: [@Extirpation of Matter from Left Femoral Artery, Percutaneous Approach@, @Extirpation of Matter from Right Femoral Artery, Percutaneous Approach@, @Extirpation of Matter from Left Common Iliac Artery, Percutaneous Approach@, @Extirpation of Matter from Right Common Iliac Artery, Percutaneous Approach@, @Extirpation of Matter from Inferior Vena Cava, Percutaneous Approach@, @Insertion of Intraluminal Device into Inferior Vena Cava, Percutaneous Approach@, @Extraction of Iliac Bone Marrow, Percutaneous Approach, Diagnostic@]
+Medications: [D04A, C01B, A12A, B01A]
+
+Patient #10585646:
+First visit
+Diagnoses: [@Essential (primary) hypertension@, @Stenosis of other vascular prosthetic devices, implants and grafts, initial encounter@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Rheumatoid arthritis, unspecified@, @Fibromyalgia@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of nicotine dependence@]
+Procedures: [@Dilation of Left Peroneal Artery, Percutaneous Approach@, @Dilation of Left Femoral Artery using Drug-Coated Balloon, Percutaneous Approach@, @Dilation of Left Popliteal Artery, Percutaneous Approach@, @Dilation of Left Anterior Tibial Artery, Percutaneous Approach@]
+Medications: [N03A, A12B, N06A, A12C, B01A]
+Second visit
+Diagnoses: [@Hemiplegia and hemiparesis following cerebral infarction affecting right dominant side@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place or not applicable@, @Non-pressure chronic ulcer of other part of right foot with unspecified severity@, @Abnormal coagulation profile@, @Essential (primary) hypertension@, @Bacteriuria@, @Postprocedural fever@, @Personal history of other venous thrombosis and embolism@, @Long term (current) use of anticoagulants@, @Nicotine dependence, cigarettes, uncomplicated@, @Aphasia following cerebral infarction@, @Gastro-esophageal reflux disease without esophagitis@, @Major depressive disorder, single episode, unspecified@, @Rheumatoid arthritis, unspecified@, @Hyperlipidemia, unspecified@, @Fibromyalgia@]
+Procedures: [@Bypass Right External Iliac Artery to Lower Extremity Artery with Synthetic Substitute, Open Approach@, @Fluoroscopy of Abdominal Aorta using Other Contrast@, @Fluoroscopy of Right Lower Extremity Arteries using Other Contrast@]
+Medications: [B03B, N03A, A07A, A02A, A12A, A02B, N02A, B05C, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Embolism and thrombosis of arteries of the lower extremities@, @Hemiplegia, unspecified affecting right dominant side@, @Aphasia@, @Essential (primary) hypertension@, @Fibromyalgia@, @Major depressive disorder, single episode, unspecified@, @Nicotine dependence, cigarettes, uncomplicated@, @Gastro-esophageal reflux disease without esophagitis@, @Long term (current) use of anticoagulants@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Non-pressure chronic ulcer of other part of left foot with unspecified severity@, @Polyneuropathy, unspecified@, @Physical restraint status@]
+Procedures: [@Dilation of Right Femoral Artery with Four or More Intraluminal Devices, Percutaneous Approach@, @Dilation of Right Femoral Artery with Drug-eluting Intraluminal Device, using Drug-Coated Balloon, Percutaneous Approach@, @Fluoroscopy of Aorta and Bilateral Lower Extremity Arteries using Other Contrast@, @Introduction of Other Thrombolytic into Peripheral Artery, Percutaneous Approach@, @Introduction of Nutritional Substance into Upper GI, Via Natural or Artificial Opening@]
+Medications: [J01C, C01D, C02D, J01M, N03A, N06A, A07A, A12A, A01A, N02A, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing B03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving B03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received B03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [B03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10227305:**
+This patient has a history of severe obesity and related complications, including cellulitis, asthma, and sciatica. During their visits, they have undergone procedures related to childbirth and wound management. Their medication history includes treatments for pain, infections, and gastrointestinal issues. The patient's obesity and associated conditions are significant, but there is no direct indication of conditions like anemia or thrombocytopenia that would suggest a need for B03A, which is typically used for treating anemia.
+
+**Patient #10323739:**
+This patient presents with chronic viral hepatitis B, immune thrombocytopenic purpura, and a history of anemia. They have undergone numerous vascular procedures to manage complications related to their liver condition and blood disorders. Their medication regimen includes anticoagulants and supplements. The presence of thrombocytopenia and anemia makes this patient a potential candidate for B03A, as it is often used to manage anemia associated with chronic conditions.
+
+**Patient #10585646:**
+The patient has a complex medical history involving hypertension, rheumatoid arthritis, and a history of cerebral infarction, leading to hemiplegia and aphasia. They have undergone various vascular procedures and are on medications for hypertension, depression, and anticoagulation. While they have a history of anemia treatment, their primary issues are cardiovascular and neurological, with less emphasis on conditions directly related to B03A.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10323739** is the most plausible candidate for receiving B03A. This decision is based on their history of immune thrombocytopenic purpura and anemia, which aligns with the typical use of B03A for managing anemia, especially in the context of chronic liver disease and blood disorders.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10323739:
+
+First visit:
+Original diagnoses: [@Chronic viral hepatitis B without delta-agent@, @Immune thrombocytopenic purpura@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Hemoptysis@, @Hypo-osmolality and hyponatremia@, @Contact with and (suspected) exposure to COVID-19@, @Hypoxemia@, @Fatty (change of) liver, not elsewhere classified@]
+New diagnoses: [@Chronic viral hepatitis B without delta-agent@, @Immune thrombocytopenic purpura@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Hypo-osmolality and hyponatremia@, @Contact with and (suspected) exposure to COVID-19@, @Hypoxemia@, @Fatty (change of) liver, not elsewhere classified@, @Secondary thrombocytopenia@]
+Original procedures: [@Extirpation of Matter from Inferior Vena Cava, Percutaneous Approach@, @Extirpation of Matter from Left Common Iliac Vein, Percutaneous Approach@, @Extirpation of Matter from Right Common Iliac Vein, Percutaneous Approach@, @Extirpation of Matter from Left Femoral Vein, Percutaneous Approach@, @Extirpation of Matter from Right Femoral Vein, Percutaneous Approach@, @Dilation of Inferior Vena Cava, Percutaneous Approach@, @Dilation of Left Common Iliac Vein, Percutaneous Approach@, @Dilation of Right Common Iliac Vein, Percutaneous Approach@, @Dilation of Right Femoral Vein, Percutaneous Approach@, @Introduction of Other Thrombolytic into Peripheral Vein, Percutaneous Approach@]
+New procedures: [@Extirpation of Matter from Inferior Vena Cava, Percutaneous Approach@, @Extirpation of Matter from Left Common Iliac Vein, Percutaneous Approach@, @Extirpation of Matter from Right Common Iliac Vein, Percutaneous Approach@, @Extirpation of Matter from Left Femoral Vein, Percutaneous Approach@, @Extirpation of Matter from Right Femoral Vein, Percutaneous Approach@, @Dilation of Inferior Vena Cava, Percutaneous Approach@, @Dilation of Left Common Iliac Vein, Percutaneous Approach@, @Dilation of Right Common Iliac Vein, Percutaneous Approach@, @Dilation of Right Femoral Vein, Percutaneous Approach@, @Introduction of Other Thrombolytic into Peripheral Vein, Percutaneous Approach@]
+Original medications: [A12A, A01A, B05C, B01A]
+New medications: [B03A, A12A, A01A, B05C, B01A]
+
+Second visit:
+Original diagnoses: [@Immune thrombocytopenic purpura@, @Chronic viral hepatitis B without delta-agent@, @Iron deficiency anemia, unspecified@, @Nontraumatic hematoma of soft tissue@, @Personal history of other venous thrombosis and embolism@, @Long term (current) use of anticoagulants@, @Personal history of pulmonary embolism@]
+New diagnoses: [@Immune thrombocytopenic purpura@, @Chronic viral hepatitis B without delta-agent@, @Iron deficiency anemia, unspecified@, @Nontraumatic hematoma of soft tissue@, @Personal history of other venous thrombosis and embolism@, @Long term (current) use of anticoagulants@, @Personal history of pulmonary embolism@, @Secondary thrombocytopenia@]
+Original procedures: [@Extirpation of Matter from Left Femoral Artery, Percutaneous Approach@, @Extirpation of Matter from Right Femoral Artery, Percutaneous Approach@, @Extirpation of Matter from Left Common Iliac Artery, Percutaneous Approach@, @Extirpation of Matter from Right Common Iliac Artery, Percutaneous Approach@, @Extirpation of Matter from Inferior Vena Cava, Percutaneous Approach@, @Insertion of Intraluminal Device into Inferior Vena Cava, Percutaneous Approach@, @Extraction of Iliac Bone Marrow, Percutaneous Approach, Diagnostic@]
+New procedures: [@Extirpation of Matter from Left Femoral Artery, Percutaneous Approach@, @Extirpation of Matter from Right Femoral Artery, Percutaneous Approach@, @Extirpation of Matter from Left Common Iliac Artery, Percutaneous Approach@, @Extirpation of Matter from Right Common Iliac Artery, Percutaneous Approach@, @Extirpation of Matter from Inferior Vena Cava, Percutaneous Approach@, @Insertion of Intraluminal Device into Inferior Vena Cava, Percutaneous Approach@, @Extraction of Iliac Bone Marrow, Percutaneous Approach, Diagnostic@]
+Original medications: [D04A, C01B, A12A, B01A]
+New medications: [B03A, D04A, C01B, A12A, B01A]
+
+---

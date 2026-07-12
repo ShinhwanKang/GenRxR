@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03X.
+- We also have a list of medical variables possibly associated with C03X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other hemochromatosis@, @Unspecified nonpsychotic mental disorder@, @Opioid abuse, in remission@, @Other pancytopenia@, @Awaiting organ transplant status@, @Cocaine abuse, in remission@, @Hepatorenal syndrome@, @Other diuretics causing adverse effects in therapeutic use@, @Other fluid overload@, @Personal history of alcoholism@].
+Procedures: [@Transjugular liver biopsy@, @Percutaneous abdominal drainage@, @Central venous catheter placement with guidance@, @Injection or infusion of oxazolidinone class of antibiotics@, @Thoracentesis@, @Venous catheterization for renal dialysis@, @Enteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Other endoscopy of small intestine@, @Parenteral infusion of concentrated nutritional substances@].
+Medications: [C03D, A04A, H04A, D01A, C01C, J02A, G04B, L04A, A07D, R05D, M03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #8735:
+First visit
+Diagnoses: [@Incisional ventral hernia with obstruction@, @Chronic diastolic heart failure@, @Other and unspecified mycoses@, @Unspecified intestinal obstruction@, @Congestive heart failure, unspecified@, @Other specified cardiac dysrhythmias@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Oliguria and anuria@, @Unspecified essential hypertension@]
+Procedures: [@Other partial resection of small intestine@, @Other lysis of peritoneal adhesions@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Central venous catheter placement with guidance@, @Insertion of endotracheal tube@]
+Medications: [H04A, A04A, R01A, N01A, R03A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Incisional ventral hernia with obstruction@, @Cardiac complications, not elsewhere classified@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Congestive heart failure, unspecified@, @Unspecified essential hypertension@, @Legal blindness, as defined in U.S.A.@, @Unspecified hearing loss@]
+Procedures: [@Repair of other hernia of anterior abdominal wall@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [C01C, J01M, N01A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #23325:
+First visit
+Diagnoses: [@Other primary cardiomyopathies@, @Acute respiratory failure@, @Subendocardial infarction, initial episode of care@, @Chronic airway obstruction, not elsewhere classified@, @Other shock without mention of trauma@, @Intestinal infection due to Clostridium difficile@, @Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Thrombocytopenia, unspecified@, @Unspecified protein-calorie malnutrition@, @Hyperosmolality and/or hypernatremia@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other iatrogenic hypotension@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Non-invasive mechanical ventilation@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Other esophagoscopy@]
+Medications: [S01E, A03F, D07A, B02B, A07E, C02D, N05A, C09A, C01C, N05B, R01A, N01A, A10A, N06A, N05C, R03A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Acute respiratory failure@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Retention of urine, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other chronic pulmonary heart diseases@, @Long-term (current) use of anticoagulants@, @Personal history of venous thrombosis and embolism@, @Infection with microorganisms resistant to penicillins@, @Personal history of malignant neoplasm of breast@, @Anemia of other chronic disease@, @Nonspecific abnormal findings in stool contents@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Non-invasive mechanical ventilation@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Transfusion of packed cells@]
+Medications: [J01G, J01F, A10B, S01E, D07A, C01D, A07E, C02D, J01D, C01C, R01A, J01M, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Congestive heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Infection with microorganisms resistant to penicillins@, @Esophageal reflux@, @Other diseases of lung, not elsewhere classified@, @Unspecified essential hypertension@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of breast@, @Long-term (current) use of anticoagulants@, @Abnormal coagulation profile@, @Candidiasis of other urogenital sites@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [J01G, S01E, D07A, A07E, A02A, N05A, R01A, A10A, R03A, A07A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #6365:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other internal prosthetic device, implant, and graft@, @Unspecified septicemia@, @Pneumonitis due to inhalation of food or vomitus@, @Severe sepsis@, @Other pulmonary insufficiency, not elsewhere classified@, @Chronic airway obstruction, not elsewhere classified@, @Hypotension, unspecified@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Tracheostomy status@, @Gastrostomy status@, @Heart valve replaced by other means@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Injection or infusion of oxazolidinone class of antibiotics@]
+Medications: [M04A, J01X, C01A, H03A, N06A, R03A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute pancreatitis@, @Cyst and pseudocyst of pancreas@, @Pneumonia, organism unspecified@, @Acute respiratory failure@, @Unspecified septicemia@, @Other postoperative infection@, @Unspecified pleural effusion@, @Severe sepsis@, @Chronic airway obstruction, not elsewhere classified@, @Acute posthemorrhagic anemia@, @Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Hyposmolality and/or hyponatremia@, @Mechanical complication of gastrostomy@, @Hyperpotassemia@, @Acidosis@, @Alkalosis@, @Other complications due to other vascular device, implant, and graft@, @Electrolyte and fluid disorders not elsewhere classified@, @Cellulitis and abscess of trunk@, @Fistula of stomach or duodenum@, @Dependence on respirator, status@, @Attention to tracheostomy@, @Atrial fibrillation@, @Adult failure to thrive@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Redundant prepuce and phimosis@, @Disorders of magnesium metabolism@, @Hypercalcemia@, @Unspecified acquired hypothyroidism@, @Depressive disorder, not elsewhere classified@, @Other abnormal blood chemistry@, @Effusion of joint, lower leg@]
+Procedures: [@Other cholecystostomy@, @Other gastrostomy@, @Other enterostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Cholecystectomy@, @Other incision of pleura@, @Closed (percutaneous) [needle] biopsy of liver@, @Injection or infusion of nesiritide@, @Replacement of gastrostomy tube@, @Percutaneous abdominal drainage@, @Thoracentesis@, @Bronchoscopy through artificial stoma@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Replacement of tracheostomy tube@, @Transfusion of packed cells@, @Arterial catheterization@, @Other endoscopy of small intestine@, @Endoscopic retrograde cholangiopancreatography [ERCP]@]
+Medications: [A07D, M04A, C03D, J01X, S01E, C01A, H04A, D06A, D01A, J01E, V03A, R05C, A03F, B03B, H03A, C01D, B02B, C01B, A02A, J01C, C01C, R01A, J01M, N01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute respiratory failure@, @Pneumonia, organism unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Fistula of intestine, excluding rectum and anus@, @Urinary tract infection, site not specified@, @Coronary atherosclerosis of native coronary artery@, @Anemia, unspecified@, @Tracheostomy status@, @Atrial fibrillation@, @Effusion of joint, lower leg@, @Unspecified essential hypertension@, @Status of other artificial opening of gastrointestinal tract@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [M04A, J01X, C01A, D01A, B03B, H03A, N06A, R03A, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #8735:**
+During their first visit, this patient presented with significant cardiovascular issues, including chronic heart failure and hypertension, alongside diabetes and renal complications such as oliguria. They underwent procedures like partial intestinal resection and mechanical ventilation, indicating severe health challenges. Medications included a mix of cardiovascular, respiratory, and pain management drugs. In the second visit, the patient had a myocardial infarction and continued heart failure, with additional sensory impairments. Treatment involved hernia repair and nutritional support, suggesting ongoing complex care needs.
+
+**Patient #23325:**
+This patient experienced acute and chronic cardiac and respiratory conditions, including cardiomyopathy and respiratory failure, compounded by infections and nutritional deficiencies. They received extensive cardiac imaging and ventilation support, reflecting severe systemic instability. Medications spanned cardiovascular, respiratory, and infection control. Subsequent visits showed recurring respiratory and cardiac issues, with additional infections and anemia, requiring ongoing ventilation and transfusions. The third visit maintained these patterns, with persistent infections and coagulation issues, indicating chronic, multifaceted health challenges.
+
+**Patient #6365:**
+Initially, this patient dealt with severe infections and respiratory issues, including sepsis and pulmonary insufficiency, alongside chronic heart conditions. They received mechanical ventilation and antibiotic infusions, highlighting critical care needs. The second visit involved acute pancreatitis and respiratory failure, with numerous complications like electrolyte imbalances and infections, necessitating various surgical interventions. The third visit continued to show respiratory and cardiac issues, with persistent infections and anemia, requiring ongoing nutritional and respiratory support.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #23325** is the most plausible candidate for receiving C03X. This patient has a history of congestive heart failure, hypertension, and fluid management issues, which are relevant conditions for the use of diuretics like C03X. Their repeated episodes of heart failure and respiratory complications suggest potential benefits from optimized fluid management.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #23325:
+
+First visit:
+Original diagnoses: [@Other primary cardiomyopathies@, @Acute respiratory failure@, @Subendocardial infarction, initial episode of care@, @Chronic airway obstruction, not elsewhere classified@, @Other shock without mention of trauma@, @Intestinal infection due to Clostridium difficile@, @Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Thrombocytopenia, unspecified@, @Unspecified protein-calorie malnutrition@, @Hyperosmolality and/or hypernatremia@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other iatrogenic hypotension@]
+New diagnoses: [@Other fluid overload@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Non-invasive mechanical ventilation@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Other esophagoscopy@]
+New procedures: [@Venous catheterization for renal dialysis@]
+Original medications: [S01E, A03F, D07A, B02B, A07E, C02D, N05A, C09A, C01C, N05B, R01A, N01A, A10A, N06A, N05C, R03A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03X, C03D]
+
+Second visit:
+Original diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Acute respiratory failure@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Retention of urine, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other chronic pulmonary heart diseases@, @Long-term (current) use of anticoagulants@, @Personal history of venous thrombosis and embolism@, @Infection with microorganisms resistant to penicillins@, @Personal history of malignant neoplasm of breast@, @Anemia of other chronic disease@, @Nonspecific abnormal findings in stool contents@]
+New diagnoses: [@Other diuretics causing adverse effects in therapeutic use@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Non-invasive mechanical ventilation@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [J01G, J01F, A10B, S01E, D07A, C01D, A07E, C02D, J01D, C01C, R01A, J01M, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03X]
+
+Third visit:
+Original diagnoses: [@Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Congestive heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Infection with microorganisms resistant to penicillins@, @Esophageal reflux@, @Other diseases of lung, not elsewhere classified@, @Unspecified essential hypertension@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of breast@, @Long-term (current) use of anticoagulants@, @Abnormal coagulation profile@, @Candidiasis of other urogenital sites@]
+New diagnoses: []
+Original procedures: [@Transfusion of packed cells@]
+New procedures: []
+Original medications: [J01G, S01E, D07A, A07E, A02A, N05A, R01A, A10A, R03A, A07A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03X]
+---

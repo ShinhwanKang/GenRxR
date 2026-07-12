@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C10A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C10A.
+- We also have a list of medical variables possibly associated with C10A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute myocardial infarction of anterolateral wall, initial episode of care@, @Giant cell arteritis@, @Acute myocardial infarction of other inferior wall, subsequent episode of care@, @Postmyocardial infarction syndrome@, @Other agents affecting blood constituents causing adverse effects in therapeutic use@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, uncontrolled@, @Right bundle branch block and left anterior fascicular block@, @Occlusion and stenosis of multiple and bilateral precerebral arteries with cerebral infarction@, @True posterior wall infarction, initial episode of care@, @Lupus erythematosus@].
+Procedures: [@Internal fixation of bone without fracture reduction, scapula, clavicle, and thorax [ribs and sternum]@, @Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Double internal mammary-coronary artery bypass@, @Revision or relocation of cardiac device pocket@, @Removal of external heart assist system(s) or device(s)@, @Initial insertion of single-chamber device, not specified as rate responsive@, @Aorta-renal bypass@, @Incision of chest wall@, @Complete thyroidectomy@, @Diagnostic ultrasound of peripheral vascular system@].
+Medications: [C07A, P02B, V04C, A01A, C01D, C09A, N07A, C09C, A10B, A03B, B01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #23943:
+First visit
+Diagnoses: [@Volvulus@, @Perforation of intestine@, @Acute vascular insufficiency of intestine@]
+Procedures: [@Open and other right hemicolectomy@, @Suture of peritoneum@, @Biopsy of lymphatic structure@, @Other incidental appendectomy@, @Ileostomy, not otherwise specified@, @Colostomy, not otherwise specified@, @Automatic implantable cardioverter/defibrillator (AICD) check@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01C, N05A, N03A, N05B, J01M, N01A, N06A, N05C, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Acidosis@, @Congestive heart failure, unspecified@, @Aortic valve disorders@, @Pneumonia, organism unspecified@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Other alteration of consciousness@, @Encounter for palliative care@, @Other persistent mental disorders due to conditions classified elsewhere@, @Hypotension, unspecified@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Other and unspecified hyperlipidemia@, @Ileostomy status@, @Other B-complex deficiencies@, @Automatic implantable cardiac defibrillator in situ@, @Bipolar disorder, unspecified@, @Unspecified vascular insufficiency of intestine@, @Unspecified sedatives and hypnotics causing adverse effects in therapeutic use@]
+Procedures: [@Non-invasive mechanical ventilation@]
+Medications: [N02A, B01A, A02B]
+
+Patient #17330:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic airway obstruction, not elsewhere classified@, @Urinary tract infection, site not specified@, @Unspecified fall@, @Street and highway accidents@, @Open wound of scalp, without mention of complication@, @Orthostatic hypotension@]
+Procedures: [@Diagnostic ultrasound of heart@]
+Medications: [L01X, A07D, C09C, M04A, A10B, J01E, C08C, C01D, N03A, R03A, C03C, C07A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Hematemesis@, @Acute respiratory failure@, @Septicemia due to escherichia coli [E. coli]@, @End stage renal disease@, @Chronic airway obstruction, not elsewhere classified@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Acquired coagulation factor deficiency@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Pressure ulcer, lower back@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hematoma complicating a procedure@, @Hypotension of hemodialysis@, @Long-term (current) use of insulin@]
+Procedures: [@Hemodialysis@, @Venous catheterization for renal dialysis@, @Transfusion of packed cells@, @Transfusion of other serum@, @Other irrigation of (naso-)gastric tube@, @Enteral infusion of concentrated nutritional substances@, @Incision with removal of foreign body or device from skin and subcutaneous tissue@, @Arterial catheterization@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [L01X, D01A, C05A, V03A, D07A, H03A, B02B, J01C, N05A, R01A, J01M, N01A, A10A, N05C, R03A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #32377:
+First visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Acute hepatitis C without mention of hepatic coma@, @Alcohol withdrawal@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Unspecified viral hepatitis C without hepatic coma@, @Other and unspecified alcohol dependence, continuous@, @Thrombocytopenia, unspecified@, @Abnormal coagulation profile@]
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Transfusion of packed cells@, @Alcohol detoxification@, @Insertion of other (naso-)gastric tube@]
+Medications: [A11D, N07B, B03B, B02B, N05B, J01M, N05C, A12A, N02A, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage complicating a procedure@, @Unspecified viral hepatitis C with hepatic coma@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Other specified forms of effusion, except tuberculous@, @Ventilator associated pneumonia@, @Alcohol withdrawal@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Pulmonary collapse@, @Other ascites@, @Delirium due to conditions classified elsewhere@, @Portal hypertension@, @Urinary tract infection, site not specified@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Hemophilus influenzae [H. influenzae] infection in conditions classified elsewhere and of unspecified site@, @Accidents occurring in residential institution@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@, @Accidents occurring in other specified places@, @Alcoholic cirrhosis of liver@, @Other and unspecified alcohol dependence, continuous@, @Other abnormal glucose@, @Other convulsions@, @Thrombocytopenia, unspecified@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Percutaneous abdominal drainage@, @Alcohol detoxification@, @Insertion of intercostal catheter for drainage@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@]
+Medications: [A11D, N07B, J01F, C03D, H04A, A03F, B03B, J01D, N05A, N01A, N05C, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C10A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C10A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C10A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C10A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #23943:**
+During the first visit, this patient experienced significant gastrointestinal issues, including volvulus and intestinal perforation, necessitating surgical interventions like hemicolectomy and ileostomy. The presence of an automatic implantable cardioverter/defibrillator (AICD) suggests underlying cardiac concerns. In the second visit, the patient's condition worsened with acute respiratory failure, congestive heart failure, and kidney failure. The patient also required palliative care, indicating severe health deterioration. The presence of old myocardial infarction and unspecified hypertension could justify the consideration of C10A to manage cardiovascular risk factors.
+
+**Patient #17330:**
+Initially, this patient presented with congestive heart failure and chronic kidney disease, alongside respiratory issues and a history of falls. The diagnostic ultrasound of the heart indicates ongoing cardiac monitoring. In the subsequent visit, the patient's condition included severe sepsis, atrial fibrillation, and end-stage renal disease, highlighting significant cardiovascular and renal challenges. The presence of diabetes and ongoing insulin use further complicates the clinical picture, making lipid management with C10A potentially beneficial to reduce cardiovascular risks.
+
+**Patient #32377:**
+This patient has a history of liver disease due to alcohol use, with complications like esophageal varices and hepatitis C. The first visit focused on managing bleeding and detoxification. In the second visit, the patient faced respiratory failure, kidney issues, and infections, compounded by ongoing alcohol dependence. The presence of portal hypertension and cirrhosis suggests a complex hepatic profile, where C10A might not be immediately relevant unless cardiovascular risks become more pronounced.
+
+2. Selection of the Most Suitable Patient:
+Patient #17330 is the most plausible candidate for receiving C10A. This patient has a combination of congestive heart failure, chronic kidney disease, and diabetes, all of which are conditions where managing lipid levels can significantly impact cardiovascular outcomes. The presence of atrial fibrillation and ongoing cardiac issues further supports the potential benefits of C10A in reducing cardiovascular risk.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #17330:
+
+First visit:
+Original diagnoses: [@Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic airway obstruction, not elsewhere classified@, @Urinary tract infection, site not specified@, @Unspecified fall@, @Street and highway accidents@, @Open wound of scalp, without mention of complication@, @Orthostatic hypotension@]
+New diagnoses: [@Other and unspecified hyperlipidemia@]
+Original procedures: [@Diagnostic ultrasound of heart@]
+New procedures: []
+Original medications: [L01X, A07D, C09C, M04A, A10B, J01E, C08C, C01D, N03A, R03A, C03C, C07A, N02B, A12C, B01A, A02B]
+New medications: [C10A]
+
+Second visit:
+Original diagnoses: [@Hematemesis@, @Acute respiratory failure@, @Septicemia due to escherichia coli [E. coli]@, @End stage renal disease@, @Chronic airway obstruction, not elsewhere classified@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Acquired coagulation factor deficiency@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Pressure ulcer, lower back@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hematoma complicating a procedure@, @Hypotension of hemodialysis@, @Long-term (current) use of insulin@]
+New diagnoses: [@Other and unspecified hyperlipidemia@]
+Original procedures: [@Hemodialysis@, @Venous catheterization for renal dialysis@, @Transfusion of packed cells@, @Transfusion of other serum@, @Other irrigation of (naso-)gastric tube@, @Enteral infusion of concentrated nutritional substances@, @Incision with removal of foreign body or device from skin and subcutaneous tissue@, @Arterial catheterization@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+New procedures: []
+Original medications: [L01X, D01A, C05A, V03A, D07A, H03A, B02B, J01C, N05A, R01A, J01M, N01A, A10A, N05C, R03A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C10A]
+---

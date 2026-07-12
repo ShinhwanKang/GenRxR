@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01B.
+- We also have a list of medical variables possibly associated with L01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Stomatitis and mucositis, unspecified@, @Encounter for antineoplastic chemotherapy@, @Acute myeloid leukemia, without mention of having achieved remission@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Fever presenting with conditions classified elsewhere@, @Unspecified otitis media@, @Coarctation of aorta (preductal) (postductal)@, @Ulcer of thigh@].
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Biopsy of uvula and soft palate@, @Biopsy of bone, radius and ulna@, @Total elbow replacement@, @Removal of implanted devices from bone, radius and ulna@, @Transposition of cranial and peripheral nerves@, @Closed [percutaneous] [needle] biopsy of adrenal gland@, @Injection of tranquilizer@, @Closed [needle] biopsy of tongue@].
+Medications: [L01D, L01A, L01C, L01X, D06B, J02A, B02A, A12C, P01A, M04A, R01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #29377:
+First visit
+Diagnoses: [@Acute infective polyneuritis@, @Acute kidney failure, unspecified@, @Other disorders of neurohypophysis@, @Other and unspecified coagulation defects@, @Hyposmolality and/or hyponatremia@, @Intestinal infection due to Clostridium difficile@, @Acute respiratory failure@, @Thrombocytopenia, unspecified@, @Enlargement of lymph nodes@, @Other specified hypotension@, @Other diseases of lung, not elsewhere classified@, @Tachypnea@, @Leukocytosis, unspecified@, @Hypoxemia@, @Other chronic pulmonary heart diseases@, @Unspecified essential hypertension@, @Anemia, unspecified@, @Other, mixed, or unspecified drug abuse, unspecified@, @Other dependence on machines, supplemental oxygen@, @Rheumatoid arthritis@, @Backache, unspecified@]
+Procedures: [@Spinal tap@, @Injection or infusion of immunoglobulin@, @Venous catheterization, not elsewhere classified@]
+Medications: [M03B, M01A, C08C, B02B, A04A, J01D, N03A, N05B, R01A, R03A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Chronic obstructive asthma with (acute) exacerbation@, @Left heart failure@, @Other chronic pulmonary heart diseases@, @Atrial flutter@, @Congestive heart failure, unspecified@, @Drug-induced delirium@, @Hypoxemia@, @Hypopotassemia@, @Chronic obstructive asthma, unspecified@, @Cocaine abuse, unspecified@, @Nausea alone@, @Obesity, unspecified@, @Other chronic pain@, @Anemia, unspecified@, @Tobacco use disorder@, @Mononeuritis of lower limb, unspecified@, @Cephalosporin group causing adverse effects in therapeutic use@, @Diarrhea@]
+Procedures: [@Central venous catheter placement with guidance@]
+Medications: [M03B, G04B, J01F, D10A, D07A, D04A, A04A, C01B, J01D, N05A, N03A, R01A, N06A, R03A, A07A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified peritonitis@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Pulmonary collapse@, @Acidosis@, @Other and unspecified coagulation defects@, @Other ascites@, @Cirrhosis of liver without mention of alcohol@, @Contact dermatitis and other eczema, unspecified cause@, @Cocaine abuse, unspecified@, @Rheumatoid arthritis@, @Asthma, unspecified type, unspecified@, @Unspecified disorder of kidney and ureter@, @Other chronic pulmonary heart diseases@]
+Procedures: [@Suture of duodenal ulcer site@, @Closed (percutaneous) [needle] biopsy of liver@, @Closed biopsy of skin and subcutaneous tissue@]
+Medications: [C01E, D07A, D04A, N03A, R01A, J01M, N01A, N06A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #32052:
+First visit
+Diagnoses: [@Unspecified condition of brain@, @Depressive disorder, not elsewhere classified@, @Personal history of malignant neoplasm of breast@, @Personal history of irradiation, presenting hazards to health@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Ventricular shunt to extracranial site NEC@, @Other repair of cerebral meninges@, @Insertion of skull plate@]
+Medications: [A04A, J01D, N05A, N06A, A07A, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Personal history of malignant neoplasm of breast@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@]
+Medications: [D04A, C02D, N05A, N02A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #18846:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Sepsis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Urinary tract infection, site not specified@, @Ulcer of thigh@, @Chronic diastolic heart failure@, @Pure hypercholesterolemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Congestive heart failure, unspecified@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Incision with removal of foreign body or device from skin and subcutaneous tissue@, @Venous catheterization for renal dialysis@]
+Medications: [H05B, V03A, B03B, J01D, N05B, N06A, R03A, C10A, A07A, N02A, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @End stage renal disease@, @Chronic diastolic heart failure@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hyperpotassemia@, @Congestive heart failure, unspecified@, @Pure hypercholesterolemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Depressive disorder, not elsewhere classified@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [J01G, H05B, V03A, A03F, B03B, A04A, J01D, C01C, A10A, N06A, R03A, C10A, A07A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other specified cardiac dysrhythmias@, @End stage renal disease@, @Cellulitis and abscess of trunk@, @Diastolic heart failure, unspecified@, @Hyposmolality and/or hyponatremia@, @Other and unspecified coagulation defects@, @Primary pulmonary hypertension@, @Methicillin resistant Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Congestive heart failure, unspecified@, @Pure hypercholesterolemia@, @Anemia, unspecified@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Other incision with drainage of skin and subcutaneous tissue@, @Hemodialysis@]
+Medications: [J04A, D06A, C01E, C05A, J01E, V03A, A03F, B03B, D04A, A04A, C01C, R01A, A10A, N06A, A07A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #29377:**
+- **First Visit:** This patient presents with a complex mix of acute and chronic conditions, including acute respiratory failure and acute kidney failure, alongside chronic issues like rheumatoid arthritis and hypertension. The patient has undergone procedures such as spinal tap and venous catheterization, indicating severe systemic involvement. Medications include a range of anti-inflammatory, cardiovascular, and respiratory treatments.
+- **Second Visit:** The patient's condition has evolved to include pneumonia and exacerbated asthma, with continued respiratory failure and heart complications. The addition of drug-induced delirium and hypoxemia suggests significant systemic stress. The treatment regimen remains extensive, addressing both respiratory and cardiovascular issues.
+- **Third Visit:** The patient now faces complications like peritonitis and liver cirrhosis, alongside persistent respiratory failure. The presence of cocaine abuse and contact dermatitis adds complexity to the clinical picture. Procedures include biopsies, indicating ongoing diagnostic efforts. The medication list continues to reflect the need for comprehensive management of multiple systems.
+
+**Patient #32052:**
+- **First Visit:** This patient has a history of brain-related conditions, including a secondary malignant neoplasm and depressive disorder. The history of breast cancer and irradiation suggests a complex oncological background. Procedures are focused on neurological interventions, such as shunt placement and skull repair. Medications include psychiatric and pain management drugs.
+- **Second Visit:** The focus remains on managing the secondary brain malignancy, with asthma as a concurrent condition. The patient continues to undergo brain lesion excisions, indicating active oncological treatment. Medications are consistent with ongoing cancer and symptom management.
+
+**Patient #18846:**
+- **First Visit:** The patient presents with severe infections, including sepsis and a vascular device-related infection, alongside chronic kidney disease and heart failure. The presence of diabetes and hypercholesterolemia complicates the clinical picture. Procedures focus on infection management and renal support. Medications include antibiotics, cardiovascular drugs, and anticoagulants.
+- **Second Visit:** The patient's condition remains critical, with persistent renal and heart failure, diabetes, and depression. Procedures continue to focus on renal support through dialysis. The medication regimen addresses cardiovascular, renal, and mental health needs.
+- **Third Visit:** The patient experiences ongoing renal failure and heart issues, with new complications like cellulitis and pulmonary hypertension. Diabetes management remains crucial. Procedures continue to support renal function, and medications reflect the need for comprehensive chronic disease management.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #32052** is the most plausible candidate for receiving L01B. This patient has a history of secondary malignant neoplasm of the brain, which aligns with the potential use of L01B for oncological purposes. The presence of ongoing brain lesion excisions and a history of breast cancer further supports the appropriateness of L01B as part of their treatment regimen.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #32052:
+
+First visit:
+Original diagnoses: [@Unspecified condition of brain@, @Depressive disorder, not elsewhere classified@, @Personal history of malignant neoplasm of breast@, @Personal history of irradiation, presenting hazards to health@]
+New diagnoses: [@Unspecified condition of brain@, @Depressive disorder, not elsewhere classified@, @Personal history of malignant neoplasm of breast@, @Personal history of irradiation, presenting hazards to health@, @Encounter for antineoplastic chemotherapy@]
+Original procedures: [@Other excision or destruction of lesion or tissue of brain@, @Ventricular shunt to extracranial site NEC@, @Other repair of cerebral meninges@, @Insertion of skull plate@]
+New procedures: [@Other excision or destruction of lesion or tissue of brain@, @Ventricular shunt to extracranial site NEC@, @Other repair of cerebral meninges@, @Insertion of skull plate@, @Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [A04A, J01D, N05A, N06A, A07A, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01B, A04A, J01D, N05A, N06A, A07A, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Personal history of malignant neoplasm of breast@, @Asthma, unspecified type, unspecified@]
+New diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Personal history of malignant neoplasm of breast@, @Asthma, unspecified type, unspecified@, @Stomatitis and mucositis, unspecified@]
+Original procedures: [@Other excision or destruction of lesion or tissue of brain@]
+New procedures: [@Other excision or destruction of lesion or tissue of brain@, @Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [D04A, C02D, N05A, N02A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [L01B, D04A, C02D, N05A, N02A, B05C, A01A, N02B, A12C, A06A, A02B]
+---

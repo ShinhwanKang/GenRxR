@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A03B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A03B.
+- We also have a list of medical variables possibly associated with A03B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Glaucoma stage, unspecified@, @True posterior wall infarction, initial episode of care@, @Accidental cut, puncture, perforation or hemorrhage during heart catheterization@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Other agents affecting blood constituents causing adverse effects in therapeutic use@, @Aneurysm of heart (wall)@, @Acute myocardial infarction of inferoposterior wall, initial episode of care@, @Acute myocardial infarction of other inferior wall, initial episode of care@, @Other complications due to other cardiac device, implant, and graft@].
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Thoracoplasty@, @Other enucleation of eyeball@, @Removal of ocular contents with synchronous implant into scleral shell@, @Creation of conduit between left ventricle and aorta@, @Cisternal puncture@, @Repair of retinal tear by laser photocoagulation@, @Cervical esophagostomy@, @Monitoring of coronary blood flow@, @Repair and plastic operations on spleen@].
+Medications: [M01C, A01A, A03A, C10A, B01A, C01D, N07A, C07A, C09A, C03B, R05C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #8597:
+First visit
+Diagnoses: [@Malignant neoplasm of other specified sites of pancreas@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Other specified intestinal obstruction@, @Atrial fibrillation@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Other iatrogenic hypotension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Biopsy of peritoneum@, @Exteriorization of large intestine@, @Intra-abdominal manipulation of large intestine@, @Transfusion of other serum@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [A10B, B02B, D04A, A10A, R03A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Varices of other sites@, @Hematemesis@, @Blood in stool@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Atrial fibrillation@, @Anticoagulants causing adverse effects in therapeutic use@, @Other diseases of spleen@, @Other specified gastritis, without mention of hemorrhage@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other specified disorders of stomach and duodenum@, @Unspecified essential hypertension@, @Long-term (current) use of anticoagulants@, @Unspecified acquired hypothyroidism@, @Personal history of venous thrombosis and embolism@, @Colostomy status@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of other serum@, @Gastric lavage@, @Insertion of other (naso-)gastric tube@, @Transfusion of packed cells@]
+Medications: [A10B, H03A, A12B, C07A, B05C, A12C, A06A, A02B]
+
+Patient #21693:
+First visit
+Diagnoses: [@Other postoperative infection@, @Malignant neoplasm of brain, unspecified@, @Bacteremia@, @Hyposmolality and/or hyponatremia@, @Thrombocytopenia, unspecified@, @Other specified disorders of pancreatic internal secretion@, @Esophageal reflux@]
+Procedures: [@Reopening of craniotomy site@, @Interruption of the vena cava@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01C, C02D, N03A, J01M, A10A, C10A, A07A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of frontal lobe@, @Hemiplegia, unspecified, affecting unspecified side@, @Aphasia@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of other diseases of digestive system@, @Ileostomy status@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@]
+Medications: [C10A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Malignant neoplasm of other parts of brain@, @Other convulsions@, @Unspecified essential hypertension@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@]
+Medications: [L01A, N06D, M03B, G04C, N03A, R03A, A12B, C07A, A01A, N02B, A06A, A02B]
+
+Patient #16787:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Congestive heart failure, unspecified@, @Unspecified pleural effusion@, @Primary pulmonary hypertension@, @Urinary tract infection, site not specified@, @Lump or mass in breast@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified disorder of kidney and ureter@, @Chronic ulcer of other specified sites@, @Old myocardial infarction@, @Personal history of malignant neoplasm of breast@, @Personal history of other diseases of digestive system@, @Personal history of irradiation, presenting hazards to health@, @Family history of ischemic heart disease@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous intra-arterial blood gas monitoring@, @Thoracentesis@, @Transfusion of packed cells@]
+Medications: [A10B, N07A, R05C, A03F, C01D, C01B, C09A, C01C, J01M, N01A, A10A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Congestive heart failure, unspecified@, @Non-healing surgical wound@, @Primary pulmonary hypertension@, @Anemia, unspecified@, @Unspecified disorder of kidney and ureter@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Implant of pulsation balloon@, @Insertion of drug-eluting coronary artery stent(s)@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+Medications: [A10B, B03B, C09A, C10A, C03C, C07A, A01A, N02B, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A03B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A03B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A03B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A03B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #8597:**
+During the first visit, this patient presented with complex issues including pancreatic cancer, secondary malignancies, and atrial fibrillation. They also had diabetes and a history of venous thrombosis. Treatments involved various procedures like biopsies and nutritional infusions, alongside medications for diabetes, hypertension, and anticoagulation. In the second visit, the focus shifted to gastrointestinal bleeding and anemia, with ongoing atrial fibrillation and anticoagulant use. Procedures included endoscopy and blood transfusions. The patient continued with medications for diabetes, hypertension, and anticoagulation.
+
+**Patient #21693:**
+Initially, this patient dealt with a brain tumor and postoperative infections, alongside electrolyte imbalances and thrombocytopenia. Treatments included craniotomy site reopening and vena cava interruption, with a medication regimen addressing infections, hypertension, and hyperlipidemia. By the second visit, the patient had progressed to frontal lobe cancer with neurological deficits like hemiplegia and aphasia, maintaining hypertension and hyperlipidemia management. The third visit saw further brain cancer progression and convulsions, with continued anticoagulant use and hypertension treatment.
+
+**Patient #16787:**
+This patient had significant cardiovascular issues, including aortic valve disorders and coronary artery disease, alongside heart failure and pulmonary hypertension. They also had a history of breast cancer and diabetes. Initial treatments involved complex cardiac surgeries and diabetes management. In the second visit, the patient continued to manage coronary artery disease and heart failure, with additional concerns about anemia and hypertension. Procedures included coronary stenting and arteriography, with medications for heart conditions, diabetes, and hypertension.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #16787** is the most plausible candidate for receiving A03B. This patient has significant gastrointestinal and cardiovascular conditions, including coronary artery disease and heart failure, which could potentially benefit from the antispasmodic effects of A03B. Their complex medical history and current treatments align with conditions where A03B might be considered to manage gastrointestinal symptoms related to their cardiovascular treatments.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #16787:
+First visit:
+Original diagnoses: [@Aortic valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Congestive heart failure, unspecified@, @Unspecified pleural effusion@, @Primary pulmonary hypertension@, @Urinary tract infection, site not specified@, @Lump or mass in breast@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified disorder of kidney and ureter@, @Chronic ulcer of other specified sites@, @Old myocardial infarction@, @Personal history of malignant neoplasm of breast@, @Personal history of other diseases of digestive system@, @Personal history of irradiation, presenting hazards to health@, @Family history of ischemic heart disease@]
+New diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@]
+Original procedures: [@Open and other replacement of aortic valve with tissue graft@, @Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous intra-arterial blood gas monitoring@, @Thoracentesis@, @Transfusion of packed cells@]
+New procedures: [@Monitoring of coronary blood flow@]
+Original medications: [A10B, N07A, R05C, A03F, C01D, C01B, C09A, C01C, J01M, N01A, A10A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A03B]
+
+Second visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Congestive heart failure, unspecified@, @Non-healing surgical wound@, @Primary pulmonary hypertension@, @Anemia, unspecified@, @Unspecified disorder of kidney and ureter@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Glaucoma stage, unspecified@]
+Original procedures: [@Implant of pulsation balloon@, @Insertion of drug-eluting coronary artery stent(s)@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+New procedures: [@Repair of retinal tear by laser photocoagulation@]
+Original medications: [A10B, B03B, C09A, C10A, C03C, C07A, A01A, N02B, B01A, A02B]
+New medications: [A03B]
+---

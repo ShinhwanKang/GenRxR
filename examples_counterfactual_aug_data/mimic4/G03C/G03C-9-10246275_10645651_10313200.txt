@@ -1,0 +1,154 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G03C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G03C.
+- We also have a list of medical variables possibly associated with G03C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic graft-versus-host disease@, @Sicca syndrome@, @Other disorders of plasma protein metabolism@, @Bipolar I disorder, most recent episode (or current) depressed, unspecified@, @Closed fracture of nasal bones@, @Fever@, @Other lymphedema@, @Malignant neoplasm of pancreas, part unspecified@, @Fall from bed, initial encounter@, @Other disorders of bilirubin metabolism@].
+Procedures: [@Occlusion of Vagina, Via Natural or Artificial Opening@, @Removal of Neurostimulator Lead from Spinal Cord, Open Approach@, @Replacement of tube or enterostomy device of large intestine@, @Intravascular pressure measurement, other specified and unspecified vessels@, @Excision of Vulva, External Approach, Diagnostic@, @Other repair of intestine@, @Partial shoulder replacement@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Other cholecystostomy@, @Suture of laceration of nose@].
+Medications: [L01D, G03A, J01G, N01B, M03A, A03A, J02A, C03B, P01B, J01X, S01E].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10246275:
+First visit
+Diagnoses: [@Stem cells transplant status@, @Chronic kidney disease, stage 3 (moderate)@, @Personal history of Hodgkin lymphoma@, @Gastro-esophageal reflux disease without esophagitis@, @Hypothyroidism, unspecified@, @Personal history of other venous thrombosis and embolism@, @Dependence on wheelchair@, @Hyperlipidemia, unspecified@, @Presence of cardiac pacemaker@, @Anxiety disorder, unspecified@, @Major depressive disorder, single episode, unspecified@, @Post-traumatic stress disorder, unspecified@, @Unspecified place or not applicable@, @Other chronic pain@, @Obesity, unspecified@, @Body mass index [BMI] 39.0-39.9, adult@, @Methicillin resistant Staphylococcus aureus infection as the cause of diseases classified elsewhere@, @Essential (primary) hypertension@, @Obstructive sleep apnea (adult) (pediatric)@]
+Procedures: [@Extraction of Left Lower Leg Skin, External Approach@, @Excision of Left Lower Leg Skin, External Approach@, @Revision of Internal Fixation Device in Left Tibia, Open Approach@, @Drainage of Left Knee Region, Open Approach@, @Excision of Left Lower Leg Subcutaneous Tissue and Fascia, Open Approach, Diagnostic@]
+Medications: [A03A, A07D, M03B, C09A, N05B, C10A, J01D, N06A, A07A, N02A, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Chronic kidney disease, Stage III (moderate)@, @Depressive disorder, not elsewhere classified@, @Anxiety state, unspecified@, @Posttraumatic stress disorder@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Unspecified acquired hypothyroidism@, @Obesity, unspecified@, @Other chronic pain@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Body Mass Index 37.0-37.9, adult@, @Cardiac pacemaker in situ@]
+Procedures: [@Removal of implanted devices from bone, femur@, @Internal fixation of bone without fracture reduction, femur@]
+Medications: [A03A, M03B, C08C, H03A, C09A, N05A, N05B, C10A, J01D, N06A, N02A, A12C, N02B, B01A]
+Third visit
+Diagnoses: [@Stem cells transplant status@, @Chronic kidney disease, stage 3 (moderate)@, @Obesity, unspecified@, @Syncope and collapse@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Anemia, unspecified@, @Major depressive disorder, single episode, unspecified@, @Personal history of Hodgkin lymphoma@, @Presence of cardiac pacemaker@, @Hypothyroidism, unspecified@, @Hyperlipidemia, unspecified@, @Unspecified osteoarthritis, unspecified site@, @Unspecified asthma, uncomplicated@, @Body mass index [BMI] 37.0-37.9, adult@, @Obstructive sleep apnea (adult) (pediatric)@, @Anxiety disorder, unspecified@, @Personal history of other venous thrombosis and embolism@, @Long term (current) use of anticoagulants@]
+Procedures: [@Division of Left Lower Femur, Percutaneous Endoscopic Approach@, @Excision of Left Knee Joint, Percutaneous Endoscopic Approach@, @Reposition Left Knee Joint with Internal Fixation Device, Percutaneous Endoscopic Approach@]
+Medications: [A03A, R05D, C01E, C09A, D04A, C01B, N05B, C03C, C10A, J01D, N06A, A02A, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10645651:
+First visit
+Diagnoses: [@Constipation, unspecified@]
+Procedures: [@Diagnostic ultrasound of gravid uterus@, @Magnetic resonance imaging of other and unspecified sites@, @Other puncture of vein@]
+Medications: [N02B, A06A]
+Second visit
+Diagnoses: [@Early onset of delivery, delivered, with or without mention of antepartum condition@, @Abnormality in fetal heart rate or rhythm, delivered, with or without mention of antepartum condition@, @Elderly primigravida, delivered, with or without mention of antepartum condition@]
+Procedures: [@Low cervical cesarean section@, @Other manually assisted delivery@, @Fetal EKG (scalp)@]
+Medications: [A03F, C05A, M01A, C01E, A04A, J01D, A02A, A12A, N02B, A06A]
+Third visit
+Diagnoses: [@Threatened premature labor, antepartum condition or complication@]
+Procedures: [@Other fetal monitoring@, @Diagnostic ultrasound of gravid uterus@]
+Medications: [A07E, R03A, A02A, A12A, N02B, A06A]
+
+Patient #10313200:
+First visit
+Diagnoses: [@Angiodysplasia of stomach and duodenum with bleeding@, @Non-ST elevation (NSTEMI) myocardial infarction@, @Hyperosmolality and hypernatremia@, @Chronic kidney disease, stage 4 (severe)@, @Acidosis@, @Portal hypertension@, @Alcoholic cirrhosis of liver without ascites@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Chronic obstructive pulmonary disease, unspecified@, @Acute posthemorrhagic anemia@, @Secondary esophageal varices without bleeding@, @Chronic or unspecified gastric ulcer with hemorrhage@, @Other diseases of stomach and duodenum@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Long term (current) use of insulin@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Hyperlipidemia, unspecified@, @Hypovolemia@, @Do not resuscitate@, @Liver disease, unspecified@, @Personal history of nicotine dependence@, @Other nonspecific abnormal finding of lung field@, @Procedure and treatment not carried out because of other contraindication@, @Alcohol abuse, uncomplicated@]
+Procedures: [@Destruction of Stomach, Via Natural or Artificial Opening Endoscopic@, @Destruction of Jejunum, Via Natural or Artificial Opening Endoscopic@, @Inspection of Lower Intestinal Tract, Via Natural or Artificial Opening Endoscopic@]
+Medications: [H01C, C01D, C02D, H04A, C10A, A04A, A10A, A02A, C07A, A01A, A02B, N02A, B05C, A12C, A06A]
+Second visit
+Diagnoses: [@Non-ST elevation (NSTEMI) myocardial infarction@, @Chronic kidney disease, stage 4 (severe)@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Secondary esophageal varices without bleeding@, @Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene@, @Acute posthemorrhagic anemia@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Chronic obstructive pulmonary disease, unspecified@, @Long term (current) use of insulin@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Alcoholic cirrhosis of liver without ascites@, @Hyperlipidemia, unspecified@, @Personal history of nicotine dependence@, @Do not resuscitate@]
+Procedures: [@Repair Stomach, Via Natural or Artificial Opening Endoscopic@]
+Medications: [H01C, C01D, C02D, J01M, H04A, A10A, C07A, B05C, A12C, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G03C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G03C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G03C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G03C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #10246275:**
+- **First Visit:** This patient presents with a complex medical history, including chronic kidney disease, obesity, and mental health issues such as anxiety and depression. They have undergone various procedures related to their lower leg and knee, likely due to mobility issues, as indicated by their dependence on a wheelchair. The patient is on a regimen of medications for hypertension, pain management, and mental health stabilization.
+- **Second Visit:** The focus remains on chronic kidney disease and mental health, with additional concerns about obesity and hypothyroidism. Procedures indicate ongoing orthopedic management. The medication list suggests a stable regimen addressing cardiovascular health, mental health, and pain.
+- **Third Visit:** The patient's condition remains largely unchanged, with continued management of chronic kidney disease, obesity, and mental health. New issues such as syncope and anemia are noted, and the patient continues to use anticoagulants. Procedures suggest ongoing orthopedic interventions.
+
+**Patient #10645651:**
+- **First Visit:** This patient primarily deals with constipation and is undergoing diagnostic imaging, possibly related to pregnancy, as indicated by the ultrasound of the gravid uterus. Medications focus on pain relief and bowel regulation.
+- **Second Visit:** The patient experiences complications related to pregnancy, including early delivery and fetal heart rate abnormalities. Procedures and medications are consistent with childbirth and post-delivery care.
+- **Third Visit:** The patient faces complications of threatened premature labor, with procedures focusing on fetal monitoring. Medications continue to address gastrointestinal and pain issues.
+
+**Patient #10313200:**
+- **First Visit:** This patient has a severe and complex medical profile, including chronic kidney disease, liver cirrhosis, diabetes, and cardiovascular issues. They have undergone endoscopic procedures for gastrointestinal issues. Medications address a wide range of conditions, including diabetes, hypertension, and heart disease.
+- **Second Visit:** The patient's condition remains severe, with ongoing management of cardiovascular and kidney diseases, diabetes, and liver issues. Procedures focus on gastrointestinal repair, and medications continue to address their complex health needs.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: #10246275**
+
+**Reasoning:** Patient #10246275 is the most suitable candidate for G03C due to their complex medical history, including chronic pain, mental health disorders, and hormonal imbalances like hypothyroidism. G03C, often related to hormonal treatments, could potentially address some of the underlying hormonal or metabolic issues contributing to their obesity and mental health conditions.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #10246275:
+
+**First visit:**
+Original diagnoses: [@Stem cells transplant status@, @Chronic kidney disease, stage 3 (moderate)@, @Personal history of Hodgkin lymphoma@, @Gastro-esophageal reflux disease without esophagitis@, @Hypothyroidism, unspecified@, @Personal history of other venous thrombosis and embolism@, @Dependence on wheelchair@, @Hyperlipidemia, unspecified@, @Presence of cardiac pacemaker@, @Anxiety disorder, unspecified@, @Major depressive disorder, single episode, unspecified@, @Post-traumatic stress disorder, unspecified@, @Unspecified place or not applicable@, @Other chronic pain@, @Obesity, unspecified@, @Body mass index [BMI] 39.0-39.9, adult@, @Methicillin resistant Staphylococcus aureus infection as the cause of diseases classified elsewhere@, @Essential (primary) hypertension@, @Obstructive sleep apnea (adult) (pediatric)@]
+New diagnoses: [@Sicca syndrome@, @Other disorders of plasma protein metabolism@]
+Original procedures: [@Extraction of Left Lower Leg Skin, External Approach@, @Excision of Left Lower Leg Skin, External Approach@, @Revision of Internal Fixation Device in Left Tibia, Open Approach@, @Drainage of Left Knee Region, Open Approach@, @Excision of Left Lower Leg Subcutaneous Tissue and Fascia, Open Approach, Diagnostic@]
+New procedures: [@Occlusion of Vagina, Via Natural or Artificial Opening@]
+Original medications: [A03A, A07D, M03B, C09A, N05B, C10A, J01D, N06A, A07A, N02A, A12C, N02B, A06A]
+New medications: [G03C, L01D]
+
+**Second visit:**
+Original diagnoses: [@Chronic kidney disease, Stage III (moderate)@, @Depressive disorder, not elsewhere classified@, @Anxiety state, unspecified@, @Posttraumatic stress disorder@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Unspecified acquired hypothyroidism@, @Obesity, unspecified@, @Other chronic pain@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Body Mass Index 37.0-37.9, adult@, @Cardiac pacemaker in situ@]
+New diagnoses: [@Bipolar I disorder, most recent episode (or current) depressed, unspecified@]
+Original procedures: [@Removal of implanted devices from bone, femur@, @Internal fixation of bone without fracture reduction, femur@]
+New procedures: []
+Original medications: [A03A, M03B, C08C, H03A, C09A, N05A, N05B, C10A, J01D, N06A, N02A, A12C, N02B, B01A]
+New medications: [G03C, G03A]
+
+**Third visit:**
+Original diagnoses: [@Stem cells transplant status@, @Chronic kidney disease, stage 3 (moderate)@, @Obesity, unspecified@, @Syncope and collapse@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Anemia, unspecified@, @Major depressive disorder, single episode, unspecified@, @Personal history of Hodgkin lymphoma@, @Presence of cardiac pacemaker@, @Hypothyroidism, unspecified@, @Hyperlipidemia, unspecified@, @Unspecified osteoarthritis, unspecified site@, @Unspecified asthma, uncomplicated@, @Body mass index [BMI] 37.0-37.9, adult@, @Obstructive sleep apnea (adult) (pediatric)@, @Anxiety disorder, unspecified@, @Personal history of other venous thrombosis and embolism@, @Long term (current) use of anticoagulants@]
+New diagnoses: [@Other disorders of bilirubin metabolism@]
+Original procedures: [@Division of Left Lower Femur, Percutaneous Endoscopic Approach@, @Excision of Left Knee Joint, Percutaneous Endoscopic Approach@, @Reposition Left Knee Joint with Internal Fixation Device, Percutaneous Endoscopic Approach@]
+New procedures: []
+Original medications: [A03A, R05D, C01E, C09A, D04A, C01B, N05B, C03C, C10A, J01D, N06A, A02A, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [G03C, J02A]
+---

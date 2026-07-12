@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (B02B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed B02B.
+- We also have a list of medical variables possibly associated with B02B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Contusion of buttock@, @Toxic shock syndrome@, @Alcoholic fatty liver@, @Secondary and unspecified malignant neoplasm of lymph nodes of multiple sites@, @Closed fracture of shaft of clavicle@, @Contusion of knee@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Open wound of chest (wall), without mention of complication@, @Fracture of medial malleolus, closed@].
+Procedures: [@Other arthrotomy, wrist@, @Removal of foreign body from peritoneal cavity@, @Therapeutic photopheresis@, @Closure of gastrostomy@, @Endoscopic retrograde pancreatography [ERP]@, @Other arthrotomy, hand and finger@, @Other surgical occlusion of vessels, upper limb vessels@, @Other miscellaneous procedures@, @Other fasciectomy@, @Closed [percutaneous] [needle] biopsy of mediastinum@].
+Medications: [L01A, L01D, A12C, B02A, P03A, M01C, B05C, L01B, J01A, J02A, L01C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #13778:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Cellulitis and abscess of foot, except toes@, @Cardiac complications, not elsewhere classified@, @Paroxysmal ventricular tachycardia@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Infection with microorganisms resistant to penicillins@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Excisional debridement of wound, infection, or burn@, @Other partial ostectomy, tarsals and metatarsals@, @Attachment of pedicle or flap graft to other sites@, @Arteriography of femoral and other lower extremity arteries@, @Excision of inguinal lymph node@, @Transfusion of packed cells@]
+Medications: [C09C, J01X, J01E, D04A, A02A, J01C, C02D, N05A, N03A, J01M, N05C, C10A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other complications due to other vascular device, implant, and graft@, @Chronic kidney disease, Stage IV (severe)@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Ulcer of other part of foot@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Procedure on single vessel@, @Arteriography of femoral and other lower extremity arteries@]
+Medications: [H05B, C09C, M04A, H04A, R05C, C01D, C09A, N06A, C10A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Polyneuropathy in diabetes@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Carrier or suspected carrier of other specified bacterial diseases@, @Dehydration@, @Acute kidney failure with lesion of tubular necrosis@, @Toxic encephalopathy@, @Diastolic heart failure, unspecified@, @Foreign body accidentally entering other orifice@, @Chronic kidney disease, unspecified@, @Hyperpotassemia@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Other cystoscopy@, @Venous catheterization, not elsewhere classified@]
+Medications: [H05B, C09C, M04A, J01E, C01D, A04A, C02D, J01D, N03A, N06A, R03A, C10A, A07A, C03C, N02A, C07A, A01A, N02B, A12C, B01A, A06A]
+
+Patient #29359:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Acute kidney failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Malignant neoplasm of other parts of bronchus or lung@, @Severe sepsis@, @Dehydration@, @Neutropenia, unspecified@, @Esophageal reflux@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Other radiotherapeutic procedure@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [D07A, A04A, C01B, A02A, N05A, N03A, N05B, J01M, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of other parts of bronchus or lung@, @Empyema with fistula@, @Secondary malignant neoplasm of other specified sites@, @Disruption of external operation (surgical) wound@, @Other complications due to other internal prosthetic device, implant, and graft@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Asthma, unspecified type, unspecified@, @Unspecified essential hypertension@, @Esophageal reflux@]
+Procedures: [@Other and unspecified pneumonectomy@, @Other repair and plastic operations on bronchus@, @Mediastinoscopy@, @Biopsy of lymphatic structure@, @Closure of other fistula of thorax@, @Other bronchoscopy@, @Other endoscopy of small intestine@, @Other intubation of respiratory tract@]
+Medications: [N01B, R05D, M01A, R05C, D04A, A04A, C01B, A02A, J01D, N03A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #24248:
+First visit
+Diagnoses: [@Human immunodeficiency virus [HIV] disease@, @Pneumonia, organism unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@, @Other convulsions@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [J04A, P01B, D06B, J05A, J01F, D10A, B03B, A02A, N03A, N05B, J01M, N06A, R03A, A07A, N02A, B05C, A01A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Human immunodeficiency virus [HIV] disease@, @Unspecified septicemia@, @Sepsis@, @Acute myocardial infarction of other inferior wall, initial episode of care@, @Pneumonia, organism unspecified@, @Pressure ulcer, lower back@, @Dehydration@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other complications due to other cardiac device, implant, and graft@, @Primary hypercoagulable state@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Anemia, unspecified@, @Hypotension, unspecified@, @Diarrhea@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of one vascular stent@, @Injection or infusion of platelet inhibitor@, @Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@, @Transfusion of packed cells@]
+Medications: [P01A, J04A, P01B, D06B, J05A, J01F, D10A, A03B, A07E, A02A, J01C, N03A, C01C, J01M, N06A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing B02B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving B02B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received B02B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [B02B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #13778:**
+- **First Visit:** This patient presents with significant vascular issues, including atherosclerosis leading to gangrene and ulcers on the foot. They have cardiac complications such as paroxysmal ventricular tachycardia and congestive heart failure. Anemia and a resistant infection are also noted. Procedures focus on vascular interventions and wound management, including bypass and debridement. Medications include antihypertensives, antibiotics, and heart failure treatments.
+- **Second Visit:** The patient's condition has progressed to include chronic kidney disease and diabetes with multiple complications, such as neuropathy and retinopathy. They continue to have cardiovascular issues, including coronary atherosclerosis and a history of bypass surgery. Procedures involve angioplasty and arteriography. Medications remain focused on managing diabetes, cardiovascular health, and kidney function.
+- **Third Visit:** The patient experiences acute kidney failure and dehydration, alongside ongoing diabetes-related complications. Heart failure persists, with additional concerns like toxic encephalopathy and hyperpotassemia. Procedures are limited to cystoscopy and venous catheterization. Medications continue to address the complex interplay of diabetes, heart failure, and kidney issues.
+
+**Patient #29359:**
+- **First Visit:** This patient is dealing with severe infections, including septicemia and C. difficile, alongside acute kidney failure and dehydration. They also have a malignant lung neoplasm. Procedures include venous catheterization and nutritional support. Medications cover a wide range of needs, from infection control to managing esophageal reflux and hypertension.
+- **Second Visit:** The focus shifts to managing complications from lung cancer and surgical interventions, such as empyema with fistula and wound disruptions. Hypertension and asthma are additional concerns. Procedures are more invasive, including pneumonectomy and bronchoscopy. Medications continue to support respiratory and cardiovascular health.
+
+**Patient #24248:**
+- **First Visit:** This patient has HIV and is experiencing pneumonia, heart failure, and acute kidney failure. Hypertensive kidney disease is also present. The primary procedure is venous catheterization. Medications include antiretrovirals and treatments for heart and kidney conditions.
+- **Second Visit:** The patient's condition is complicated by septicemia and myocardial infarction. They have pressure ulcers and dehydration, alongside ongoing HIV management. Procedures are extensive, focusing on coronary interventions and vascular support. Medications address a broad spectrum of issues, from infection to cardiovascular health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #13778** is the most plausible candidate for receiving B02B. This patient has a complex history of vascular and cardiac issues, including anemia and chronic kidney disease, which may benefit from the hemostatic effects of B02B. The presence of multiple comorbidities and the need for vascular interventions align with potential indications for B02B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #13778:
+First visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Cellulitis and abscess of foot, except toes@, @Cardiac complications, not elsewhere classified@, @Paroxysmal ventricular tachycardia@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Infection with microorganisms resistant to penicillins@]
+New diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Cellulitis and abscess of foot, except toes@, @Cardiac complications, not elsewhere classified@, @Paroxysmal ventricular tachycardia@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Infection with microorganisms resistant to penicillins@, @Contusion of knee@]
+Original procedures: [@Other (peripheral) vascular shunt or bypass@, @Excisional debridement of wound, infection, or burn@, @Other partial ostectomy, tarsals and metatarsals@, @Attachment of pedicle or flap graft to other sites@, @Arteriography of femoral and other lower extremity arteries@, @Excision of inguinal lymph node@, @Transfusion of packed cells@]
+New procedures: [@Other (peripheral) vascular shunt or bypass@, @Excisional debridement of wound, infection, or burn@, @Other partial ostectomy, tarsals and metatarsals@, @Attachment of pedicle or flap graft to other sites@, @Arteriography of femoral and other lower extremity arteries@, @Excision of inguinal lymph node@, @Transfusion of packed cells@, @Other arthrotomy, wrist@]
+Original medications: [C09C, J01X, J01E, D04A, A02A, J01C, C02D, N05A, N03A, J01M, N05C, C10A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [B02B, C09C, J01X, J01E, D04A, A02A, J01C, C02D, N05A, N03A, J01M, N05C, C10A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Other complications due to other vascular device, implant, and graft@, @Chronic kidney disease, Stage IV (severe)@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Ulcer of other part of foot@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@]
+New diagnoses: [@Other complications due to other vascular device, implant, and graft@, @Chronic kidney disease, Stage IV (severe)@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Ulcer of other part of foot@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@, @Closed fracture of shaft of clavicle@]
+Original procedures: [@Angioplasty of other non-coronary vessel(s)@, @Procedure on single vessel@, @Arteriography of femoral and other lower extremity arteries@]
+New procedures: [@Angioplasty of other non-coronary vessel(s)@, @Procedure on single vessel@, @Arteriography of femoral and other lower extremity arteries@, @Therapeutic photopheresis@]
+Original medications: [H05B, C09C, M04A, H04A, R05C, C01D, C09A, N06A, C10A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A06A]
+New medications: [B02B, H05B, C09C, M04A, H04A, R05C, C01D, C09A, N06A, C10A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A06A]
+
+Third visit:
+Original diagnoses: [@Polyneuropathy in diabetes@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Carrier or suspected carrier of other specified bacterial diseases@, @Dehydration@, @Acute kidney failure with lesion of tubular necrosis@, @Toxic encephalopathy@, @Diastolic heart failure, unspecified@, @Foreign body accidentally entering other orifice@, @Chronic kidney disease, unspecified@, @Hyperpotassemia@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Polyneuropathy in diabetes@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Carrier or suspected carrier of other specified bacterial diseases@, @Dehydration@, @Acute kidney failure with lesion of tubular necrosis@, @Toxic encephalopathy@, @Diastolic heart failure, unspecified@, @Foreign body accidentally entering other orifice@, @Chronic kidney disease, unspecified@, @Hyperpotassemia@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@]
+Original procedures: [@Other cystoscopy@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Other cystoscopy@, @Venous catheterization, not elsewhere classified@, @Removal of foreign body from peritoneal cavity@]
+Original medications: [H05B, C09C, M04A, J01E, C01D, A04A, C02D, J01D, N03A, N06A, R03A, C10A, A07A, C03C, N02A, C07A, A01A, N02B, A12C, B01A, A06A]
+New medications: [B02B, H05B, C09C, M04A, J01E, C01D, A04A, C02D, J01D, N03A, N06A, R03A, C10A, A07A, C03C, N02A, C07A, A01A, N02B, A12C, B01A, A06A]
+---

@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R01B.
+- We also have a list of medical variables possibly associated with R01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Accidental fall from ladder@, @Stomatitis and mucositis, unspecified@, @Hallucinations@, @Other specified disorders of kidney and ureter@, @Elevated prostate specific antigen [PSA]@, @Swelling, mass, or lump in head and neck@, @Abrasion or friction burn of face, neck, and scalp except eye, without mention of infection@, @Stricture or kinking of ureter@, @Acute sinusitis, unspecified@, @Encounter for antineoplastic chemotherapy@].
+Procedures: [@Injection into anterior chamber@, @Cyclophotocoagulation@, @Other operations on retina, choroid, and posterior chamber@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Insertion of sternal fixation device with rigid plates@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Other mechanical vitrectomy@, @Removal of (cement) spacer@, @Contrast myelogram@].
+Medications: [J04A, N06B, A12C, L01B, R06A, R05D, D07A, C08D, J02A, A02B, N07B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #13419:
+First visit
+Diagnoses: [@Hematoma complicating a procedure@, @Pneumonitis due to inhalation of food or vomitus@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Asthma, unspecified type, unspecified@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Reopening of laminectomy site@, @Interruption of the vena cava@]
+Medications: [M03B, C02D, J01D, R01A, N01A, R03A, A07A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Compression of brain@, @Iatrogenic pulmonary embolism and infarction@, @Hematoma complicating a procedure@]
+Procedures: [@Other repair of cerebral meninges@, @Other exploration and decompression of spinal canal@]
+Medications: [M03B, D06A, R05C, A04A, C02D, N03A, N05B, R01A, J01M, A07A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #25415:
+First visit
+Diagnoses: [@Universal ulcerative (chronic) colitis@, @Pressure ulcer, lower back@, @Dehydration@, @Urinary tract infection, site not specified@, @Chronic kidney disease, unspecified@, @Acute diastolic heart failure@, @Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@, @Polymyalgia rheumatica@, @Other specified disorders of pancreatic internal secretion@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other persistent mental disorders due to conditions classified elsewhere@, @Long-term (current) use of steroids@, @Rheumatoid arthritis@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01D, A07E, C02D, J01D, N03A, R01A, N01A, N06A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Acidosis@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Rheumatoid arthritis@, @Neurogenic bladder NOS@, @Anemia, unspecified@, @Unspecified septicemia@, @Urinary tract infection, site not specified@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01B, J01C, R01A, N01A, A10A, N06A, R03A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, A06A]
+
+Patient #30341:
+First visit
+Diagnoses: [@Malignant neoplasm of cardia@, @Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Iatrogenic pneumothorax@, @Unspecified essential hypertension@, @Unilateral paralysis of vocal cords or larynx, partial@, @Anxiety state, unspecified@]
+Procedures: [@Partial esophagectomy@, @Regional lymph node excision@]
+Medications: [M01A, D10A, C01C, N05B, N01A, R03A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other complications due to other vascular device, implant, and graft@, @Compression of vein@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of liver, secondary@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of esophagus@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Procedure on two vessels@, @Angiocardiography of venae cavae@, @Injection or infusion of thrombolytic agent@]
+Medications: [A03F, A04A, N05A, N05B, N05C, N02A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Drug induced neutropenia@, @Pneumonia, organism unspecified@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of lung@, @Candidiasis of mouth@, @Acute kidney failure, unspecified@, @Malignant neoplasm of other specified part of esophagus@, @Bacteremia@, @Dehydration@, @Anemia, unspecified@, @Atrial fibrillation@, @Other stomatitis and mucositis (ulcerative)@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Abnormal coagulation profile@, @Diarrhea@, @Unilateral paralysis of vocal cords or larynx, partial@, @Unspecified essential hypertension@, @Other and unspecified noninfectious gastroenteritis and colitis@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [J02A, A07D, R05D, D01A, R05C, B02B, D04A, A04A, C01B, J01D, N05A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #13419:**
+During the first visit, this patient experienced complications from a procedure, including a hematoma and pneumonitis due to aspiration. They have a history of asthma and venous thrombosis. Treatments involved reopening a surgical site and interrupting the vena cava. The second visit involved further complications, including brain compression and pulmonary embolism, requiring cerebral and spinal procedures. The patient's respiratory issues and history of embolism might suggest potential benefits from R01B, which is often used for respiratory conditions.
+
+**Patient #25415:**
+This patient has a complex medical history, including chronic kidney disease, heart failure, rheumatoid arthritis, and a history of steroid use. During the first visit, they were treated for colitis, dehydration, and a urinary tract infection. The second visit involved pneumonia, sepsis, and diabetes management. The presence of respiratory issues and infections could make them a candidate for R01B, which is used for respiratory and allergic conditions.
+
+**Patient #30341:**
+This patient has a history of multiple malignancies, including esophageal and liver cancer, along with hypertension and anxiety. The first visit involved surgical interventions for cancer, while subsequent visits dealt with complications from vascular devices, atrial fibrillation, and further cancer progression. The third visit included infections and adverse drug reactions. Given the focus on cancer and related complications, R01B, typically used for respiratory issues, might not be directly applicable.
+
+2. Selection of the Most Suitable Patient:
+Patient #13419 is the most plausible candidate for receiving R01B. This decision is based on their respiratory issues, including asthma and pneumonitis, which align with the typical use of R01B for managing respiratory conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #13419:
+First visit:
+Original diagnoses: [@Hematoma complicating a procedure@, @Pneumonitis due to inhalation of food or vomitus@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Asthma, unspecified type, unspecified@, @Personal history of venous thrombosis and embolism@]
+New diagnoses: [@Acute sinusitis, unspecified@, @Stomatitis and mucositis, unspecified@]
+Original procedures: [@Reopening of laminectomy site@, @Interruption of the vena cava@]
+New procedures: []
+Original medications: [M03B, C02D, J01D, R01A, N01A, R03A, A07A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R01B, R06A]
+
+Second visit:
+Original diagnoses: [@Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Compression of brain@, @Iatrogenic pulmonary embolism and infarction@, @Hematoma complicating a procedure@]
+New diagnoses: [@Hallucinations@]
+Original procedures: [@Other repair of cerebral meninges@, @Other exploration and decompression of spinal canal@]
+New procedures: []
+Original medications: [M03B, D06A, R05C, A04A, C02D, N03A, N05B, R01A, J01M, A07A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [R01B, J04A]
+---

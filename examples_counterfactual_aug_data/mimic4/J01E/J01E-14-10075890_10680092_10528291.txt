@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01E.
+- We also have a list of medical variables possibly associated with J01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Pancreas replaced by transplant@, @Liver replaced by transplant@, @Kidney replaced by transplant@, @Hallucinations@, @Peripheral stem cells replaced by transplant@, @Cellulitis and abscess of face@, @Complications of transplanted liver@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Diffuse large B-cell lymphoma, extranodal and solid organ sites@].
+Procedures: [@Allogeneic hematopoietic stem cell transpant without purging@, @Transplant from live non-related donor@, @Total hepatectomy@, @Removal of Infusion Device from Peritoneal Cavity, Open Approach@, @Infusion of immunosuppressive antibody therapy@, @Other fusion of foot@, @Homotransplant of pancreas@, @Excision of Right Lower Lung Lobe, Open Approach, Diagnostic@, @Drainage of Buttock Subcutaneous Tissue and Fascia, Open Approach@, @Drainage of Stomach, Percutaneous Approach, Diagnostic@].
+Medications: [L01A, L04A, J05A, D06B, D11A, A05A, D01A, A07E, J01A, L01C, M03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10075890:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Chronic total occlusion of artery of the extremities@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Tobacco use disorder@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Insertion of three vascular stents@, @Procedure on single vessel@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@]
+Medications: [C08C, C10A, A12A, A01A, N02A, N02B, B01A]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Unspecified essential hypertension@, @Examination of participant in clinical trial@, @Personal history of tobacco use@, @Abdominal aneurysm without mention of rupture@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Aortography@, @Arteriography of femoral and other lower extremity arteries@]
+Medications: [C01D, C08C, C02D, A12B, C03C, C10A, A02A, C07A, A01A, B05C, N02B, B01A, A06A]
+
+Patient #10680092:
+First visit
+Diagnoses: [@Malignant neoplasm of rectum@, @Other ascites@, @Other postprocedural complications and disorders of digestive system@, @Personal history of nicotine dependence@, @Laparoscopic surgical procedure converted to open procedure@, @Personal history of antineoplastic chemotherapy@, @Surgical operation with anastomosis, bypass or graft as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Removal of other organ (partial) (total) as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place in hospital as the place of occurrence of the external cause@]
+Procedures: [@Resection of Sigmoid Colon, Open Approach@, @Excision of Small Intestine, Open Approach@, @Inspection of Lower Intestinal Tract, Percutaneous Endoscopic Approach@, @Drainage of Peritoneal Cavity, Open Approach@, @Repair Large Intestine, Open Approach@, @Bypass Ileum to Cutaneous, Open Approach@]
+Medications: [M01A, J01M, N03A, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Encounter for attention to ileostomy@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Secondary malignant neoplasm of unspecified lung@, @Malignant neoplasm of rectum@, @Personal history of other malignant neoplasm of rectum, rectosigmoid junction, and anus@]
+Procedures: [@Repair Ileum, Open Approach@]
+Medications: [A12A, N02B, B01A]
+
+Patient #10528291:
+First visit
+Diagnoses: [@Atrioventricular block, second degree@, @Kidney transplant failure@, @Chronic kidney disease, stage 5@, @Immunodeficiency due to drugs@, @Atrioventricular block, complete@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Essential (primary) hypertension@, @Type 1 diabetes mellitus with diabetic polyneuropathy@, @Type 1 diabetes mellitus with unspecified diabetic retinopathy without macular edema@, @Type 1 diabetes mellitus with diabetic chronic kidney disease@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Pulmonary hypertension, unspecified@, @Other specified disorders of bone density and structure, unspecified site@, @Anemia in chronic kidney disease@, @Contact with and (suspected) exposure to COVID-19@, @Presence of aortocoronary bypass graft@, @Long term (current) use of anticoagulants@, @Presence of prosthetic heart valve@, @Long term (current) use of insulin@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of other malignant neoplasm of skin@]
+Procedures: [@Insertion of Pacemaker, Dual Chamber into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Atrium, Percutaneous Approach@, @Insertion of Pacemaker Lead into Right Ventricle, Percutaneous Approach@]
+Medications: [L04A, A07E, C02D, B05C]
+Second visit
+Diagnoses: [@Kidney transplant failure@, @Diverticulosis of large intestine without perforation or abscess with bleeding@, @End stage renal disease@, @Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease@, @Secondary hyperparathyroidism of renal origin@, @Hemorrhagic disorder due to extrinsic circulating anticoagulants@, @Immunodeficiency due to drugs@, @Type 1 diabetes mellitus with diabetic chronic kidney disease@, @Type 1 diabetes mellitus with diabetic nephropathy@, @Type 1 diabetes mellitus with unspecified diabetic retinopathy without macular edema@, @Type 1 diabetes mellitus with diabetic autonomic (poly)neuropathy@, @Gastroparesis@, @Presence of insulin pump (external) (internal)@, @Long term (current) use of insulin@, @Other fluid overload@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Rheumatic disorders of both mitral and tricuspid valves@, @Pulmonary hypertension, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Adverse effect of anticoagulants, initial encounter@, @Patient room in hospital as the place of occurrence of the external cause@, @Anemia in chronic kidney disease@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Paroxysmal atrial fibrillation@, @Long term (current) use of anticoagulants@, @Polyp of stomach and duodenum@, @Age-related osteoporosis without current pathological fracture@, @Constipation, unspecified@, @Anxiety disorder, unspecified@, @Presence of prosthetic heart valve@, @Presence of cardiac pacemaker@, @Old myocardial infarction@, @Presence of aortocoronary bypass graft@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of other malignant neoplasm of skin@]
+Procedures: [@Insertion of Tunneled Vascular Access Device into Chest Subcutaneous Tissue and Fascia, Percutaneous Approach@, @Insertion of Infusion Device into Right Atrium, Percutaneous Approach@, @Fluoroscopy of Superior Vena Cava using Low Osmolar Contrast, Guidance@, @Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@, @Inspection of Lower Intestinal Tract, Via Natural or Artificial Opening Endoscopic@, @Inspection of Upper Intestinal Tract, Via Natural or Artificial Opening Endoscopic@]
+Medications: [L04A, C03C, C07A, A12A, A12C, B01A]
+Third visit
+Diagnoses: [@Acute respiratory failure with hypoxia@, @Acute pulmonary edema@, @End stage renal disease@, @Kidney transplant failure@, @Hypertensive emergency@, @Unspecified atrial fibrillation@, @Surgical operation with transplant of whole organ as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Other place in single-family (private) house as the place of occurrence of the external cause@, @Type 1 diabetes mellitus with diabetic chronic kidney disease@, @Dependence on renal dialysis@, @Presence of insulin pump (external) (internal)@, @Long term (current) use of insulin@, @Type 1 diabetes mellitus with unspecified diabetic retinopathy without macular edema@, @Type 1 diabetes mellitus with diabetic autonomic (poly)neuropathy@, @Gastroparesis@, @Other malaise@, @Presence of prosthetic heart valve@, @Atrioventricular block, second degree@, @Presence of cardiac pacemaker@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of aortocoronary bypass graft@, @Gastro-esophageal reflux disease without esophagitis@, @Pulmonary hypertension, unspecified@, @Awaiting organ transplant status@, @Long term (current) use of anticoagulants@, @Panic disorder [episodic paroxysmal anxiety]@, @Other hypotension@, @Hypotension of hemodialysis@, @Generalized anxiety disorder@, @Contact with and (suspected) exposure to COVID-19@]
+Procedures: [@Fluoroscopy of Multiple Coronary Artery Bypass Grafts using Low Osmolar Contrast@, @Fluoroscopy of Multiple Coronary Arteries using Low Osmolar Contrast@, @Fluoroscopy of Left Internal Mammary Bypass Graft using Low Osmolar Contrast@, @Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@]
+Medications: [L04A, A07E, C07A, A12C, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10075890:**
+During the first visit, this patient presented with significant cardiovascular issues, including severe atherosclerosis affecting both coronary and peripheral arteries, alongside hypertension and tobacco use disorder. Procedures focused on vascular interventions, such as angioplasty and stent insertions, highlighting the severity of their arterial conditions. Medications were primarily cardiovascular, including antihypertensives and anticoagulants. In the second visit, the patient continued to experience vascular issues, with the addition of an abdominal aneurysm. The procedural focus shifted slightly towards vascular shunts and bypasses, indicating ongoing management of complex vascular health. The medication regimen remained consistent with cardiovascular management.
+
+**Patient #10680092:**
+This patient’s first visit was dominated by gastrointestinal cancer, specifically rectal cancer, with complications such as ascites and post-surgical issues. The patient had a history of nicotine dependence and prior chemotherapy. Surgical interventions were extensive, involving resections and repairs of the intestinal tract. Medications included pain management and antibiotics, reflecting the need for post-surgical and infection control. In the second visit, the focus was on managing metastatic cancer spread to the liver and lungs, with continued attention to the ileostomy. The procedural and medication profiles were consistent with ongoing cancer management.
+
+**Patient #10528291:**
+The first visit for this patient was characterized by severe cardiac and renal issues, including atrioventricular block, kidney transplant failure, and chronic kidney disease. The patient also had a complex history of diabetes and hypertension, requiring a pacemaker and immunosuppressants. The second visit continued to focus on renal failure and diabetes complications, with additional issues like diverticulosis and secondary hyperparathyroidism. The third visit introduced acute respiratory failure and pulmonary edema, alongside ongoing renal and cardiac challenges. The patient was on a complex regimen of medications, including immunosuppressants and anticoagulants, reflecting their multifaceted health needs.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10528291** is the most plausible candidate for receiving J01E. This patient has a history of kidney transplant failure and immunodeficiency due to drugs, which could predispose them to infections that J01E, an antibiotic, might help manage. The presence of multiple organ system failures and the use of immunosuppressants further increase the risk of infections, making the introduction of an antibiotic like J01E potentially beneficial.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10528291:
+
+First visit:
+Original diagnoses: [@Atrioventricular block, second degree@, @Kidney transplant failure@, @Chronic kidney disease, stage 5@, @Immunodeficiency due to drugs@, @Atrioventricular block, complete@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Essential (primary) hypertension@, @Type 1 diabetes mellitus with diabetic polyneuropathy@, @Type 1 diabetes mellitus with unspecified diabetic retinopathy without macular edema@, @Type 1 diabetes mellitus with diabetic chronic kidney disease@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Pulmonary hypertension, unspecified@, @Other specified disorders of bone density and structure, unspecified site@, @Anemia in chronic kidney disease@, @Contact with and (suspected) exposure to COVID-19@, @Presence of aortocoronary bypass graft@, @Long term (current) use of anticoagulants@, @Presence of prosthetic heart valve@, @Long term (current) use of insulin@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of other malignant neoplasm of skin@]
+New diagnoses: [@Cellulitis and abscess of face@]
+Original procedures: [@Insertion of Pacemaker, Dual Chamber into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Atrium, Percutaneous Approach@, @Insertion of Pacemaker Lead into Right Ventricle, Percutaneous Approach@]
+New procedures: [@Drainage of Buttock Subcutaneous Tissue and Fascia, Open Approach@]
+Original medications: [L04A, A07E, C02D, B05C]
+New medications: [J01E]
+
+Second visit:
+Original diagnoses: [@Kidney transplant failure@, @Diverticulosis of large intestine without perforation or abscess with bleeding@, @End stage renal disease@, @Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease@, @Secondary hyperparathyroidism of renal origin@, @Hemorrhagic disorder due to extrinsic circulating anticoagulants@, @Immunodeficiency due to drugs@, @Type 1 diabetes mellitus with diabetic chronic kidney disease@, @Type 1 diabetes mellitus with diabetic nephropathy@, @Type 1 diabetes mellitus with unspecified diabetic retinopathy without macular edema@, @Type 1 diabetes mellitus with diabetic autonomic (poly)neuropathy@, @Gastroparesis@, @Presence of insulin pump (external) (internal)@, @Long term (current) use of insulin@, @Other fluid overload@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Rheumatic disorders of both mitral and tricuspid valves@, @Pulmonary hypertension, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Adverse effect of anticoagulants, initial encounter@, @Patient room in hospital as the place of occurrence of the external cause@, @Anemia in chronic kidney disease@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Paroxysmal atrial fibrillation@, @Long term (current) use of anticoagulants@, @Polyp of stomach and duodenum@, @Age-related osteoporosis without current pathological fracture@, @Constipation, unspecified@, @Anxiety disorder, unspecified@, @Presence of prosthetic heart valve@, @Presence of cardiac pacemaker@, @Old myocardial infarction@, @Presence of aortocoronary bypass graft@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of other malignant neoplasm of skin@]
+New diagnoses: [@Complications of transplanted liver@]
+Original procedures: [@Insertion of Tunneled Vascular Access Device into Chest Subcutaneous Tissue and Fascia, Percutaneous Approach@, @Insertion of Infusion Device into Right Atrium, Percutaneous Approach@, @Fluoroscopy of Superior Vena Cava using Low Osmolar Contrast, Guidance@, @Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@, @Inspection of Lower Intestinal Tract, Via Natural or Artificial Opening Endoscopic@, @Inspection of Upper Intestinal Tract, Via Natural or Artificial Opening Endoscopic@]
+New procedures: [@Infusion of immunosuppressive antibody therapy@]
+Original medications: [L04A, C03C, C07A, A12A, A12C, B01A]
+New medications: [J01E]
+
+Third visit:
+Original diagnoses: [@Acute respiratory failure with hypoxia@, @Acute pulmonary edema@, @End stage renal disease@, @Kidney transplant failure@, @Hypertensive emergency@, @Unspecified atrial fibrillation@, @Surgical operation with transplant of whole organ as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Other place in single-family (private) house as the place of occurrence of the external cause@, @Type 1 diabetes mellitus with diabetic chronic kidney disease@, @Dependence on renal dialysis@, @Presence of insulin pump (external) (internal)@, @Long term (current) use of insulin@, @Type 1 diabetes mellitus with unspecified diabetic retinopathy without macular edema@, @Type 1 diabetes mellitus with diabetic autonomic (poly)neuropathy@, @Gastroparesis@, @Other malaise@, @Presence of prosthetic heart valve@, @Atrioventricular block, second degree@, @Presence of cardiac pacemaker@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of aortocoronary bypass graft@, @Gastro-esophageal reflux disease without esophagitis@, @Pulmonary hypertension, unspecified@, @Awaiting organ transplant status@, @Long term (current) use of anticoagulants@, @Panic disorder [episodic paroxysmal anxiety]@, @Other hypotension@, @Hypotension of hemodialysis@, @Generalized anxiety disorder@, @Contact with and (suspected) exposure to COVID-19@]
+New diagnoses: [@Hallucinations@]
+Original procedures: [@Fluoroscopy of Multiple Coronary Artery Bypass Grafts using Low Osmolar Contrast@, @Fluoroscopy of Multiple Coronary Arteries using Low Osmolar Contrast@, @Fluoroscopy of Left Internal Mammary Bypass Graft using Low Osmolar Contrast@, @Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@]
+New procedures: [@Drainage of Stomach, Percutaneous Approach, Diagnostic@]
+Original medications: [L04A, A07E, C07A, A12C, B01A]
+New medications: [J01E]
+---

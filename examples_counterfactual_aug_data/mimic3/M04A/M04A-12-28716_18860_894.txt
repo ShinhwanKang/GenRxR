@@ -1,0 +1,129 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (M04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed M04A.
+- We also have a list of medical variables possibly associated with M04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Malignant neoplasm of bladder, part unspecified@, @Open wound of chest (wall), without mention of complication@, @Rheumatic aortic stenosis@, @Glaucoma stage, unspecified@, @Acute gouty arthropathy@, @Gout, unspecified@, @Other malignant lymphomas, lymph nodes of multiple sites@, @Accidental poisoning by agents primarily affecting cardiovascular system@, @Stomatitis and mucositis, unspecified@].
+Procedures: [@Therapeutic leukopheresis@, @Endoscopic retrograde pancreatography [ERP]@, @Intracoronary artery thrombolytic infusion@, @Intra-abdominal manipulation of intestine, not otherwise specified@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Other repair or plastic operations on bone, tarsals and metatarsals@, @Achillotenotomy@, @Injection of other agent, except neurolytic@, @Biopsy of uvula and soft palate@, @Removal of dental prosthesis@].
+Medications: [L01D, L01C, L01B, L01X, C03X, B02A, C02C, C03B, L01A, D06B, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #28716:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]@, @Alcohol withdrawal@, @Other and unspecified alcohol dependence, continuous@, @Other, mixed, or unspecified drug abuse, continuous@, @Aortic valve disorders@, @Suicide and self-inflicted injury by hanging@, @Accidents occurring in residential institution@, @Tobacco use disorder@, @Heart valve replaced by other means@, @Long-term (current) use of anticoagulants@, @Hemophilus influenzae [H. influenzae] infection in conditions classified elsewhere and of unspecified site@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Insertion of other (naso-)gastric tube@, @Venous catheterization, not elsewhere classified@, @Other electric countershock of heart@]
+Medications: [A11D, C02A, M01A, N07B, C01E, A03F, B03B, A04A, C02D, C09A, C01C, N05B, N01A, A07A, A12A, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified viral hepatitis C without hepatic coma@, @Other, mixed, or unspecified drug abuse, continuous@, @Antisocial personality disorder@, @Other and unspecified alcohol dependence, unspecified@, @Heart valve replaced by other means@, @Long-term (current) use of anticoagulants@, @Lack of housing@]
+Procedures: [@Nonexcisional debridement of wound, infection or burn@]
+Medications: [D06B, C01E, N03A, N05B, N06A, N05C, A12A, N02A, N02B, B01A, A06A, A02B]
+
+Patient #18860:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Aortic valve disorders@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Open and other replacement of aortic valve with tissue graft@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [C01E, N07A, A02A, C02D, C09A, C01C, N05B, N01A, A10A, N05C, C10A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Hemoperitoneum (nontraumatic)@, @Urinary tract infection, site not specified@, @Other diseases of spleen@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Aortocoronary bypass status@]
+Procedures: [@Total splenectomy@, @Transfusion of packed cells@]
+Medications: [N01B, G04C, C01E, B03B, A04A, A02A, J01M, C10A, A12A, N02A, C07A, B05C, A01A, N02B, B01A, A06A]
+
+Patient #894:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic obstructive asthma, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Injection or infusion of platelet inhibitor@]
+Medications: [A03B, N03A, C09A, N05B, A10A, C10A, C07A, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Injury to bladder and urethra, without mention of open wound into cavity@, @Acute kidney failure with lesion of tubular necrosis@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Septic shock@, @Unspecified septicemia@, @Other pulmonary insufficiency, not elsewhere classified@]
+Procedures: [@Other transurethral excision or destruction of lesion or tissue of bladder@, @Transurethral clearance of bladder@, @Other genitourinary instillation@, @Insertion of indwelling urinary catheter@, @Venous catheterization, not elsewhere classified@, @Pulmonary artery wedge monitoring@, @Non-invasive mechanical ventilation@, @Injection or infusion of nesiritide@]
+Medications: [G04B, G04C, D11A, C01D, J01C, C02D, N05A, N03A, C09A, C01C, N05B, J01M, N01A, A10A, N06A, N05C, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing M04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving M04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received M04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [M04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #28716:
+This patient has a complex medical history involving respiratory failure and pneumonia, likely exacerbated by substance abuse issues, including alcohol and drugs. They have a history of heart valve disorders, which required replacement, and are on long-term anticoagulant therapy. Their second visit highlights ongoing substance abuse and social issues, such as lack of housing, along with a persistent need for anticoagulants due to their heart condition. The patient's history of alcohol and drug abuse, along with heart valve issues, might make them a candidate for M04A, especially if gout or related conditions develop.
+
+Patient #18860:
+Initially, this patient presented with coronary artery disease and hypertension, leading to significant cardiac surgeries, including coronary bypass and valve replacement. They have a history of hypercholesterolemia, which is being managed with medications. In the second visit, the patient developed a nontraumatic hemoperitoneum and a urinary tract infection, requiring a splenectomy and blood transfusions. The cardiovascular history and surgical interventions suggest a potential risk for gout, which could justify the use of M04A if symptoms arise.
+
+Patient #894:
+This patient has a history of heart failure and coronary artery disease, complicated by diabetes and hypertension. They underwent multiple cardiac procedures, including stent placements. In their second visit, they experienced acute kidney failure and septic shock, alongside diabetes-related complications. The combination of heart failure, diabetes, and kidney issues could predispose this patient to gout, making M04A a relevant consideration if such symptoms were to develop.
+
+2. Selection of the Most Suitable Patient:
+Patient #894 is the most plausible candidate for receiving M04A. The combination of heart failure, diabetes, and kidney issues increases the risk of developing gout, a condition directly associated with the use of M04A. The patient's complex medical background and the potential for gout-related symptoms make them an appropriate candidate for this medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #894:
+First visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic obstructive asthma, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+New diagnoses: [@Acute gouty arthropathy@]
+Original procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Injection or infusion of platelet inhibitor@]
+New procedures: []
+Original medications: [A03B, N03A, C09A, N05B, A10A, C10A, C07A, A01A, N02B, A12C, B01A, A02B]
+New medications: [M04A]
+
+Second visit:
+Original diagnoses: [@Congestive heart failure, unspecified@, @Injury to bladder and urethra, without mention of open wound into cavity@, @Acute kidney failure with lesion of tubular necrosis@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Septic shock@, @Unspecified septicemia@, @Other pulmonary insufficiency, not elsewhere classified@]
+New diagnoses: [@Gout, unspecified@]
+Original procedures: [@Other transurethral excision or destruction of lesion or tissue of bladder@, @Transurethral clearance of bladder@, @Other genitourinary instillation@, @Insertion of indwelling urinary catheter@, @Venous catheterization, not elsewhere classified@, @Pulmonary artery wedge monitoring@, @Non-invasive mechanical ventilation@, @Injection or infusion of nesiritide@]
+New procedures: []
+Original medications: [G04B, G04C, D11A, C01D, J01C, C02D, N05A, N03A, C09A, C01C, N05B, J01M, N01A, A10A, N06A, N05C, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [M04A]
+---

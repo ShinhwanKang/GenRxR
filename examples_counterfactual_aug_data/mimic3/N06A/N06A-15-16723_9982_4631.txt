@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N06A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N06A.
+- We also have a list of medical variables possibly associated with N06A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic pain syndrome@, @Other severe protein-calorie malnutrition@, @Anorexia nervosa@, @Spasm of muscle@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@, @Poisoning by other sedatives and hypnotics@, @Acute cystitis@, @Late effects of unspecified accident@, @Bimalleolar fracture, closed@, @Alcohol abuse, episodic@].
+Procedures: [@Removal of implanted devices from bone, tarsals and metatarsals@, @Other arthrotomy, knee@, @Refusion of lumbar and lumbosacral spine, anterior column, posterior technique@, @Arthrotomy for removal of prosthesis without replacement, knee@, @Other incision of bone without division, scapula, clavicle, and thorax [ribs and sternum]@, @Biopsy of bone, tarsals and metatarsals@, @Other local excision or destruction of lesion of joint, ankle@, @Biopsy of bone, tibia and fibula@, @Total ostectomy, other bones@, @Closure of laceration of lung@].
+Medications: [M01C, V04C, A03A, J01A, C09X, H03B, G03X, A16A, M03B, C03B, R01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #16723:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Peripheral vascular complications, not elsewhere classified@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Primary pulmonary hypertension@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Unspecified disorder of kidney and ureter@, @Automatic implantable cardiac defibrillator in situ@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Other revision of vascular procedure@, @Repair of blood vessel with synthetic patch graft@, @Coronary arteriography using two catheters@, @Arteriography of cerebral arteries@, @Injection or infusion of thrombolytic agent@, @Transfusion of packed cells@]
+Medications: [M01A, A03B, N03A, C09A, N05B, R01A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other complications due to other vascular device, implant, and graft@, @Hemorrhage complicating a procedure@, @Paroxysmal ventricular tachycardia@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Old myocardial infarction@, @Abdominal aneurysm without mention of rupture@, @Polycythemia vera@]
+Procedures: [@Other revision of vascular procedure@, @Aortography@, @Arteriography of femoral and other lower extremity arteries@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [B03B, N03A, J01M, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #9982:
+First visit
+Diagnoses: [@Atherosclerosis of renal artery@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Unspecified acquired hypothyroidism@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Arteriography of femoral and other lower extremity arteries@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@]
+Medications: [C09C, A03B, H03A, C10A, C03C, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other complications due to other vascular device, implant, and graft@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Drug-induced delirium@, @Unspecified acquired hypothyroidism@, @Anemia in chronic kidney disease@, @Other and unspecified hyperlipidemia@, @Other opiates and related narcotics causing adverse effects in therapeutic use@, @Old myocardial infarction@, @Other sedatives and hypnotics causing adverse effects in therapeutic use@, @Aortocoronary bypass status@, @Need for desensitization to allergens@]
+Procedures: [@Other revision of vascular procedure@, @Endarterectomy, lower limb arteries@, @Procedure on single vessel@, @Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Insertion of one vascular stent@, @Right heart cardiac catheterization@, @Arteriography of renal arteries@, @Immunization for allergy@, @Transfusion of packed cells@]
+Medications: [G03C, C09C, H03A, C01D, A07E, D04A, N05A, N05C, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other postoperative infection@, @Acute respiratory failure@, @Unspecified protein-calorie malnutrition@, @Congestive heart failure, unspecified@, @Systolic heart failure, unspecified@, @Peripheral vascular disease, unspecified@, @Infection with microorganisms resistant to penicillins@, @Metabolic encephalopathy@, @Other late effects of cerebrovascular disease@, @Other malaise and fatigue@, @Infection with microorganisms without mention of resistance to multiple drugs@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Atherosclerosis of renal artery@, @Aortocoronary bypass status@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Unspecified disorder of kidney and ureter@, @Anemia of other chronic disease@, @Osteoporosis, unspecified@]
+Procedures: [@Other incision with drainage of skin and subcutaneous tissue@, @Other immobilization, pressure, and attention to wound@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Non-invasive mechanical ventilation@]
+Medications: [R05C, D07A, B03B, H03A, D04A, C02D, N03A, R01A, N01A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #4631:
+First visit
+Diagnoses: [@Malignant neoplasm of other parts of bronchus or lung@, @Alcoholic cardiomyopathy@, @Acute pancreatitis@, @Chronic hepatitis C without mention of hepatic coma@, @Other and unspecified alcohol dependence, continuous@, @Unspecified essential hypertension@]
+Procedures: [@Other local excision or destruction of lesion or tissue of lung@, @Transpleural thoracoscopy@, @Regional lymph node excision@, @Other bronchoscopy@]
+Medications: [M01A, C01E, A04A, J01D, C09A, N05B, R03A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute pancreatitis@, @Gastroesophageal laceration-hemorrhage syndrome@, @Cyst and pseudocyst of pancreas@, @Other and unspecified alcohol dependence, continuous@, @Cocaine dependence, continuous@, @Unspecified viral hepatitis C without hepatic coma@, @Chronic pancreatitis@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Other endoscopy of small intestine@, @Transfusion of packed cells@]
+Medications: [A11D, B03B, C02D, C09A, N05C, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N06A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N06A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N06A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N06A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #16723:**
+During the first visit, this patient presented with significant cardiovascular issues, including a heart attack and heart failure, alongside complications such as anemia and kidney disorders. The treatment involved various cardiac procedures and medications targeting heart conditions, blood pressure, and pain management. In the second visit, the patient experienced complications from vascular devices and procedures, as well as a history of heart attack and aneurysm. The treatment continued to focus on managing cardiovascular health and complications from previous interventions.
+
+**Patient #9982:**
+This patient has a complex cardiovascular history with heart failure, coronary artery disease, and peripheral vascular issues. The first visit involved procedures to address artery blockages and medications for heart and cholesterol management. The second visit included complications from vascular devices and adverse drug reactions, with continued focus on cardiovascular and thyroid health. By the third visit, the patient faced respiratory failure, malnutrition, and infections, alongside ongoing cardiovascular and metabolic issues, necessitating intensive respiratory support and nutritional interventions.
+
+**Patient #4631:**
+This patient has a history of lung cancer and alcohol-related conditions, including cardiomyopathy and pancreatitis. The first visit focused on lung and alcohol-related treatments, while the second visit addressed ongoing pancreatitis and substance dependence, with procedures to manage gastrointestinal bleeding. The treatment plan included medications for cardiovascular and pain management, alongside addressing substance use disorders.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #9982** is the most suitable candidate for receiving N06A. This patient has a history of cardiovascular issues, metabolic conditions, and adverse drug reactions, which could potentially benefit from the antidepressant effects of N06A, especially given the presence of drug-induced delirium and the need for comprehensive management of chronic conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #9982:
+First visit:
+Original diagnoses: [@Atherosclerosis of renal artery@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Unspecified acquired hypothyroidism@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@]
+New diagnoses: [@Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@]
+Original procedures: [@Angioplasty of other non-coronary vessel(s)@, @Arteriography of femoral and other lower extremity arteries@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@]
+New procedures: []
+Original medications: [C09C, A03B, H03A, C10A, C03C, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [N06A]
+
+Second visit:
+Original diagnoses: [@Other complications due to other vascular device, implant, and graft@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Drug-induced delirium@, @Unspecified acquired hypothyroidism@, @Anemia in chronic kidney disease@, @Other and unspecified hyperlipidemia@, @Other opiates and related narcotics causing adverse effects in therapeutic use@, @Old myocardial infarction@, @Other sedatives and hypnotics causing adverse effects in therapeutic use@, @Aortocoronary bypass status@, @Need for desensitization to allergens@]
+New diagnoses: [@Chronic pain syndrome@]
+Original procedures: [@Other revision of vascular procedure@, @Endarterectomy, lower limb arteries@, @Procedure on single vessel@, @Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Insertion of one vascular stent@, @Right heart cardiac catheterization@, @Arteriography of renal arteries@, @Immunization for allergy@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [G03C, C09C, H03A, C01D, A07E, D04A, N05A, N05C, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N06A]
+
+Third visit:
+Original diagnoses: [@Other postoperative infection@, @Acute respiratory failure@, @Unspecified protein-calorie malnutrition@, @Congestive heart failure, unspecified@, @Systolic heart failure, unspecified@, @Peripheral vascular disease, unspecified@, @Infection with microorganisms resistant to penicillins@, @Metabolic encephalopathy@, @Other late effects of cerebrovascular disease@, @Other malaise and fatigue@, @Infection with microorganisms without mention of resistance to multiple drugs@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Atherosclerosis of renal artery@, @Aortocoronary bypass status@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Unspecified disorder of kidney and ureter@, @Anemia of other chronic disease@, @Osteoporosis, unspecified@]
+New diagnoses: [@Spasm of muscle@]
+Original procedures: [@Other incision with drainage of skin and subcutaneous tissue@, @Other immobilization, pressure, and attention to wound@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Non-invasive mechanical ventilation@]
+New procedures: []
+Original medications: [R05C, D07A, B03B, H03A, D04A, C02D, N03A, R01A, N01A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N06A]
+---

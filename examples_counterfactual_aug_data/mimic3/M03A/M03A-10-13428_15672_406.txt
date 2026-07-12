@@ -1,0 +1,151 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (M03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed M03A.
+- We also have a list of medical variables possibly associated with M03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Superficial injury of cornea@, @Closed fracture of scapula, unspecified part@, @Closed fracture of shaft of clavicle@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Injury to other specified intrathoracic organs without mention of open wound into cavity@, @Subarachnoid hemorrhage following injury without mention of open intracranial wound, with prolonged [more than 24 hours] loss of consciousness without return to pre-existing conscious level@, @Other accident caused by striking against or being struck accidentally by objects or persons@, @Asthma, unspecified type, with status asthmaticus@].
+Procedures: [@Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Aspiration curettage of uterus for termination of pregnancy@, @Intravascular imaging, other specified vessel(s)@, @Intravascular imaging of intrathoracic vessels@, @Total removal of small intestine@, @Cervical esophagostomy@].
+Medications: [N01A, B05C, A12C, A16A, C03X, C01C, N05C, A07A, A12A, S01E, A02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #13428:
+First visit
+Diagnoses: [@Dissection of aorta, thoracic@, @Acute kidney failure with lesion of tubular necrosis@, @Hemopericardium@, @Acidosis@, @Urinary tract infection, site not specified@, @Acute and subacute necrosis of liver@, @Unspecified essential hypertension@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [N07A, R05C, A03F, C01D, A04A, A02A, C01C, N05B, J01M, N01A, A10A, N05C, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Mitral valve insufficiency and aortic valve stenosis@, @Rheumatic heart failure (congestive)@, @Unspecified essential hypertension@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Left heart cardiac catheterization@, @Extracorporeal circulation auxiliary to open heart surgery@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@]
+Medications: [A03B, C01E, N07A, A03F, C01D, C09A, C01C, N05B, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #15672:
+First visit
+Diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Complications of transplanted kidney@, @Pneumonia due to Pseudomonas@, @Acute respiratory failure@, @Hematemesis@, @Multiple sclerosis@, @Hyperpotassemia@, @Bacteremia@, @Personal history of malignant neoplasm of kidney@, @Anemia, unspecified@, @Unspecified personality disorder@]
+Procedures: [@Other kidney transplantation@, @Transplant from cadaver@, @Hemodialysis@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@, @Other irrigation of (naso-)gastric tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [L04A, C03A, J05A, D11A, J01E, A07E, D04A, J01C, R01A, J01M, A10A, N05C, R03A, A07A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Complications of transplanted kidney@, @Acute kidney failure, unspecified@, @Hydronephrosis@, @Acidosis@, @Other specified congenital anomalies@, @Personal history of malignant neoplasm of kidney@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Syncope and collapse@, @Unspecified hearing loss@, @Anemia in chronic kidney disease@]
+Procedures: [@Hemodialysis@, @Transfusion of packed cells@, @Arterial catheterization@]
+Medications: [L04A, J01E, A02A, N05A, N05B, B05C, A01A, A12C, A02B]
+Third visit
+Diagnoses: [@Atrial fibrillation@, @Malignant neoplasm of lower lobe, bronchus or lung@, @Chronic kidney disease, Stage V@, @Hypovolemia@, @Intestinal infection due to Clostridium difficile@, @Hypotension of hemodialysis@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Personal history of malignant neoplasm of kidney@, @Esophageal reflux@, @Compression of vein@]
+Procedures: [@Closed [endoscopic] biopsy of bronchus@, @Hemodialysis@]
+Medications: [C05A, J01E, V03A, A07E, A02A, N05B, R01A, R03A, N02A, C07A, A01A, N02B, B01A, A06A, A02B]
+
+Patient #406:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other septicemia due to gram-negative organisms@, @Sepsis@, @Urinary tract infection, site not specified@, @Other and unspecified postsurgical nonabsorption@, @Osteoporosis, unspecified@, @Displacement of lumbar intervertebral disc without myelopathy@, @Personal history of malignant neoplasm of cervix uteri@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [N04B, G04B, A11C, N07B, D06A, B03B, J01C, C01C, N05B, N06A, N05C, N02A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acquired absence of both cervix and uterus@, @Stricture or kinking of ureter@, @Osteoporosis, unspecified@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Hemorrhage of rectum and anus@, @Infectious colitis, enteritis, and gastroenteritis@, @Digestive-genital tract fistula, female@, @Other and unspecified postsurgical nonabsorption@, @Hyposmolality and/or hyponatremia@, @Personal history of malignant neoplasm of cervix uteri@, @Depressive disorder, not elsewhere classified@, @Unspecified acquired hypothyroidism@, @Myalgia and myositis, unspecified@, @Other acute pain@, @Chronic pain syndrome@, @Chronic kidney disease, unspecified@, @Old myocardial infarction@, @Ileostomy status@, @Other specified retention of urine@]
+Procedures: [@Flexible sigmoidoscopy@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [M03B, G04B, N07B, A03B, H03A, D04A, A04A, C01B, N03A, C09A, N05B, J01M, N06A, A12A, N02A, A01A, A06A]
+Third visit
+Diagnoses: [@Other septicemia due to gram-negative organisms@, @Septic shock@, @Acute kidney failure, unspecified@, @Other and unspecified postsurgical nonabsorption@, @Irradiation cystitis@, @Acidosis@, @Severe sepsis@, @Personal history of malignant neoplasm of cervix uteri@, @Unspecified acquired hypothyroidism@, @Osteoporosis, unspecified@, @Late effect of radiation@, @Myalgia and myositis, unspecified@, @Aftercare for healing traumatic fracture of other bone@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+Medications: [M03B, N07B, N07A, J01C, N05A, N05B, R01A, J01M, N06A, A07A, A12A, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing M03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving M03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received M03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [M03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #13428:**
+  - **First Visit:** This patient has a complex cardiovascular profile, including thoracic aorta dissection and acute kidney failure. They underwent significant cardiovascular procedures like vessel resection and extracorporeal circulation. Their medication regimen includes a wide range of cardiovascular and pain management drugs, indicating severe and multifaceted health issues.
+  - **Second Visit:** The focus shifts to valvular heart disease with mitral valve insufficiency and aortic stenosis, requiring valve replacement surgery. The medication list remains extensive, reflecting ongoing cardiovascular management.
+
+- **Patient #15672:**
+  - **First Visit:** This patient presents with advanced kidney disease, having undergone a kidney transplant and experiencing complications. Respiratory issues, including pneumonia and acute respiratory failure, are also prominent. The patient is on immunosuppressants and antibiotics, highlighting the complexity of managing transplant-related complications.
+  - **Second Visit:** The patient continues to face kidney-related challenges, with acute kidney failure and hydronephrosis. There is a history of noncompliance with medical treatment, which complicates management. Anemia and acidosis are also present, indicating metabolic instability.
+  - **Third Visit:** The patient now deals with atrial fibrillation and a malignant lung neoplasm, alongside chronic kidney disease. The presence of hypotension during dialysis suggests ongoing hemodynamic instability. The medication list includes treatments for cardiovascular and renal conditions.
+
+- **Patient #406:**
+  - **First Visit:** Infection and inflammation due to vascular devices are significant concerns, with sepsis and urinary tract infections present. The patient has a history of cervical cancer, and osteoporosis is noted. Nutritional support is provided via parenteral infusion.
+  - **Second Visit:** The patient experiences a range of issues, including gastrointestinal complications and chronic pain. Osteoporosis and a history of cervical cancer persist. Procedures include flexible sigmoidoscopy, indicating gastrointestinal monitoring.
+  - **Third Visit:** Severe sepsis and septic shock dominate the clinical picture, with acute kidney failure and acidosis complicating the scenario. The patient continues to manage osteoporosis and anemia, with nutritional support maintained.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #406** is the most plausible candidate for receiving M03A. This patient experiences chronic pain and musculoskeletal issues, such as osteoporosis and myalgia, which could potentially benefit from muscle relaxants like M03A. The presence of chronic pain syndrome and myositis further supports the potential benefit of prescribing M03A to alleviate muscle-related symptoms.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #406:
+First visit:
+Original diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other septicemia due to gram-negative organisms@, @Sepsis@, @Urinary tract infection, site not specified@, @Other and unspecified postsurgical nonabsorption@, @Osteoporosis, unspecified@, @Displacement of lumbar intervertebral disc without myelopathy@, @Personal history of malignant neoplasm of cervix uteri@]
+New diagnoses: [@Myalgia and myositis, unspecified@]
+Original procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [N04B, G04B, A11C, N07B, D06A, B03B, J01C, C01C, N05B, N06A, N05C, N02A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [M03A]
+
+Second visit:
+Original diagnoses: [@Acquired absence of both cervix and uterus@, @Stricture or kinking of ureter@, @Osteoporosis, unspecified@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Hemorrhage of rectum and anus@, @Infectious colitis, enteritis, and gastroenteritis@, @Digestive-genital tract fistula, female@, @Other and unspecified postsurgical nonabsorption@, @Hyposmolality and/or hyponatremia@, @Personal history of malignant neoplasm of cervix uteri@, @Depressive disorder, not elsewhere classified@, @Unspecified acquired hypothyroidism@, @Myalgia and myositis, unspecified@, @Other acute pain@, @Chronic pain syndrome@, @Chronic kidney disease, unspecified@, @Old myocardial infarction@, @Ileostomy status@, @Other specified retention of urine@]
+New diagnoses: []
+Original procedures: [@Flexible sigmoidoscopy@, @Parenteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [M03B, G04B, N07B, A03B, H03A, D04A, A04A, C01B, N03A, C09A, N05B, J01M, N06A, A12A, N02A, A01A, A06A]
+New medications: [M03A]
+
+Third visit:
+Original diagnoses: [@Other septicemia due to gram-negative organisms@, @Septic shock@, @Acute kidney failure, unspecified@, @Other and unspecified postsurgical nonabsorption@, @Irradiation cystitis@, @Acidosis@, @Severe sepsis@, @Personal history of malignant neoplasm of cervix uteri@, @Unspecified acquired hypothyroidism@, @Osteoporosis, unspecified@, @Late effect of radiation@, @Myalgia and myositis, unspecified@, @Aftercare for healing traumatic fracture of other bone@, @Iron deficiency anemia, unspecified@]
+New diagnoses: []
+Original procedures: [@Parenteral infusion of concentrated nutritional substances@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [M03B, N07B, N07A, J01C, N05A, N05B, R01A, J01M, N06A, A07A, A12A, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [M03A]
+---

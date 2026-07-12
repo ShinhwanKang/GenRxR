@@ -1,0 +1,150 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (M03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed M03A.
+- We also have a list of medical variables possibly associated with M03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Superficial injury of cornea@, @Closed fracture of scapula, unspecified part@, @Closed fracture of shaft of clavicle@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Injury to other specified intrathoracic organs without mention of open wound into cavity@, @Subarachnoid hemorrhage following injury without mention of open intracranial wound, with prolonged [more than 24 hours] loss of consciousness without return to pre-existing conscious level@, @Other accident caused by striking against or being struck accidentally by objects or persons@, @Asthma, unspecified type, with status asthmaticus@].
+Procedures: [@Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Aspiration curettage of uterus for termination of pregnancy@, @Intravascular imaging, other specified vessel(s)@, @Intravascular imaging of intrathoracic vessels@, @Total removal of small intestine@, @Cervical esophagostomy@].
+Medications: [N01A, B05C, A12C, A16A, C03X, C01C, N05C, A07A, A12A, S01E, A02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #4527:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonitis due to inhalation of food or vomitus@, @Pneumonia due to Klebsiella pneumoniae@, @Pneumonia due to Pseudomonas@, @Hematoma complicating a procedure@, @Acute posthemorrhagic anemia@, @Intestinal infection due to Clostridium difficile@, @Unspecified viral hepatitis C without hepatic coma@, @Sepsis@, @Gastrostomy status@, @Tracheostomy status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of tongue@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [N07B, J01C, N05A, N05B, N01A, R03A, A07A, B05C, A01A, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Unspecified protein-calorie malnutrition@, @Hyperosmolality and/or hypernatremia@, @Unspecified viral hepatitis C without hepatic coma@, @Pressure ulcer, lower back@, @Nephrogenic diabetes insipidus@, @Severe sepsis@, @Tracheostomy status@, @Anemia, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01C, C01C, N01A, A12A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #15733:
+First visit
+Diagnoses: [@Unspecified intracranial hemorrhage@, @Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Chronic hepatitis C without mention of hepatic coma@, @Cirrhosis of liver without mention of alcohol@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Arteriography of cerebral arteries@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C02A, B03B, C02D, N05A, N03A, J01M, N01A, A10A, A07A, A12A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other late effects of cerebrovascular disease@, @Other convulsions@, @Chronic hepatitis C without mention of hepatic coma@, @Cirrhosis of liver without mention of alcohol@, @Hypopotassemia@, @Opioid type dependence, continuous@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Spinal tap@]
+Medications: [N07B, B03B, N03A, N05B, N01A, A12A, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Intraspinal abscess@, @Pneumonitis due to inhalation of food or vomitus@, @Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Ulcer of heel and midfoot@, @Other disorders of neurohypophysis@, @Osteoporosis, unspecified@]
+Procedures: [@Local excision of lesion or tissue of bone, tarsals and metatarsals@, @Other partial ostectomy, tarsals and metatarsals@, @Excision of intervertebral disc@, @Percutaneous abdominal drainage@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Diagnostic ultrasound of heart@, @Spinal tap@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [R05D, C03D, B03B, B02B, J01C, N05A, N05B, J01M, N01A, A07A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #24995:
+First visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Hyposmolality and/or hyponatremia@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Hyperpotassemia@, @Urinary tract infection, site not specified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @End stage renal disease@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Background diabetic retinopathy@, @Coronary atherosclerosis of native coronary artery@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Old myocardial infarction@]
+Procedures: [@Hemodialysis@, @Venous catheterization for renal dialysis@]
+Medications: [V03A, C09A, J01M, A10A, C10A, A07A, A12A, C07A, B05C, A01A, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Urinary tract infection, site not specified@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Anemia in chronic kidney disease@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Polyneuropathy in diabetes@, @Long-term (current) use of insulin@, @Iron deficiency anemia, unspecified@, @Family history of diabetes mellitus@, @Personal history of tobacco use@, @Foot amputation status@, @Diarrhea@]
+Procedures: [@Injection of insulin@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [A11C, A07D, V03A, C01B, C02D, N05A, C09A, J01M, A10A, C10A, A12A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Pressure ulcer, lower back@, @Ulcer of anus and rectum@, @Intestinal infection due to Clostridium difficile@, @Pyogenic arthritis, lower leg@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic kidney disease, Stage V@, @Severe sepsis@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in residential institution@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Achalasia and cardiospasm@, @Foot amputation status@, @Personal history of tobacco use@, @Family history of diabetes mellitus@, @Family history of malignant neoplasm of breast@, @Family history of other cardiovascular diseases@]
+Procedures: [@Arthrocentesis@, @Venous catheterization, not elsewhere classified@]
+Medications: [D01A, V03A, J01D, A10A, N06A, C10A, A07A, C07A, A01A, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing M03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving M03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received M03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [M03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #4527:**
+- **First Visit:** This patient presents with a complex medical history, including severe infections such as septicemia and pneumonia, alongside chronic conditions like diabetes and a history of cancer. They have undergone significant interventions, including mechanical ventilation and nutritional support, suggesting a critical care context. The medication regimen includes antibiotics, antipsychotics, and treatments for diabetes and gastrointestinal issues.
+- **Second Visit:** The patient's condition appears to have worsened, with the development of septic shock and severe sepsis. There is also evidence of malnutrition and electrolyte imbalances. The patient continues to require mechanical ventilation and parenteral nutrition, indicating ongoing critical illness. The medication list remains extensive, focusing on infection control and metabolic management.
+
+**Patient #15733:**
+- **First Visit:** This patient has a history of intracranial hemorrhage and chronic liver disease, including hepatitis C and cirrhosis. They require intensive respiratory support and vascular access for monitoring or treatment. Medications include antihypertensives, antiepileptics, and treatments for liver and metabolic conditions.
+- **Second Visit:** The focus shifts to neurological sequelae of cerebrovascular disease, with ongoing liver issues and electrolyte imbalances. The patient is dependent on respiratory support and continues to receive medications for neurological and metabolic stabilization.
+- **Third Visit:** The patient now faces complications from infections, including septicemia and abscesses, alongside chronic liver disease. They undergo surgical interventions and require continued respiratory and cardiovascular support. The medication regimen remains comprehensive, addressing infections, pain, and metabolic needs.
+
+**Patient #24995:**
+- **First Visit:** This patient has type I diabetes with multiple complications, including renal failure and cardiovascular disease. They are undergoing dialysis and have a history of myocardial infarction. The medication list includes treatments for diabetes, cardiovascular health, and renal support.
+- **Second Visit:** The patient's diabetes remains uncontrolled, with acute kidney failure and cardiovascular complications. They continue to require dialysis and insulin therapy, indicating severe metabolic instability. The medication regimen supports cardiovascular and renal health.
+- **Third Visit:** The patient experiences severe infections and sepsis, with ongoing renal and diabetic complications. They have a history of ulcers and require interventions for joint issues. The medication list is extensive, addressing infections, pain, and metabolic control.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #15733** is the most plausible candidate for receiving M03A. This patient has a history of neurological issues, including intracranial hemorrhage and convulsions, which could potentially benefit from muscle relaxants like M03A. The presence of chronic liver disease and ongoing neurological sequelae suggests a need for medications that can manage muscle tone and potentially improve quality of life.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #15733:
+First visit:
+Original diagnoses: [@Unspecified intracranial hemorrhage@, @Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Chronic hepatitis C without mention of hepatic coma@, @Cirrhosis of liver without mention of alcohol@]
+New diagnoses: [@Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Arteriography of cerebral arteries@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Intravascular imaging of intrathoracic vessels@]
+Original medications: [C02A, B03B, C02D, N05A, N03A, J01M, N01A, A10A, A07A, A12A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [M03A, N05C]
+
+Second visit:
+Original diagnoses: [@Other late effects of cerebrovascular disease@, @Other convulsions@, @Chronic hepatitis C without mention of hepatic coma@, @Cirrhosis of liver without mention of alcohol@, @Hypopotassemia@, @Opioid type dependence, continuous@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Spinal tap@]
+New procedures: [@Other sympathectomy and ganglionectomy@]
+Original medications: [N07B, B03B, N03A, N05B, N01A, A12A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [M03A, C03X]
+
+Third visit:
+Original diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Intraspinal abscess@, @Pneumonitis due to inhalation of food or vomitus@, @Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Ulcer of heel and midfoot@, @Other disorders of neurohypophysis@, @Osteoporosis, unspecified@]
+New diagnoses: [@Injury to other specified intrathoracic organs without mention of open wound into cavity@]
+Original procedures: [@Local excision of lesion or tissue of bone, tarsals and metatarsals@, @Other partial ostectomy, tarsals and metatarsals@, @Excision of intervertebral disc@, @Percutaneous abdominal drainage@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Diagnostic ultrasound of heart@, @Spinal tap@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+New procedures: [@Excision of lesion of tendon sheath@]
+Original medications: [R05D, C03D, B03B, B02B, J01C, N05A, N05B, J01M, N01A, A07A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A]
+New medications: [M03A, A16A]
+---

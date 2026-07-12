@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A11C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A11C.
+- We also have a list of medical variables possibly associated with A11C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Extreme immaturity, 500-749 grams@, @Other preterm infants, 750-999 grams@, @Open fracture of unspecified part of fibula with tibia@, @Antirheumatics [antiphlogistics] causing adverse effects in therapeutic use@, @Extreme immaturity, 750-999 grams@, @Hypoparathyroidism@, @Interstitial emphysema and related conditions@, @24 completed weeks of gestation@, @25-26 completed weeks of gestation@, @Patent ductus arteriosus@].
+Procedures: [@Partial substernal thyroidectomy@, @Closed [endoscopic] biopsy of trachea@, @Open biopsy of rectum@, @Injection of other agent, except neurolytic@, @Other soft tissue x-ray of face, head, and neck@, @Other digestive tract x-ray@, @Local perfusion of large intestine@, @Relaxation of scar or web contracture of skin@, @Biopsy of bone, humerus@, @Excision of bone for graft, unspecified site@].
+Medications: [P03A, C09X, J01A, V03A, G03X, H05B, L04A, B02A, C03B, C08C, P01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7786:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Staphylococcal septicemia, unspecified@, @Hemorrhage of gastrointestinal tract, unspecified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Malignant neoplasm of bronchus and lung, unspecified@, @Cardiac arrest@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Injection or infusion of thrombolytic agent@]
+Medications: [D10A, A10B, C01A, D06A, C05A, D07A, B03B, B02B, C01B, N05A, C01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Congestive heart failure, unspecified@, @Seroma complicating a procedure@, @Malignant neoplasm of bronchus and lung, unspecified@, @Atrial fibrillation@, @Incisional hernia without mention of obstruction or gangrene@, @Peritoneal adhesions (postoperative) (postinfection)@]
+Procedures: [@Exteriorization of small intestine@, @Other anterior resection of rectum@, @Other lysis of peritoneal adhesions@, @Incisional hernia repair@, @Application or administration of an adhesion barrier substance@, @Other repair of omentum@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Transfusion of packed cells@, @Arterial catheterization@]
+Medications: [C03D, A10B, C01A, R01A, N01A, N06A, R03A, A12A, A12B, C07A, A01A, A12C, B01A, A02B]
+
+Patient #3155:
+First visit
+Diagnoses: [@Dissection of aorta, thoracic@, @Iatrogenic pneumothorax@, @Unspecified essential hypertension@, @Tobacco use disorder@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of intercostal catheter for drainage@]
+Medications: [M01A, N07B, N07A, A02A, C02D, C01C, R01A, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Dissection of aorta, thoracoabdominal@, @Acidosis@, @Acquired cardiac septal defect@, @Mitral valve insufficiency and aortic valve insufficiency@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Aorta-subclavian-carotid bypass@, @Other (peripheral) vascular shunt or bypass@, @Endovascular implantation of graft in thoracic aorta@, @Other intrathoracic vascular shunt or bypass@, @Non-invasive mechanical ventilation@, @Transfusion of packed cells@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+Medications: [S01E, C08C, H03A, D04A, A02A, C02D, C01C, N05B, N01A, N05C, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #12125:
+First visit
+Diagnoses: [@Abdominal aneurysm without mention of rupture@, @Paralytic ileus@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Esophageal reflux@, @Percutaneous transluminal coronary angioplasty status@, @Other specified visual disturbances@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Resection of vessel with replacement, aorta, abdominal@, @Venous catheterization, not elsewhere classified@]
+Medications: [C08C, B03B, C01D, B02B, C02D, C09A, N01A, N06A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Paroxysmal ventricular tachycardia@, @Intermediate coronary syndrome@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@]
+Procedures: [@Implant of pulsation balloon@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Injection or infusion of platelet inhibitor@]
+Medications: [C09A, C10A, A12A, N02A, C07A, A01A, N02B, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A11C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A11C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A11C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A11C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #7786:**
+During the first visit, this patient faced severe respiratory and cardiovascular issues, including acute respiratory failure and cardiac arrest, alongside a serious infection due to Staphylococcus. The patient underwent intensive procedures like prolonged mechanical ventilation and blood transfusions, indicating critical care needs. In the second visit, the focus shifted to oncological and cardiac concerns, with a malignant lung neoplasm and atrial fibrillation being prominent. Surgical interventions for hernias and adhesions were performed, reflecting ongoing surgical and oncological management.
+
+**Patient #3155:**
+This patient presented with significant cardiovascular issues, notably aortic dissection and hypertension, compounded by a tobacco use disorder. The treatment involved complex cardiovascular surgeries, including vessel resection and extracorporeal circulation, highlighting the severity of the condition. In the second visit, the patient's cardiovascular complications persisted, with additional diagnoses of acidosis and valve insufficiencies. The patient underwent further vascular surgeries and non-invasive ventilation, indicating a continued focus on managing complex cardiovascular conditions.
+
+**Patient #12125:**
+The first visit revealed cardiovascular and gastrointestinal issues, including abdominal aneurysm and hypertension, with a history of coronary interventions. The patient was on long-term anticoagulant therapy, suggesting a focus on preventing thrombotic events. In the second visit, coronary artery disease and arrhythmias were prominent, with interventions like stent placements and balloon implants performed to manage these conditions. The patient's treatment plan continued to emphasize cardiovascular stability and cholesterol management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #3155** is the most plausible candidate for receiving A11C. The patient's complex cardiovascular profile, including aortic dissection and hypertension, along with the need for extensive vascular surgeries, suggests potential benefits from medications that could support cardiovascular function and manage hypertension. The presence of acidosis and valve insufficiencies further supports the potential utility of A11C in this context.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #3155:
+First visit:
+Original diagnoses: [@Dissection of aorta, thoracic@, @Iatrogenic pneumothorax@, @Unspecified essential hypertension@, @Tobacco use disorder@]
+New diagnoses: [@Hypoparathyroidism@]
+Original procedures: [@Resection of vessel with replacement, thoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of intercostal catheter for drainage@]
+New procedures: [@Closed [endoscopic] biopsy of trachea@]
+Original medications: [M01A, N07B, N07A, A02A, C02D, C01C, R01A, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [A11C, C09X]
+
+Second visit:
+Original diagnoses: [@Dissection of aorta, thoracoabdominal@, @Acidosis@, @Acquired cardiac septal defect@, @Mitral valve insufficiency and aortic valve insufficiency@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@]
+New diagnoses: [@Patent ductus arteriosus@]
+Original procedures: [@Aorta-subclavian-carotid bypass@, @Other (peripheral) vascular shunt or bypass@, @Endovascular implantation of graft in thoracic aorta@, @Other intrathoracic vascular shunt or bypass@, @Non-invasive mechanical ventilation@, @Transfusion of packed cells@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+New procedures: [@Partial substernal thyroidectomy@]
+Original medications: [S01E, C08C, H03A, D04A, A02A, C02D, C01C, N05B, N01A, N05C, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [A11C, L04A]
+---

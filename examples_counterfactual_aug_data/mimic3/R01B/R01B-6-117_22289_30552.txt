@@ -1,0 +1,151 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R01B.
+- We also have a list of medical variables possibly associated with R01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Accidental fall from ladder@, @Stomatitis and mucositis, unspecified@, @Hallucinations@, @Other specified disorders of kidney and ureter@, @Elevated prostate specific antigen [PSA]@, @Swelling, mass, or lump in head and neck@, @Abrasion or friction burn of face, neck, and scalp except eye, without mention of infection@, @Stricture or kinking of ureter@, @Acute sinusitis, unspecified@, @Encounter for antineoplastic chemotherapy@].
+Procedures: [@Injection into anterior chamber@, @Cyclophotocoagulation@, @Other operations on retina, choroid, and posterior chamber@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Insertion of sternal fixation device with rigid plates@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Other mechanical vitrectomy@, @Removal of (cement) spacer@, @Contrast myelogram@].
+Medications: [J04A, N06B, A12C, L01B, R06A, R05D, D07A, C08D, J02A, A02B, N07B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #117:
+First visit
+Diagnoses: [@Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Thrombocytopenia, unspecified@, @Congestive heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Intra-abdominal venous shunt@, @Transfusion of packed cells@]
+Medications: [H03A, B02B, D04A, R01A, J01M, A10A, R03A, C03C, N02A, B05C, A01A, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Acute and subacute necrosis of liver@, @Chronic hepatitis C with hepatic coma@, @Alcoholic cirrhosis of liver@, @Acute kidney failure, unspecified@, @Hepatorenal syndrome@, @Acquired coagulation factor deficiency@, @Other pulmonary insufficiency, not elsewhere classified@, @Thrombocytopenia, unspecified@, @Unspecified septicemia@, @Pneumonia, organism unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Unspecified protein-calorie malnutrition@, @Hyposmolality and/or hyponatremia@, @Hyperpotassemia@, @Severe sepsis@, @Other and unspecified alcohol dependence, in remission@, @Unspecified essential hypertension@, @Portal hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@, @Candidiasis of other urogenital sites@]
+Procedures: [@Thoracentesis@, @Hemodialysis@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization for renal dialysis@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Parenteral infusion of concentrated nutritional substances@, @Pulmonary artery wedge monitoring@]
+Medications: [H05B, D10A, C03D, J01X, D06A, D01A, C05A, V03A, H03A, B02B, J01C, J01D, C01C, J01M, N01A, A10A, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #22289:
+First visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Acute respiratory failure@, @Acute on chronic systolic heart failure@, @Other shock without mention of trauma@, @Chronic kidney disease, Stage IV (severe)@, @Acute kidney failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Unspecified pleural effusion@, @Hyperosmolality and/or hypernatremia@, @Encephalopathy, unspecified@, @Acute posthemorrhagic anemia@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Other and unspecified hyperlipidemia@, @Anemia in chronic kidney disease@, @Personal history of malignant neoplasm of prostate@, @Abnormal coagulation profile@, @Anticoagulants causing adverse effects in therapeutic use@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@, @Thoracentesis@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A11C, C03A, V03A, B02B, A04A, C01B, J01D, N05A, C09A, C01C, R01A, A10A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Chronic kidney disease, unspecified@, @Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Acute posthemorrhagic anemia@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Antirheumatics [antiphlogistics] causing adverse effects in therapeutic use@, @Hypertensive chronic kidney disease, benign, with chronic kidney disease stage I through stage IV, or unspecified@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@]
+Medications: [A11C, C02A, A04A, N05A, A10A, N06A, C07A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Cardiogenic shock@, @Chronic kidney disease, Stage IV (severe)@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Hemorrhage of gastrointestinal tract, unspecified@, @Acute on chronic systolic heart failure@, @Unspecified pleural effusion@, @Acidosis@, @Urinary tract infection, site not specified@, @Severe sepsis@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Angiodysplasia of stomach and duodenum without mention of hemorrhage@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other and unspecified hyperlipidemia@, @Anemia in chronic kidney disease@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Venous catheterization for renal dialysis@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Hemodialysis@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A11C, M03A, D01A, J01C, J01D, C01C, N05B, R01A, J01M, N01A, A10A, N05C, R03A, A07A, A12A, C03C, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #30552:
+First visit
+Diagnoses: [@Alcohol withdrawal@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Acute alcoholic intoxication in alcoholism, continuous@, @Esophageal reflux@, @Other convulsions@, @Tobacco use disorder@, @Chronic hepatitis C without mention of hepatic coma@, @Cocaine abuse, in remission@, @Unspecified essential hypertension@]
+Procedures: [@Alcohol detoxification@]
+Medications: [C03A, B03B, A04A, C09A, N05B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Other and unspecified alcohol dependence, continuous@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Benign essential hypertension@, @Dysthymic disorder@, @Panic disorder without agoraphobia@, @Esophageal reflux@, @Chronic hepatitis C without mention of hepatic coma@, @Dehydration@, @Alcohol withdrawal delirium@]
+Procedures: [@Alcohol detoxification@]
+Medications: [C03A, N07B, B03B, A04A, C09A, N05B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Alcohol withdrawal delirium@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Acute alcoholic intoxication in alcoholism, continuous@, @Chronic hepatitis C without mention of hepatic coma@, @Esophageal reflux@, @Tobacco use disorder@, @Cocaine abuse, in remission@, @Opioid abuse, in remission@, @Other convulsions@]
+Procedures: [@Alcohol detoxification@]
+Medications: [C03A, N07B, B03B, A04A, C09A, N05B, N02A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #117:**
+  - **First Visit:** This patient presents with a complex liver condition, including cirrhosis and chronic hepatitis C, alongside heart failure and diabetes. They have undergone procedures like intra-abdominal venous shunt and blood transfusions, indicating severe complications. The medication regimen includes treatments for hypertension, diabetes, and infections, suggesting a multifaceted management approach.
+  - **Second Visit:** The patient's condition has worsened, with acute liver necrosis and kidney failure now present, alongside severe sepsis and malnutrition. The treatment has intensified with procedures like hemodialysis and mechanical ventilation, reflecting critical care needs. Medications now also address severe infections and nutritional deficiencies.
+
+- **Patient #22289:**
+  - **First Visit:** This patient suffers from severe heart and kidney issues, including acute respiratory failure and gastrointestinal bleeding. They have undergone procedures such as endotracheal intubation and nutritional support, indicating critical interventions. The medication list includes anticoagulants and treatments for heart failure and diabetes.
+  - **Second Visit:** The focus shifts to gastrointestinal and renal issues, with chronic kidney disease and diabetes complications. The patient continues to receive blood transfusions, and medications now include treatments for hypertension and mental health.
+  - **Third Visit:** The patient's condition is critical, with septic shock and severe heart and kidney failure. They require intensive procedures like tracheostomy and dialysis. Medications continue to address heart failure, diabetes, and infections.
+
+- **Patient #30552:**
+  - **First Visit:** This patient deals with substance abuse issues, including alcohol withdrawal and hepatitis B, alongside hypertension. They undergo alcohol detoxification, and medications focus on managing hypertension and mental health.
+  - **Second Visit:** The patient's condition includes acute kidney failure and ongoing alcohol dependence. They continue detoxification, and medications now include treatments for mental health disorders and hypertension.
+  - **Third Visit:** The focus remains on substance abuse and related complications, with ongoing detoxification efforts. Medications continue to address mental health and hypertension.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #22289** is the most plausible candidate for receiving R01B. This patient has a history of respiratory issues, including acute respiratory failure and pleural effusion, which could potentially benefit from R01B, a medication often used for respiratory conditions. The presence of chronic kidney disease and heart failure also suggests a need for comprehensive respiratory support.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #22289:
+First visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Acute respiratory failure@, @Acute on chronic systolic heart failure@, @Other shock without mention of trauma@, @Chronic kidney disease, Stage IV (severe)@, @Acute kidney failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Unspecified pleural effusion@, @Hyperosmolality and/or hypernatremia@, @Encephalopathy, unspecified@, @Acute posthemorrhagic anemia@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Other and unspecified hyperlipidemia@, @Anemia in chronic kidney disease@, @Personal history of malignant neoplasm of prostate@, @Abnormal coagulation profile@, @Anticoagulants causing adverse effects in therapeutic use@]
+New diagnoses: [@Acute sinusitis, unspecified@]
+Original procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@, @Thoracentesis@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [A11C, C03A, V03A, B02B, A04A, C01B, J01D, N05A, C09A, C01C, R01A, A10A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R01B]
+
+Second visit:
+Original diagnoses: [@Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Chronic kidney disease, unspecified@, @Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Acute posthemorrhagic anemia@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Antirheumatics [antiphlogistics] causing adverse effects in therapeutic use@, @Hypertensive chronic kidney disease, benign, with chronic kidney disease stage I through stage IV, or unspecified@, @Personal history of malignant neoplasm of prostate@]
+New diagnoses: [@Stomatitis and mucositis, unspecified@]
+Original procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [A11C, C02A, A04A, N05A, A10A, N06A, C07A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R01B]
+
+Third visit:
+Original diagnoses: [@Unspecified septicemia@, @Septic shock@, @Cardiogenic shock@, @Chronic kidney disease, Stage IV (severe)@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Hemorrhage of gastrointestinal tract, unspecified@, @Acute on chronic systolic heart failure@, @Unspecified pleural effusion@, @Acidosis@, @Urinary tract infection, site not specified@, @Severe sepsis@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Angiodysplasia of stomach and duodenum without mention of hemorrhage@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other and unspecified hyperlipidemia@, @Anemia in chronic kidney disease@, @Personal history of malignant neoplasm of prostate@]
+New diagnoses: [@Hallucinations@]
+Original procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Venous catheterization for renal dialysis@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Hemodialysis@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [A11C, M03A, D01A, J01C, J01D, C01C, N05B, R01A, J01M, N01A, A10A, N05C, R03A, A07A, A12A, C03C, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [R01B]
+---

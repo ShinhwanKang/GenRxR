@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (H04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed H04A.
+- We also have a list of medical variables possibly associated with H04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other hemoptysis@, @Acute pain due to trauma@, @Dysphonia@, @Flaccid hemiplegia and hemiparesis affecting nondominant side@, @Excessive or frequent menstruation@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Late effects of cerebrovascular disease, dysarthria@, @Body Mass Index 45.0-49.9, adult@, @Acute post-thoracotomy pain@].
+Procedures: [@Insertion or replacement of external ventricular drain [EVD]@, @Refusion of lumbar and lumbosacral spine, anterior column, anterior technique@, @Insertion of sternal fixation device with rigid plates@, @Laparoscopic incisional hernia repair with graft or prosthesis@, @Heart revascularization by arterial implant@, @Local excision of lesion or tissue of bone, unspecified site@, @Ventricular shunt to thoracic cavity@, @Intravascular imaging, other specified vessel(s)@, @Intravascular imaging of intrathoracic vessels@, @Injection of other agent, except neurolytic@].
+Medications: [B05C, C03X, M01C, J01A, C03B, H03B, A04A, J01D, L01C, L01A, M03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #27547:
+First visit
+Diagnoses: [@Multiple myeloma, without mention of having achieved remission@, @Acute kidney failure, unspecified@, @Pneumonia, organism unspecified@, @Acute on chronic systolic heart failure@, @Delirium due to conditions classified elsewhere@, @Pressure ulcer, upper back@, @Intestinal infection due to Clostridium difficile@, @Hyposmolality and/or hyponatremia@, @Congestive heart failure, unspecified@, @Candidiasis of skin and nails@, @Orthostatic hypotension@, @Hypercalcemia@, @Coronary atherosclerosis of native coronary artery@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Pure hypercholesterolemia@, @Esophageal reflux@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [H05B, R05D, J01F, M04A, R05C, C01D, C01B, J01C, J01D, N05A, N05B, R01A, N01A, A10A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Acute on chronic combined systolic and diastolic heart failure@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Unspecified essential hypertension@, @Unspecified deficiency anemia@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [N03A, C09A, N05B, N01A, N06A, C10A, C03C, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+
+Patient #6428:
+First visit
+Diagnoses: [@Other staphylococcal septicemia@, @Septic shock@, @End stage renal disease@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Severe sepsis@, @Systemic lupus erythematosus@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Hyperpotassemia@, @Leukocytopenia, unspecified@, @Genital herpes, unspecified@, @Sicca syndrome@, @Renal dialysis status@, @Examination of participant in clinical trial@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+Procedures: [@Venous catheterization for renal dialysis@, @Hemodialysis@, @Spinal tap@]
+Medications: [P01B, H05B, J05A, J01X, C01E, V03A, A04A, A02A, J01D, C01C, N05B, C10A, B05C, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Fever, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Systemic lupus erythematosus@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Sicca syndrome@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Hemodialysis@]
+Medications: [J01X, D06A, A07E, A04A, A02A, N02A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute diastolic heart failure@, @Other specified alveolar and parietoalveolar pneumonopathies@, @Systemic lupus erythematosus@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Chronic glomerulonephritis in diseases classified elsewhere@]
+Procedures: [@Hemodialysis@]
+Medications: [C01E, V03A, C08C, C02D, C09A, N06A, N05C, C07A, B05C, A01A, N02B, B01A]
+
+Patient #124:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Acute kidney failure, unspecified@, @Chronic kidney disease, Stage IV (severe)@, @Urinary tract infection, site not specified@, @Cardiac complications, not elsewhere classified@, @Atherosclerosis of aorta@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Gout, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Other iatrogenic hypotension@, @Atrial fibrillation@, @Personal history of malignant neoplasm of prostate@, @Personal history of malignant neoplasm of bronchus and lung@, @Personal history of other infectious and parasitic diseases@, @Infection with microorganisms resistant to penicillins@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Endarterectomy, lower limb arteries@, @Repair of blood vessel with synthetic patch graft@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on two vessels@, @Insertion of one vascular stent@, @Aortography@, @Arteriography of femoral and other lower extremity arteries@, @Procedure on vessel bifurcation@, @Procedure on three vessels@, @Insertion of three vascular stents@, @Transfusion of packed cells@]
+Medications: [A11C, G04C, C09C, M04A, C05A, R05C, C08C, C01D, A07E, C01B, C02D, J01M, N05C, R03A, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Perforation of intestine@, @Other specified intestinal obstruction@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Other postoperative infection@, @Unspecified septicemia@, @Severe sepsis@, @Disruption of internal operation (surgical) wound@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Chronic kidney disease, Stage IV (severe)@, @Unspecified protein-calorie malnutrition@, @Acute on chronic diastolic heart failure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Personal history of malignant neoplasm of prostate@, @Personal history of malignant neoplasm of bronchus and lung@]
+Procedures: [@Open and other right hemicolectomy@, @Temporary tracheostomy@, @Temporary ileostomy@, @Other repair of abdominal wall@, @Other bronchoscopy@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [R06A, A11C, R05D, M03A, N07B, M04A, J01X, D01A, C05A, D07A, H03A, A07E, A04A, C01B, J01C, C02D, C01C, R01A, J01M, N01A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Occlusion and stenosis of multiple and bilateral precerebral arteries with cerebral infarction@, @Hematoma complicating a procedure@, @Acute, but ill-defined, cerebrovascular disease@, @Occlusion and stenosis of vertebral artery without mention of cerebral infarction@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Asthma, unspecified type, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Aortocoronary bypass status@]
+Procedures: [@Endarterectomy, other vessels of head and neck@, @Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Arteriography of cerebral arteries@]
+Medications: [C05A, D07A, J01M, R03A, C10A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing H04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving H04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received H04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [H04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #27547:**
+  - **First Visit:** This patient presents with multiple chronic conditions, including multiple myeloma, chronic kidney disease, and heart failure. They also experience acute complications such as pneumonia and acute kidney failure. The treatment includes a range of medications for heart failure, infections, and electrolyte imbalances. The presence of chronic heart failure and kidney disease may be relevant for considering H04A.
+  - **Second Visit:** The patient's condition has worsened, with acute respiratory failure and combined heart failure. They continue to have chronic issues like hypertension and hypercholesterolemia. The treatment includes mechanical ventilation and medications for heart and kidney conditions, indicating a complex clinical picture.
+
+- **Patient #6428:**
+  - **First Visit:** This patient suffers from severe systemic conditions, including septic shock and end-stage renal disease, compounded by systemic lupus erythematosus. They are undergoing regular hemodialysis and have complications related to vascular devices. The patient's severe renal impairment and systemic inflammation are critical considerations.
+  - **Second Visit:** The patient continues to manage end-stage renal disease and lupus, with a history of venous thrombosis. They remain on hemodialysis, and their medication regimen addresses both renal and inflammatory conditions.
+  - **Third Visit:** The patient's condition includes heart failure and pulmonary issues, alongside ongoing lupus and renal disease. The treatment continues to focus on managing heart and kidney functions.
+
+- **Patient #124:**
+  - **First Visit:** This patient has atherosclerosis affecting multiple areas, chronic kidney disease, and a history of cancer. They have undergone several vascular procedures and are on medications for cardiovascular and renal health. The presence of chronic kidney disease and cardiovascular issues might be relevant for H04A.
+  - **Second Visit:** The patient experiences acute complications like intestinal perforation and sepsis, alongside chronic heart and kidney conditions. The treatment includes surgical interventions and medications for infection and cardiac support.
+  - **Third Visit:** The patient has cerebrovascular issues and continues to manage chronic cardiovascular and respiratory conditions. The treatment focuses on vascular health and managing hypertension and cholesterol.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #27547** is the most plausible candidate for receiving H04A due to their chronic heart failure and kidney disease, which are conditions that might benefit from the metabolic effects of H04A. The presence of multiple systemic conditions and the need for comprehensive management of heart and kidney functions make this patient a suitable candidate.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #27547:
+First visit:
+Original diagnoses: [@Multiple myeloma, without mention of having achieved remission@, @Acute kidney failure, unspecified@, @Pneumonia, organism unspecified@, @Acute on chronic systolic heart failure@, @Delirium due to conditions classified elsewhere@, @Pressure ulcer, upper back@, @Intestinal infection due to Clostridium difficile@, @Hyposmolality and/or hyponatremia@, @Congestive heart failure, unspecified@, @Candidiasis of skin and nails@, @Orthostatic hypotension@, @Hypercalcemia@, @Coronary atherosclerosis of native coronary artery@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Pure hypercholesterolemia@, @Esophageal reflux@]
+New diagnoses: [@Body Mass Index 45.0-49.9, adult@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Insertion or replacement of external ventricular drain [EVD]@]
+Original medications: [H05B, R05D, J01F, M04A, R05C, C01D, C01B, J01C, J01D, N05A, N05B, R01A, N01A, A10A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [H04A, M01C]
+
+Second visit:
+Original diagnoses: [@Acute respiratory failure@, @Acute on chronic combined systolic and diastolic heart failure@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Unspecified essential hypertension@, @Unspecified deficiency anemia@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Personal history of malignant neoplasm of breast@]
+New diagnoses: [@Acute pain due to trauma@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+New procedures: [@Intravascular imaging, other specified vessel(s)@]
+Original medications: [N03A, C09A, N05B, N01A, N06A, C10A, C03C, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+New medications: [H04A, C03X]
+---

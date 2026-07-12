@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01M).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01M.
+- We also have a list of medical variables possibly associated with J01M (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Contusion of lung without mention of open wound into thorax@, @Amputation of limb(s) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Gangrene@, @Cellulitis and abscess of toe, unspecified@, @Atherosclerosis of native arteries of the extremities with gangrene@, @Acute osteomyelitis, ankle and foot@, @Other bone involvement in diseases classified elsewhere@, @Candidiasis of other urogenital sites@, @Acute vascular insufficiency of intestine@, @Escherichia coli [E. coli] infection in conditions classified elsewhere and of unspecified site@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Allogeneic hematopoietic stem cell transpant without purging@, @Cord blood stem cell transplant@, @Closure of fistula of small intestine, except duodenum@, @Arthrotomy for removal of prosthesis without replacement, hip@, @Synovectomy, wrist@, @Other proctopexy@, @Drainage of Male Perineum with Drainage Device, Percutaneous Approach@, @Synovectomy, hip@, @Supplement Thoracic Vertebra with Synthetic Substitute, Open Approach@].
+Medications: [L01A, J01A, A07A, H01C, A05A, J02A, D01A, J01X, A01A, L01D, M03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10662077:
+First visit
+Diagnoses: [@Type 2 diabetes mellitus with other specified complication@, @Unspecified severe protein-calorie malnutrition@, @Hypo-osmolality and hyponatremia@, @Body mass index [BMI] 35.0-35.9, adult@, @Essential (primary) hypertension@, @Obesity, unspecified@, @Acute kidney failure, unspecified@, @Drug induced constipation@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Contact with and (suspected) exposure to other viral communicable diseases@]
+Procedures: [@Excision of Lumbar Vertebra, Percutaneous Approach, Diagnostic@]
+Medications: [G03A, C01E, A07A, A01A, A12C]
+
+Patient #10071795:
+First visit
+Diagnoses: [@Unspecified asthma, uncomplicated@, @Exposure to other specified factors, initial encounter@, @Unspecified place in hospital as the place of occurrence of the external cause@]
+Procedures: [@Drainage of Pelvic Cavity, Percutaneous Approach@]
+Medications: [D10A, A03F, C01E, D04A, A12A, N02B]
+Second visit
+Diagnoses: [@Leiomyoma of uterus, unspecified@, @Major depressive disorder, single episode, unspecified@, @Anxiety disorder, unspecified@]
+Procedures: [@Excision of Uterus, Open Approach@, @Introduction of Adhesion Barrier into Female Reproductive, Open Approach@]
+Medications: [A12A, N02B]
+
+Patient #10213742:
+First visit
+Diagnoses: [@Localization-related (focal) (partial) epilepsy and epileptic syndromes with simple partial seizures, without mention of intractable epilepsy@, @Homonymous bilateral field defects@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Personal history of traumatic brain injury@, @Personal history of traumatic fracture@]
+Procedures: [@Video and radio-telemetered electroencephalographic monitoring@]
+Medications: [N03A, N06A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Intracerebral hemorrhage@]
+Procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@, @Other excision or destruction of lesion or tissue of brain@, @Arteriography of cerebral arteries@]
+Medications: [M03B, A07E, C08C, C02D, N05A, N03A, N05B, A12B, A04A, J01D, A02A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Hypothyroidism, unspecified@, @Endocrine, nutritional and metabolic diseases complicating childbirth@, @First degree perineal laceration during delivery@, @40 weeks gestation of pregnancy@, @Single live birth@]
+Procedures: [@Introduction of Other Therapeutic Substance into Female Reproductive, Via Natural or Artificial Opening@, @Delivery of Products of Conception, External Approach@, @Drainage of Amniotic Fluid, Therapeutic from Products of Conception, Via Natural or Artificial Opening@, @Repair Perineum Skin, External Approach@, @Insertion of Contraceptive Device into Uterus, Via Natural or Artificial Opening@]
+Medications: [H03A, C01E, A02A, A12A, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01M, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01M.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01M.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01M, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10662077:**
+  This patient presents with a complex medical profile, including type 2 diabetes with complications, severe malnutrition, and acute kidney failure. The patient also suffers from obesity, hypertension, and chronic anemia due to blood loss. Their treatment history includes a diagnostic procedure on the lumbar vertebra. The presence of diabetes-related complications and acute kidney issues suggests a heightened risk for infections, which might make the use of antibiotics like J01M relevant if infections were present.
+
+- **Patient #10071795:**
+  Initially, this patient experienced uncomplicated asthma and was exposed to unspecified factors, leading to a hospital visit. A procedure to drain the pelvic cavity was performed. In a subsequent visit, the patient dealt with uterine leiomyoma and mental health issues, including depression and anxiety, leading to a uterine excision procedure. The patient's conditions do not directly suggest a need for J01M, as there are no clear signs of bacterial infections or conditions typically treated with antibiotics.
+
+- **Patient #10213742:**
+  This patient has a history of neurological issues, including epilepsy, migraines, and a past traumatic brain injury. The first visit involved monitoring for seizures. The second visit was marked by an intracerebral hemorrhage, requiring multiple brain-related procedures. During the third visit, the patient was pregnant, leading to childbirth-related diagnoses and procedures. The neurological and pregnancy-related contexts do not directly indicate a need for J01M, unless infections were involved, which are not evident in the provided data.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #10662077** is the most suitable candidate for receiving J01M. The presence of diabetes with complications, acute kidney failure, and severe malnutrition suggests a vulnerability to infections. If an infection were present, prescribing an antibiotic like J01M could be justified to manage potential bacterial complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10662077:
+First visit:
+Original diagnoses: [@Type 2 diabetes mellitus with other specified complication@, @Unspecified severe protein-calorie malnutrition@, @Hypo-osmolality and hyponatremia@, @Body mass index [BMI] 35.0-35.9, adult@, @Essential (primary) hypertension@, @Obesity, unspecified@, @Acute kidney failure, unspecified@, @Drug induced constipation@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Contact with and (suspected) exposure to other viral communicable diseases@]
+New diagnoses: [@Cellulitis and abscess of toe, unspecified@]
+Original procedures: [@Excision of Lumbar Vertebra, Percutaneous Approach, Diagnostic@]
+New procedures: []
+Original medications: [G03A, C01E, A07A, A01A, A12C]
+New medications: [J01M]
+
+Second visit:
+Original diagnoses: []
+New diagnoses: []
+Original procedures: []
+New procedures: []
+Original medications: []
+New medications: []
+
+Third visit:
+Original diagnoses: []
+New diagnoses: []
+Original procedures: []
+New procedures: []
+Original medications: []
+New medications: []
+---

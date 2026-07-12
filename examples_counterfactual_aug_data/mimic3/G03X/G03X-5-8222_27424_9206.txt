@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G03X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G03X.
+- We also have a list of medical variables possibly associated with G03X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Staphylococcal meningitis@, @Attention deficit disorder without mention of hyperactivity@, @Obsessive-compulsive disorders@, @Infection and inflammatory reaction due to nervous system device, implant, and graft@, @Epilepsia partialis continua, without mention of intractable epilepsy@, @Anorexia nervosa@, @Dysuria@, @Localization-related (focal) (partial) epilepsy and epileptic syndromes with complex partial seizures, with intractable epilepsy@, @Shortness of breath@, @Acquired spondylolisthesis@].
+Procedures: [@Ventriculopuncture through previously implanted catheter@, @Drug detoxification@, @Arthrotomy for removal of prosthesis without replacement, hip@, @Aspiration of skin and subcutaneous tissue@, @Removal of ventricular shunt@, @Replacement of ventricular shunt@, @Incision of peritoneum@, @Lumbar and lumbosacral fusion of the anterior column, posterior technique@, @Arteriography of pulmonary arteries@, @Other repair and plastic operations on bronchus@].
+Medications: [L02B, G04B, N06B, M03B, A02A, N01B, R03D, R06A, A06A, N06D, A11C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #8222:
+First visit
+Diagnoses: [@Internal hemorrhoids with other complication@, @Thrombocytopenia, unspecified@, @Congestive heart failure, unspecified@, @Aortic valve disorders@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Anemia, unspecified@, @Paralysis agitans@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Colonoscopy@, @Transfusion of packed cells@]
+Medications: [N04B, D11A, D10A, C03D, S01E, J01C, N05A, C10A, C03C, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Thrombocytopenia, unspecified@, @Acute pancreatitis@, @Calculus of bile duct without mention of cholecystitis, without mention of obstruction@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Aortic valve disorders@, @Primary pulmonary hypertension@, @Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@]
+Procedures: [@Endoscopic sphincterotomy and papillotomy@, @Endoscopic removal of stone(s) from biliary tract@, @Endoscopic retrograde cholangiopancreatography [ERCP]@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Aortography@]
+Medications: [N04B, S01E, B02B, D04A, C01B, J01C, N05B, J01M, N05C, R03A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Aortic valve disorders@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Bacteremia@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Thrombocytopenia, unspecified@, @Acute apical periodontitis of pulpal origin@, @Open wound of tooth (broken) (fractured) (due to trauma), without mention of complication@]
+Procedures: [@Percutaneous balloon valvuloplasty@, @Right heart cardiac catheterization@, @Insertion of temporary transvenous pacemaker system@, @Other surgical extraction of tooth@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Diagnostic ultrasound of heart@]
+Medications: [B02A, N04B, G04B, J01F, M04A, D10A, C03D, S01E, B02B, A07E, D04A, C01B, A02A, J01C, N05A, C01C, R01A, J01M, N06A, N05C, C10A, C03C, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+
+Patient #27424:
+First visit
+Diagnoses: [@Closed fracture of four ribs@, @Contusion of lung without mention of open wound into thorax@, @Fall from other slipping, tripping, or stumbling@, @Chronic obstructive asthma, unspecified@, @Benign essential hypertension@, @Chronic hepatitis C without mention of hepatic coma@, @Opioid abuse, continuous@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [R03D, A11D, C02A, M01A, B03B, C01B, N05B, R01A, N01A, N06A, R03A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #9206:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Panhypopituitarism@, @Glucocorticoid deficiency@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Pure hypercholesterolemia@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [J02A, J01F, H03A, A07E, C01B, J01D, N03A, R01A, J01M, R03A, C10A, A07A, A12A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute kidney failure with lesion of tubular necrosis@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Other convulsions@, @Panhypopituitarism@, @Acute vascular insufficiency of intestine@, @Acidosis@, @Severe sepsis@, @Other disorders of neurohypophysis@, @Legal blindness, as defined in U.S.A.@, @Tobacco use disorder@, @Metabolic encephalopathy@]
+Procedures: [@Exploratory laparotomy@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Infusion of vasopressor agent@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [H03A, A07E, N03A, C01C, R01A, N01A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G03X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G03X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G03X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G03X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #8222:**
+  - **First Visit:** This patient presents with a complex cardiovascular profile, including heart failure, atrial fibrillation, and coronary artery disease. They have undergone a colonoscopy and blood transfusion, indicating gastrointestinal and hematological issues. Medications include anticoagulants and cholesterol-lowering agents, reflecting management of cardiovascular risks.
+  - **Second Visit:** The patient experiences acute pancreatitis and a myocardial infarction, suggesting a severe exacerbation of their cardiovascular condition. Procedures focus on biliary and cardiac interventions, indicating acute management needs. The medication regimen remains extensive, addressing both cardiovascular and gastrointestinal concerns.
+  - **Third Visit:** The patient's cardiovascular issues persist, with added complications of bacteremia and dental trauma. Procedures include cardiac catheterization and dental surgery, reflecting ongoing cardiovascular monitoring and acute dental care. The medication list remains comprehensive, focusing on cardiovascular and infection control.
+
+- **Patient #27424:**
+  - **First Visit:** This patient has sustained rib fractures and lung contusions from a fall, alongside chronic respiratory and hypertension issues. They require mechanical ventilation, indicating respiratory distress. Medications address respiratory, cardiovascular, and pain management needs, with a focus on controlling hypertension and asthma.
+
+- **Patient #9206:**
+  - **First Visit:** The patient presents with pneumonia and acute kidney failure, alongside endocrine issues like panhypopituitarism. They have undergone venous catheterization, reflecting acute management of infections and endocrine deficiencies. Medications include antibiotics and hormone replacements.
+  - **Second Visit:** The patient's condition deteriorates with septic shock and acute respiratory failure, requiring intensive care interventions like mechanical ventilation and vasopressor support. The medication regimen is extensive, addressing critical care needs and underlying endocrine disorders.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #8222
+- **Reasoning:** Patient #8222 is the most suitable candidate for G03X due to their complex cardiovascular and hematological conditions, which could potentially benefit from hormonal modulation. The presence of chronic conditions like heart failure and atrial fibrillation, alongside acute issues like pancreatitis and myocardial infarction, suggests a multifaceted treatment approach where G03X could play a role in managing hormonal or metabolic aspects.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #8222:
+First visit:
+Original diagnoses: [@Internal hemorrhoids with other complication@, @Thrombocytopenia, unspecified@, @Congestive heart failure, unspecified@, @Aortic valve disorders@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Anemia, unspecified@, @Paralysis agitans@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Attention deficit disorder without mention of hyperactivity@, @Obsessive-compulsive disorders@]
+Original procedures: [@Colonoscopy@, @Transfusion of packed cells@]
+New procedures: [@Ventriculopuncture through previously implanted catheter@]
+Original medications: [N04B, D11A, D10A, C03D, S01E, J01C, N05A, C10A, C03C, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G03X, L02B]
+
+Second visit:
+Original diagnoses: [@Thrombocytopenia, unspecified@, @Acute pancreatitis@, @Calculus of bile duct without mention of cholecystitis, without mention of obstruction@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Aortic valve disorders@, @Primary pulmonary hypertension@, @Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@]
+New diagnoses: [@Anorexia nervosa@]
+Original procedures: [@Endoscopic sphincterotomy and papillotomy@, @Endoscopic removal of stone(s) from biliary tract@, @Endoscopic retrograde cholangiopancreatography [ERCP]@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Aortography@]
+New procedures: [@Arteriography of pulmonary arteries@]
+Original medications: [N04B, S01E, B02B, D04A, C01B, J01C, N05B, J01M, N05C, R03A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G03X, N06B]
+
+Third visit:
+Original diagnoses: [@Aortic valve disorders@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Bacteremia@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Thrombocytopenia, unspecified@, @Acute apical periodontitis of pulpal origin@, @Open wound of tooth (broken) (fractured) (due to trauma), without mention of complication@]
+New diagnoses: [@Shortness of breath@]
+Original procedures: [@Percutaneous balloon valvuloplasty@, @Right heart cardiac catheterization@, @Insertion of temporary transvenous pacemaker system@, @Other surgical extraction of tooth@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Diagnostic ultrasound of heart@]
+New procedures: [@Replacement of ventricular shunt@]
+Original medications: [B02A, N04B, G04B, J01F, M04A, D10A, C03D, S01E, B02B, A07E, D04A, C01B, A02A, J01C, N05A, C01C, R01A, J01M, N06A, N05C, C10A, C03C, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+New medications: [G03X, R06A]
+---

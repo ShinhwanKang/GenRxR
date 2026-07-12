@@ -1,0 +1,131 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N05A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N05A.
+- We also have a list of medical variables possibly associated with N05A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Paranoid type schizophrenia, chronic@, @Other forms of epilepsy and recurrent seizures, without mention of intractable epilepsy@, @Alcoholic liver damage, unspecified@, @Butyrophenone-based tranquilizers causing adverse effects in therapeutic use@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Closed fracture of base of skull with subarachnoid, subdural, and extradural hemorrhage, with no loss of consciousness@, @Toxic shock syndrome@, @Unspecified condition of brain@, @Closed fracture of acromial end of clavicle@, @Amphetamine or related acting sympathomimetic abuse, unspecified@].
+Procedures: [@Other suture of abdominal wall@, @Closed reduction of fracture without internal fixation, radius and ulna@, @Other psychiatric drug therapy@, @Biopsy of bone, tibia and fibula@, @Frontal sinusectomy@, @Anastomosis of small intestine to rectal stump@, @Common duct exploration for removal of calculus@, @Biopsy of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Revision of hip replacement, acetabular component@, @Intrathoracic esophageal anastomosis with interposition of colon@].
+Medications: [V04C, L01C, C03X, L01A, L01D, B02A, P03A, P02B, A06A, L01B, A03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #721:
+First visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@]
+Procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@]
+Medications: [C02D, C07A, B05C, A01A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Backache, unspecified@]
+Procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@, @Arteriography of cerebral arteries@, @Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@]
+Medications: [C02D, N02A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #5491:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Subendocardial infarction, initial episode of care@, @Myasthenia gravis without (acute) exacerbation@, @Cellulitis and abscess of leg, except foot@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Acute kidney failure, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Other and unspecified complications of medical care, not elsewhere classified@, @Coronary atherosclerosis of native coronary artery@, @Dependence on respirator, status@, @Congestive heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Other specified cardiac dysrhythmias@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Anemia of other chronic disease@, @Anxiety state, unspecified@, @Attention to tracheostomy@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of (naso-)intestinal tube@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [L04A, N07A, J01E, D07A, B02B, C01B, C09A, N05B, R01A, J01M, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Myasthenia gravis without (acute) exacerbation@, @Chronic respiratory failure@, @Alkalosis@, @Congestive heart failure, unspecified@, @Intermediate coronary syndrome@, @Esophageal reflux@, @Obstructive sleep apnea (adult)(pediatric)@, @Morbid obesity@, @Tracheostomy status@, @Venous (peripheral) insufficiency, unspecified@, @Subendocardial infarction, subsequent episode of care@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [L04A, N07A, D07A, C09A, N05B, R01A, N06A, R03A, C10A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11343:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Mitral valve disorders@, @Acute kidney failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Myasthenia gravis without (acute) exacerbation@, @Heart valve replaced by transplant@, @Urinary tract infection, site not specified@, @Alkalosis@, @Pressure ulcer, heel@, @Pressure ulcer, hip@, @Pressure ulcer, lower back@, @Atrial fibrillation@, @Iron deficiency anemia, unspecified@, @Personal history of other diseases of circulatory system@, @Long-term (current) use of steroids@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Non-invasive mechanical ventilation@, @Arterial catheterization@, @Transfusion of packed cells@]
+Medications: [A10B, C01D, A07E, D04A, R01A, J01M, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Unspecified pleural effusion@, @Myasthenia gravis without (acute) exacerbation@, @Diastolic heart failure, unspecified@, @Heart valve replaced by transplant@, @Congestive heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Atrial fibrillation@, @Other persistent mental disorders due to conditions classified elsewhere@, @Anemia, unspecified@, @Long-term (current) use of steroids@, @Adult failure to thrive@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Thoracentesis@, @Closed [endoscopic] biopsy of bronchus@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@]
+Medications: [J01F, D10A, C01D, A07E, D04A, C02D, R01A, J01M, N01A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N05A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N05A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N05A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N05A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #721:**
+During the first visit, this patient presented with a nonruptured cerebral aneurysm, which was managed through endovascular embolization. The medication regimen included antihypertensives, analgesics, and anticoagulants, suggesting a focus on managing blood pressure and preventing complications. In the second visit, the patient continued to have the aneurysm, with additional complications from a procedural accident and unspecified back pain. The treatment plan expanded to include cerebral artery imaging and angioplasty, indicating ongoing vascular concerns.
+
+**Patient #5491:**
+Initially, this patient faced acute respiratory failure and a heart attack, among other serious conditions like kidney failure and sleep apnea. The treatment involved mechanical ventilation and nutritional support, reflecting critical care needs. The medication list was extensive, including immunosuppressants, antibiotics, and cardiovascular drugs, highlighting complex management of multiple conditions. In the second visit, the focus shifted to chronic issues like coronary artery disease and respiratory failure, with continued mechanical ventilation and a similar medication strategy, emphasizing long-term management of heart and respiratory health.
+
+**Patient #11343:**
+The first visit involved acute respiratory failure and complications from heart valve disorders, requiring mechanical ventilation and nutritional support. The patient also had a history of steroid use and anemia, indicating chronic health issues. During the second visit, the patient developed severe sepsis and heart failure, necessitating intensive respiratory support and procedures like thoracentesis. The medication regimen included antibiotics and cardiovascular drugs, reflecting the need to manage infections and heart conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #11343** is the most plausible candidate for receiving N05A. This patient has a complex medical history involving severe psychiatric and neurological conditions, such as respiratory failure and persistent mental disorders. N05A, an antipsychotic, could potentially address the mental health aspects of their condition, providing a comprehensive approach to their care.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #11343:
+
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Mitral valve disorders@, @Acute kidney failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Myasthenia gravis without (acute) exacerbation@, @Heart valve replaced by transplant@, @Urinary tract infection, site not specified@, @Alkalosis@, @Pressure ulcer, heel@, @Pressure ulcer, hip@, @Pressure ulcer, lower back@, @Atrial fibrillation@, @Iron deficiency anemia, unspecified@, @Personal history of other diseases of circulatory system@, @Long-term (current) use of steroids@]
+New diagnoses: [@Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Mitral valve disorders@, @Acute kidney failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Myasthenia gravis without (acute) exacerbation@, @Heart valve replaced by transplant@, @Urinary tract infection, site not specified@, @Alkalosis@, @Pressure ulcer, heel@, @Pressure ulcer, hip@, @Pressure ulcer, lower back@, @Atrial fibrillation@, @Iron deficiency anemia, unspecified@, @Personal history of other diseases of circulatory system@, @Long-term (current) use of steroids@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Non-invasive mechanical ventilation@, @Arterial catheterization@, @Transfusion of packed cells@]
+New procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Non-invasive mechanical ventilation@, @Arterial catheterization@, @Transfusion of packed cells@, @Other psychiatric drug therapy@]
+Original medications: [A10B, C01D, A07E, D04A, R01A, J01M, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N05A, A10B, C01D, A07E, D04A, R01A, J01M, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Unspecified septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Unspecified pleural effusion@, @Myasthenia gravis without (acute) exacerbation@, @Diastolic heart failure, unspecified@, @Heart valve replaced by transplant@, @Congestive heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Atrial fibrillation@, @Other persistent mental disorders due to conditions classified elsewhere@, @Anemia, unspecified@, @Long-term (current) use of steroids@, @Adult failure to thrive@]
+New diagnoses: [@Unspecified septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Unspecified pleural effusion@, @Myasthenia gravis without (acute) exacerbation@, @Diastolic heart failure, unspecified@, @Heart valve replaced by transplant@, @Congestive heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Atrial fibrillation@, @Other persistent mental disorders due to conditions classified elsewhere@, @Anemia, unspecified@, @Long-term (current) use of steroids@, @Adult failure to thrive@, @Paranoid type schizophrenia, chronic@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Thoracentesis@, @Closed [endoscopic] biopsy of bronchus@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@]
+New procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Thoracentesis@, @Closed [endoscopic] biopsy of bronchus@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Other psychiatric drug therapy@]
+Original medications: [J01F, D10A, C01D, A07E, D04A, C02D, R01A, J01M, N01A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N05A, J01F, D10A, C01D, A07E, D04A, C02D, R01A, J01M, N01A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+---

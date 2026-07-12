@@ -1,0 +1,150 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D04A.
+- We also have a list of medical variables possibly associated with D04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Need for desensitization to allergens@, @Unspecified adjustment reaction@, @Diplopia@, @Flail chest@, @Traumatic subcutaneous emphysema@, @Toxic shock syndrome@, @Closed fracture of patella@, @Atrioventricular block, unspecified@, @Encounter for antineoplastic immunotherapy@, @Accidental fall from ladder@].
+Procedures: [@Immunization for allergy@, @Transplant from live non-related donor@, @Allogeneic hematopoietic stem cell transpant without purging@, @Transplant from live related donor@, @Intrathoracic esophagogastrostomy@, @Autologous hematopoietic stem cell transplant without purging@, @Total ostectomy, other bones@, @Therapeutic photopheresis@, @Control of epistaxis by other means@, @Other incision of perirenal or periureteral tissue@].
+Medications: [A16A, V04C, N01B, L01D, L01C, L01A, B02A, L01B, P02B, M01C, J02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #6598:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Pneumonia, organism unspecified@, @Alkalosis@, @Arteritis, unspecified@, @Other convulsions@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Esophageal reflux@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N04B, A07D, J01F, S01E, J01E, D07A, B03B, C01D, A07E, N03A, N05B, A10A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Cardiac complications, not elsewhere classified@, @Atrial flutter@, @Sinoatrial node dysfunction@, @Unspecified disease of pericardium@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Anxiety state, unspecified@, @Unspecified sleep apnea@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of two coronary arteries@, @Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Extracorporeal circulation auxiliary to open heart surgery@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Diagnostic ultrasound of heart@, @Transfusion of packed cells@]
+Medications: [N04B, M01A, N07A, C05A, A02A, C02D, C01C, N05B, N01A, A10A, N06A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Coronary atherosclerosis of autologous vein bypass graft@, @Anemia, unspecified@, @Leukocytopenia, unspecified@, @Thrombocytopenia, unspecified@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Anticoagulants causing adverse effects in therapeutic use@, @Atrial fibrillation@, @Diarrhea@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Restless legs syndrome (RLS)@, @Hypoxemia@, @Internal hemorrhoids without mention of complication@, @Epistaxis@, @Unspecified sleep apnea@, @Coronary atherosclerosis of native coronary artery@, @Dysthymic disorder@]
+Procedures: [@Closed [endoscopic] biopsy of bronchus@]
+Medications: [L01A, N04B, L04A, G04C, J01F, J01E, D07A, B03B, B02B, A07E, A02A, N03A, N05B, J01M, N06A, R03A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #3393:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Acute kidney failure, unspecified@, @Chronic kidney disease, unspecified@, @Urinary tract infection, site not specified@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of liver, secondary@, @Secondary and unspecified malignant neoplasm of lymph nodes of head, face, and neck@, @Severe sepsis@, @Dehydration@, @Anemia, unspecified@, @Personal history of malignant neoplasm of kidney@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [N07B, B02B, N05A, C01C, N05B, R01A, J01M, R03A, A07A, A12A, C03C, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of lung@, @Other iatrogenic hypotension@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other and unspecified angina pectoris@, @Anemia, unspecified@, @Personal history of malignant neoplasm of kidney@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Closed [endoscopic] biopsy of bronchus@, @Endoscopic excision or destruction of lesion or tissue of bronchus@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Other intubation of respiratory tract@, @Diagnostic ultrasound of heart@, @Transfusion of packed cells@]
+Medications: [R05D, D01A, C08C, C09A, R01A, J01M, N01A, N06A, N05C, R03A, C10A, A12B, A01A, B01A, A02B]
+Third visit
+Diagnoses: [@Secondary malignant neoplasm of lung@, @Other pulmonary embolism and infarction@, @Hyposmolality and/or hyponatremia@, @Malignant neoplasm of liver, secondary@, @Subendocardial infarction, initial episode of care@, @Pulmonary collapse@, @Other iatrogenic hypotension@, @Personal history of malignant neoplasm of kidney@, @Anemia, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Endoscopic excision or destruction of lesion or tissue of lung@, @Insertion of endotracheal tube@, @Arterial catheterization@]
+Medications: [R05D, C08C, C01B, C09A, N05B, R03A, C10A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #24105:
+First visit
+Diagnoses: [@Iatrogenic pulmonary embolism and infarction@, @Other venous embolism and thrombosis of inferior vena cava@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Anticoagulants causing adverse effects in therapeutic use@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@]
+Procedures: [@Interruption of the vena cava@]
+Medications: [C01E, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Mitral valve disorders@]
+Procedures: [@Annuloplasty@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [C01E, N07A, C01B, J01D, C01C, N01A, A10A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #6598:**
+- **First Visit:** This patient presented with severe respiratory and cardiovascular issues, including acute respiratory failure and pneumonia. They underwent intensive treatments such as mechanical ventilation and nutritional support. The presence of atrial fibrillation and hypertension indicates chronic cardiovascular concerns.
+- **Second Visit:** The focus shifted to cardiac health, with procedures like coronary artery bypass and catheterization. The patient also experienced anxiety and sleep apnea, suggesting a complex interplay of cardiac and psychological conditions.
+- **Third Visit:** The patient continued to struggle with cardiovascular issues, notably coronary artery disease and atrial fibrillation. They also faced hematological problems like anemia and thrombocytopenia, likely due to adverse effects from medications. The presence of epilepsy and restless legs syndrome adds neurological dimensions to their health profile.
+
+**Patient #3393:**
+- **First Visit:** This patient had a severe systemic infection, leading to septicemia and acute kidney failure. They also had multiple secondary malignancies, indicating a complex oncological history. Treatments included venous catheterization and blood transfusions.
+- **Second Visit:** The focus remained on managing cancer-related complications and cardiovascular issues, with procedures like bronchial biopsies and cardiac catheterization. The patient also dealt with anemia and hypotension, complicating their overall health status.
+- **Third Visit:** The patient continued to face oncological challenges, with secondary lung and liver cancers. Cardiovascular complications persisted, including pulmonary embolism and infarction, requiring intensive respiratory and cardiac interventions.
+
+**Patient #24105:**
+- **First Visit:** This patient experienced venous embolism and complications from surgical procedures, alongside anticoagulant-related adverse effects. They also had hypercholesterolemia and hypertension, suggesting a risk for cardiovascular events.
+- **Second Visit:** The primary focus was on mitral valve disorders, addressed through annuloplasty and extracorporeal circulation. This indicates significant cardiac issues requiring surgical intervention.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #6598** is the most plausible candidate for receiving D04A. This is due to their complex cardiovascular and hematological conditions, which align with the potential benefits of D04A, particularly in managing immune-related complications and adverse drug reactions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #6598:
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Pneumonia, organism unspecified@, @Alkalosis@, @Arteritis, unspecified@, @Other convulsions@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Esophageal reflux@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+New diagnoses: [@Need for desensitization to allergens@, @Diplopia@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Immunization for allergy@]
+Original medications: [N04B, A07D, J01F, S01E, J01E, D07A, B03B, C01D, A07E, N03A, N05B, A10A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D04A, A16A]
+
+Second visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Cardiac complications, not elsewhere classified@, @Atrial flutter@, @Sinoatrial node dysfunction@, @Unspecified disease of pericardium@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Anxiety state, unspecified@, @Unspecified sleep apnea@]
+New diagnoses: [@Unspecified adjustment reaction@]
+Original procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of two coronary arteries@, @Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Extracorporeal circulation auxiliary to open heart surgery@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Diagnostic ultrasound of heart@, @Transfusion of packed cells@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [N04B, M01A, N07A, C05A, A02A, C02D, C01C, N05B, N01A, A10A, N06A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D04A, V04C]
+
+Third visit:
+Original diagnoses: [@Coronary atherosclerosis of autologous vein bypass graft@, @Anemia, unspecified@, @Leukocytopenia, unspecified@, @Thrombocytopenia, unspecified@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Anticoagulants causing adverse effects in therapeutic use@, @Atrial fibrillation@, @Diarrhea@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Restless legs syndrome (RLS)@, @Hypoxemia@, @Internal hemorrhoids without mention of complication@, @Epistaxis@, @Unspecified sleep apnea@, @Coronary atherosclerosis of native coronary artery@, @Dysthymic disorder@]
+New diagnoses: [@Atrioventricular block, unspecified@]
+Original procedures: [@Closed [endoscopic] biopsy of bronchus@]
+New procedures: [@Control of epistaxis by other means@]
+Original medications: [L01A, N04B, L04A, G04C, J01F, J01E, D07A, B03B, B02B, A07E, A02A, N03A, N05B, J01M, N06A, R03A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D04A, N01B]
+---

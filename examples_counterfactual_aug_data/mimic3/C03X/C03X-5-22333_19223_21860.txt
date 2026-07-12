@@ -1,0 +1,136 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03X.
+- We also have a list of medical variables possibly associated with C03X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other hemochromatosis@, @Unspecified nonpsychotic mental disorder@, @Opioid abuse, in remission@, @Other pancytopenia@, @Awaiting organ transplant status@, @Cocaine abuse, in remission@, @Hepatorenal syndrome@, @Other diuretics causing adverse effects in therapeutic use@, @Other fluid overload@, @Personal history of alcoholism@].
+Procedures: [@Transjugular liver biopsy@, @Percutaneous abdominal drainage@, @Central venous catheter placement with guidance@, @Injection or infusion of oxazolidinone class of antibiotics@, @Thoracentesis@, @Venous catheterization for renal dialysis@, @Enteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Other endoscopy of small intestine@, @Parenteral infusion of concentrated nutritional substances@].
+Medications: [C03D, A04A, H04A, D01A, C01C, J02A, G04B, L04A, A07D, R05D, M03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #22333:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Unspecified schizophrenia, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Pure hypercholesterolemia@, @Family history of ischemic heart disease@]
+Procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+Medications: [L02B, A10B, C01E, N07A, C05A, C08C, D04A, A02A, N05A, C09A, N05B, N01A, A10A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Displacement of lumbar intervertebral disc without myelopathy@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Unspecified schizophrenia, unspecified@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Personal history of malignant neoplasm of prostate@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Paralysis agitans@, @Unspecified sleep apnea@, @Unspecified essential hypertension@, @Aortocoronary bypass status@, @Old myocardial infarction@]
+Procedures: [@Excision of intervertebral disc@, @Other repair and plastic operations on spinal cord structures@, @Transfusion of packed cells@]
+Medications: [L02B, R05D, A10B, C08C, B03B, N05A, C09A, N05C, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #19223:
+First visit
+Diagnoses: [@Sinoatrial node dysfunction@, @Acute on chronic diastolic heart failure@, @Atrioventricular block, complete@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Postinflammatory pulmonary fibrosis@, @Cardiac rhythm regulators causing adverse effects in therapeutic use@, @Other chronic pulmonary heart diseases@, @Tricuspid valve disorders, specified as nonrheumatic@, @Hypotension, unspecified@, @Leukocytosis, unspecified@, @Hypovolemia@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Disorder of bone and cartilage, unspecified@, @Constipation, unspecified@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Artificial pacemaker rate check@]
+Medications: [C08D, J01E, H03A, A04A, C01C, C10A, A07A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Diastolic heart failure, unspecified@, @Unspecified pleural effusion@, @Urinary tract infection, site not specified@, @Other and unspecified coagulation defects@, @Hypoxemia@, @Unspecified acquired hypothyroidism@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of malignant neoplasm of breast@, @Other and unspecified hyperlipidemia@, @Anemia, unspecified@, @Old myocardial infarction@]
+Procedures: [@Other appendectomy@, @Non-invasive mechanical ventilation@]
+Medications: [C03A, M01A, C01A, C05A, H03A, B02B, C01B, A02A, N05A, N03A, N05B, R01A, J01M, N06A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #21860:
+First visit
+Diagnoses: [@Hemorrhage complicating a procedure@, @Atrial fibrillation@, @Acute posthemorrhagic anemia@, @Other and unspecified coagulation defects@, @Unspecified disease of pericardium@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Personal history of other diseases of circulatory system@, @Cardiac pacemaker in situ@]
+Procedures: [@Reopening of recent thoracotomy site@, @Other incision of pleura@, @Extracorporeal circulation auxiliary to open heart surgery@, @Insertion of intercostal catheter for drainage@, @Transfusion of other serum@, @Transfusion of platelets@, @Transfusion of coagulation factors@, @Transfusion of other substance@, @Monitoring of cardiac output by other technique@, @Diagnostic ultrasound of heart@]
+Medications: [N07A, C02D, C01C, N01A, A10A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Mechanical complication due to cardiac pacemaker (electrode)@, @Other primary cardiomyopathies@, @Atrioventricular block, complete@, @Hypotension, unspecified@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Other and unspecified hyperlipidemia@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+Procedures: [@Replacement of transvenous atrial and/or ventricular lead(s) [electrode]@, @Replacement of any type pacemaker device with dual-chamber device@]
+Medications: [C08D, M01A, J01D, N03A, C10A, A07A, A12B, C07A, N02B, A12C, B01A]
+Third visit
+Diagnoses: [@Mechanical complication due to cardiac pacemaker (electrode)@, @Atrial fibrillation@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Long-term (current) use of anticoagulants@, @Personal history of other diseases of circulatory system@]
+Procedures: [@Insertion or replacement of epicardial lead [electrode] into epicardium@]
+Medications: [R06A, M01A, N07A, D07A, J01D, N01A, R03A, A12A, C03C, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #22333:**
+During the first visit, this patient presented with a complex cardiovascular profile, including coronary artery disease, atrial fibrillation, and hypertension, alongside a history of schizophrenia and diabetes. They underwent significant cardiac procedures such as coronary artery bypass grafting and cardiac catheterization. Medications included a range of cardiovascular agents, antipsychotics, and diabetes treatments. In the second visit, the patient experienced complications related to previous surgeries and diabetes, with additional diagnoses like sleep apnea and Parkinson's disease. The treatment continued with cardiovascular and diabetes medications, reflecting ongoing management of these chronic conditions.
+
+**Patient #19223:**
+Initially, this patient had a history of heart rhythm disorders, including atrial fibrillation and complete heart block, leading to pacemaker insertion. They also dealt with heart failure and coronary artery disease, requiring ongoing cardiovascular management. The second visit revealed continued heart failure and coronary issues, alongside complications like pleural effusion and anemia. The treatment regimen included heart failure medications, anticoagulants, and thyroid hormone replacement, indicating a focus on managing heart and thyroid conditions.
+
+**Patient #21860:**
+This patient had a history of atrial fibrillation and complications from cardiac procedures, including anemia and coagulation issues. They underwent several interventions related to cardiac and pleural conditions. In subsequent visits, the patient faced mechanical complications from a pacemaker and migraine issues, requiring device replacement and migraine management. The third visit continued to address pacemaker complications and anticoagulant use, with a focus on managing ongoing cardiac and neurological symptoms.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #19223** is the most suitable candidate for receiving C03X. This patient has a history of heart failure, atrial fibrillation, and coronary artery disease, which are conditions where diuretics like C03X could be beneficial. The presence of heart failure and fluid management issues makes this patient a plausible candidate for diuretic therapy.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19223:
+
+First visit:
+Original diagnoses: [@Sinoatrial node dysfunction@, @Acute on chronic diastolic heart failure@, @Atrioventricular block, complete@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Postinflammatory pulmonary fibrosis@, @Cardiac rhythm regulators causing adverse effects in therapeutic use@, @Other chronic pulmonary heart diseases@, @Tricuspid valve disorders, specified as nonrheumatic@, @Hypotension, unspecified@, @Leukocytosis, unspecified@, @Hypovolemia@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Disorder of bone and cartilage, unspecified@, @Constipation, unspecified@, @Personal history of malignant neoplasm of breast@]
+New diagnoses: [@Other fluid overload@]
+Original procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Artificial pacemaker rate check@]
+New procedures: []
+Original medications: [C08D, J01E, H03A, A04A, C01C, C10A, A07A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03X]
+
+Second visit:
+Original diagnoses: [@Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Diastolic heart failure, unspecified@, @Unspecified pleural effusion@, @Urinary tract infection, site not specified@, @Other and unspecified coagulation defects@, @Hypoxemia@, @Unspecified acquired hypothyroidism@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of malignant neoplasm of breast@, @Other and unspecified hyperlipidemia@, @Anemia, unspecified@, @Old myocardial infarction@]
+New diagnoses: [@Other diuretics causing adverse effects in therapeutic use@]
+Original procedures: [@Other appendectomy@, @Non-invasive mechanical ventilation@]
+New procedures: []
+Original medications: [C03A, M01A, C01A, C05A, H03A, B02B, C01B, A02A, N05A, N03A, N05B, R01A, J01M, N06A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03X]
+
+---

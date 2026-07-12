@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (P02B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed P02B.
+- We also have a list of medical variables possibly associated with P02B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Calculus of bile duct without mention of cholecystitis, with obstruction@, @Cardiac rhythm regulators causing adverse effects in therapeutic use@, @Other sequelae of chronic liver disease@, @Other septicemia due to gram-negative organisms@, @Cholangitis@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Hepatic encephalopathy@, @Other ascites@].
+Procedures: [@Endoscopic removal of stone(s) from biliary tract@, @Endoscopic sphincterotomy and papillotomy@, @Transplant from cadaver@, @Endoscopic insertion of stent (tube) into bile duct@, @Other transplant of liver@, @Percutaneous abdominal drainage@, @Other endoscopy of small intestine@, @Enteral infusion of concentrated nutritional substances@, @Pericardiectomy@, @Diagnostic ultrasound of heart@].
+Medications: [J05A, C01B, D11A, C03D, A10B, R01A, J01M, D01A, J01E, R03A, C10A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #4004:
+First visit
+Diagnoses: [@Complications of transplanted kidney@, @Disruption of internal operation (surgical) wound@, @Urinary complications, not elsewhere classified@, @Incisional ventral hernia with obstruction@, @Liver replaced by transplant@, @Hyposmolality and/or hyponatremia@, @Attention to colostomy@]
+Procedures: [@Partial ureterectomy@, @Closure of stoma of large intestine@, @Other repair of abdominal wall@, @Other open incisional hernia repair with graft or prosthesis@, @Injection or infusion of oxazolidinone class of antibiotics@, @Enteral infusion of concentrated nutritional substances@, @Replacement of nephrostomy tube@, @Percutaneous pyelogram@, @Percutaneous nephrostomy without fragmentation@, @Excisional debridement of wound, infection, or burn@]
+Medications: [J02A, L04A, J05A, J01X, D01A, J01E, A07E, D04A, A02A, J01C, C01C, N05B, J01M, N01A, A10A, A07A, A12A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Polycystic kidney, unspecified type@, @Complications of transplanted kidney@, @Perforation of intestine@, @Hemorrhage complicating a procedure@, @Infection and inflammatory reaction due to other genitourinary device, implant, and graft@, @Acute kidney failure with lesion of tubular necrosis@]
+Procedures: [@Other transplant of liver@, @Other kidney transplantation@, @Other lysis of peritoneal adhesions@, @Open and other resection of transverse colon@, @Closed (percutaneous) [needle] biopsy of liver@, @Closed [percutaneous] [needle] biopsy of kidney@, @Suture of laceration of small intestine, except duodenum@, @Reopening of recent laparotomy site@, @Pericardiotomy@, @Permanent colostomy@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [D06B, L04A, J05A, D01A, C05A, J01E, D07A, A07E, D04A, J01C, C01C, A10A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #32438:
+First visit
+Diagnoses: [@Other complications due to heart valve prosthesis@, @Acute on chronic diastolic heart failure@, @Iatrogenic pneumothorax@, @Hemorrhage complicating a procedure@, @Cardiac tamponade@, @Cardiac complications, not elsewhere classified@, @Acute pericarditis, unspecified@, @Aortic valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Chronic hepatitis C without mention of hepatic coma@, @Dysthymic disorder@, @Cirrhosis of liver without mention of alcohol@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@]
+Procedures: [@Open and other replacement of aortic valve@, @Single internal mammary-coronary artery bypass@, @Reopening of recent thoracotomy site@, @Incision of mediastinum@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Pericardiocentesis@, @Other incision of pleura@, @Closed (percutaneous) [needle] biopsy of liver@]
+Medications: [J04A, J02A, M01A, N07B, N07A, A03F, C01D, A04A, C01B, A02A, J01C, C02D, C09A, C01C, N05B, N01A, A10A, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Intracerebral hemorrhage@, @Chronic diastolic heart failure@, @Subdural hemorrhage@, @Anticoagulants causing adverse effects in therapeutic use@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Aortocoronary bypass status@, @Unspecified viral hepatitis C without hepatic coma@, @Dysthymic disorder@, @Tobacco use disorder@, @Heart valve replaced by other means@, @Long-term (current) use of anticoagulants@, @Personal history of noncompliance with medical treatment, presenting hazards to health@]
+Procedures: [@Arteriography of cerebral arteries@, @Computerized axial tomography of head@, @Transfusion of other serum@, @Diagnostic ultrasound of heart@]
+Medications: [N07B, D06A, B03B, N03A, C09A, N05B, J01M, N06A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #1606:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Urinary tract infection, site not specified@, @Pneumonitis due to inhalation of food or vomitus@, @Hyperosmolality and/or hypernatremia@, @Pressure ulcer, lower back@, @Intestinal infection due to Clostridium difficile@, @Congestive heart failure, unspecified@, @Hypovolemia@, @Acute kidney failure, unspecified@, @Chronic kidney disease, unspecified@, @Late effects of cerebrovascular disease, aphasia@, @Anemia of other chronic disease@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Gastrostomy status@]
+Procedures: [@Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J01C, N03A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Septicemia due to anaerobes@, @Pneumonitis due to inhalation of food or vomitus@, @Pressure ulcer, lower back@, @Dehydration@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Retention of urine, unspecified@, @Electrolyte and fluid disorders not elsewhere classified@, @Severe sepsis@, @Candidiasis of other urogenital sites@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Gastrostomy status@, @Late effects of cerebrovascular disease, aphasia@, @Unspecified essential hypertension@, @Anemia of other chronic disease@, @Other specified forms of chronic ischemic heart disease@, @Vascular dementia, uncomplicated@, @Cerebral atherosclerosis@, @Intestinal infection due to Clostridium difficile@]
+Procedures: [@Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [D01A, J01C, N03A, J01M, N06A, A07A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing P02B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving P02B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received P02B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [P02B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #4004:
+This patient has a complex medical history involving kidney and liver transplants, with complications related to these procedures. The patient experienced issues such as transplanted kidney complications, intestinal perforation, and acute kidney failure. Procedures included liver and kidney transplants, and various abdominal surgeries. Medications focus on immunosuppressants and antibiotics, reflecting the transplant history and infection management. The presence of liver transplant and related complications could potentially justify the use of P02B, especially if there are biliary tract issues.
+
+Patient #32438:
+This patient has significant cardiac issues, including heart valve complications, heart failure, and coronary artery disease. They have undergone major cardiac surgeries like aortic valve replacement and coronary artery bypass. The medication regimen includes cardiovascular drugs and anticoagulants, consistent with managing heart conditions. The patient also has chronic hepatitis C and cirrhosis, which could be relevant to P02B if liver or biliary complications arise. However, the primary focus is on cardiac health.
+
+Patient #1606:
+This patient presents with acute respiratory failure, kidney issues, and infections, including Clostridium difficile. They have a history of heart failure, hypertension, and diabetes, with procedures like blood transfusions and nutritional support. The medication list includes antibiotics and cardiovascular drugs. The presence of chronic kidney disease and infections might relate to P02B if liver or biliary complications develop, but current data do not strongly suggest this need.
+
+2. Selection of the Most Suitable Patient:
+Patient #4004 is the most plausible candidate for receiving P02B. This patient has a history of liver transplant and related complications, which could lead to biliary tract issues. The potential for developing conditions like cholangitis or bile duct obstruction aligns with the medical variables associated with P02B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #4004:
+First visit:
+Original diagnoses: [@Complications of transplanted kidney@, @Disruption of internal operation (surgical) wound@, @Urinary complications, not elsewhere classified@, @Incisional ventral hernia with obstruction@, @Liver replaced by transplant@, @Hyposmolality and/or hyponatremia@, @Attention to colostomy@]
+New diagnoses: [@Calculus of bile duct without mention of cholecystitis, with obstruction@, @Cholangitis@]
+
+Original procedures: [@Partial ureterectomy@, @Closure of stoma of large intestine@, @Other repair of abdominal wall@, @Other open incisional hernia repair with graft or prosthesis@, @Injection or infusion of oxazolidinone class of antibiotics@, @Enteral infusion of concentrated nutritional substances@, @Replacement of nephrostomy tube@, @Percutaneous pyelogram@, @Percutaneous nephrostomy without fragmentation@, @Excisional debridement of wound, infection, or burn@]
+New procedures: [@Endoscopic removal of stone(s) from biliary tract@, @Endoscopic sphincterotomy and papillotomy@]
+
+Original medications: [J02A, L04A, J05A, J01X, D01A, J01E, A07E, D04A, A02A, J01C, C01C, N05B, J01M, N01A, A10A, A07A, A12A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [P02B, J01M]
+
+Second visit:
+Original diagnoses: [@Polycystic kidney, unspecified type@, @Complications of transplanted kidney@, @Perforation of intestine@, @Hemorrhage complicating a procedure@, @Infection and inflammatory reaction due to other genitourinary device, implant, and graft@, @Acute kidney failure with lesion of tubular necrosis@]
+New diagnoses: [@Other sequelae of chronic liver disease@]
+
+Original procedures: [@Other transplant of liver@, @Other kidney transplantation@, @Other lysis of peritoneal adhesions@, @Open and other resection of transverse colon@, @Closed (percutaneous) [needle] biopsy of liver@, @Closed [percutaneous] [needle] biopsy of kidney@, @Suture of laceration of small intestine, except duodenum@, @Reopening of recent laparotomy site@, @Pericardiotomy@, @Permanent colostomy@, @Parenteral infusion of concentrated nutritional substances@]
+New procedures: [@Endoscopic insertion of stent (tube) into bile duct@]
+
+Original medications: [D06B, L04A, J05A, D01A, C05A, J01E, D07A, A07E, D04A, J01C, C01C, A10A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [P02B, J01E]
+---

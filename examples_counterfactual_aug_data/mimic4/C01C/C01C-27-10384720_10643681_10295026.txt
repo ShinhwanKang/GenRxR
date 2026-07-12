@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01C.
+- We also have a list of medical variables possibly associated with C01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Contusion of lung without mention of open wound into thorax@, @Encounter for antineoplastic immunotherapy@, @Cardiogenic shock@, @Septic shock@, @Other shock without mention of trauma@, @Cardiac arrest@, @Severe sepsis@, @Acute respiratory failure following trauma and surgery@, @Cardiac complications, not elsewhere classified@, @Acute and subacute necrosis of liver@].
+Procedures: [@Extracorporeal circulation auxiliary to open heart surgery@, @Single internal mammary-coronary artery bypass@, @High-dose infusion interleukin-2 [IL-2]@, @(Aorto)coronary bypass of four or more coronary arteries@, @(Aorto)coronary bypass of two coronary arteries@, @(Aorto)coronary bypass of three coronary arteries@, @Nonoperative removal of heart assist system@, @Open heart valvuloplasty of mitral valve without replacement@, @Annuloplasty@, @Insertion of percutaneous external heart assist device@].
+Medications: [N07A, B05C, M03A, J01A, C03X, A12C, N01A, A12B, C03C, A01A, C01D].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10384720:
+First visit
+Diagnoses: [@Nutritional marasmus@, @Secondary malignant neoplasm of other specified sites@, @Cachexia@, @Body Mass Index less than 19, adult@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Esophageal reflux@, @Other iatrogenic hypotension@]
+Procedures: [@Other gastroenterostomy without gastrectomy@, @Other enterostomy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A03F, N05A, N05B, A12B, C03C, A04A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Portal vein thrombosis@, @Secondary malignant neoplasm of other specified sites@, @Neoplasm related pain (acute) (chronic)@, @Diarrhea@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@]
+Medications: [G03A, L01B, A09A, A07D, A03F, C01E, C01B, N05A, N05B, A07A, A02B, N02A, B01A]
+
+Patient #10643681:
+First visit
+Diagnoses: [@Other cholangitis@, @Obstruction of bile duct@, @Alcohol-induced chronic pancreatitis@, @Opioid dependence, uncomplicated@, @Type 1 diabetes mellitus without complications@, @Attention-deficit hyperactivity disorder, unspecified type@, @Nicotine dependence, cigarettes, uncomplicated@, @Alcohol dependence, in remission@, @Exocrine pancreatic insufficiency@, @Other chronic pain@, @Presence of insulin pump (external) (internal)@, @Encounter for immunization@, @Hyperlipidemia, unspecified@, @Contact with and (suspected) exposure to other viral communicable diseases@, @Essential (primary) hypertension@, @Major depressive disorder, single episode, unspecified@]
+Procedures: [@Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Fluoroscopy of Biliary and Pancreatic Ducts using Low Osmolar Contrast@]
+Medications: [A09A, C03B, A10A, A12A, A01A, N02A]
+Second visit
+Diagnoses: [@Obstruction of bile duct@, @Alcohol-induced chronic pancreatitis@, @Exocrine pancreatic insufficiency@, @Type 2 diabetes mellitus without complications@, @Long term (current) use of insulin@, @Presence of insulin pump (external) (internal)@, @Alcoholic cirrhosis of liver without ascites@, @Attention-deficit hyperactivity disorder, unspecified type@, @Other chronic pain@, @Nicotine dependence, cigarettes, uncomplicated@, @Unspecified abdominal pain@, @Gastro-esophageal reflux disease without esophagitis@, @Alcohol abuse, in remission@, @Chest pain, unspecified@]
+Procedures: [@Removal of Intraluminal Device from Hepatobiliary Duct, Via Natural or Artificial Opening Endoscopic@, @Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Extraction of Common Bile Duct, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Fluoroscopy of Bile Ducts using Other Contrast@]
+Medications: [A09A, A10A, A02B, N02A, A06A]
+Third visit
+Diagnoses: [@Sepsis, unspecified organism@, @Exocrine pancreatic insufficiency@, @Hypo-osmolality and hyponatremia@, @Alcohol-induced chronic pancreatitis@, @Alcoholic cirrhosis of liver without ascites@, @Other chronic pain@, @Attention-deficit hyperactivity disorder, unspecified type@, @Major depressive disorder, single episode, unspecified@, @Acquired absence of kidney@, @Nicotine dependence, cigarettes, uncomplicated@, @Gastro-esophageal reflux disease without esophagitis@, @Type 2 diabetes mellitus without complications@, @Long term (current) use of insulin@, @Hypokalemia@]
+Procedures: [@Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Removal of Intraluminal Device from Hepatobiliary Duct, Via Natural or Artificial Opening Endoscopic@, @Extirpation of Matter from Common Bile Duct, Via Natural or Artificial Opening Endoscopic@]
+Medications: [A09A, J01M, H04A, N06A, A10A, A12A, B05C, A12C]
+
+Patient #10295026:
+First visit
+Diagnoses: [@Pathologic fracture of vertebrae@, @Acute posthemorrhagic anemia@, @Systemic lupus erythematosus@, @Fever@, @Knee joint replacement@, @Arthrodesis status@, @Acquired absence of organ, genital organs@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Unspecified essential hypertension@, @Other diseases of lung, not elsewhere classified@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Accidents occurring in residential institution@]
+Procedures: [@Dorsal and dorsolumbar fusion of the anterior column, anterior technique@, @Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Other excision of joint, other specified sites@, @Excision of bone for graft, other bones@, @Fusion or refusion of 2-3 vertebrae@, @Insertion of interbody spinal fusion device@, @Insertion of recombinant bone morphogenetic protein@, @Fusion or refusion of 4-8 vertebrae@]
+Medications: [G03C, N01B, P01B, C03D, N01A, N05A, N03A, J01D, C07A, A12A, N02A, B05C, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Anemia, unspecified@, @Anxiety disorder, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Essential (primary) hypertension@, @Candidiasis of vulva and vagina@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Surgical operation with implant of artificial internal device as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place in unspecified non-institutional (private) residence as the place of occurrence of the external cause@]
+Procedures: [@Removal of Stimulator Generator from Trunk Subcutaneous Tissue and Fascia, Open Approach@, @Removal of Neurostimulator Lead from Spinal Cord, Open Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [G03C, A07A, A02A, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10384720:**
+- **First Visit:** This patient presents with severe nutritional deficiencies and complications from cancer, including cachexia and a low body mass index. They have undergone procedures to address gastrointestinal issues, likely related to their nutritional status. Medications focus on managing gastrointestinal symptoms and providing nutritional support.
+- **Second Visit:** The patient's condition has progressed to include portal vein thrombosis and neoplasm-related pain, indicating a worsening of their cancer status. They continue to receive nutritional support and medications for pain and cancer-related symptoms.
+
+**Patient #10643681:**
+- **First Visit:** This patient has a complex medical history, including chronic pancreatitis, diabetes, and substance dependencies. They have undergone procedures to manage bile duct obstructions and are on medications for diabetes and pain management.
+- **Second Visit:** The patient's conditions remain largely the same, with continued management of bile duct issues and diabetes. The introduction of type 2 diabetes suggests a shift or progression in their metabolic condition.
+- **Third Visit:** The patient now experiences sepsis and electrolyte imbalances, indicating a significant deterioration in their overall health. Their chronic conditions persist, and they continue to receive treatment for diabetes and pain.
+
+**Patient #10295026:**
+- **First Visit:** This patient has a history of systemic lupus erythematosus, anemia, and orthopedic issues, including a knee joint replacement. They have undergone multiple spinal fusion surgeries and are on medications for pain and hypertension.
+- **Second Visit:** The patient continues to experience anemia and hypertension, with additional concerns related to surgical complications. Their medication regimen remains focused on managing these chronic issues and preventing further complications.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10643681** is the most suitable candidate for receiving C01C. This patient has a history of complex cardiovascular and metabolic conditions, including hypertension and diabetes, which could potentially benefit from the cardiovascular effects of C01C. Additionally, their recent episode of sepsis and electrolyte imbalances may indicate a need for enhanced cardiovascular support.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10643681:
+
+First visit:
+Original diagnoses: [@Other cholangitis@, @Obstruction of bile duct@, @Alcohol-induced chronic pancreatitis@, @Opioid dependence, uncomplicated@, @Type 1 diabetes mellitus without complications@, @Attention-deficit hyperactivity disorder, unspecified type@, @Nicotine dependence, cigarettes, uncomplicated@, @Alcohol dependence, in remission@, @Exocrine pancreatic insufficiency@, @Other chronic pain@, @Presence of insulin pump (external) (internal)@, @Encounter for immunization@, @Hyperlipidemia, unspecified@, @Contact with and (suspected) exposure to other viral communicable diseases@, @Essential (primary) hypertension@, @Major depressive disorder, single episode, unspecified@]
+New diagnoses: [@Cardiogenic shock@]
+Original procedures: [@Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Fluoroscopy of Biliary and Pancreatic Ducts using Low Osmolar Contrast@]
+New procedures: [@Extracorporeal circulation auxiliary to open heart surgery@]
+Original medications: [A09A, C03B, A10A, A12A, A01A, N02A]
+New medications: [C01C, N07A]
+
+Second visit:
+Original diagnoses: [@Obstruction of bile duct@, @Alcohol-induced chronic pancreatitis@, @Exocrine pancreatic insufficiency@, @Type 2 diabetes mellitus without complications@, @Long term (current) use of insulin@, @Presence of insulin pump (external) (internal)@, @Alcoholic cirrhosis of liver without ascites@, @Attention-deficit hyperactivity disorder, unspecified type@, @Other chronic pain@, @Nicotine dependence, cigarettes, uncomplicated@, @Unspecified abdominal pain@, @Gastro-esophageal reflux disease without esophagitis@, @Alcohol abuse, in remission@, @Chest pain, unspecified@]
+New diagnoses: [@Cardiac arrest@]
+Original procedures: [@Removal of Intraluminal Device from Hepatobiliary Duct, Via Natural or Artificial Opening Endoscopic@, @Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Extraction of Common Bile Duct, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Fluoroscopy of Bile Ducts using Other Contrast@]
+New procedures: [@Insertion of percutaneous external heart assist device@]
+Original medications: [A09A, A10A, A02B, N02A, A06A]
+New medications: [C01C, C03X]
+
+Third visit:
+Original diagnoses: [@Sepsis, unspecified organism@, @Exocrine pancreatic insufficiency@, @Hypo-osmolality and hyponatremia@, @Alcohol-induced chronic pancreatitis@, @Alcoholic cirrhosis of liver without ascites@, @Other chronic pain@, @Attention-deficit hyperactivity disorder, unspecified type@, @Major depressive disorder, single episode, unspecified@, @Acquired absence of kidney@, @Nicotine dependence, cigarettes, uncomplicated@, @Gastro-esophageal reflux disease without esophagitis@, @Type 2 diabetes mellitus without complications@, @Long term (current) use of insulin@, @Hypokalemia@]
+New diagnoses: [@Severe sepsis@]
+Original procedures: [@Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Removal of Intraluminal Device from Hepatobiliary Duct, Via Natural or Artificial Opening Endoscopic@, @Extirpation of Matter from Common Bile Duct, Via Natural or Artificial Opening Endoscopic@]
+New procedures: [@Annuloplasty@]
+Original medications: [A09A, J01M, H04A, N06A, A10A, A12A, B05C, A12C]
+New medications: [C01C, C01D]
+---

@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G04C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G04C.
+- We also have a list of medical variables possibly associated with G04C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Allergic rhinitis, cause unspecified@, @Closed fracture of mandible, unspecified site@, @Incomplete bladder emptying@, @Urinary obstruction, not elsewhere classified@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Other complications due to genitourinary device, implant, and graft@, @Other speech disturbance@, @Other hemoptysis@, @Closed fracture of acromial end of clavicle@, @Secondary and unspecified malignant neoplasm of lymph nodes of multiple sites@].
+Procedures: [@Refusion of dorsal and dorsolumbar spine, anterior column, anterior technique@, @Stretching of foreskin@, @Wide excision of lesion of lip@, @Attachment of pedicle or flap graft to lip and mouth@, @Removal of pyelostomy and nephrostomy tube@, @Repair of laryngeal fracture@, @Other diagnostic procedures on large intestine@, @Resection of vessel with replacement, other vessels of head and neck@, @Revision of corrective procedure on heart@, @Other and open repair of direct inguinal hernia@].
+Medications: [M01C, D11A, C01B, G04B, C07A, C10A, L01A, B02A, C03C, N04B, N07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9481:
+First visit
+Diagnoses: [@Obstructive hydrocephalus@, @Urinary tract infection, site not specified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Hypotension, unspecified@, @Hypocalcemia@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Gastroparesis@, @Peripheral autonomic neuropathy in disorders classified elsewhere@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@]
+Medications: [A10B, A03F, B02B, C02D, N03A, J01M, A10A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subdural hemorrhage@, @Other convulsions@, @Urinary tract infection, site not specified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@]
+Procedures: [@Incision of cerebral meninges@, @Arterial catheterization@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [N06B, A03F, B02B, J01C, C02D, N03A, N01A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other specified septicemias@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Subdural hemorrhage@, @Major depressive affective disorder, single episode, unspecified@, @Acute respiratory failure@, @Septic shock@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Dysphagia, unspecified@, @Unspecified psychosis@, @Severe sepsis@, @Unspecified essential hypertension@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Closed [endoscopic] biopsy of bronchus@, @Fiber-optic bronchoscopy@]
+Medications: [A10B, A03B, A04A, N03A, C09A, R01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #15563:
+First visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Coronary atherosclerosis of artery bypass graft@, @Chronic systolic heart failure@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Other and unspecified hyperlipidemia@, @Other iatrogenic hypotension@, @Atrial fibrillation@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Insomnia, unspecified@, @Old myocardial infarction@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Implant of pulsation balloon@, @Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [C01D, C01B, C09A, N06A, C10A, C03C, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Sinoatrial node dysfunction@, @Acute on chronic systolic heart failure@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Acute myocardial infarction of other inferior wall, subsequent episode of care@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Unspecified hearing loss@, @Aortocoronary bypass status@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of urinary calculi@]
+Procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@]
+Medications: [D10A, C01A, C01D, C01B, C09A, N06A, C10A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #32153:
+First visit
+Diagnoses: [@Intracerebral hemorrhage@, @Urinary tract infection, site not specified@, @Drug-induced delirium@, @Flaccid hemiplegia and hemiparesis affecting unspecified side@, @Automatic implantable cardiac defibrillator in situ@, @Aortocoronary bypass status@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Multiple sclerosis@, @Adrenal cortical steroids causing adverse effects in therapeutic use@]
+Procedures: [@Closed [percutaneous] [needle] biopsy of brain@]
+Medications: [A10B, R05C, D07A, A04A, C01B, J01D, N03A, C09A, R01A, R03A, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Pressure ulcer, heel@, @Pressure ulcer, lower back@, @Pneumonia, organism unspecified@, @Subendocardial infarction, initial episode of care@, @Acute respiratory failure@, @Septic shock@, @Acute systolic heart failure@, @Severe sepsis@, @Trigeminal neuralgia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Chronic airway obstruction, not elsewhere classified@, @Atrial fibrillation@, @Unspecified acquired hypothyroidism@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Congestive heart failure, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+Medications: [D07A, H03A, C01B, A02A, N03A, C01C, R01A, A10A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G04C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G04C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G04C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G04C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #9481:**
+- **First Visit:** This patient presents with a complex medical history including diabetes with neurological complications, urinary tract infections, and hypotension. They also experience autonomic neuropathy and gastroparesis, which suggest significant autonomic nervous system involvement. The treatment includes a broad range of medications, notably for diabetes and hypertension.
+- **Second Visit:** The patient's condition evolves to include subdural hemorrhage and convulsions, alongside persistent urinary tract infections and diabetes. The treatments now include procedures like arterial catheterization and transfusions, indicating acute management of complications.
+- **Third Visit:** The patient's health further deteriorates with severe infections leading to septic shock and acute respiratory failure. Diabetes and hypertension remain, and the patient undergoes intensive procedures like mechanical ventilation, reflecting critical care needs.
+
+**Patient #15563:**
+- **First Visit:** This patient has significant cardiovascular issues, including acute myocardial infarction and chronic heart failure, compounded by kidney failure and hyperlipidemia. They have undergone coronary interventions like stenting and angioplasty, and their medication regimen targets heart failure, hypertension, and hyperlipidemia.
+- **Second Visit:** The patient's cardiovascular conditions persist, with additional complications like sinoatrial node dysfunction and atrial fibrillation. Procedures now include the insertion of cardiac devices, indicating advanced heart rhythm management. The medication list continues to focus on cardiovascular health.
+
+**Patient #32153:**
+- **First Visit:** The patient experiences neurological and cardiovascular challenges, including intracerebral hemorrhage and drug-induced delirium. They also have a history of diabetes and hypertension, with an automatic cardiac defibrillator in place. The treatment includes medications for diabetes, hypertension, and lipid management.
+- **Second Visit:** The patient's condition includes severe infections leading to septic shock and acute heart failure. They have respiratory failure and require mechanical ventilation. The medication regimen remains broad, addressing cardiovascular, respiratory, and metabolic needs.
+
+2. Selection of the Most Suitable Patient:
+- **Selected Patient:** Patient #9481
+- **Reasoning:** This patient presents with urinary tract infections and autonomic neuropathy, which could potentially benefit from G04C, a medication often used for urinary tract symptoms and conditions like benign prostatic hyperplasia. The presence of incomplete bladder emptying and urinary obstruction in the associated diagnoses further supports this choice.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #9481:
+
+First visit:
+Original diagnoses: [@Obstructive hydrocephalus@, @Urinary tract infection, site not specified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Hypotension, unspecified@, @Hypocalcemia@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Gastroparesis@, @Peripheral autonomic neuropathy in disorders classified elsewhere@]
+New diagnoses: [@Incomplete bladder emptying@, @Urinary obstruction, not elsewhere classified@]
+Original procedures: [@Other excision or destruction of lesion or tissue of brain@]
+New procedures: []
+Original medications: [A10B, A03F, B02B, C02D, N03A, J01M, A10A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G04C]
+
+Second visit:
+Original diagnoses: [@Subdural hemorrhage@, @Other convulsions@, @Urinary tract infection, site not specified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@]
+New diagnoses: []
+Original procedures: [@Incision of cerebral meninges@, @Arterial catheterization@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [N06B, A03F, B02B, J01C, C02D, N03A, N01A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G04C]
+
+Third visit:
+Original diagnoses: [@Other specified septicemias@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Subdural hemorrhage@, @Major depressive affective disorder, single episode, unspecified@, @Acute respiratory failure@, @Septic shock@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Dysphagia, unspecified@, @Unspecified psychosis@, @Severe sepsis@, @Unspecified essential hypertension@]
+New diagnoses: []
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Closed [endoscopic] biopsy of bronchus@, @Fiber-optic bronchoscopy@]
+New procedures: []
+Original medications: [A10B, A03B, A04A, N03A, C09A, R01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G04C]
+---

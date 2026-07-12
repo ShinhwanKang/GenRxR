@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A11D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A11D.
+- We also have a list of medical variables possibly associated with A11D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Alcohol dependence with intoxication, unspecified@, @Antisocial personality disorder@, @Bipolar I disorder, most recent episode (or current) manic, unspecified@, @Acute alcoholic intoxication in alcoholism, unspecified@, @Alcohol dependence with withdrawal, unspecified@, @Alcohol withdrawal@, @Alcohol abuse with intoxication, unspecified@, @Auditory hallucinations@, @Major depressive disorder, recurrent, unspecified@, @Other stimulant abuse, uncomplicated@].
+Procedures: [@Detoxification Services for Substance Abuse Treatment@, @Excision of Trachea, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Insertion of Infusion Device into Left Basilic Vein, Percutaneous Approach@, @Bypass Stomach to Jejunum, Percutaneous Endoscopic Approach@, @Fusion of Cervicothoracic Vertebral Joint with Autologous Tissue Substitute, Posterior Approach, Anterior Column, Open Approach@, @Reposition Cervical Vertebral Joint, Open Approach@, @Drainage of Pancreas, Percutaneous Endoscopic Approach@, @Occlusion of Left Vertebral Artery with Intraluminal Device, Percutaneous Approach@, @Excision of Neck, Percutaneous Approach, Diagnostic@, @Infusion of drotrecogin alfa (activated)@].
+Medications: [P03A, B03B, A12C, M03A, N01A, B02B, H01C, J02A, C03X, G03B, C02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10196878:
+First visit
+Diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, pelvic region and thigh@, @Acute posthemorrhagic anemia@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@]
+Procedures: [@Total hip replacement@]
+Medications: [S01E, D07A, C08C, C03C, C10A, J01D, N06A, A07A, A02A, C07A, A12A, A01A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Unilateral primary osteoarthritis, left knee@, @Anemia, unspecified@, @Essential (primary) hypertension@, @Hypokalemia@, @Hyperlipidemia, unspecified@, @Presence of right artificial hip joint@, @Personal history of nicotine dependence@]
+Procedures: [@Replacement of Left Knee Joint with Synthetic Substitute, Cemented, Open Approach@]
+Medications: [C03C, J01D, C07A, A12A, A01A, N02B, B01A, A06A]
+
+Patient #10229390:
+First visit
+Diagnoses: [@Elderly multigravida, delivered with or without mention of antepartum condition@, @Other viral diseases in the mother, delivered, with or without mention of antepartum condition@, @Thrombocytopenia, unspecified@, @First-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Other current conditions classifiable elsewhere of mother, delivered, with or without mention of antepartum condition@, @Herpes simplex without mention of complication@, @Unspecified hemorrhoids without mention of complication@, @Outcome of delivery, single liveborn@, @Carrier or suspected carrier of group B streptococcus@]
+Procedures: [@Repair of other current obstetric laceration@]
+Medications: [J07A, C01E, A02A, N02A, N02B, A06A]
+Second visit
+Diagnoses: [@Other viral diseases in the mother, delivered, with or without mention of antepartum condition@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@, @Elderly multigravida, delivered with or without mention of antepartum condition@]
+Procedures: [@Repair of other current obstetric laceration@]
+Medications: [J07A, D06B, C05A, C01E, A02A, A12A, N02B, A06A]
+
+Patient #10119965:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Other complications due to other vascular device, implant, and graft@, @Coronary atherosclerosis of native coronary artery@, @Atherosclerosis of renal artery@, @Other and unspecified hyperlipidemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Gout, unspecified@, @Depressive disorder, not elsewhere classified@, @Chronic kidney disease, unspecified@, @Old myocardial infarction@, @Other persistent mental disorders due to conditions classified elsewhere@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Procedure on single vessel@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@]
+Medications: [N06D, C02C, A03B, M04A, N03A, H04A, C10A, N06A, A10A, A02A, C07A, A01A, A02B, B05C, N02B, B01A]
+Second visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Pulmonary insufficiency following trauma and surgery@, @Chronic kidney disease, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Excision of bone for graft, other bones@, @Fusion or refusion of 2-3 vertebrae@, @Insertion of interbody spinal fusion device@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [G04C, C09C, R05C, C03A, J01E, R01A, J01C, N05C, D07A, N01A, C08C, C02D, C09A, D04A, C01B, N05A, R03A, A12B, C03C, C10A, A04A, N06A, C07A, A12A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Chronic systolic heart failure@, @Acute posthemorrhagic anemia@, @Delirium due to conditions classified elsewhere@, @Accidental fall from bed@, @Accidents occurring in residential institution@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Peripheral vascular disease, unspecified@, @Chronic kidney disease, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Depressive disorder, not elsewhere classified@, @Other persistent mental disorders due to conditions classified elsewhere@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Other and unspecified hyperlipidemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@]
+Procedures: [@Open reduction of fracture with internal fixation, femur@]
+Medications: [N06D, A10B, N05A, R03A, N03A, H04A, A12B, J01D, A10A, C07A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A11D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A11D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A11D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A11D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10196878:**
+This patient has a history of joint issues, initially presenting with hip osteoarthritis and later with knee osteoarthritis, both requiring joint replacement surgeries. They also have chronic conditions such as hypertension and hyperlipidemia, and a history of anemia and hypokalemia. The presence of a methicillin-resistant Staphylococcus aureus carrier status and nicotine dependence history are noted. Medications include antihypertensives, lipid-lowering agents, and analgesics. The patient’s conditions are primarily orthopedic and cardiovascular, with no direct link to conditions typically associated with A11D.
+
+**Patient #10229390:**
+This patient is an elderly multigravida who has experienced complications related to childbirth, including viral infections and perineal lacerations. They have a history of herpes simplex and hemorrhoids. The patient’s medications are focused on managing pain, infections, and gastrointestinal issues. The clinical context is primarily obstetric and gynecological, with no apparent connection to the conditions associated with A11D.
+
+**Patient #10119965:**
+This patient has complex cardiovascular and renal issues, including atherosclerosis, chronic kidney disease, and coronary artery disease, alongside diabetes and gout. Mental health concerns such as depressive disorders are also present. The patient has undergone various vascular and spinal procedures. During their third visit, they experienced heart failure, anemia, and a fall-related injury. Medications include cardiovascular, diabetic, and mental health treatments. The presence of depressive disorders and other persistent mental disorders may suggest a potential benefit from A11D, which is associated with mental health conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10119965** is the most plausible candidate for receiving A11D. This decision is based on the presence of depressive disorders and other persistent mental disorders, which align with the potential benefits of A11D. The patient's complex medical history, including cardiovascular and renal issues, also suggests a need for comprehensive management that could be supported by A11D.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10119965:
+
+First visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Other complications due to other vascular device, implant, and graft@, @Coronary atherosclerosis of native coronary artery@, @Atherosclerosis of renal artery@, @Other and unspecified hyperlipidemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Gout, unspecified@, @Depressive disorder, not elsewhere classified@, @Chronic kidney disease, unspecified@, @Old myocardial infarction@, @Other persistent mental disorders due to conditions classified elsewhere@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Bipolar I disorder, most recent episode (or current) manic, unspecified@]
+Original procedures: [@Angioplasty of other non-coronary vessel(s)@, @Procedure on single vessel@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@]
+New procedures: []
+Original medications: [N06D, C02C, A03B, M04A, N03A, H04A, C10A, N06A, A10A, A02A, C07A, A01A, A02B, B05C, N02B, B01A]
+New medications: [A11D]
+
+Second visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Pulmonary insufficiency following trauma and surgery@, @Chronic kidney disease, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: []
+Original procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Excision of bone for graft, other bones@, @Fusion or refusion of 2-3 vertebrae@, @Insertion of interbody spinal fusion device@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [G04C, C09C, R05C, C03A, J01E, R01A, J01C, N05C, D07A, N01A, C08C, C02D, C09A, D04A, C01B, N05A, R03A, A12B, C03C, C10A, A04A, N06A, C07A, A12A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+New medications: [A11D]
+
+Third visit:
+Original diagnoses: [@Chronic systolic heart failure@, @Acute posthemorrhagic anemia@, @Delirium due to conditions classified elsewhere@, @Accidental fall from bed@, @Accidents occurring in residential institution@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Peripheral vascular disease, unspecified@, @Chronic kidney disease, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Depressive disorder, not elsewhere classified@, @Other persistent mental disorders due to conditions classified elsewhere@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Other and unspecified hyperlipidemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@]
+New diagnoses: [@Major depressive disorder, recurrent, unspecified@]
+Original procedures: [@Open reduction of fracture with internal fixation, femur@]
+New procedures: []
+Original medications: [N06D, A10B, N05A, R03A, N03A, H04A, A12B, J01D, A10A, C07A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [A11D]
+---

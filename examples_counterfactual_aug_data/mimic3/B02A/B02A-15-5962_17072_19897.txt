@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (B02A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed B02A.
+- We also have a list of medical variables possibly associated with B02A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Open wound of chest (wall), without mention of complication@, @Traumatic shock@, @Other diseases of vocal cords@, @Open wound of tooth (broken) (fractured) (due to trauma), without mention of complication@, @Von Willebrand's disease@, @Person awaiting admission to adequate facility elsewhere@, @Opioid abuse, in remission@, @Right bundle branch block and left anterior fascicular block@, @Esophageal varices with bleeding@, @Unspecified disorder of liver@].
+Procedures: [@Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Wide excision of lesion of lip@, @Attachment of pedicle or flap graft to lip and mouth@, @Removal of both testes at same operative episode@, @Closed [percutaneous] [needle] biopsy of prostate@, @Other local excision or destruction of lesion or tissue of anus@, @Unilateral vulvectomy@, @Re-entry operation (aorta)@, @Endoscopic retrograde pancreatography [ERP]@, @Open biopsy of cranial or peripheral nerve or ganglion@].
+Medications: [P03A, A16A, L01D, A03A, L01B, J02A, D06B, J05A, D01A, D04A, A07D].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #5962:
+First visit
+Diagnoses: [@Other postoperative infection@, @Unspecified septicemia@, @Septic shock@, @Peritoneal abscess@, @Abscess of liver@, @Acute pancreatitis@, @Cellulitis and abscess of trunk@, @Unspecified pleural effusion@, @Acute posthemorrhagic anemia@, @Severe sepsis@, @Paralytic ileus@, @Other specified disorders of biliary tract@, @Peritoneal adhesions (postoperative) (postinfection)@, @Personal history of malignant neoplasm of other gastrointestinal tract@]
+Procedures: [@Other laparotomy@, @Open and other right hemicolectomy@, @Temporary ileostomy@, @Excision or destruction of peritoneal tissue@, @Other lysis of peritoneal adhesions@, @Other pleural biopsy@, @Other enterostomy@, @Percutaneous abdominal drainage@, @Injection or infusion of oxazolidinone class of antibiotics@, @Parenteral infusion of concentrated nutritional substances@, @Endoscopic retrograde cholangiopancreatography [ERCP]@, @Removal of T-tube, other bile duct tube, or liver tube@, @Retroperitoneal fistulogram@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J02A, G04B, G04C, C02A, M01A, C09C, D10A, C03D, J01X, S01E, D06A, C01E, D01A, A03F, C08C, B03B, B02B, D04A, A02A, J01C, C02D, J01D, N05A, C01C, N05B, R01A, J01M, N01A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Attention to ileostomy@, @Pulmonary collapse@, @Other postoperative infection@, @Cellulitis and abscess of trunk@, @Incisional hernia without mention of obstruction or gangrene@, @Unspecified essential hypertension@, @Removal of other organ (partial) (total) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Personal history of malignant neoplasm of other gastrointestinal tract@]
+Procedures: [@Other partial resection of small intestine@, @Closure of stoma of small intestine@, @Other open incisional hernia repair with graft or prosthesis@, @Other lysis of peritoneal adhesions@, @Open and other resection of transverse colon@, @Excision or destruction of lesion or tissue of abdominal wall or umbilicus@, @Parenteral infusion of concentrated nutritional substances@, @Other incision with drainage of skin and subcutaneous tissue@]
+Medications: [N01B, J01X, D06A, B03B, D04A, A02A, J01C, J01D, N05A, C01C, N05B, J01M, N01A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #17072:
+First visit
+Diagnoses: [@Closed supracondylar fracture of femur@, @Acquired coagulation factor deficiency@, @Kidney replaced by transplant@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Acute posthemorrhagic anemia@, @Unspecified fall@, @Orthostatic hypotension@, @Nonspecific abnormal findings in stool contents@]
+Procedures: [@Open reduction of fracture with internal fixation, femur@, @Other irrigation of (naso-)gastric tube@, @Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@]
+Medications: [J05A, D11A, B02B, A07E, A10A, A12A, N02A, A12B, C07A, B05C, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Complications of transplanted kidney@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other complications due to other vascular device, implant, and graft@, @Congestive heart failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [D11A, A03B, A07E, C02D, N03A, C09A, C01C, A10A, N06A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Complications of transplanted kidney@, @Acute kidney failure, unspecified@, @Cellulitis and abscess of upper arm and forearm@, @Hypotension, unspecified@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Arthrocentesis@]
+Medications: [D11A, M04A, B03B, A07E, J01M, A10A, N06A, N05C, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+
+Patient #19897:
+First visit
+Diagnoses: [@Cerebral artery occlusion, unspecified with cerebral infarction@, @Retention of urine, unspecified@, @Urinary tract infection, site not specified@, @Aphasia@, @Hemiplegia, unspecified, affecting unspecified side@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [G04C, D10A, A10B, A04A, J01C, C09A, C10A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Urinary tract infection, site not specified@, @Subendocardial infarction, initial episode of care@, @Hematemesis@, @Other specified retention of urine@, @Chronic kidney disease, unspecified@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Severe sepsis@, @Hypotension, unspecified@, @Tachycardia, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Neurogenic bladder NOS@, @Coronary atherosclerosis of native coronary artery@, @Barrett's esophagus@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Late effects of cerebrovascular disease, aphasia@, @Other late effects of cerebrovascular disease@, @Accidental cut, puncture, perforation or hemorrhage during other specified medical care@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Other endoscopy of small intestine@, @Insertion of other (naso-)gastric tube@]
+Medications: [A03B, C01E, A04A, A02A, J01C, C09A, J01M, C10A, A07A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing B02A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving B02A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received B02A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [B02A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #5962:
+This patient has a complex history of severe infections and gastrointestinal issues. Initially, they presented with severe sepsis, septic shock, and multiple abscesses, including in the liver and peritoneum. They underwent extensive surgical interventions, such as laparotomy and hemicolectomy, and required nutritional support and antibiotic infusions. In a subsequent visit, the patient dealt with complications related to ileostomy and incisional hernia, alongside ongoing hypertension. The patient has a history of gastrointestinal malignancy, which may complicate their treatment further. The presence of acute posthemorrhagic anemia suggests potential bleeding issues, which could make B02A, a hemostatic agent, relevant.
+
+Patient #17072:
+This patient has a history of orthopedic trauma, coagulation disorders, and diabetes, alongside a kidney transplant. Their first visit was marked by a femur fracture and acute anemia, possibly due to bleeding. The second visit highlighted cardiovascular issues, including a myocardial infarction and heart failure, compounded by complications from the transplanted kidney. The third visit continued to focus on cardiac and renal complications, with additional concerns of cellulitis and hypotension. The recurrent anemia and coagulation factor deficiency suggest a potential need for B02A to manage bleeding risks.
+
+Patient #19897:
+This patient has a history of cerebrovascular and cardiovascular diseases, including cerebral infarction and myocardial infarction, alongside diabetes and hypertension. They have experienced urinary retention and infections, with severe sepsis noted in a subsequent visit. The patient has also dealt with chronic kidney disease and complications from medical procedures. The presence of hematemesis and hypotension indicates potential bleeding issues, which could warrant the use of B02A to control bleeding and stabilize the patient.
+
+2. Selection of the Most Suitable Patient:
+Patient #17072 is the most plausible candidate for receiving B02A. This patient has a history of coagulation factor deficiency and recurrent anemia, which suggests a need for a medication that can help manage bleeding risks. Additionally, the patient's history of trauma and cardiovascular issues further supports the potential benefit of B02A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #17072:
+First visit:
+Original diagnoses: [@Closed supracondylar fracture of femur@, @Acquired coagulation factor deficiency@, @Kidney replaced by transplant@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Acute posthemorrhagic anemia@, @Unspecified fall@, @Orthostatic hypotension@, @Nonspecific abnormal findings in stool contents@]
+New diagnoses: [@Closed supracondylar fracture of femur@, @Acquired coagulation factor deficiency@, @Kidney replaced by transplant@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Acute posthemorrhagic anemia@, @Unspecified fall@, @Orthostatic hypotension@, @Nonspecific abnormal findings in stool contents@, @Von Willebrand's disease@]
+Original procedures: [@Open reduction of fracture with internal fixation, femur@, @Other irrigation of (naso-)gastric tube@, @Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Open reduction of fracture with internal fixation, femur@, @Other irrigation of (naso-)gastric tube@, @Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@]
+Original medications: [J05A, D11A, B02B, A07E, A10A, A12A, N02A, A12B, C07A, B05C, A12C, A06A, A02B]
+New medications: [B02A, J05A, D11A, A07E, A10A, A12A, N02A, A12B, C07A, B05C, A12C, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Complications of transplanted kidney@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other complications due to other vascular device, implant, and graft@, @Congestive heart failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@]
+New diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Complications of transplanted kidney@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other complications due to other vascular device, implant, and graft@, @Congestive heart failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Esophageal varices with bleeding@]
+Original procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Original medications: [D11A, A03B, A07E, C02D, N03A, C09A, C01C, A10A, N06A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [B02A, D11A, A03B, A07E, C02D, N03A, C09A, C01C, A10A, N06A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Third visit:
+Original diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Complications of transplanted kidney@, @Acute kidney failure, unspecified@, @Cellulitis and abscess of upper arm and forearm@, @Hypotension, unspecified@, @Other specified cardiac dysrhythmias@]
+New diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Complications of transplanted kidney@, @Acute kidney failure, unspecified@, @Cellulitis and abscess of upper arm and forearm@, @Hypotension, unspecified@, @Other specified cardiac dysrhythmias@, @Traumatic shock@]
+Original procedures: [@Arthrocentesis@]
+New procedures: [@Arthrocentesis@]
+Original medications: [D11A, M04A, B03B, A07E, J01M, A10A, N06A, N05C, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+New medications: [B02A, D11A, M04A, B03B, A07E, J01M, A10A, N06A, N05C, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+---

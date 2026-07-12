@@ -1,0 +1,137 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01G).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01G.
+- We also have a list of medical variables possibly associated with J01G (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Vascular disorders of male genital organs@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Superficial injury of cornea@, @Postmenopausal bleeding@, @Vomiting alone@, @Late effects of cerebrovascular disease, hemiplegia affecting nondominant side@, @Arthropathy, unspecified, lower leg@, @Pneumonia due to Pseudomonas@].
+Procedures: [@Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Other enucleation of eyeball@, @Partial substernal thyroidectomy@, @Closed [endoscopic] biopsy of trachea@, @Suture of laceration of scrotum and tunica vaginalis@, @Puncture of nasal sinus for aspiration or lavage@, @Biopsy of uvula and soft palate@, @Gastric gavage@, @Biopsy of bone, humerus@].
+Medications: [M01C, J01A, A07A, A12C, B05C, J02A, L01C, L01D, J01X, P01A, D06A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #11708:
+First visit
+Diagnoses: [@Unspecified intestinal obstruction@, @Unspecified septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Pulmonary collapse@, @Pneumonia, organism unspecified@, @Other convulsions@, @Atrial fibrillation@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of bronchus@, @Other bronchoscopy@, @Venous catheterization, not elsewhere classified@, @Insertion of intercostal catheter for drainage@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [D04A, C01B, J01C, N05A, N03A, C01C, R01A, N01A, N06A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Influenza with pneumonia@, @Iatrogenic pneumothorax@, @Other pulmonary insufficiency, not elsewhere classified@, @Atrial fibrillation@, @Chronic kidney disease, unspecified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Bipolar disorder, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R05D, J05A, J01C, N05A, N03A, C01C, R01A, J01M, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Paralytic ileus@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Dehydration@, @Atrial fibrillation@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Bipolar disorder, unspecified@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@]
+Medications: [J01D, N05A, N03A, C01C, R01A, N06A, R03A, A07A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+
+Patient #8071:
+First visit
+Diagnoses: [@Stenosis of larynx@, @Anemia, unspecified@, @Esophageal reflux@, @Tracheostomy status@]
+Procedures: [@Other excision or destruction of lesion or tissue of larynx@, @Replacement of tracheostomy tube@, @Fiber-optic bronchoscopy@, @Laryngoscopy and other tracheoscopy@]
+Medications: [D04A, J01C, N05A, A12A, N02A, N02B, A12C, A02B]
+Second visit
+Diagnoses: [@Pulmonary collapse@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Reconstruction of trachea and construction of artificial larynx@, @Revision of tracheostomy@, @Other partial ostectomy, other bones@, @Bronchoscopy through artificial stoma@]
+Medications: [C01B, J01D, N05B, N05C, R03A, A12A, N02A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #19811:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Acute kidney failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Bladder neck obstruction@, @Other specified retention of urine@]
+Procedures: [@Other transurethral prostatectomy@, @Injection or infusion of nesiritide@, @Other transurethral excision or destruction of lesion or tissue of bladder@, @Pulmonary artery wedge monitoring@, @Monitoring of cardiac output by other technique@]
+Medications: [R06A, R05D, A10B, C01A, A03B, R05C, B02B, N03A, R01A, J01M, N06A, N05C, R03A, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01G, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01G.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01G.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01G, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #11708:
+During the first visit, this patient experienced severe respiratory and septic complications, including acute respiratory failure and severe sepsis, necessitating intensive respiratory support and nutritional interventions. The second visit involved complications from pneumonia and atrial fibrillation, with additional challenges from chronic kidney disease and bipolar disorder. The third visit highlighted gastrointestinal issues like gastritis and ileus, alongside chronic anemia and dehydration. The patient's complex medical history, including recurrent respiratory and infectious conditions, suggests a potential need for broad-spectrum antibiotics like J01G, particularly if resistant infections are suspected.
+
+Patient #8071:
+This patient primarily dealt with airway and respiratory issues, including laryngeal stenosis and pulmonary collapse, requiring multiple surgical interventions on the trachea and larynx. The first visit involved managing esophageal reflux and anemia, while the second visit focused on surgical complications and respiratory support. The patient's recurrent airway obstructions and surgical interventions might benefit from prophylactic or therapeutic antibiotics like J01G to prevent or treat potential infections.
+
+Patient #19811:
+This patient presented with cardiovascular and renal issues, including heart failure and acute kidney failure, alongside chronic airway obstruction and diabetes-related renal complications. The treatment involved cardiac monitoring and prostate procedures, indicating a complex interplay of cardiac, renal, and urinary conditions. While the patient's conditions are serious, they don't directly suggest a need for J01G unless secondary infections arise.
+
+2. Selection of the Most Suitable Patient:
+Patient #11708 is the most plausible candidate for receiving J01G due to their history of severe respiratory infections and septic conditions. The presence of pneumonia and potential for resistant infections makes the use of a broad-spectrum antibiotic like J01G medically justifiable.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #11708:
+First visit:
+Original diagnoses: [@Unspecified intestinal obstruction@, @Unspecified septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Pulmonary collapse@, @Pneumonia, organism unspecified@, @Other convulsions@, @Atrial fibrillation@]
+New diagnoses: [@Pneumonia due to Pseudomonas@]
+Original procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of bronchus@, @Other bronchoscopy@, @Venous catheterization, not elsewhere classified@, @Insertion of intercostal catheter for drainage@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [D04A, C01B, J01C, N05A, N03A, C01C, R01A, N01A, N06A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01G]
+
+Second visit:
+Original diagnoses: [@Influenza with pneumonia@, @Iatrogenic pneumothorax@, @Other pulmonary insufficiency, not elsewhere classified@, @Atrial fibrillation@, @Chronic kidney disease, unspecified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Bipolar disorder, unspecified@]
+New diagnoses: []
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [R05D, J05A, J01C, N05A, N03A, C01C, R01A, J01M, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01G]
+
+Third visit:
+Original diagnoses: [@Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Paralytic ileus@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Dehydration@, @Atrial fibrillation@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Bipolar disorder, unspecified@]
+New diagnoses: []
+Original procedures: [@Endoscopic control of gastric or duodenal bleeding@]
+New procedures: []
+Original medications: [J01D, N05A, N03A, C01C, R01A, N06A, R03A, A07A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+New medications: [J01G]
+---

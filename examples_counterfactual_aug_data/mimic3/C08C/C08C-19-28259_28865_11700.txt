@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C08C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C08C.
+- We also have a list of medical variables possibly associated with C08C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Urge incontinence@, @Encounter for antineoplastic immunotherapy@, @Late effects of cerebrovascular disease, dysarthria@, @Acute post-thoracotomy pain@, @Glaucoma stage, unspecified@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Other specified peripheral vascular diseases@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Proteinuria@, @Body Mass Index 36.0-36.9, adult@].
+Procedures: [@Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Re-entry operation (aorta)@, @Insertion or replacement of external ventricular drain [EVD]@, @Resection of vessel with replacement, upper limb vessels@, @Percutaneous vertebroplasty@, @Partial shoulder replacement@, @Operations on chordae tendineae@, @Other enucleation of eyeball@, @Other surgical occlusion of vessels, aorta, abdominal@, @Local excision of lesion or tissue of bone, unspecified site@].
+Medications: [C09X, C02A, C07A, C02D, C09C, V03A, C01D, A11C, R01B, L04A, H05B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #28259:
+First visit
+Diagnoses: [@Benign neoplasm of cerebral meninges@, @Cerebral edema@, @Atrial flutter@, @Hemorrhage complicating a procedure@, @Unspecified protein-calorie malnutrition@, @Injury to bladder and urethra, without mention of open wound into cavity@, @Hyperosmolality and/or hypernatremia@, @Atrial fibrillation@, @Sinoatrial node dysfunction@, @Congestive heart failure, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Esophageal reflux@, @Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Long-term (current) use of anticoagulants@, @Unspecified accident@, @Personal history of irradiation, presenting hazards to health@, @Personal history of tobacco use@, @Anemia, unspecified@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Excision of lesion or tissue of cerebral meninges@, @Formation of cranial bone flap@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Diagnostic ultrasound of heart@, @Atrial cardioversion@, @Transfusion of other serum@, @Transfusion of coagulation factors@]
+Medications: [C01A, H03A, B02B, C01B, C02D, N05A, N03A, C09A, C01C, N01A, A10A, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Atrial fibrillation@, @Esophageal reflux@, @Long-term (current) use of anticoagulants@, @Unspecified essential hypertension@]
+Procedures: [@Excision of lesion or tissue of cerebral meninges@]
+Medications: [C01B, N03A, C09A, A07A, N02A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Benign neoplasm of cerebral meninges@, @Atrial fibrillation@, @Unspecified essential hypertension@]
+Procedures: [@Excision of lesion or tissue of cerebral meninges@, @Other cranial osteoplasty@]
+Medications: [C01A, N03A, C09A, A12B, B01A, A02B]
+
+Patient #28865:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Hypovolemia@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [C02C, D11A, A10B, C09A, J01M, N06A, C10A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Mitral valve insufficiency and aortic valve stenosis@, @Urinary tract infection, site not specified@, @Other specified cardiac dysrhythmias@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Cardiac pacemaker in situ@, @Aortocoronary bypass status@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Open heart valvuloplasty of mitral valve without replacement@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Artificial pacemaker rate check@, @Injection or infusion of oxazolidinone class of antibiotics@]
+Medications: [C02C, D11A, A10B, J01X, N07A, A03F, C01D, C02D, C09A, C01C, N01A, A10A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #11700:
+First visit
+Diagnoses: [@Volvulus@, @Acute vascular insufficiency of intestine@, @Dissection of aorta, thoracoabdominal@, @Ventricular fibrillation@, @Urinary tract infection, site not specified@, @Other complications due to other vascular device, implant, and graft@, @Umbilical hernia without mention of obstruction or gangrene@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified angina pectoris@, @Unspecified essential hypertension@, @Other lymphedema@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in residential institution@, @Unspecified adjustment reaction@]
+Procedures: [@Open and other sigmoidectomy@, @Other open umbilical herniorrhaphy@, @Temporary colostomy@, @Venous catheterization, not elsewhere classified@, @Removal of other device from thorax@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [G04B, D10A, H04A, C05A, A03F, D04A, A04A, C01B, J01C, N05B, R01A, J01M, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Volvulus@, @Dissection of aorta, thoracoabdominal@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified angina pectoris@, @Hypopotassemia@, @Other specified disorders of biliary tract@]
+Procedures: [@Flexible sigmoidoscopy@, @Dilation of intestine@]
+Medications: [M01A, J01D, A12A, A12B, C07A, N02B, A12C, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C08C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C08C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C08C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C08C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #28259:**
+This patient has a history of cardiovascular issues, including atrial fibrillation, atrial flutter, and congestive heart failure, alongside hypertension and diabetes. They have undergone procedures related to cerebral conditions and cardiac interventions like atrial cardioversion. Medications include antihypertensives, anticoagulants, and heart-related drugs. Across visits, the focus remains on managing atrial fibrillation, hypertension, and the effects of previous cerebral procedures. The presence of hypertension and heart failure makes this patient a potential candidate for C08C, which is often used in managing hypertension and heart conditions.
+
+**Patient #28865:**
+This patient presents with complex cardiac issues, including aortic valve disorders, coronary atherosclerosis, and previous heart surgeries like aortocoronary bypass. They also have hypertension, diabetes, and prostate hypertrophy. Procedures include heart valve replacements and pacemaker maintenance. Medications focus on managing heart conditions, hypertension, and cholesterol. Given the extensive cardiac history and hypertension, this patient could benefit from C08C to manage blood pressure and reduce cardiac strain.
+
+**Patient #11700:**
+This patient has a mix of gastrointestinal and cardiovascular issues, including volvulus, aortic dissection, and coronary artery disease. They have undergone significant gastrointestinal surgeries and procedures. Medications include treatments for gastrointestinal issues and cardiovascular support. The primary focus is on managing gastrointestinal complications and maintaining cardiovascular stability. Although they have hypertension, the primary concerns are gastrointestinal, making them a less likely candidate for C08C compared to the others.
+
+2. Selection of the Most Suitable Patient:
+Patient #28865 is the most suitable candidate for receiving C08C. This decision is based on their extensive cardiac history, including valve disorders and coronary artery disease, combined with hypertension. C08C could help manage their blood pressure and potentially alleviate cardiac strain, improving overall cardiovascular health.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #28865:
+First visit:
+Original diagnoses: [@Aortic valve disorders@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Hypovolemia@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@]
+New diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@]
+Original procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+New procedures: []
+Original medications: [C02C, D11A, A10B, C09A, J01M, N06A, C10A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C08C]
+
+Second visit:
+Original diagnoses: [@Mitral valve insufficiency and aortic valve stenosis@, @Urinary tract infection, site not specified@, @Other specified cardiac dysrhythmias@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Cardiac pacemaker in situ@, @Aortocoronary bypass status@]
+New diagnoses: [@Proteinuria@]
+Original procedures: [@Open and other replacement of aortic valve with tissue graft@, @Open heart valvuloplasty of mitral valve without replacement@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Artificial pacemaker rate check@, @Injection or infusion of oxazolidinone class of antibiotics@]
+New procedures: []
+Original medications: [C02C, D11A, A10B, J01X, N07A, A03F, C01D, C02D, C09A, C01C, N01A, A10A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [C08C]
+
+---

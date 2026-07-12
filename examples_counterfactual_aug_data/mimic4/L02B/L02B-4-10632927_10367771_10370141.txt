@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L02B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L02B.
+- We also have a list of medical variables possibly associated with L02B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Malignant neoplasm of unspecified site of unspecified female breast@, @Malignant neoplasm of breast (female), unspecified@, @Overweight@, @Dementia in other diseases classified elsewhere, unspecified severity, with behavioral disturbance@, @Estrogen receptor positive status [ER+]@, @Personal history of malignant neoplasm of breast@, @Vitamin B12 deficiency anemia, unspecified@, @Subdural hemorrhage@, @Cervical spondylosis with myelopathy@, @Acute pharyngitis, unspecified@].
+Procedures: [@Other operations on intestines@, @Occlusion of Stomach with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Introduction of Destructive Agent into Upper GI, Percutaneous Approach@, @Other abdominoperineal resection of the rectum@, @Open robotic assisted procedure@, @Closed [percutaneous] [needle] biopsy of breast@, @Drainage of Abdominal Wall, Open Approach@, @Other mechanical vitrectomy@, @Other operations on retina, choroid, and posterior chamber@, @Injection or infusion of glucarpidase@].
+Medications: [R03D, L01B, P01A, J02A, B03A, B01A, A10B, C01A, R01A, A02B, H05B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10632927:
+First visit
+Diagnoses: [@Other mechanical complication of other internal orthopedic device, implant, and graft@, @Pathologic fracture of vertebrae@, @Secondary malignant neoplasm of bone and bone marrow@, @Secondary malignant neoplasm of lung@, @Secondary malignant neoplasm of other specified sites@, @Secondary malignant neoplasm of brain and spinal cord@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Personal history of malignant neoplasm of kidney@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Peripheral vascular disease, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Retention of urine, unspecified@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Other cervical fusion of the posterior column, posterior technique@, @Repair of vertebral fracture@, @Other excision of joint, other specified sites@, @Excision of bone for graft, other bones@, @Fusion or refusion of 4-8 vertebrae@]
+Medications: [M03B, C09C, A10B, C01D, N01A, C02D, N05A, N03A, A12B, C10A, A04A, J01D, A02A, C07A, A12A, A01A, A02B, N02A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Cerebral edema@, @Secondary malignant neoplasm of bone and bone marrow@, @Secondary malignant neoplasm of lung@, @Acute kidney failure, unspecified@, @Personal history of malignant neoplasm of kidney@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Peripheral vascular disease, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Hyperpotassemia@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Dorsal and dorsolumbar fusion of the anterior column, anterior technique@, @Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Other excision of joint, other specified sites@, @Fusion or refusion of 4-8 vertebrae@, @Other therapeutic apheresis@, @Transfusion of packed cells@]
+Medications: [C09C, A10B, J01E, N01A, C02D, J01M, D04A, C01B, C10A, A04A, J01D, A10A, A02A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Acidosis@, @Secondary thrombocytopenia@, @Malignant neoplasm of kidney, except pelvis@, @Secondary malignant neoplasm of lung@, @Anemia, unspecified@, @Nausea with vomiting@, @Dermatitis due to drugs and medicines taken internally@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@]
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [A03B, A10B, R05C, C01C, D04A, N05A, N05B, A12B, C03C, J01D, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10367771:
+First visit
+Diagnoses: [@Cerebral edema@, @Alcohol withdrawal@, @Urinary tract infection, site not specified@, @Acute venous embolism and thrombosis of superficial veins of upper extremity@, @Accidental fall on or from other stairs or steps@, @Other and unspecified alcohol dependence, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@]
+Procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Central venous catheter placement with guidance@]
+Medications: [A11D, B03B, C08C, C02D, J01M, N03A, H04A, A12B, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10370141:
+First visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Secondary malignant neoplasm of right lung@, @Secondary malignant neoplasm of left lung@, @Secondary and unspecified malignant neoplasm of axilla and upper limb lymph nodes@, @Secondary malignant neoplasm of pleura@, @Secondary malignant neoplasm of bone@, @Anemia in neoplastic disease@, @Anemia due to antineoplastic chemotherapy@, @Neoplasm related pain (acute) (chronic)@, @Nicotine dependence, cigarettes, uncomplicated@, @Constipation, unspecified@, @Personal history of pulmonary embolism@]
+Procedures: [@Introduction of Other Antineoplastic into Peripheral Vein, Percutaneous Approach@]
+Medications: [N05A, A02A, A12C, B01A]
+Second visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Secondary malignant neoplasm of unspecified lung@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Hypokalemia@, @Nicotine dependence, cigarettes, uncomplicated@, @Anemia, unspecified@, @Nausea with vomiting, unspecified@, @Constipation, unspecified@]
+Procedures: [@Introduction of Other Antineoplastic into Central Vein, Percutaneous Approach@]
+Medications: [N05A, A02A, A01A, B05C, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Secondary malignant neoplasm of right lung@, @Personal history of pulmonary embolism@, @Tobacco use@]
+Procedures: [@Introduction of Other Antineoplastic into Peripheral Vein, Percutaneous Approach@]
+Medications: [N05A, A02A, A01A, B05C, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L02B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L02B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L02B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L02B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10632927:**
+  - **First Visit:** This patient has a complex medical history, including various secondary malignant neoplasms affecting the bone, lung, brain, and spinal cord. They have a history of kidney cancer and other chronic conditions like hypertension, diabetes, and coronary artery disease. Surgical interventions include spinal fusion and bone grafting, likely related to their orthopedic complications. Medications address pain, cardiovascular health, and diabetes management.
+  - **Second Visit:** The patient's condition has progressed with cerebral edema and acute kidney failure. They continue to have secondary malignancies and chronic conditions. Procedures now include brain lesion excision and therapeutic apheresis, indicating worsening neurological issues. Medications remain focused on managing cardiovascular and metabolic health.
+  - **Third Visit:** The focus shifts to chemotherapy for kidney cancer, with complications such as thrombocytopenia and anemia. The patient experiences side effects from antineoplastic drugs, requiring supportive care like transfusions. Medications are adjusted to manage chemotherapy side effects.
+
+- **Patient #10367771:**
+  - **First Visit:** This patient presents with cerebral edema and complications from alcohol dependence, including withdrawal and a urinary tract infection. They have experienced a fall and a venous embolism. Procedures are supportive, involving nutritional support and mechanical ventilation. Medications include treatments for infections, cardiovascular support, and nutritional supplements.
+
+- **Patient #10370141:**
+  - **First Visit:** The patient is undergoing chemotherapy for multiple secondary malignancies, including those in the lungs and bones. They suffer from anemia related to their cancer and treatment, along with nicotine dependence and a history of pulmonary embolism. Procedures focus on chemotherapy administration. Medications primarily address psychiatric symptoms and gastrointestinal issues.
+  - **Second Visit:** The patient continues chemotherapy, now with additional issues like hypokalemia and nausea. The focus remains on managing cancer and its side effects. Medications are adjusted to address electrolyte imbalances and gastrointestinal symptoms.
+  - **Third Visit:** The patient persists with chemotherapy, with ongoing issues related to lung cancer and tobacco use. The clinical focus remains on cancer treatment and managing associated risks.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #10632927** is the most plausible candidate for receiving L02B. This patient has a history of secondary malignant neoplasms and is actively undergoing chemotherapy. The presence of multiple secondary cancers, including those affecting the breast, aligns with the potential benefits of L02B, which is often used in hormone-related cancer treatments.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10632927:
+
+First visit:
+Original diagnoses: [@Other mechanical complication of other internal orthopedic device, implant, and graft@, @Pathologic fracture of vertebrae@, @Secondary malignant neoplasm of bone and bone marrow@, @Secondary malignant neoplasm of lung@, @Secondary malignant neoplasm of other specified sites@, @Secondary malignant neoplasm of brain and spinal cord@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Personal history of malignant neoplasm of kidney@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Peripheral vascular disease, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Retention of urine, unspecified@, @Percutaneous transluminal coronary angioplasty status@]
+New diagnoses: [@Estrogen receptor positive status [ER+]@, @Malignant neoplasm of breast (female), unspecified@]
+Original procedures: [@Other cervical fusion of the posterior column, posterior technique@, @Repair of vertebral fracture@, @Other excision of joint, other specified sites@, @Excision of bone for graft, other bones@, @Fusion or refusion of 4-8 vertebrae@]
+New procedures: [@Closed [percutaneous] [needle] biopsy of breast@]
+Original medications: [M03B, C09C, A10B, C01D, N01A, C02D, N05A, N03A, A12B, C10A, A04A, J01D, A02A, C07A, A12A, A01A, A02B, N02A, N02B, B01A, A06A]
+New medications: [L02B, B03A]
+
+Second visit:
+Original diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Cerebral edema@, @Secondary malignant neoplasm of bone and bone marrow@, @Secondary malignant neoplasm of lung@, @Acute kidney failure, unspecified@, @Personal history of malignant neoplasm of kidney@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Peripheral vascular disease, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Hyperpotassemia@]
+New diagnoses: [@Overweight@]
+Original procedures: [@Other excision or destruction of lesion or tissue of brain@, @Dorsal and dorsolumbar fusion of the anterior column, anterior technique@, @Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Other excision of joint, other specified sites@, @Fusion or refusion of 4-8 vertebrae@, @Other therapeutic apheresis@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [C09C, A10B, J01E, N01A, C02D, J01M, D04A, C01B, C10A, A04A, J01D, A10A, A02A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [L02B]
+
+Third visit:
+Original diagnoses: [@Encounter for antineoplastic chemotherapy@, @Acidosis@, @Secondary thrombocytopenia@, @Malignant neoplasm of kidney, except pelvis@, @Secondary malignant neoplasm of lung@, @Anemia, unspecified@, @Nausea with vomiting@, @Dermatitis due to drugs and medicines taken internally@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@]
+New diagnoses: [@Personal history of malignant neoplasm of breast@]
+Original procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [A03B, A10B, R05C, C01C, D04A, N05A, N05B, A12B, C03C, J01D, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+New medications: [L02B]
+---

@@ -1,0 +1,125 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R01A.
+- We also have a list of medical variables possibly associated with R01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Influenza with other respiratory manifestations@, @Acute venous embolism and thrombosis of internal jugular veins@, @Viral pneumonia, unspecified@, @Closed fracture of T7-T12 level with unspecified spinal cord injury@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group A@, @Closed fracture of metatarsal bone(s)@, @Bimalleolar fracture, closed@, @Pneumonia due to Legionnaires' disease@, @Tracheoesophageal fistula@, @Takotsubo syndrome@].
+Procedures: [@Total esophagectomy@, @Closed [percutaneous] [needle] biopsy of thyroid gland@, @Dermal regenerative graft@, @Other diagnostic procedures on lung or bronchus@, @Closure of laceration of lung@, @Injection of larynx@, @Therapeutic photopheresis@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Partial nephrectomy@, @Re-entry operation (aorta)@].
+Medications: [R03A, P02B, M01C, D07A, R03D, J01F, R05C, C03C, A16A, J01G, B01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7908:
+First visit
+Diagnoses: [@Hepatic encephalopathy@, @Acute kidney failure, unspecified@, @Alcoholic cirrhosis of liver@, @Chronic hepatitis C without mention of hepatic coma@, @Malignant neoplasm of liver, primary@, @Thrombocytopenia, unspecified@, @Varices of other sites@, @Benign neoplasm of colon@]
+Procedures: [@Other endoscopy of small intestine@, @Closed [endoscopic] biopsy of large intestine@]
+Medications: [A12B, C07A, A01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hepatic encephalopathy@, @Other septicemia due to gram-negative organisms@, @Septic shock@, @Acute kidney failure, unspecified@, @Alcoholic cirrhosis of liver@, @Hematemesis@, @Chronic hepatitis C without mention of hepatic coma@, @Thrombocytopenia, unspecified@]
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Other endoscopy of small intestine@]
+Medications: [C03D, C01B, J01C, C01C, J01M, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Complications of transplanted liver@, @Stricture of artery@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other specified complications of procedures not elsewhere classified@, @Unspecified essential hypertension@, @Esophageal reflux@, @Personal history of other infectious and parasitic diseases@]
+Procedures: [@Exploratory laparotomy@, @Closed (percutaneous) [needle] biopsy of liver@, @Transfusion of packed cells@]
+Medications: [L04A, J01E, A07E, J01C, A10A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #31755:
+First visit
+Diagnoses: [@Acute appendicitis with generalized peritonitis@, @Hemorrhage of gastrointestinal tract, unspecified@, @Unspecified intestinal obstruction@, @Other pulmonary embolism and infarction@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hematoma complicating a procedure@, @Severe sepsis@, @Acute respiratory failure@, @Unspecified septicemia@, @Septic shock@, @Thrombocytopenia, unspecified@, @Other iatrogenic hypotension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anemia in chronic kidney disease@, @Other convulsions@, @Other specified cardiac dysrhythmias@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@]
+Procedures: [@Open and other cecectomy@, @Temporary tracheostomy@, @Open and other right hemicolectomy@, @Temporary ileostomy@, @Open and other resection of transverse colon@, @Excision or destruction of peritoneal tissue@, @Interruption of the vena cava@, @Other repair of abdominal wall@, @Gastric lavage@, @Other gastrostomy@, @Hemodialysis@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization for renal dialysis@, @Venous catheterization, not elsewhere classified@, @Atrial cardioversion@]
+Medications: [J01X, D01A, H03A, B02B, A04A, J01C, C02D, C01C, N05B, A10A, N05C, C10A, A07A, A12A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other specified hypotension@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other pulmonary embolism and infarction@, @Perforation of intestine@, @Hypovolemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anemia in chronic kidney disease@, @Other persistent mental disorders due to conditions classified elsewhere@, @Other convulsions@, @Depressive disorder, not elsewhere classified@, @Gastrostomy status@, @Long-term (current) use of insulin@, @Tracheostomy status@]
+Procedures: [@Transfusion of packed cells@, @Hemodialysis@]
+Medications: [H03A, J01C, A07A, N02A, C07A, A02B]
+
+Patient #2712:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Paroxysmal ventricular tachycardia@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Encounter for palliative care@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Heart valve replaced by transplant@, @Old myocardial infarction@, @Cardiac pacemaker in situ@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Non-invasive mechanical ventilation@]
+Medications: [J01C, A07A, A12C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #7908:**
+- **First Visit:** This patient presents with significant liver-related issues, including hepatic encephalopathy and alcoholic cirrhosis, alongside complications like acute kidney failure and thrombocytopenia. The treatment approach involves endoscopic procedures targeting the gastrointestinal tract, likely to manage or diagnose liver-related complications. Medications focus on managing liver function and associated symptoms.
+- **Second Visit:** The patient's condition has escalated to include septic shock and gram-negative septicemia, indicating severe infection. The presence of hematemesis suggests gastrointestinal bleeding, possibly linked to liver cirrhosis. Treatment includes further endoscopic interventions and a broad spectrum of medications to manage infection, cardiovascular support, and liver function.
+- **Third Visit:** Post liver transplant complications dominate this visit, with arterial stricture and hypertension being notable. The patient undergoes exploratory and biopsy procedures, likely to assess transplant status. Medications now include immunosuppressants and antibiotics, reflecting the transplant status and ongoing infection risk.
+
+**Patient #31755:**
+- **First Visit:** This patient suffers from severe gastrointestinal and renal issues, including acute appendicitis with peritonitis and end-stage renal disease, compounded by pulmonary embolism and severe sepsis. The treatment is extensive, involving multiple surgeries and dialysis, alongside a comprehensive medication regimen addressing infection, cardiovascular health, and renal support.
+- **Second Visit:** The focus shifts to managing chronic conditions like end-stage renal disease and diabetes, with ongoing dialysis. The patient also deals with gastrointestinal complications and mental health issues, necessitating a tailored approach to medication and supportive care.
+
+**Patient #2712:**
+- **First Visit:** This patient faces critical respiratory and cardiac challenges, including acute respiratory failure and congestive heart failure, alongside severe sepsis. The presence of a cardiac pacemaker and history of myocardial infarction indicate a complex cardiac history. Treatment involves mechanical ventilation and medications targeting infection, cardiovascular stability, and diabetes management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #2712** is the most suitable candidate for receiving R01A. The patient's respiratory issues, including acute respiratory failure and pneumonitis, align with conditions potentially benefiting from R01A, which is often used in respiratory therapy. The presence of severe sepsis and cardiac complications further supports the potential benefit of R01A in managing respiratory symptoms and improving overall respiratory function.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #2712:
+First visit:
+Original diagnoses: [@Unspecified septicemia@, @Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Paroxysmal ventricular tachycardia@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Encounter for palliative care@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Heart valve replaced by transplant@, @Old myocardial infarction@, @Cardiac pacemaker in situ@, @Personal history of venous thrombosis and embolism@]
+New diagnoses: [@Viral pneumonia, unspecified@]
+Original procedures: [@Non-invasive mechanical ventilation@]
+New procedures: [@Other diagnostic procedures on lung or bronchus@]
+Original medications: [J01C, A07A, A12C]
+New medications: [R01A, R03A]
+---

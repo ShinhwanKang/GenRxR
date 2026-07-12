@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (V04C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed V04C.
+- We also have a list of medical variables possibly associated with V04C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Adjustment disorder with mixed anxiety and depressed mood@, @Disorders of bursae and tendons in shoulder region, unspecified@, @Nausea alone@, @Incisional ventral hernia with obstruction@, @Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Peritoneal abscess@, @Fistula of intestine, excluding rectum and anus@, @Peritoneal adhesions (postoperative) (postinfection)@, @Other diseases of lung, not elsewhere classified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@].
+Procedures: [@Retroperitoneal fistulogram@, @Debridement of nail, nail bed, or nail fold@, @Closure of fistula of small intestine, except duodenum@, @Other open incisional hernia repair with graft or prosthesis@, @Percutaneous aspiration of gallbladder@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@, @Cholecystectomy@, @Other lysis of peritoneal adhesions@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@].
+Medications: [N01B, A07D, M01A, D06A, C01E, D04A, A04A, J01C, C02D, J01D, N05A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #21071:
+First visit
+Diagnoses: [@Dissection of aorta, abdominal@, @Atrial fibrillation@, @Stricture of artery@, @Heart valve replaced by other means@, @Unspecified essential hypertension@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Aortography@, @Arteriography of cerebral arteries@, @Diagnostic ultrasound of heart@, @Other esophagoscopy@]
+Medications: [C09C, A03B, R05C, D04A, N05B, N05C, C07A, A01A, N02B, B01A, A02B]
+Second visit
+Diagnoses: [@Dissection of aorta, thoracic@, @Aortic valve disorders@, @Hemorrhage complicating a procedure@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Unspecified essential hypertension@]
+Procedures: [@Open and other replacement of aortic valve@, @Resection of vessel with replacement, thoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Reopening of recent thoracotomy site@]
+Medications: [C09C, D04A, C02D, C01C, J01M, N01A, A10A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #31305:
+First visit
+Diagnoses: [@Chronic hepatitis C with hepatic coma@, @Portal vein thrombosis@, @Acute respiratory failure@, @Hemorrhage of gastrointestinal tract, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Long-term (current) use of anticoagulants@, @Awaiting organ transplant status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obstructive sleep apnea (adult)(pediatric)@, @Chronic kidney disease, unspecified@, @Duodenitis, without mention of hemorrhage@, @Other specified disorders of stomach and duodenum@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Lumbago@, @Other chronic pain@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Spinal tap@, @Other endoscopy of small intestine@]
+Medications: [R05D, C08C, C01B, J01D, J01M, N01A, A10A, N06A, A07A, A12B, C07A, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Cirrhosis of liver without mention of alcohol@, @Unspecified viral hepatitis C without hepatic coma@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Portal vein thrombosis@, @Acute vascular insufficiency of intestine@, @Portal hypertension@, @Other specified disorders of stomach and duodenum@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Backache, unspecified@, @Tobacco use disorder@, @Edema@, @Anxiety state, unspecified@]
+Procedures: [@Intra-abdominal venous shunt@, @Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@]
+Medications: [N07B, C03D, C01B, N05B, R01A, A10A, N05C, R03A, C03C, C07A, B05C, A12C, B01A, A06A, A02B]
+
+Patient #31842:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Compression of brain@, @Secondary malignant neoplasm of lung@, @Secondary malignant neoplasm of bone and bone marrow@, @Personal history of malignant neoplasm of kidney@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@]
+Medications: [R05C, A04A, C02D, J01D, N03A, N05C, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of bone and bone marrow@, @Secondary malignant neoplasm of brain and spinal cord@, @Myelopathy in other diseases classified elsewhere@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Other specified intestinal obstruction@, @Bacteremia@, @Urinary tract infection, site not specified@, @Disruption of external operation (surgical) wound@, @Peripheral vascular complications, not elsewhere classified@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Unspecified essential hypertension@]
+Procedures: [@Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Other endovascular procedures on other vessels@, @Other excision of joint, other specified sites@, @Excision of bone for graft, other bones@, @Fusion or refusion of 4-8 vertebrae@, @Insertion of interbody spinal fusion device@, @Other radiotherapeutic procedure@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [M03B, A04A, C01B, A02A, J01D, N03A, C01C, N05B, J01M, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing V04C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving V04C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received V04C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [V04C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #21071:**
+- *First Visit:* This patient presents with significant cardiovascular issues, including aortic dissection and atrial fibrillation, alongside hypertension. The treatment approach involves vascular interventions such as angioplasty and stenting, supported by heart imaging and esophagoscopy. Medications focus on managing blood pressure, heart rhythm, and pain.
+- *Second Visit:* The cardiovascular focus continues with thoracic aortic dissection and valve disorders, complicated by procedural hemorrhage and a urinary tract infection. Surgical interventions include aortic valve replacement and thoracotomy. The medication regimen is comprehensive, addressing cardiovascular stability, infection control, and pain management.
+
+**Patient #31305:**
+- *First Visit:* This patient deals with severe hepatic and renal conditions, including chronic hepatitis C with coma, cirrhosis, and chronic kidney disease, compounded by respiratory failure and gastrointestinal bleeding. Procedures include mechanical ventilation and endoscopy. Medications aim to manage liver and kidney function, diabetes, and pain.
+- *Second Visit:* The focus shifts slightly to managing complications of cirrhosis, such as esophageal varices and portal hypertension, alongside diabetes and hypertension. Procedures include venous shunting and catheterization. Medications continue to address liver and kidney issues, hypertension, and anxiety.
+
+**Patient #31842:**
+- *First Visit:* This patient is battling metastatic cancer, with secondary malignancies affecting the brain, lung, and bones. Neurological symptoms like brain compression are present. Treatment includes surgical excision of brain lesions, with medications targeting nausea, hypertension, and pain.
+- *Second Visit:* The cancer focus persists, with additional complications like myelopathy and venous thrombosis. Surgical interventions include spinal fusion and bone excision. Medications address infection, hypertension, and pain, with nutritional support.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #31305** is the most plausible candidate for receiving V04C. This patient has complex gastrointestinal and hepatic conditions, including cirrhosis and portal hypertension, which align with some of the associated diagnoses for V04C, such as gastrointestinal and hepatic complications. The potential benefits of V04C in managing these conditions make this patient a suitable candidate.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #31305:
+First visit:
+Original diagnoses: [@Chronic hepatitis C with hepatic coma@, @Portal vein thrombosis@, @Acute respiratory failure@, @Hemorrhage of gastrointestinal tract, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Long-term (current) use of anticoagulants@, @Awaiting organ transplant status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obstructive sleep apnea (adult)(pediatric)@, @Chronic kidney disease, unspecified@, @Duodenitis, without mention of hemorrhage@, @Other specified disorders of stomach and duodenum@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Lumbago@, @Other chronic pain@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@]
+New diagnoses: [@Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Peritoneal adhesions (postoperative) (postinfection)@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Spinal tap@, @Other endoscopy of small intestine@]
+New procedures: [@Percutaneous aspiration of gallbladder@, @Other lysis of peritoneal adhesions@]
+Original medications: [R05D, C08C, C01B, J01D, J01M, N01A, A10A, N06A, A07A, A12B, C07A, A01A, N02B, A12C, A06A, A02B]
+New medications: [V04C, A04A]
+
+Second visit:
+Original diagnoses: [@Cirrhosis of liver without mention of alcohol@, @Unspecified viral hepatitis C without hepatic coma@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Portal vein thrombosis@, @Acute vascular insufficiency of intestine@, @Portal hypertension@, @Other specified disorders of stomach and duodenum@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Backache, unspecified@, @Tobacco use disorder@, @Edema@, @Anxiety state, unspecified@]
+New diagnoses: [@Peritoneal abscess@]
+Original procedures: [@Intra-abdominal venous shunt@, @Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Cholecystectomy@]
+Original medications: [N07B, C03D, C01B, N05B, R01A, A10A, N05C, R03A, C03C, C07A, B05C, A12C, B01A, A06A, A02B]
+New medications: [V04C, J01C]
+---

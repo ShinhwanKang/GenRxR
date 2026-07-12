@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (H04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed H04A.
+- We also have a list of medical variables possibly associated with H04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Peripheral autonomic neuropathy in disorders classified elsewhere@, @Contusion of lung without mention of open wound into thorax@, @Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Bipolar I disorder, most recent episode (or current) manic, unspecified@, @Long-term (current) use of insulin@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Subarachnoid hemorrhage@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Insulins and antidiabetic agents causing adverse effects in therapeutic use@, @Acute respiratory failure following trauma and surgery@].
+Procedures: [@Endovascular replacement of aortic valve@, @Bypass Coronary Artery, One Artery from Left Internal Mammary with Autologous Venous Tissue, Open Approach@, @Control Bleeding in Mediastinum, Open Approach@, @Other diagnostic procedures on lung or bronchus@, @Transcatheter embolization for gastric or duodenal bleeding@, @Other partial pancreatectomy@, @Other arthrotomy, shoulder@, @Total hepatectomy@, @Incision of vessel, lower limb veins@, @Other repair of heart and pericardium@].
+Medications: [B05C, A10A, C09X, J01A, A10B, B01A, N07A, M03A, A01A, C10A, C01D].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10145540:
+First visit
+Diagnoses: [@Cirrhosis of liver without mention of alcohol@, @Thrombocytopenia, unspecified@, @Regional enteritis of unspecified site@, @Open wound of scalp, without mention of complication@, @Depressive disorder, not elsewhere classified@, @Anxiety state, unspecified@, @Posttraumatic stress disorder@, @Disorder of bone and cartilage, unspecified@, @Other and unspecified special symptoms or syndromes, not elsewhere classified@, @Cervicalgia@, @Personal history of urinary calculi@, @Home accidents@]
+Procedures: [@Suture of laceration of lip@]
+Medications: [C02D, N03A, A07A, A02B, N02A, A12C, N02B]
+Second visit
+Diagnoses: [@Acute and subacute necrosis of liver@, @Encephalopathy, unspecified@, @Cholangitis@, @Hematemesis@, @Portal hypertension@, @Anxiety state, unspecified@, @Depressive disorder, not elsewhere classified@, @Hepatitis, unspecified@, @Accidents occurring in unspecified place@, @Fever, unspecified@, @Other specified disorders of stomach and duodenum@, @Cannabis abuse, continuous@, @Tobacco use disorder@, @Other secondary thrombocytopenia@]
+Procedures: [@Percutaneous abdominal drainage@, @Other endoscopy of small intestine@]
+Medications: [B02B, R05C, C03D, J01M, N05A, N03A, A12B, C03C, J01D, N06A, A07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, A06A]
+Third visit
+Diagnoses: [@Hepatic failure, unspecified without coma@, @Pneumonia, unspecified organism@, @Cholangitis@, @Secondary esophageal varices without bleeding@, @Other ascites@, @Hypo-osmolality and hyponatremia@, @Other secondary thrombocytopenia@, @Crohn's disease, unspecified, without complications@, @Portal hypertension@, @Other cirrhosis of liver@]
+Procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@]
+Medications: [C03D, N05A, N05B, C03C, J01D, A07A, A02A, C07A, A02B, B01A]
+
+Patient #10459793:
+First visit
+Diagnoses: [@Type 2 diabetes mellitus without complications@, @Insomnia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Male erectile dysfunction, unspecified@, @Hyperlipidemia, unspecified@]
+Procedures: [@Excision of Facial Nerve, Open Approach@, @Resection of Left Parotid Gland, Open Approach@, @Transfer Facial Muscle, Open Approach@]
+Medications: [N06A, A12A]
+Second visit
+Diagnoses: [@Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@]
+Procedures: [@Open reduction of fracture with internal fixation, tarsals and metatarsals@]
+Medications: [D04A, A04A, J01D, B05C, N02B, B01A, A06A]
+
+Patient #10174787:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Injury to bladder and urethra, without mention of open wound into cavity@, @Hyposmolality and/or hyponatremia@, @Other specified hypotension@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Leukocytosis, unspecified@, @Unspecified essential hypertension@, @Other constipation@, @Other specified cardiac dysrhythmias@, @Anemia, unspecified@, @Cough@, @Anxiety state, unspecified@, @Other and unspecified special symptoms or syndromes, not elsewhere classified@, @Esophageal reflux@, @Diverticulosis of colon (without mention of hemorrhage)@, @Spinal stenosis, unspecified region@, @Personal history of colonic polyps@, @Percutaneous transluminal coronary angioplasty status@, @Unspecified accident@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [M03A, R05D, R05C, J01E, A03F, R01A, N05C, C01D, D07A, A07E, N01A, C02D, J01M, N05A, R03A, N05B, C03C, C10A, A04A, J01D, N06A, A07A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Postinflammatory pulmonary fibrosis@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Spinal stenosis, unspecified region@, @Diverticulosis of colon (without mention of hemorrhage)@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of colonic polyps@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Injection or infusion of platelet inhibitor@, @Aortography@]
+Medications: [A03B, R05C, C01D, C10A, A01A, A02B, N02A, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing H04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving H04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received H04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [H04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #10145540:
+This patient has a complex history of liver-related issues, including cirrhosis, hepatic failure, and portal hypertension, alongside secondary complications like thrombocytopenia and cholangitis. They also experience mental health challenges, such as anxiety and depressive disorders, and have a history of substance use. Across multiple visits, their treatments have included various medications for liver disease management, mental health, and pain relief, as well as procedures like abdominal drainage. The patient's liver conditions and associated complications are significant, but there's no direct indication for H04A, which is typically used for conditions like diabetes.
+
+Patient #10459793:
+Initially, this patient presented with type 2 diabetes, insomnia, and gastro-esophageal reflux, among other conditions. They underwent surgical procedures related to facial nerve and parotid gland issues. In a subsequent visit, they were involved in a motor vehicle accident, leading to orthopedic surgery. The presence of diabetes makes this patient a potential candidate for H04A, which is often used for managing diabetes-related conditions.
+
+Patient #10174787:
+This patient has a history of acute respiratory failure and coronary artery disease, with treatments including mechanical ventilation and coronary angioplasty. They also have conditions like hypertension, hyperlipidemia, and esophageal reflux. The patient’s cardiovascular issues are prominent, and they have been managed with a range of cardiovascular and respiratory medications. While H04A is not directly indicated for these conditions, the presence of diabetes-related conditions could make them a potential candidate.
+
+2. Selection of the Most Suitable Patient:
+Patient #10459793 is the most plausible candidate for receiving H04A due to their diagnosis of type 2 diabetes mellitus. H04A is often prescribed for managing diabetes-related conditions, making this patient the most suitable based on their medical history.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10459793:
+First visit:
+Original diagnoses: [@Type 2 diabetes mellitus without complications@, @Insomnia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Male erectile dysfunction, unspecified@, @Hyperlipidemia, unspecified@]
+New diagnoses: [@Long-term (current) use of insulin@]
+Original procedures: [@Excision of Facial Nerve, Open Approach@, @Resection of Left Parotid Gland, Open Approach@, @Transfer Facial Muscle, Open Approach@]
+New procedures: []
+Original medications: [N06A, A12A]
+New medications: [H04A, A10A]
+
+Second visit:
+Original diagnoses: [@Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@]
+New diagnoses: []
+Original procedures: [@Open reduction of fracture with internal fixation, tarsals and metatarsals@]
+New procedures: []
+Original medications: [D04A, A04A, J01D, B05C, N02B, B01A, A06A]
+New medications: [H04A, A10B]
+---

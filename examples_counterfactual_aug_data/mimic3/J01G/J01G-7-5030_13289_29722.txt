@@ -1,0 +1,153 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01G).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01G.
+- We also have a list of medical variables possibly associated with J01G (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Vascular disorders of male genital organs@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Superficial injury of cornea@, @Postmenopausal bleeding@, @Vomiting alone@, @Late effects of cerebrovascular disease, hemiplegia affecting nondominant side@, @Arthropathy, unspecified, lower leg@, @Pneumonia due to Pseudomonas@].
+Procedures: [@Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Other enucleation of eyeball@, @Partial substernal thyroidectomy@, @Closed [endoscopic] biopsy of trachea@, @Suture of laceration of scrotum and tunica vaginalis@, @Puncture of nasal sinus for aspiration or lavage@, @Biopsy of uvula and soft palate@, @Gastric gavage@, @Biopsy of bone, humerus@].
+Medications: [M01C, J01A, A07A, A12C, B05C, J02A, L01C, L01D, J01X, P01A, D06A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #5030:
+First visit
+Diagnoses: [@Encephalopathy, unspecified@, @Pressure ulcer, lower back@, @Paraplegia@, @Pressure ulcer, other site@, @Pathologic fracture of neck of femur@, @Chronic airway obstruction, not elsewhere classified@, @Neurogenic bladder NOS@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Depressive disorder, not elsewhere classified@, @Personal history of other diseases of circulatory system@, @Personal history, urinary (tract) infection@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [M03B, A02A, J01D, N03A, R01A, J01M, N06A, R03A, A07A, A12B, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Anomalies of cerebrovascular system@, @Urinary tract infection, site not specified@, @Unspecified vascular insufficiency of intestine@, @Paraplegia@, @Chronic airway obstruction, not elsewhere classified@, @Other specified hypotension@, @Benign neoplasm of colon@, @Other and unspecified hyperlipidemia@, @Other constipation@, @Depressive disorder, not elsewhere classified@, @Esophageal reflux@, @Unspecified essential hypertension@, @Leukocytosis, unspecified@, @Diarrhea@, @Other artificial opening of urinary tract status@, @Other dependence on machines, supplemental oxygen@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of other diseases of circulatory system@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Flexible sigmoidoscopy@]
+Medications: [M03B, J01F, J01D, N03A, C01C, J01M, N06A, A07A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Methicillin resistant Staphylococcus aureus septicemia@, @Toxic encephalopathy@, @Acute osteomyelitis, other specified sites@, @Paraplegia@, @Septic shock@, @Pressure ulcer, stage IV@, @Pressure ulcer, stage III@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Urinary tract infection, site not specified@, @Severe sepsis@, @Pressure ulcer, lower back@, @Pressure ulcer, hip@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Chronic airway obstruction, not elsewhere classified@, @Other disorders of muscle, ligament, and fascia@, @Osteoporosis, unspecified@]
+Procedures: [@Aspiration of other soft tissue@, @Venous catheterization, not elsewhere classified@]
+Medications: [M03B, G04B, D01A, A02A, J01D, N05A, N03A, C01C, N05B, R01A, N06A, R03A, A07A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #13289:
+First visit
+Diagnoses: [@Acute vascular insufficiency of intestine@, @Acute appendicitis with generalized peritonitis@, @Thrombocytopenia, unspecified@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Open and other right hemicolectomy@, @Temporary ileostomy@, @Other appendectomy@, @Laparoscopy@, @Percutaneous abdominal drainage@, @Other suture of abdominal wall@, @Other irrigation of wound@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [J01C, N05A, N01A, N05C, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Attention to ileostomy@, @Paralytic ileus@, @Bacteremia@, @Attention to colostomy@, @Esophageal reflux@]
+Procedures: [@Closure of stoma of small intestine@, @Closure of stoma of large intestine@]
+Medications: [J01X, N05A, N05B, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #29722:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Cardiogenic shock@, @Acute kidney failure with lesion of tubular necrosis@, @Pneumonia, organism unspecified@, @Cirrhosis of liver without mention of alcohol@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Congestive heart failure, unspecified@, @Acute on chronic systolic heart failure@, @Chronic kidney disease, Stage III (moderate)@, @Ulcer of calf@, @Severe sepsis@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Coronary atherosclerosis of native coronary artery@, @Polyneuropathy in diabetes@, @Other and unspecified hyperlipidemia@, @Venous (peripheral) insufficiency, unspecified@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [D06A, V03A, A04A, J01D, N03A, C01C, A10A, A07A, B05C, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Dehydration@, @Congestive heart failure, unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Polyneuropathy in diabetes@, @Hypotension, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Venous (peripheral) insufficiency, unspecified@, @Long-term (current) use of insulin@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C03B, S01E, C05A, N03A, N05B, A10A, N06A, A07A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Hepatic encephalopathy@, @Acute kidney failure, unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Other convulsions@, @Cirrhosis of liver without mention of alcohol@, @Combined systolic and diastolic heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Diabetes with other specified manifestations, type II or unspecified type, uncontrolled@, @Cellulitis and abscess of upper arm and forearm@, @Malnutrition of moderate degree@, @Ulcer of other part of lower limb@, @Coronary atherosclerosis of native coronary artery@, @Personal history of tobacco use@, @Unspecified pruritic disorder@, @Abnormal coagulation profile@, @Venous (peripheral) insufficiency, unspecified@]
+Procedures: [@Hemodialysis@, @Venous catheterization for renal dialysis@, @Biopsy of bone marrow@, @Other immobilization, pressure, and attention to wound@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@]
+Medications: [S01E, D06A, D01A, C05A, V03A, D04A, C01B, N03A, C09A, N05B, A10A, A07A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01G, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01G.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01G.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01G, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #5030:**
+- **First Visit:** This patient presents with a complex medical history, including neurological issues like encephalopathy and paraplegia, alongside chronic conditions such as hypertension and hyperlipidemia. They also have a history of urinary complications and pressure ulcers, indicating potential immobility. The treatment plan includes medications for hypertension, depression, and infections, suggesting a need for comprehensive management of multiple comorbidities.
+- **Second Visit:** The patient continues to struggle with respiratory issues, as evidenced by pneumonia, and gastrointestinal concerns like constipation and reflux. The presence of urinary tract infections and benign neoplasms indicates ongoing challenges in managing infections and potential complications from previous conditions.
+- **Third Visit:** The patient's condition has deteriorated, with severe infections such as MRSA septicemia and septic shock. The presence of severe pressure ulcers and osteoporosis suggests significant immobility and frailty. The treatment focuses on managing severe infections and maintaining respiratory function.
+
+**Patient #13289:**
+- **First Visit:** This patient has acute abdominal issues, including appendicitis and vascular insufficiency, requiring surgical interventions like hemicolectomy and appendectomy. The presence of thrombocytopenia and cardiac dysrhythmias suggests potential complications in recovery and the need for careful monitoring.
+- **Second Visit:** Post-surgical care is evident, with attention to stoma management and complications like paralytic ileus and bacteremia. The treatment plan includes addressing infections and managing gastrointestinal symptoms, indicating a focus on recovery and preventing further complications.
+
+**Patient #29722:**
+- **First Visit:** This patient presents with severe systemic conditions, including septicemia, cardiogenic shock, and acute kidney failure. Chronic issues like cirrhosis and diabetes with neurological manifestations complicate the clinical picture, requiring a multifaceted treatment approach to manage heart failure and kidney disease.
+- **Second Visit:** The patient's condition remains complex, with ongoing kidney failure and liver cirrhosis. Diabetes management is crucial, alongside addressing dehydration and heart failure. The treatment plan includes medications for diabetes and heart conditions, highlighting the need for integrated care.
+- **Third Visit:** The patient's health has further declined, with hepatic encephalopathy and uncontrolled diabetes. The presence of malnutrition and skin infections suggests a need for nutritional support and infection control. The treatment focuses on managing heart failure and kidney disease, with additional attention to diabetes complications.
+
+2. Selection of the Most Suitable Patient:
+
+**Selected Patient: #5030**
+
+**Reasoning:** Patient #5030 is the most suitable candidate for receiving J01G due to their recurrent and severe infections, including MRSA septicemia and urinary tract infections. The presence of chronic airway obstruction and pressure ulcers further justifies the potential benefit of an antibiotic like J01G, which could help manage or prevent infections in this immunocompromised and immobile patient.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #5030:
+First visit:
+Original diagnoses: [@Encephalopathy, unspecified@, @Pressure ulcer, lower back@, @Paraplegia@, @Pressure ulcer, other site@, @Pathologic fracture of neck of femur@, @Chronic airway obstruction, not elsewhere classified@, @Neurogenic bladder NOS@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Depressive disorder, not elsewhere classified@, @Personal history of other diseases of circulatory system@, @Personal history, urinary (tract) infection@]
+New diagnoses: [@Pneumonia due to Pseudomonas@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [M03B, A02A, J01D, N03A, R01A, J01M, N06A, R03A, A07A, A12B, A01A, N02B, B01A, A06A, A02B]
+New medications: [J01G]
+
+Second visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Anomalies of cerebrovascular system@, @Urinary tract infection, site not specified@, @Unspecified vascular insufficiency of intestine@, @Paraplegia@, @Chronic airway obstruction, not elsewhere classified@, @Other specified hypotension@, @Benign neoplasm of colon@, @Other and unspecified hyperlipidemia@, @Other constipation@, @Depressive disorder, not elsewhere classified@, @Esophageal reflux@, @Unspecified essential hypertension@, @Leukocytosis, unspecified@, @Diarrhea@, @Other artificial opening of urinary tract status@, @Other dependence on machines, supplemental oxygen@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of other diseases of circulatory system@]
+New diagnoses: [@Vomiting alone@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Flexible sigmoidoscopy@]
+New procedures: []
+Original medications: [M03B, J01F, J01D, N03A, C01C, J01M, N06A, A07A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [J01G]
+
+Third visit:
+Original diagnoses: [@Methicillin resistant Staphylococcus aureus septicemia@, @Toxic encephalopathy@, @Acute osteomyelitis, other specified sites@, @Paraplegia@, @Septic shock@, @Pressure ulcer, stage IV@, @Pressure ulcer, stage III@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Urinary tract infection, site not specified@, @Severe sepsis@, @Pressure ulcer, lower back@, @Pressure ulcer, hip@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Chronic airway obstruction, not elsewhere classified@, @Other disorders of muscle, ligament, and fascia@, @Osteoporosis, unspecified@]
+New diagnoses: [@Late effects of cerebrovascular disease, hemiplegia affecting nondominant side@]
+Original procedures: [@Aspiration of other soft tissue@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [M03B, G04B, D01A, A02A, J01D, N05A, N03A, C01C, N05B, R01A, N06A, R03A, A07A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01G]
+---

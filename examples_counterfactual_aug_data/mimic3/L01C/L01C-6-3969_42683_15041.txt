@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01C.
+- We also have a list of medical variables possibly associated with L01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@, @Fever presenting with conditions classified elsewhere@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Ankylosing spondylitis@, @Other specified aplastic anemias@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Unspecified disorder of adrenal glands@, @Genital herpes, unspecified@, @Hodgkin's disease, unspecified type, unspecified site, extranodal and solid organ sites@].
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Biopsy of uvula and soft palate@, @Open biopsy of thyroid gland@, @Closed [needle] biopsy of tongue@, @Closed [percutaneous] [needle] biopsy of lung@, @Percutaneous vertebroplasty@, @Blepharorrhaphy@, @Injection of other agent into spinal canal@, @Teleradiotherapy using photons@, @Endoscopic excision or destruction of lesion or tissue of lung@].
+Medications: [L01X, L01D, L01B, P01A, M04A, A04A, D06B, B05C, A01A, J02A, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #3969:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Congestive heart failure, unspecified@, @Diabetes with ketoacidosis, type II or unspecified type, uncontrolled@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Aortocoronary bypass status@, @Long-term (current) use of insulin@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [M04A, C08C, H03A, C09A, R01A, N01A, A10A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with ketoacidosis, type II or unspecified type, uncontrolled@, @Other and unspecified angina pectoris@, @Dehydration@, @Unspecified essential hypertension@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Pure hypercholesterolemia@, @Gout, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Unspecified acquired hypothyroidism@, @Aortocoronary bypass status@]
+Procedures: [@Arterial catheterization@]
+Medications: [M04A, A03F, H03A, D04A, N05A, A10A, C10A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Intracerebral hemorrhage@, @Secondary malignant neoplasm of lung@, @Compression of brain@, @Congestive heart failure, unspecified@, @Aortocoronary bypass status@, @Personal history of malignant neoplasm of breast@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Sixth or abducens nerve palsy@]
+Procedures: [@Other radiotherapeutic procedure@]
+Medications: [M04A, C08C, H03A, A02A, C09A, A10A, C10A, C03C, N02A, C07A, A01A, N02B, B01A, A06A, A02B]
+
+Patient #42683:
+First visit
+Diagnoses: [@Urinary tract infection, site not specified@, @Pneumonia, organism unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Infantile cerebral palsy, unspecified@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Neurogenic bladder NOS@, @Depressive disorder, not elsewhere classified@, @Chronic hepatitis C without mention of hepatic coma@, @Hypopotassemia@, @Disorders of magnesium metabolism@, @Posttraumatic stress disorder@, @Attention deficit disorder with hyperactivity@, @Obsessive-compulsive disorders@, @Tobacco use disorder@, @Muscle weakness (generalized)@, @Anemia of other chronic disease@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @History of physical abuse@, @Personal history, urinary (tract) infection@]
+Procedures: [@Spinal tap@]
+Medications: [J05A, J01F, A04A, C01B, J01C, J01D, N05A, N03A, N05B, N06A, A07A, N02A, A12B, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Unspecified viral infection@, @Urinary tract infection, site not specified@, @Reaction to spinal or lumbar puncture@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Chronic hepatitis C without mention of hepatic coma@, @Asthma, unspecified type, unspecified@, @Depressive disorder, not elsewhere classified@, @Posttraumatic stress disorder@, @Attention deficit disorder with hyperactivity@, @Obsessive-compulsive disorders@, @Tobacco use disorder@, @Alcohol abuse, continuous@, @Infantile cerebral palsy, unspecified@, @Leukocytopenia, unspecified@, @Disorders of bilirubin excretion@, @History of physical abuse@, @Personal history, urinary (tract) infection@, @Other acquired absence of organ@]
+Procedures: [@Spinal tap@, @Spinal blood patch@]
+Medications: [N06B, D06B, M01A, A04A, J01D, N05A, N03A, N06A, A07A, N02A, B05C, N02B, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Bacteremia@, @Hydronephrosis@, @Herpes zoster with other nervous system complications@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group B@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Other pulmonary insufficiency, not elsewhere classified@, @Dehydration@, @Chronic hepatitis C without mention of hepatic coma@, @Neurogenic bladder NOS@, @Cirrhosis of liver without mention of alcohol@, @Infantile cerebral palsy, unspecified@, @Depressive disorder, not elsewhere classified@, @Posttraumatic stress disorder@, @Tobacco use disorder@, @Panic disorder without agoraphobia@, @Obsessive-compulsive disorders@, @History of physical abuse@, @Personal history, urinary (tract) infection@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Headache@, @Cocaine abuse, in remission@, @Opioid abuse, in remission@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Spinal tap@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@, @Fiber-optic bronchoscopy@]
+Medications: [D06B, G04B, M03A, J05A, M01A, C01E, R05C, A03F, A04A, C01B, J01D, N05A, N03A, N05B, N01A, N06A, R03A, A07A, N02A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #15041:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Pneumonia, organism unspecified@, @Secondary malignant neoplasm of other specified sites@, @Secondary malignant neoplasm of large intestine and rectum@, @Malignant neoplasm of liver, secondary@, @Other respiratory complications@, @Iatrogenic pneumothorax@, @Other postoperative infection@, @Bacteremia@, @Paralytic ileus@, @Neutropenia, unspecified@, @Fever, unspecified@, @Personal history of malignant neoplasm of ovary@, @Acquired absence of both cervix and uterus@, @Personal history of venous thrombosis and embolism@, @Acquired absence of intestine (large) (small)@, @Colostomy status@, @Personal history of antineoplastic chemotherapy@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Excision of lesion or tissue of large intestine@, @Exploratory laparotomy@]
+Medications: [M01A, A04A, C01B, J01C, J01D, A07A, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of ovary@, @Iatrogenic pulmonary embolism and infarction@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Secondary malignant neoplasm of small intestine including duodenum@, @Secondary malignant neoplasm of large intestine and rectum@, @Secondary malignant neoplasm of other digestive organs and spleen@, @Secondary malignant neoplasm of other specified sites@, @Secondary malignant neoplasm of genital organs@, @Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Acute posthemorrhagic anemia@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of other urinary organs@]
+Procedures: [@Other and unspecified subtotal abdominal hysterectomy@, @Other removal of both ovaries and tubes at same operative episode@, @Excision or destruction of peritoneal tissue@, @Open and other left hemicolectomy@, @Other lysis of perirenal or periureteral adhesions@, @Other partial resection of small intestine@, @Other small-to-large intestinal anastomosis@, @Other resection of rectum@, @Permanent colostomy@, @Regional lymph node excision@]
+Medications: [M01A, C01E, D04A, A04A, A12A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #3969:**
+  - **First Visit:** This patient presents with acute respiratory failure and congestive heart failure, alongside diabetes with ketoacidosis and coronary artery disease. The patient is on long-term insulin therapy and has undergone aortocoronary bypass surgery. The treatment includes mechanical ventilation, indicating severe respiratory compromise.
+  - **Second Visit:** The patient's condition includes uncontrolled diabetes, angina, and dehydration, with a history of gallbladder stones and hypothyroidism. The presence of coronary atherosclerosis and hypertension persists, with arterial catheterization performed, suggesting ongoing cardiovascular monitoring.
+  - **Third Visit:** The patient has developed secondary malignant neoplasms in the brain, spinal cord, and lung, with intracerebral hemorrhage and brain compression. Congestive heart failure and diabetes remain, with a history of breast cancer. Radiotherapy is part of the treatment plan, reflecting the progression of cancer.
+
+- **Patient #42683:**
+  - **First Visit:** This patient has a complex medical history including urinary tract infections, pneumonia, and HIV. There are neurological conditions such as cerebral palsy and neurogenic bladder, alongside psychiatric disorders like depression and PTSD. The patient also has metabolic imbalances and a history of substance abuse.
+  - **Second Visit:** The patient continues to struggle with viral infections, asthma, and leukocytopenia. The psychiatric and substance abuse issues persist, with additional complications from spinal procedures. The presence of chronic hepatitis C and HIV indicates significant immunocompromise.
+  - **Third Visit:** The patient experiences bacteremia, hydronephrosis, and herpes zoster complications. There is evidence of pulmonary insufficiency and liver cirrhosis, with ongoing psychiatric and substance abuse issues. The need for mechanical ventilation and bronchoscopy suggests severe respiratory and systemic infections.
+
+- **Patient #15041:**
+  - **First Visit:** This patient has widespread secondary malignancies affecting the peritoneum, liver, and intestines, with complications like pneumonia and bacteremia. The history includes previous ovarian cancer and significant surgical interventions, including colostomy and absence of reproductive organs.
+  - **Second Visit:** The malignancies have progressed, affecting the ovaries, intestines, and lymph nodes, with acute anemia and pulmonary embolism as complications. Extensive surgical procedures have been performed to manage the cancer spread, indicating aggressive treatment efforts.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #15041** is the most suitable candidate for receiving L01C. This patient has extensive secondary malignancies and a history of antineoplastic chemotherapy, which aligns with the use of L01C, a chemotherapeutic agent. The patient's ongoing cancer treatment and surgical interventions suggest a potential benefit from L01C to manage the malignant conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #15041:
+First visit:
+Original diagnoses: [@Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Pneumonia, organism unspecified@, @Secondary malignant neoplasm of other specified sites@, @Secondary malignant neoplasm of large intestine and rectum@, @Malignant neoplasm of liver, secondary@, @Other respiratory complications@, @Iatrogenic pneumothorax@, @Other postoperative infection@, @Bacteremia@, @Paralytic ileus@, @Neutropenia, unspecified@, @Fever, unspecified@, @Personal history of malignant neoplasm of ovary@, @Acquired absence of both cervix and uterus@, @Personal history of venous thrombosis and embolism@, @Acquired absence of intestine (large) (small)@, @Colostomy status@, @Personal history of antineoplastic chemotherapy@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+New diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@]
+Original procedures: [@Excision of lesion or tissue of large intestine@, @Exploratory laparotomy@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [M01A, A04A, C01B, J01C, J01D, A07A, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01C, L01X]
+
+Second visit:
+Original diagnoses: [@Malignant neoplasm of ovary@, @Iatrogenic pulmonary embolism and infarction@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Secondary malignant neoplasm of small intestine including duodenum@, @Secondary malignant neoplasm of large intestine and rectum@, @Secondary malignant neoplasm of other digestive organs and spleen@, @Secondary malignant neoplasm of other specified sites@, @Secondary malignant neoplasm of genital organs@, @Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Acute posthemorrhagic anemia@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of other urinary organs@]
+New diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Other and unspecified subtotal abdominal hysterectomy@, @Other removal of both ovaries and tubes at same operative episode@, @Excision or destruction of peritoneal tissue@, @Open and other left hemicolectomy@, @Other lysis of perirenal or periureteral adhesions@, @Other partial resection of small intestine@, @Other small-to-large intestinal anastomosis@, @Other resection of rectum@, @Permanent colostomy@, @Regional lymph node excision@]
+New procedures: [@Teleradiotherapy using photons@]
+Original medications: [M01A, C01E, D04A, A04A, A12A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01C, L01D]
+---

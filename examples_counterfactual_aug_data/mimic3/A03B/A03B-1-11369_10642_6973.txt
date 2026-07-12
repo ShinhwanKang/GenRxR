@@ -1,0 +1,151 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A03B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A03B.
+- We also have a list of medical variables possibly associated with A03B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Glaucoma stage, unspecified@, @True posterior wall infarction, initial episode of care@, @Accidental cut, puncture, perforation or hemorrhage during heart catheterization@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Other agents affecting blood constituents causing adverse effects in therapeutic use@, @Aneurysm of heart (wall)@, @Acute myocardial infarction of inferoposterior wall, initial episode of care@, @Acute myocardial infarction of other inferior wall, initial episode of care@, @Other complications due to other cardiac device, implant, and graft@].
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Thoracoplasty@, @Other enucleation of eyeball@, @Removal of ocular contents with synchronous implant into scleral shell@, @Creation of conduit between left ventricle and aorta@, @Cisternal puncture@, @Repair of retinal tear by laser photocoagulation@, @Cervical esophagostomy@, @Monitoring of coronary blood flow@, @Repair and plastic operations on spleen@].
+Medications: [M01C, A01A, A03A, C10A, B01A, C01D, N07A, C07A, C09A, C03B, R05C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #11369:
+First visit
+Diagnoses: [@Acute pericarditis, unspecified@, @Human immunodeficiency virus [HIV] disease@, @Atrial flutter@, @Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Candidal esophagitis@, @Unspecified osteomyelitis, ankle and foot@, @Opioid type dependence, continuous@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Cardiac tamponade@, @Atrial fibrillation@, @Anemia of other chronic disease@, @Diseases of tricuspid valve@, @Gout, unspecified@, @Chronic hepatitis C without mention of hepatic coma@, @Old myocardial infarction@, @Asthma, unspecified type, unspecified@, @Anxiety state, unspecified@]
+Procedures: [@Pericardiocentesis@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [N07B, C03D, D01A, J01E, B02B, A07E, J01D, N05A, N03A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Injury to other intra-abdominal organs without mention of open wound into cavity, peritoneum@, @Congestive heart failure, unspecified@, @Diseases of tricuspid valve@, @Thrombocytopenia, unspecified@, @Acute hepatitis C without mention of hepatic coma@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Human immunodeficiency virus [HIV] disease@, @Unspecified sleep apnea@]
+Procedures: [@Exploratory laparotomy@]
+Medications: [A11D, J05A, N07B, D10A, C03D, D06A, J01E, B03B, N05A, N03A, N01A, R03A, A12A, C03C, N02A, C07A, A06A, A02B]
+
+Patient #10642:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Streptococcal septicemia@, @Sepsis@, @Multiple sclerosis@, @Pressure ulcer, heel@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Chronic hepatitis C without mention of hepatic coma@, @Ulcer of other part of foot@, @Gastrostomy status@, @Ileostomy status@, @Cellulitis and abscess of toe, unspecified@]
+Procedures: [@Injection or infusion of oxazolidinone class of antibiotics@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Nonexcisional debridement of wound, infection or burn@, @Debridement of nail, nail bed, or nail fold@]
+Medications: [M03B, J01X, D06A, C01E, D01A, A02A, J01D, N03A, N06A, A07A, N02A, C07A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other specified septicemias@, @Urinary tract infection, site not specified@, @Pressure ulcer, heel@, @Gangrene@, @Multiple sclerosis@, @Alkalosis@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Chronic hepatitis C without mention of hepatic coma@, @Sepsis@, @Ileostomy status@, @Gastrostomy status@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [M03B, C01B, N03A, C01C, N06A, A07A, A12B, C07A, B05C, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other septicemia due to gram-negative organisms@, @Urinary tract infection, site not specified@, @Multiple sclerosis@, @Unspecified viral hepatitis C without hepatic coma@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Acidosis@, @Severe sepsis@, @Aphasia@, @Intestinal bypass or anastomosis status@, @Abdominal pain, epigastric@, @Colostomy status@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Replacement of tube or enterostomy device of small intestine@, @Venous catheterization, not elsewhere classified@]
+Medications: [M03B, D06A, A03F, D07A, A02A, J01D, N03A, J01M, N06A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #6973:
+First visit
+Diagnoses: [@Closed fracture of seventh cervical vertebra@, @Pulmonary collapse@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified fall@, @Accidents occurring in other specified places@, @Tobacco use disorder@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified angina pectoris@]
+Procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Other exploration and decompression of spinal canal@, @Fusion or refusion of 2-3 vertebrae@, @Transfusion of packed cells@]
+Medications: [D06A, C05A, D04A, C02D, N05A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Closed fracture of seventh cervical vertebra@, @Accidental fall on or from other stairs or steps@, @Home accidents@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Spinal stenosis in cervical region@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Other cervical fusion of the posterior column, posterior technique@, @Repair of vertebral fracture@, @Fusion or refusion of 4-8 vertebrae@]
+Medications: [M03B, M01A, D06A, D07A, N05B, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Influenza with pneumonia@, @Subendocardial infarction, initial episode of care@, @Unspecified septicemia@, @Blood in stool@, @Severe sepsis@, @Septic shock@, @Congestive heart failure, unspecified@, @Other acute pericarditis@, @Acute kidney failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Contusion of face, scalp, and neck except eye(s)@, @Fall from other slipping, tripping, or stumbling@, @Accidents occurring in residential institution@, @Hypoxemia@, @Other and unspecified angina pectoris@]
+Procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [D11A, A07E, C01B, J01D, N03A, R01A, J01M, R03A, C10A, A07A, A12A, C03C, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A03B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A03B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A03B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A03B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #11369:**
+- **First Visit:** This patient presents with a complex cardiovascular profile, including atrial flutter, atrial fibrillation, and cardiac tamponade, alongside chronic conditions like HIV and hepatitis B and C. They also have a history of opioid dependence and anemia. Procedures include pericardiocentesis and an esophagogastroduodenoscopy, indicating gastrointestinal involvement.
+- **Second Visit:** The patient returns with congestive heart failure and thrombocytopenia, alongside ongoing viral infections. The presence of sleep apnea suggests respiratory complications. An exploratory laparotomy was performed, likely due to abdominal issues.
+
+**Patient #10642:**
+- **First Visit:** This patient has a history of sepsis and multiple sclerosis, with chronic viral hepatitis and pressure ulcers indicating systemic and skin-related complications. The presence of a gastrostomy and ileostomy suggests significant gastrointestinal interventions. Treatments include antibiotics and nutritional support.
+- **Second Visit:** The patient's condition remains severe, with ongoing sepsis and multiple sclerosis. Alkalosis and gangrene indicate metabolic and peripheral vascular issues. The management continues with nutritional and catheterization procedures.
+- **Third Visit:** The patient experiences severe sepsis and aphasia, with ongoing gastrointestinal and metabolic challenges, including acidosis. The presence of intestinal and colostomy status suggests continued gastrointestinal management.
+
+**Patient #6973:**
+- **First Visit:** This patient has a history of cervical vertebra fracture and chronic pulmonary issues, including airway obstruction and pulmonary collapse. Cardiovascular concerns include coronary atherosclerosis and angina. Spinal surgeries and transfusions indicate significant orthopedic and hematological interventions.
+- **Second Visit:** The patient continues to deal with spinal issues, hypertension, and diabetes, with ongoing cardiovascular concerns. Further spinal surgeries suggest persistent orthopedic challenges.
+- **Third Visit:** The patient faces a broad spectrum of conditions, including influenza with pneumonia, septicemia, and acute kidney failure. Cardiovascular issues persist with atrial fibrillation and heart failure. The presence of hypoxemia and respiratory interventions highlights significant respiratory distress.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #6973** is the most plausible candidate for receiving A03B. This patient has a complex cardiovascular profile, including coronary atherosclerosis and angina, which could potentially benefit from A03B, a medication used for gastrointestinal disorders that might alleviate associated symptoms like nausea or abdominal discomfort from their extensive medication regimen.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #6973:
+First visit:
+Original diagnoses: [@Closed fracture of seventh cervical vertebra@, @Pulmonary collapse@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified fall@, @Accidents occurring in other specified places@, @Tobacco use disorder@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified angina pectoris@]
+New diagnoses: [@Closed fracture of seventh cervical vertebra@, @Pulmonary collapse@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified fall@, @Accidents occurring in other specified places@, @Tobacco use disorder@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified angina pectoris@]
+Original procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Other exploration and decompression of spinal canal@, @Fusion or refusion of 2-3 vertebrae@, @Transfusion of packed cells@]
+New procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Other exploration and decompression of spinal canal@, @Fusion or refusion of 2-3 vertebrae@, @Transfusion of packed cells@]
+Original medications: [D06A, C05A, D04A, C02D, N05A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A03B, D06A, C05A, D04A, C02D, N05A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Closed fracture of seventh cervical vertebra@, @Accidental fall on or from other stairs or steps@, @Home accidents@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Spinal stenosis in cervical region@, @Coronary atherosclerosis of native coronary artery@]
+New diagnoses: [@Closed fracture of seventh cervical vertebra@, @Accidental fall on or from other stairs or steps@, @Home accidents@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Spinal stenosis in cervical region@, @Coronary atherosclerosis of native coronary artery@]
+Original procedures: [@Other cervical fusion of the posterior column, posterior technique@, @Repair of vertebral fracture@, @Fusion or refusion of 4-8 vertebrae@]
+New procedures: [@Other cervical fusion of the posterior column, posterior technique@, @Repair of vertebral fracture@, @Fusion or refusion of 4-8 vertebrae@]
+Original medications: [M03B, M01A, D06A, D07A, N05B, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A03B, M03B, M01A, D06A, D07A, N05B, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Influenza with pneumonia@, @Subendocardial infarction, initial episode of care@, @Unspecified septicemia@, @Blood in stool@, @Severe sepsis@, @Septic shock@, @Congestive heart failure, unspecified@, @Other acute pericarditis@, @Acute kidney failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Contusion of face, scalp, and neck except eye(s)@, @Fall from other slipping, tripping, or stumbling@, @Accidents occurring in residential institution@, @Hypoxemia@, @Other and unspecified angina pectoris@]
+New diagnoses: [@Influenza with pneumonia@, @Subendocardial infarction, initial episode of care@, @Unspecified septicemia@, @Blood in stool@, @Severe sepsis@, @Septic shock@, @Congestive heart failure, unspecified@, @Other acute pericarditis@, @Acute kidney failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Contusion of face, scalp, and neck except eye(s)@, @Fall from other slipping, tripping, or stumbling@, @Accidents occurring in residential institution@, @Hypoxemia@, @Other and unspecified angina pectoris@]
+Original procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Original medications: [D11A, A07E, C01B, J01D, N03A, R01A, J01M, R03A, C10A, A07A, A12A, C03C, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A03B, D11A, A07E, C01B, J01D, N03A, R01A, J01M, R03A, C10A, A07A, A12A, C03C, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+---

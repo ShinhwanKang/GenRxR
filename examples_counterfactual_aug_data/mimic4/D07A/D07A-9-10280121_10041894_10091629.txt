@@ -1,0 +1,129 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D07A.
+- We also have a list of medical variables possibly associated with D07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Contusion of lung without mention of open wound into thorax@, @Contusion of scalp, initial encounter@, @Obesity hypoventilation syndrome@, @Unspecified asthma with (acute) exacerbation@, @Left lower quadrant pain@, @Asthma, unspecified type, with (acute) exacerbation@, @Chronic obstructive asthma with (acute) exacerbation@, @Allergic rhinitis, cause unspecified@, @Other diuretics causing adverse effects in therapeutic use@, @Encounter for therapeutic drug monitoring@].
+Procedures: [@Transplant from live non-related donor@, @Allogeneic bone marrow transplant without purging@, @Excision of Right Neck Lymphatic, Percutaneous Approach, Diagnostic@, @Total hepatectomy@, @Cord blood stem cell transplant@, @Infusion of immunosuppressive antibody therapy@, @Skeletal x-ray of wrist and hand@, @Repair Hepatic Artery, Open Approach@, @Dilation of Stomach, Pylorus, Via Natural or Artificial Opening Endoscopic@, @Other operations on larynx@].
+Medications: [R01B, L01A, L04A, J01A, R03D, B02A, J02A, R06A, R03A, A07E, D01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10280121:
+First visit
+Diagnoses: [@Hemoperitoneum (nontraumatic)@, @Esophageal reflux@, @Asthma, unspecified type, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Unspecified glaucoma@]
+Procedures: [@Local excision of other lesion or tissue of stomach@, @Excision or destruction of peritoneal tissue@]
+Medications: [S01E, D11A, C03A, R03A, C10A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Acute posthemorrhagic anemia@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Total knee replacement@]
+Medications: [R06A, S01E, D11A, C03A, R03A, C10A, A04A, J01D, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10041894:
+First visit
+Diagnoses: [@Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic diastolic (congestive) heart failure@, @Acute kidney failure, unspecified@, @Encounter for examination for normal comparison and control in clinical research program@, @Iron deficiency anemia, unspecified@, @Chronic kidney disease, stage 3 (moderate)@, @Anemia in chronic kidney disease@, @Thrombocytopenia, unspecified@, @Chronic atrial fibrillation@, @Chronic kidney disease, unspecified@, @Benign prostatic hyperplasia without lower urinary tract symptoms@, @Insomnia, unspecified@, @Gout, unspecified@, @Vitamin D deficiency, unspecified@, @Personal history of other infectious and parasitic diseases@, @Presence of xenogenic heart valve@, @Long term (current) use of anticoagulants@]
+Procedures: [@Replacement of Aortic Valve with Zooplastic Tissue, Percutaneous Approach@, @Measurement of Cardiac Sampling and Pressure, Bilateral, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Low Osmolar Contrast@]
+Medications: [C08C, A07A, B05C, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Hemorrhagic disorder due to extrinsic circulating anticoagulants@, @Acidosis@, @Thrombocytopenia, unspecified@, @Hypotension, unspecified@, @Melena@, @Unspecified atrial fibrillation@, @Hypo-osmolality and hyponatremia@, @Spinal stenosis, lumbar region@, @Long term (current) use of anticoagulants@, @Gout, unspecified@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Benign prostatic hyperplasia without lower urinary tract symptoms@, @Adverse effect of anticoagulants, initial encounter@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Retention of urine, unspecified@, @Presence of prosthetic heart valve@, @Adverse effect of other systemic antibiotics, initial encounter@]
+Procedures: [@Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [A12B, J01D, A07A, C07A, A12A, A01A, N02A, A12C, B01A, A06A]
+
+Patient #10091629:
+First visit
+Diagnoses: [@Pathologic fracture of vertebrae@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Osteoporosis, unspecified@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of malignant melanoma of skin@, @Other acquired absence of organ@, @Acquired absence of both cervix and uterus@, @Personal history of tobacco use@, @Family history of ischemic heart disease@, @Family history of malignant neoplasm of trachea, bronchus, and lung@, @Long-term (current) use of aspirin@]
+Procedures: [@Other proctopexy@, @Laparoscopy@]
+Medications: [C09C, N05C, H03A, J01M, N06A, A02A, A12A, A01A, A02B, N02A, B05C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Pathologic fracture of vertebrae@, @Hyposmolality and/or hyponatremia@, @Other acute pain@, @Backache, unspecified@, @Osteoporosis, unspecified@, @Personal history of tobacco use@, @Unspecified acquired hypothyroidism@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Unspecified essential hypertension@]
+Procedures: [@Injection of other agent into spinal canal@, @Injection of steroid@]
+Medications: [N07B, M03B, C09C, N05C, C08C, H03A, C01E, D04A, C01B, N05B, A04A, N06A, A02A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10280121:**
+During the first visit, this patient presented with a mix of respiratory and cardiovascular issues, including asthma and hypertension, alongside conditions like sleep apnea and glaucoma. They underwent procedures addressing stomach and peritoneal lesions. The medication regimen included treatments for asthma, hypertension, and pain management. In the second visit, the focus shifted to joint issues, with a knee replacement performed, while maintaining treatment for hypertension and hyperlipidemia. The presence of asthma and hypertension suggests a potential benefit from D07A, which is often used for inflammatory conditions.
+
+**Patient #10041894:**
+This patient has a complex cardiovascular and renal profile, with chronic heart failure, kidney disease, and hypertension. They also have a history of anemia and thrombocytopenia. Procedures included aortic valve replacement and cardiac monitoring, reflecting significant cardiovascular management. Medications focused on heart and kidney support, alongside anticoagulants. The second visit highlighted acute kidney and blood disorders, with continued cardiovascular concerns. The presence of multiple chronic conditions and anticoagulant use makes the introduction of D07A less straightforward due to potential interactions and side effects.
+
+**Patient #10091629:**
+The patient has a history of cardiovascular disease, osteoporosis, and hypothyroidism, with a notable history of melanoma and tobacco use. Procedures included proctopexy and laparoscopy. Medications addressed cardiovascular health, pain, and thyroid function. The second visit continued to focus on osteoporosis and cardiovascular issues, with additional pain management interventions. The patient's history of cardiovascular disease and osteoporosis may align with D07A's use in managing inflammatory conditions, but careful consideration of potential interactions is necessary.
+
+2. Selection of the Most Suitable Patient:
+Patient #10280121 is the most plausible candidate for receiving D07A. The presence of asthma and hypertension, alongside inflammatory conditions like sleep apnea, suggests that D07A could be beneficial in managing inflammation and related symptoms. The patient's medication profile also indicates a focus on managing respiratory and cardiovascular conditions, aligning with D07A's potential benefits.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10280121:
+First visit:
+Original diagnoses: [@Hemoperitoneum (nontraumatic)@, @Esophageal reflux@, @Asthma, unspecified type, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Unspecified glaucoma@]
+New diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@, @Allergic rhinitis, cause unspecified@]
+Original procedures: [@Local excision of other lesion or tissue of stomach@, @Excision or destruction of peritoneal tissue@]
+New procedures: [@Skeletal x-ray of wrist and hand@]
+Original medications: [S01E, D11A, C03A, R03A, C10A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [D07A, R06A]
+
+Second visit:
+Original diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Acute posthemorrhagic anemia@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+New diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@]
+Original procedures: [@Total knee replacement@]
+New procedures: [@Infusion of immunosuppressive antibody therapy@]
+Original medications: [R06A, S01E, D11A, C03A, R03A, C10A, A04A, J01D, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [D07A, L04A]
+---

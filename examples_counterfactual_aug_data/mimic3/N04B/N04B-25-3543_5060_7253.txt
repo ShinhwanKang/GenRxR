@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N04B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N04B.
+- We also have a list of medical variables possibly associated with N04B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Paralysis agitans@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Urinary obstruction, not elsewhere classified@, @Malignant neoplasm of bladder, part unspecified@, @Closed fracture of surgical neck of humerus@, @Restless legs syndrome (RLS)@, @Other specified acquired deformity of head@, @Other degenerative diseases of the basal ganglia@, @Late effect of intracranial injury without mention of skull fracture@].
+Procedures: [@Other electroshock therapy@, @Insertion or replacement of single array neurostimulator pulse generator, not specified as rechargeable@, @Infusion of immunosuppressive antibody therapy@, @Percutaneous aspiration of prostate@, @Application of external fixator device, humerus@, @Other miscellaneous procedures@, @Insertion of catheter(s) into cranial cavity or tissue@, @Closed reduction of fracture without internal fixation, humerus@, @Implantation or replacement of intracranial neurostimulator lead(s)@, @Replacement of ventricular shunt@].
+Medications: [N06B, G03X, A03A, G04B, J01G, L01A, B02A, R01B, N06D, S01E, G04C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #3543:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other convulsions@, @Other complications due to other cardiac device, implant, and graft@, @Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Other and unspecified angina pectoris@, @Tobacco use disorder@, @Unspecified essential hypertension@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in other specified places@, @Polyneuropathy in diabetes@, @Background diabetic retinopathy@, @Pure hypercholesterolemia@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Coronary arteriography using two catheters@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@]
+Medications: [M01A, N07A, B03B, A02A, C02D, N03A, C09A, C01C, N01A, A10A, N05C, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Pulmonary collapse@, @Other convulsions@, @Diabetes with other specified manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Immune thrombocytopenic purpura@, @Coronary atherosclerosis of native coronary artery@, @Coronary atherosclerosis of autologous vein bypass graft@, @Percutaneous transluminal coronary angioplasty status@, @Background diabetic retinopathy@, @Carrier or suspected carrier of other specified bacterial diseases@, @Infection with microorganisms resistant to penicillins@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [G04C, A03B, N05A, N03A, C09A, A10A, C10A, A07A, C07A, A01A, N02B, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of trunk@, @Other convulsions@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Aortocoronary bypass status@, @Unspecified essential hypertension@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [G04C, M01A, C01B, N03A, C09A, A10A, N06A, C10A, A07A, A12B, C07A, A01A, N02B, B01A, A06A]
+
+Patient #5060:
+First visit
+Diagnoses: [@Alcohol withdrawal@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Open wound of forehead, without mention of complication@, @Unspecified fall@, @Chronic hepatitis C without mention of hepatic coma@, @Lack of housing@, @Anemia, unspecified@, @Acute alcoholic hepatitis@, @Alcoholic gastritis, without mention of hemorrhage@, @Hypovolemia@]
+Procedures: [@Linear repair of laceration of eyelid or eyebrow@, @Venous catheterization, not elsewhere classified@]
+Medications: [A11D, B03B, N05B, A12B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Alcohol withdrawal@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Unspecified viral hepatitis C without hepatic coma@, @Hypopotassemia@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [A11D, N07B, B03B, C01B, N03A, N05B, N06A, N05C, R03A, A12B, B05C, N02B, A12C, B01A]
+Third visit
+Diagnoses: [@Alcohol withdrawal@, @Acute respiratory failure@, @Closed fracture of nasal bones@, @Opioid abuse, unspecified@, @Lack of housing@, @Chronic hepatitis C without mention of hepatic coma@, @Benzodiazepine-based tranquilizers causing adverse effects in therapeutic use@, @Butyrophenone-based tranquilizers causing adverse effects in therapeutic use@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [A11D, B03B, N05A, N05B, N01A, A01A, A12C, B01A, A06A, A02B]
+
+Patient #7253:
+First visit
+Diagnoses: [@Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Acute posthemorrhagic anemia@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Unspecified essential hypertension@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@]
+Medications: [C01A, A03B, B02B, A02A, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N04B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N04B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N04B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N04B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #3543:**
+- **First Visit:** This patient has a complex cardiovascular profile, including coronary artery disease and hypertension, alongside diabetes with neurological and ophthalmic complications. The patient has undergone significant cardiac procedures like coronary bypass and catheterization. Medications include a range of cardiovascular, diabetic, and pain management drugs.
+- **Second Visit:** The patient experienced a subendocardial infarction and pulmonary issues, with a history of coronary artery disease and diabetes. There is evidence of bacterial resistance, and the patient continues to manage cardiovascular and diabetic conditions with medications.
+- **Third Visit:** Postoperative infections and hypertension are present, with a history of diabetes and prostate hypertrophy causing urinary symptoms. The patient’s medication regimen remains focused on cardiovascular and diabetic management.
+
+**Patient #5060:**
+- **First Visit:** This patient struggles with alcohol-related issues, including withdrawal and hepatitis, alongside anemia and hypovolemia. They have received treatment for an open wound and are on medications for nutritional support and blood thinning.
+- **Second Visit:** Acute respiratory failure and continued alcohol withdrawal are significant, with ongoing hepatitis and electrolyte imbalances. The patient has undergone mechanical ventilation and continues on a similar medication regimen.
+- **Third Visit:** The patient continues to face respiratory challenges, substance abuse issues, and housing instability. They are treated for fractures and adverse effects from tranquilizers, with medications addressing these and nutritional needs.
+
+**Patient #7253:**
+- **First Visit:** This patient has gastrointestinal bleeding due to a gastric ulcer, anemia, and cardiovascular issues, including atrial fibrillation and heart failure. They have undergone endoscopy and blood transfusion, with medications addressing heart conditions and electrolyte balance.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #3543** is the most plausible candidate for receiving N04B. This patient has complex cardiovascular and neurological issues, including convulsions and diabetes-related neuropathy, which could potentially benefit from the neuroprotective effects of N04B. The presence of hypertension and cardiovascular disease aligns with the conditions often managed alongside N04B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #3543:
+First visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Other convulsions@, @Other complications due to other cardiac device, implant, and graft@, @Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Other and unspecified angina pectoris@, @Tobacco use disorder@, @Unspecified essential hypertension@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in other specified places@, @Polyneuropathy in diabetes@, @Background diabetic retinopathy@, @Pure hypercholesterolemia@]
+New diagnoses: [@Restless legs syndrome (RLS)@, @Other degenerative diseases of the basal ganglia@]
+Original procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Coronary arteriography using two catheters@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Insertion or replacement of single array neurostimulator pulse generator, not specified as rechargeable@]
+Original medications: [M01A, N07A, B03B, A02A, C02D, N03A, C09A, C01C, N01A, A10A, N05C, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N04B, N06B]
+
+Second visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Pulmonary collapse@, @Other convulsions@, @Diabetes with other specified manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Immune thrombocytopenic purpura@, @Coronary atherosclerosis of native coronary artery@, @Coronary atherosclerosis of autologous vein bypass graft@, @Percutaneous transluminal coronary angioplasty status@, @Background diabetic retinopathy@, @Carrier or suspected carrier of other specified bacterial diseases@, @Infection with microorganisms resistant to penicillins@]
+New diagnoses: [@Paralysis agitans@]
+Original procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+New procedures: [@Implantation or replacement of intracranial neurostimulator lead(s)@]
+Original medications: [G04C, A03B, N05A, N03A, C09A, A10A, C10A, A07A, C07A, A01A, N02B, A12C, B01A, A06A]
+New medications: [N04B, G03X]
+
+Third visit:
+Original diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of trunk@, @Other convulsions@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Aortocoronary bypass status@, @Unspecified essential hypertension@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Other and unspecified hyperlipidemia@]
+New diagnoses: [@Urinary obstruction, not elsewhere classified@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Percutaneous aspiration of prostate@]
+Original medications: [G04C, M01A, C01B, N03A, C09A, A10A, N06A, C10A, A07A, A12B, C07A, A01A, N02B, B01A, A06A]
+New medications: [N04B, J01G]
+---

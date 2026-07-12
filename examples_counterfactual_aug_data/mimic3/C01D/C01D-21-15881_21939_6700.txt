@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01D.
+- We also have a list of medical variables possibly associated with C01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Malignant neoplasm of bladder, part unspecified@, @Encounter for antineoplastic immunotherapy@, @Body Mass Index 45.0-49.9, adult@, @Rheumatic aortic stenosis@, @Accidents occurring in public building@, @Accidental fall from commode@, @Elevated blood pressure reading without diagnosis of hypertension@, @Open fracture of unspecified part of fibula with tibia@, @Glaucoma stage, unspecified@, @Unspecified congenital anomaly of heart@].
+Procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Revision of lead [electrode]@, @Repair of atrial septal defect with tissue graft@, @Replacement of automatic cardioverter/defibrillator lead(s) only@, @Percutaneous nephrostomy with fragmentation@, @Allogeneic bone marrow transplant without purging@, @Insertion of sternal fixation device with rigid plates@, @Aspiration of bursa@, @Heart revascularization by arterial implant@, @Phacoemulsification and aspiration of cataract@].
+Medications: [C07A, N07A, C10A, A01A, A03F, C03C, C02D, A10A, C03B, C03A, C08C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #15881:
+First visit
+Diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Aftercare for healing traumatic fracture of hip@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Venous catheterization, not elsewhere classified@]
+Medications: [H03A, D04A, A02A, C07A, B05C, A01A, B01A, A06A]
+Second visit
+Diagnoses: [@Closed fracture of subtrochanteric section of neck of femur@, @Other pulmonary embolism and infarction@, @Contusion of lung without mention of open wound into thorax@, @Closed fracture of upper end of fibula with tibia@, @Closed fracture of second cervical vertebra@, @Concussion, with loss of consciousness of 30 minutes or less@, @Cerebral aneurysm, nonruptured@, @Acute posthemorrhagic anemia@, @Other motor vehicle nontraffic accident involving collision with stationary object injuring driver of motor vehicle other than motorcycle@, @Open wound of forehead, without mention of complication@, @Closed fracture of shaft of femur@, @Closed fracture of one rib@, @Closed fracture of nasal bones@]
+Procedures: [@Closed reduction of fracture with internal fixation, femur@, @Application of external fixator device, tibia and fibula@, @Closed reduction of fracture without internal fixation, tibia and fibula@, @Open reduction of fracture with internal fixation, tibia and fibula@, @Removal of implanted devices from bone, tibia and fibula@, @Other suture of muscle or fascia@, @Other skeletal traction@, @Closure of skin and subcutaneous tissue of other sites@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [R01A, R03A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #21939:
+First visit
+Diagnoses: [@Late effects of acute poliomyelitis@, @Personal history of malignant neoplasm of breast@, @Regional enteritis of unspecified site@]
+Procedures: [@Temporary tracheostomy@, @Fiber-optic bronchoscopy@, @Closed [endoscopic] biopsy of bronchus@]
+Medications: [A07D, N05B, N06A]
+Second visit
+Diagnoses: [@Late effects of acute poliomyelitis@, @Scoliosis [and kyphoscoliosis], idiopathic@, @Tracheostomy status@, @Regional enteritis of unspecified site@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Other operations on trachea@, @Bronchoscopy through artificial stoma@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [A07D, D06A, B03B, C01B, N05B, R01A, N06A, R03A, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Late effects of acute poliomyelitis@, @Regional enteritis of unspecified site@, @Gastrostomy status@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other bronchoscopy@]
+Medications: [A07D, B03B, N05B, N06A, R03A, N02B, B01A, A02B]
+
+Patient #6700:
+First visit
+Diagnoses: [@Human immunodeficiency virus [HIV] disease@, @Hypotension, unspecified@, @Foreign body in larynx@, @Foreign body accidentally entering other orifice@, @Dysthymic disorder@, @Anemia, unspecified@, @Other specified cardiac dysrhythmias@, @Encounter for palliative care@, @Tracheostomy status@, @Carrier or suspected carrier of other specified bacterial diseases@, @Gastrostomy status@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Injection or infusion of oxazolidinone class of antibiotics@]
+Medications: [P01A, J05A, D10A, J01X, A03F, B02B, A04A, R01A, J01M, N06A, R03A, A07A, N02A, C07A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #15881:**
+- **First Visit:** This patient experienced complications following surgery, including infections and cellulitis. They also have a history of hypertension and hypothyroidism. Post-surgical care for a hip fracture was necessary, involving wound debridement and venous catheterization. Medications included treatments for thyroid issues, infections, and hypertension.
+- **Second Visit:** The patient suffered multiple fractures due to a motor vehicle accident, alongside a pulmonary embolism and a cerebral aneurysm. Treatment involved various fracture repairs and blood transfusions. The medication regimen was adjusted to manage pain, respiratory issues, and blood pressure.
+
+**Patient #21939:**
+- **First Visit:** The patient has a history of breast cancer and poliomyelitis, with complications affecting the respiratory system, necessitating procedures like tracheostomy and bronchoscopy. Medications were aimed at managing gastrointestinal issues and mental health.
+- **Second Visit:** Continued respiratory challenges and scoliosis were noted, with ongoing tracheostomy care and mechanical ventilation. The medication list expanded to include cardiovascular support.
+- **Third Visit:** The patient faced acute respiratory failure and maintained a history of cancer and poliomyelitis. Treatments focused on respiratory support and nutritional management, with medications addressing anemia and mental health.
+
+**Patient #6700:**
+- **First Visit:** This patient is dealing with HIV and related complications such as anemia and cardiac dysrhythmias. They also have a tracheostomy and gastrostomy, requiring nutritional support and infection control. Medications include antivirals, antibiotics, and treatments for gastrointestinal and mental health issues.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #15881** is the most plausible candidate for receiving C01D. This patient has a history of hypertension and cardiovascular issues, which align with the potential benefits of C01D, a cardiovascular medication. The presence of multiple fractures and a cerebral aneurysm also suggests a need for careful cardiovascular management.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #15881:
+First visit:
+Original diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Aftercare for healing traumatic fracture of hip@]
+New diagnoses: [@Elevated blood pressure reading without diagnosis of hypertension@]
+Original procedures: [@Excisional debridement of wound, infection, or burn@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [H03A, D04A, A02A, C07A, B05C, A01A, B01A, A06A]
+New medications: [C01D]
+
+Second visit:
+Original diagnoses: [@Closed fracture of subtrochanteric section of neck of femur@, @Other pulmonary embolism and infarction@, @Contusion of lung without mention of open wound into thorax@, @Closed fracture of upper end of fibula with tibia@, @Closed fracture of second cervical vertebra@, @Concussion, with loss of consciousness of 30 minutes or less@, @Cerebral aneurysm, nonruptured@, @Acute posthemorrhagic anemia@, @Other motor vehicle nontraffic accident involving collision with stationary object injuring driver of motor vehicle other than motorcycle@, @Open wound of forehead, without mention of complication@, @Closed fracture of shaft of femur@, @Closed fracture of one rib@, @Closed fracture of nasal bones@]
+New diagnoses: [@Rheumatic aortic stenosis@]
+Original procedures: [@Closed reduction of fracture with internal fixation, femur@, @Application of external fixator device, tibia and fibula@, @Closed reduction of fracture without internal fixation, tibia and fibula@, @Open reduction of fracture with internal fixation, tibia and fibula@, @Removal of implanted devices from bone, tibia and fibula@, @Other suture of muscle or fascia@, @Other skeletal traction@, @Closure of skin and subcutaneous tissue of other sites@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@]
+Original medications: [R01A, R03A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01D]
+---

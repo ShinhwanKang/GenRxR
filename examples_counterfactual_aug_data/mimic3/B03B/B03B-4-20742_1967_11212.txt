@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (B03B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed B03B.
+- We also have a list of medical variables possibly associated with B03B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Unarmed fight or brawl@, @Closed fracture of metacarpal bone(s), site unspecified@, @Unspecified nonpsychotic mental disorder@, @Fracture of calcaneus, closed@, @Alcoholic fatty liver@, @Supraventricular premature beats@, @Closed fracture of patella@, @Alcoholic gastritis, without mention of hemorrhage@, @Amphetamine or related acting sympathomimetic abuse, unspecified@, @Other and unspecified alcohol dependence, episodic@].
+Procedures: [@Allogeneic hematopoietic stem cell transpant without purging@, @Combined alcohol and drug detoxification@, @Ankle fusion@, @Closed reduction of fracture with internal fixation, phalanges of hand@, @Allogeneic bone marrow transplant without purging@, @Other surgical occlusion of vessels, lower limb veins@, @Other surgical occlusion of vessels, upper limb vessels@, @Revision of hip replacement, not otherwise specified@, @Other miscellaneous procedures@, @Phacoemulsification and aspiration of cataract@].
+Medications: [A11D, A16A, P03A, M01C, L01B, L01A, L01D, C03X, D06B, N07B, P01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20742:
+First visit
+Diagnoses: [@Acute myocardial infarction of other lateral wall, initial episode of care@, @Cardiac arrest@, @Ventricular fibrillation@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Chronic obstructive asthma, unspecified@, @Chronic hepatitis C without mention of hepatic coma@, @Rheumatic mitral insufficiency@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Other electric countershock of heart@, @Diagnostic ultrasound of heart@]
+Medications: [D07A, C09A, R01A, R03A, C10A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute respiratory failure@, @Septic shock@, @Pneumonia, organism unspecified@, @Chronic obstructive asthma, unspecified@, @Secondary malignant neoplasm of bone and bone marrow@, @Rheumatic heart failure (congestive)@, @Intracerebral hemorrhage@, @Chronic hepatitis C without mention of hepatic coma@, @Mitral stenosis with insufficiency@, @Severe sepsis@, @Old myocardial infarction@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of bronchus and lung@, @Automatic implantable cardiac defibrillator in situ@, @Heart valve replaced by other means@, @Malignant neoplasm of prostate@, @Anemia, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of platelets@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01F, B02B, N05A, C01C, R01A, N01A, N06A, R03A, A07A, A12A, C03C, C07A, B05C, A01A, A12C, B01A, A06A]
+
+Patient #1967:
+First visit
+Diagnoses: [@Disseminated candidiasis@, @Pressure ulcer, lower back@, @Other specified septicemias@, @Hepatic encephalopathy@, @Hyperosmolality and/or hypernatremia@, @Hepatorenal syndrome@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Candidiasis of lung@, @Severe sepsis@, @Pneumonia, organism unspecified@, @Long-term (current) use of insulin@, @Acute and subacute necrosis of liver@, @Complications of transplanted kidney@, @Other convulsions@, @Chronic hepatitis C with hepatic coma@, @Acute kidney failure with lesion of tubular necrosis@, @Acquired coagulation factor deficiency@, @Anoxic brain damage@]
+Procedures: [@Percutaneous abdominal drainage@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Pulmonary artery wedge monitoring@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J05A, D11A, J01E, A03F, C01C, N01A, A10A, N06A, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hematoma complicating a procedure@, @Complications of transplanted kidney@, @Cardiac complications, not elsewhere classified@, @Chronic hepatitis C without mention of hepatic coma@, @Atrial fibrillation@, @Other and unspecified coagulation defects@]
+Procedures: [@Other kidney transplantation@, @Other incision of perirenal or periureteral tissue@, @Hemodialysis@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@, @Closed [percutaneous] [needle] biopsy of kidney@, @Closed (percutaneous) [needle] biopsy of liver@]
+Medications: [L04A, C02A, J05A, D11A, C05A, J01E, D07A, D04A, J01C, C02D, N05A, C01C, N05B, J01M, N01A, A10A, N05C, A07A, A12A, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11212:
+First visit
+Diagnoses: [@Malignant neoplasm of other parts of bronchus or lung@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Other pulmonary embolism and infarction@, @Postinflammatory pulmonary fibrosis@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Ulcer of heel and midfoot@, @Chronic kidney disease, unspecified@, @Other and unspecified coagulation defects@, @Other chronic pulmonary heart diseases@, @Other iatrogenic hypotension@, @Anemia of other chronic disease@]
+Procedures: [@Closed endoscopic biopsy of lung@, @Other endovascular procedures on other vessels@, @Biopsy of lymphatic structure@, @Arteriography of pulmonary arteries@, @Other radiotherapeutic procedure@, @Endoscopic excision or destruction of lesion or tissue of bronchus@, @Transfusion of packed cells@, @Transfusion of other serum@, @Closed [endoscopic] biopsy of bronchus@, @Other diagnostic ultrasound@]
+Medications: [H03B, G04C, R05D, M04A, C01A, C01E, R05C, B02B, A07E, N01A, N06A, N05C, R03A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute on chronic systolic heart failure@, @Atrial fibrillation@, @Acute kidney failure, unspecified@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Atrial flutter@, @Chronic kidney disease, unspecified@, @Postinflammatory pulmonary fibrosis@, @Thyrotoxicosis without mention of goiter or other cause, and without mention of thyrotoxic crisis or storm@, @Congestive heart failure, unspecified@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Esophageal reflux@, @Personal history of malignant neoplasm of bladder@, @Personal history of malignant neoplasm of kidney@, @Other and unspecified hyperlipidemia@, @Other specified forms of chronic ischemic heart disease@, @Automatic implantable cardiac defibrillator in situ@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Pulmonary artery wedge monitoring@, @Infusion of vasopressor agent@]
+Medications: [H03B, C09C, C01A, C01E, B02B, C01B, N06A, R03A, C10A, A07A, C03C, C07A, B05C, A01A, N02B, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing B03B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving B03B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received B03B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [B03B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #20742:**
+- **First Visit:** This patient presents with significant cardiac issues, including a recent myocardial infarction, cardiac arrest, and atrial fibrillation. They also have chronic conditions such as congestive heart failure and chronic hepatitis C. The treatment plan includes cardiac catheterization and coronary arteriography, indicating severe coronary artery disease. Medications focus on managing heart conditions and associated symptoms.
+- **Second Visit:** The patient experiences severe complications, including septicemia and acute respiratory failure, indicating a critical condition. Chronic conditions persist, with additional complications like secondary malignant neoplasm and anemia. Procedures include mechanical ventilation and transfusions, suggesting a need for intensive care. The medication regimen reflects the management of infections, heart conditions, and anticoagulation.
+
+**Patient #1967:**
+- **First Visit:** This patient suffers from severe systemic infections like disseminated candidiasis and septicemia, alongside hepatic and renal complications, including hepatorenal syndrome and chronic kidney disease. They also have diabetes with renal manifestations. The treatment involves nutritional support, transfusions, and mechanical ventilation, indicating a complex, multi-organ failure scenario. Medications address infections, diabetes, and cardiovascular support.
+- **Second Visit:** The focus shifts to managing chronic kidney disease and complications from a kidney transplant. Cardiac complications and coagulation defects are also present. Procedures include kidney transplantation and hemodialysis, reflecting ongoing renal management. The medication list suggests a continuation of previous treatments with adjustments for transplant care.
+
+**Patient #11212:**
+- **First Visit:** This patient has a history of lung cancer and pulmonary embolism, with additional chronic conditions like heart failure and atrial fibrillation. They also have chronic kidney disease and anemia. Procedures include biopsies and transfusions, indicating ongoing cancer management and supportive care. Medications focus on cardiovascular and respiratory support.
+- **Second Visit:** The patient experiences acute heart failure and kidney failure, with ongoing issues related to heart valve disorders and ischemic heart disease. The treatment involves cardiovascular procedures and vasopressor support, indicating a critical cardiac status. Medications continue to address heart and kidney conditions, with additional focus on managing thyroid and esophageal issues.
+
+2. Selection of the Most Suitable Patient:
+- **Selected Patient:** Patient #1967
+- **Reasoning:** This patient has complex systemic issues, including severe anemia and chronic kidney disease, which could benefit from B03B, a medication typically used for anemia management. The presence of renal and hepatic complications further supports the potential benefit of addressing anemia to improve overall health outcomes.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #1967:
+First visit:
+Original diagnoses: [@Disseminated candidiasis@, @Pressure ulcer, lower back@, @Other specified septicemias@, @Hepatic encephalopathy@, @Hyperosmolality and/or hypernatremia@, @Hepatorenal syndrome@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Candidiasis of lung@, @Severe sepsis@, @Pneumonia, organism unspecified@, @Long-term (current) use of insulin@, @Acute and subacute necrosis of liver@, @Complications of transplanted kidney@, @Other convulsions@, @Chronic hepatitis C with hepatic coma@, @Acute kidney failure with lesion of tubular necrosis@, @Acquired coagulation factor deficiency@, @Anoxic brain damage@]
+New diagnoses: [@Anemia, unspecified@]
+Original procedures: [@Percutaneous abdominal drainage@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Pulmonary artery wedge monitoring@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Transfusion of packed cells@]
+Original medications: [J05A, D11A, J01E, A03F, C01C, N01A, A10A, N06A, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [B03B, A11D]
+
+Second visit:
+Original diagnoses: [@Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hematoma complicating a procedure@, @Complications of transplanted kidney@, @Cardiac complications, not elsewhere classified@, @Chronic hepatitis C without mention of hepatic coma@, @Atrial fibrillation@, @Other and unspecified coagulation defects@]
+New diagnoses: [@Other and unspecified alcohol dependence, episodic@]
+Original procedures: [@Other kidney transplantation@, @Other incision of perirenal or periureteral tissue@, @Hemodialysis@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@, @Closed [percutaneous] [needle] biopsy of kidney@, @Closed (percutaneous) [needle] biopsy of liver@]
+New procedures: [@Allogeneic hematopoietic stem cell transplant without purging@]
+Original medications: [L04A, C02A, J05A, D11A, C05A, J01E, D07A, D04A, J01C, C02D, N05A, C01C, N05B, J01M, N01A, A10A, N05C, A07A, A12A, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [B03B, L01B]
+---

@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03D.
+- We also have a list of medical variables possibly associated with C03D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic hepatitis C with hepatic coma@, @Psoriatic arthropathy@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Portal hypertension@, @Alcoholic cirrhosis of liver@, @Spontaneous bacterial peritonitis@, @Pain in left leg@, @Cirrhosis of liver without mention of alcohol@, @Other ascites@, @Awaiting organ transplant status@].
+Procedures: [@Local excision of lesion or tissue of bone, tibia and fibula@, @Assistance with Cardiac Output using Other Pump, Continuous@, @Ultrasonography of Pericardium, Transesophageal@, @Revision of hip replacement, acetabular component@, @Destruction of Liver, Percutaneous Approach@, @Repair Atrial Septum, Open Approach@, @Drainage of Stomach, Percutaneous Approach, Diagnostic@, @Hip bearing surface, metal-on-metal@, @Performance of Cardiac Output, Continuous, Automated@, @Drainage of Bilateral Fallopian Tubes, Percutaneous Approach@].
+Medications: [C09X, C03X, C03C, H01C, C01A, C03B, B02B, G03C, B03A, B03B, A07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10013502:
+First visit
+Diagnoses: [@Unspecified atrial fibrillation@, @Other forms of acute ischemic heart disease@, @Type 2 diabetes mellitus with diabetic neuropathy, unspecified@, @Long term (current) use of anticoagulants@, @Essential (primary) hypertension@, @Personal history of nicotine dependence@, @Long term (current) use of insulin@, @Insomnia, unspecified@, @Chronic pain syndrome@, @Personal history of Methicillin resistant Staphylococcus aureus infection@, @Hyperlipidemia, unspecified@, @Unspecified urinary incontinence@]
+Procedures: [@Restoration of Cardiac Rhythm, Single@]
+Medications: [C09A, H04A, C10A, A10A, A07A, A01A, N02A, B05C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Ulcer of heel and midfoot@, @Cellulitis and abscess of foot, except toes@, @Polyneuropathy in diabetes@, @Atrial fibrillation@, @Personal history of Methicillin resistant Staphylococcus aureus@, @Long-term (current) use of anticoagulants@, @Abdominal pain, epigastric@, @Unspecified essential hypertension@, @Obesity, unspecified@, @Diarrhea@, @Pure hypercholesterolemia@]
+Procedures: [@Central venous catheter placement with guidance@]
+Medications: [A10B, R01A, J01C, C09A, R03A, N03A, H04A, C10A, A10A, A07A, C07A, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10024451:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Pyonephrosis@, @Moderate protein-calorie malnutrition@, @Personal history of other malignant neoplasm of bronchus and lung@, @Personal history of malignant neoplasm of pancreas@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of aortocoronary bypass graft@, @Type 2 diabetes mellitus without complications@, @Iron deficiency anemia, unspecified@, @Neoplasm related pain (acute) (chronic)@, @Thrombocytopenia, unspecified@, @Hypomagnesemia@, @Paroxysmal atrial fibrillation@, @Personal history of nicotine dependence@, @Chronic obstructive pulmonary disease, unspecified@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Encounter for palliative care@, @Obstructive sleep apnea (adult) (pediatric)@, @Anxiety disorder, unspecified@, @Body mass index [BMI] 23.0-23.9, adult@, @Other secondary thrombocytopenia@, @Drug induced constipation@, @Adverse effect of unspecified narcotics, initial encounter@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Other fecal abnormalities@]
+Procedures: [@Drainage of Left Kidney with Drainage Device, Percutaneous Approach@, @Change Drainage Device in Kidney, External Approach@, @Inspection of Upper Intestinal Tract, Via Natural or Artificial Opening@, @Inspection of Bladder, Via Natural or Artificial Opening Endoscopic@, @Excision of Abdomen Subcutaneous Tissue and Fascia, Percutaneous Approach, Diagnostic@]
+Medications: [A09A, A10A, N02A, B05C, A12C, A06A]
+Second visit
+Diagnoses: [@Malignant neoplasm of head of pancreas@, @Cyst of pancreas@, @Unspecified atrial fibrillation@, @Other acute postprocedural pain@, @Hyperlipidemia, unspecified@, @Nonspecific elevation of levels of transaminase and lactic acid dehydrogenase [LDH]@, @Abnormal weight loss@, @Body mass index [BMI] 33.0-33.9, adult@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Sarcoidosis, unspecified@, @Essential (primary) hypertension@, @Presence of right artificial knee joint@, @Barrett's esophagus without dysplasia@, @Iron deficiency anemia, unspecified@, @Anxiety disorder, unspecified@, @Insomnia, unspecified@]
+Procedures: [@Excision of Pancreas, Percutaneous Endoscopic Approach, Diagnostic@, @Excision of Aortic Lymphatic, Percutaneous Endoscopic Approach, Diagnostic@, @Drainage of Pancreas, Percutaneous Endoscopic Approach, Diagnostic@]
+Medications: [J01C, J01M, C09A, N05A, A12A, A01A, B01A, A06A]
+Third visit
+Diagnoses: [@Cholangitis@, @Obstruction of bile duct@, @Unspecified atrial fibrillation@, @Cyst of pancreas@, @Other specified diseases of pancreas@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Presence of aortocoronary bypass graft@, @Sarcoidosis, unspecified@, @Presence of right artificial knee joint@, @Barrett's esophagus without dysplasia@, @Iron deficiency anemia, unspecified@, @Insomnia, unspecified@, @Personal history of nicotine dependence@]
+Procedures: [@Excision of Common Bile Duct, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@]
+Medications: [J01C, A12A, A01A, A12C, N02B, B01A, A06A]
+
+Patient #10371850:
+First visit
+Diagnoses: [@Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypoxemia@, @Osteoporosis, unspecified@, @Other opiates and related narcotics causing adverse effects in therapeutic use@, @Accidents occurring in residential institution@, @Obesity, unspecified@]
+Procedures: [@Open and other sigmoidectomy@, @Regional lymph node excision@, @Other local excision or destruction of lesion or tissue of skin and subcutaneous tissue@]
+Medications: [M01A, A12B, C10A, A04A, J01D, A12A, A01A, N02A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Malignant neoplasm of liver, secondary@, @Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Acidosis@, @Personal history of malignant neoplasm of large intestine@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypoxemia@, @Edema@, @Oliguria and anuria@, @Other iatrogenic hypotension@]
+Procedures: [@Partial hepatectomy@, @Cholecystectomy@, @Venous catheterization, not elsewhere classified@]
+Medications: [B03A, A10B, J01C, A12B, C03C, N02A, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10013502:**
+- **First Visit:** This patient presents with a complex medical history including atrial fibrillation, diabetes with neuropathy, and hypertension. They are on long-term anticoagulants and insulin, indicating chronic management of cardiovascular and metabolic conditions. The presence of insomnia and chronic pain syndrome suggests additional challenges in managing their overall health.
+- **Second Visit:** The patient continues to manage diabetes and atrial fibrillation, with the added complication of a foot ulcer and cellulitis, likely related to diabetic neuropathy. Hypertension and obesity remain concerns, and the patient experiences abdominal and epigastric pain, possibly linked to gastrointestinal issues.
+
+**Patient #10024451:**
+- **First Visit:** This patient has a significant history of malignancies, including lung and pancreatic cancer, and is dealing with acute kidney failure and anemia. The presence of coronary artery disease and COPD complicates their cardiovascular and respiratory status. They are also receiving palliative care, indicating advanced disease management.
+- **Second Visit:** The focus shifts to pancreatic cancer and related complications, with ongoing cardiovascular issues and hypertension. The patient experiences weight loss and anxiety, which may be linked to their cancer treatment and overall health status.
+- **Third Visit:** The patient deals with biliary obstructions and cholangitis, alongside persistent atrial fibrillation and hypertension. Their history of cancer and cardiovascular disease continues to influence their health, with insomnia and anemia adding to their challenges.
+
+**Patient #10371850:**
+- **First Visit:** This patient has a history of intra-abdominal malignancies and diabetes. They are managing obesity and osteoporosis, with adverse effects from narcotics indicating pain management issues. Surgical interventions for malignancies are part of their treatment plan.
+- **Second Visit:** The patient faces secondary liver cancer and gallbladder issues, alongside diabetes and hypoxemia. They experience edema and oliguria, suggesting renal complications, and have undergone significant surgical procedures to address their conditions.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #10024451** is the most suitable candidate for receiving C03D. This patient has a complex cardiovascular history, including coronary artery disease and atrial fibrillation, which could benefit from diuretics like those in the C03D class. The presence of hypertension and fluid management issues, such as edema and biliary obstruction, further supports the potential benefit of C03D.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10024451:
+First visit:
+Original diagnoses: [@Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Pyonephrosis@, @Moderate protein-calorie malnutrition@, @Personal history of other malignant neoplasm of bronchus and lung@, @Personal history of malignant neoplasm of pancreas@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of aortocoronary bypass graft@, @Type 2 diabetes mellitus without complications@, @Iron deficiency anemia, unspecified@, @Neoplasm related pain (acute) (chronic)@, @Thrombocytopenia, unspecified@, @Hypomagnesemia@, @Paroxysmal atrial fibrillation@, @Personal history of nicotine dependence@, @Chronic obstructive pulmonary disease, unspecified@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Encounter for palliative care@, @Obstructive sleep apnea (adult) (pediatric)@, @Anxiety disorder, unspecified@, @Body mass index [BMI] 23.0-23.9, adult@, @Other secondary thrombocytopenia@, @Drug induced constipation@, @Adverse effect of unspecified narcotics, initial encounter@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Other fecal abnormalities@]
+New diagnoses: [@Portal hypertension@]
+Original procedures: [@Drainage of Left Kidney with Drainage Device, Percutaneous Approach@, @Change Drainage Device in Kidney, External Approach@, @Inspection of Upper Intestinal Tract, Via Natural or Artificial Opening@, @Inspection of Bladder, Via Natural or Artificial Opening Endoscopic@, @Excision of Abdomen Subcutaneous Tissue and Fascia, Percutaneous Approach, Diagnostic@]
+New procedures: []
+Original medications: [A09A, A10A, N02A, B05C, A12C, A06A]
+New medications: [C03D, C03X]
+
+Second visit:
+Original diagnoses: [@Malignant neoplasm of head of pancreas@, @Cyst of pancreas@, @Unspecified atrial fibrillation@, @Other acute postprocedural pain@, @Hyperlipidemia, unspecified@, @Nonspecific elevation of levels of transaminase and lactic acid dehydrogenase [LDH]@, @Abnormal weight loss@, @Body mass index [BMI] 33.0-33.9, adult@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Sarcoidosis, unspecified@, @Essential (primary) hypertension@, @Presence of right artificial knee joint@, @Barrett's esophagus without dysplasia@, @Iron deficiency anemia, unspecified@, @Anxiety disorder, unspecified@, @Insomnia, unspecified@]
+New diagnoses: [@Cirrhosis of liver without mention of alcohol@]
+Original procedures: [@Excision of Pancreas, Percutaneous Endoscopic Approach, Diagnostic@, @Excision of Aortic Lymphatic, Percutaneous Endoscopic Approach, Diagnostic@, @Drainage of Pancreas, Percutaneous Endoscopic Approach, Diagnostic@]
+New procedures: [@Destruction of Liver, Percutaneous Approach@]
+Original medications: [J01C, J01M, C09A, N05A, A12A, A01A, B01A, A06A]
+New medications: [C03D, C03X]
+
+Third visit:
+Original diagnoses: [@Cholangitis@, @Obstruction of bile duct@, @Unspecified atrial fibrillation@, @Cyst of pancreas@, @Other specified diseases of pancreas@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Presence of aortocoronary bypass graft@, @Sarcoidosis, unspecified@, @Presence of right artificial knee joint@, @Barrett's esophagus without dysplasia@, @Iron deficiency anemia, unspecified@, @Insomnia, unspecified@, @Personal history of nicotine dependence@]
+New diagnoses: [@Other ascites@]
+Original procedures: [@Excision of Common Bile Duct, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@]
+New procedures: [@Drainage of Stomach, Percutaneous Approach, Diagnostic@]
+Original medications: [J01C, A12A, A01A, A12C, N02B, B01A, A06A]
+New medications: [C03D, C03X]
+---

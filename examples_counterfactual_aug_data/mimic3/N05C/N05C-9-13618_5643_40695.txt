@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N05C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N05C.
+- We also have a list of medical variables possibly associated with N05C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Critical illness myopathy@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Viral pneumonia, unspecified@, @Regional enteritis of small intestine@, @Open wound of tooth (broken) (fractured) (due to trauma), without mention of complication@, @Traumatic compartment syndrome of lower extremity@, @Injury to liver without mention of open wound into cavity, laceration, minor@, @Takotsubo syndrome@, @Traumatic subcutaneous emphysema@, @Contusion of buttock@].
+Procedures: [@Sinogram of abdominal wall@, @Other suture of abdominal wall@, @Excision of axillary lymph node@, @Repair of fistula involving bladder and intestine@, @Endoscopic insertion of stent (tube) into pancreatic duct@, @Other repair of esophagus@, @Other arthrotomy, shoulder@, @Intravascular imaging of coronary vessels@, @Insertion of choledochohepatic tube for decompression@, @Excision of aneurysm of heart@].
+Medications: [M03A, L01D, A02B, J01A, B05C, N01A, A12C, B02A, J02A, C01C, C03C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #13618:
+First visit
+Diagnoses: [@Other tracheostomy complications@, @Urinary tract infection, site not specified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Anemia, unspecified@]
+Procedures: [@Local excision or destruction of lesion or tissue of trachea@, @Tracheoscopy through artificial stoma@, @Removal of tracheostomy tube@]
+Medications: [G04C, J01E, C10A, C07A, A01A, N02B]
+Second visit
+Diagnoses: [@Closed fracture of mandible, unspecified site@, @Closed fracture of four ribs@, @Acute respiratory failure@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Open wound of tongue and floor of mouth, without mention of complication@]
+Procedures: [@Repair of laryngeal fracture@, @Revision of tracheostomy@, @Endovascular (total) embolization or occlusion of head and neck vessels@, @Attachment of pedicle or flap graft to other sites@, @Laryngoscopy and other tracheoscopy@, @Replacement of tracheostomy tube@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [G04B, G04C, N05B, R01A, J01M, N01A, R03A, C10A, A12A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Accidental puncture or laceration during a procedure, not elsewhere classified@, @Unspecified septicemia@, @Sepsis@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@, @Accidental cut, puncture, perforation or hemorrhage during surgical operation@, @Unspecified essential hypertension@, @Old myocardial infarction@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Other and unspecified hyperlipidemia@, @Chronic airway obstruction, not elsewhere classified@, @Anemia, unspecified@, @Other iatrogenic hypotension@, @Other specified cardiac dysrhythmias@, @Solitary pulmonary nodule@]
+Procedures: [@Suture of laceration of large intestine@, @Exteriorization of large intestine@]
+Medications: [A07D, G04C, H04A, D04A, A04A, J01C, C09A, R01A, N01A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #5643:
+First visit
+Diagnoses: [@Malignant neoplasm of liver, not specified as primary or secondary@, @Malignant neoplasm of kidney, except pelvis@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Pneumonia, organism unspecified@, @Other and unspecified coagulation defects@, @Diabetes with unspecified complication, type II or unspecified type, uncontrolled@, @Incisional hernia without mention of obstruction or gangrene@, @Peritoneal adhesions (postoperative) (postinfection)@, @Unspecified essential hypertension@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@]
+Procedures: [@Lobectomy of liver@, @Nephroureterectomy@, @Cholecystectomy@, @Other lysis of peritoneal adhesions@, @Incisional hernia repair@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@, @Pulmonary artery wedge monitoring@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@]
+Medications: [L02B, C03D, A10B, B02B, A02A, J01C, C02D, C09A, J01M, A10A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cerebral embolism with cerebral infarction@, @Chronic airway obstruction, not elsewhere classified@, @Personal history of malignant neoplasm of liver@, @Personal history of malignant neoplasm of breast@, @Personal history of malignant neoplasm of kidney@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Injection or infusion of thrombolytic agent@]
+Medications: [L02B, D10A, R05C, N06A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #40695:
+First visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Urinary tract infection, site not specified@, @Paroxysmal supraventricular tachycardia@, @Other persistent mental disorders due to conditions classified elsewhere@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Long-term (current) use of insulin@]
+Procedures: [@Gastric lavage@, @Insertion of other (naso-)gastric tube@]
+Medications: [H04A, A02A, J01D, N05A, C10A, C07A, B05C, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute vascular insufficiency of intestine@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Acute venous embolism and thrombosis of deep vessels of distal lower extremity@, @Hyperosmolality and/or hypernatremia@, @Urinary tract infection, site not specified@, @Hypotension, unspecified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Diverticulosis of colon (without mention of hemorrhage)@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Benign essential hypertension@, @Pure hypercholesterolemia@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Long-term (current) use of insulin@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [N06D, A02A, J01C, N05A, J01M, A07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N05C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N05C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N05C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N05C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #13618:**
+- **First Visit:** This patient presented with complications related to a tracheostomy, a urinary tract infection, and benign prostate hypertrophy. They also have type II diabetes and coronary atherosclerosis, indicating cardiovascular concerns. Procedures focused on managing tracheal issues, including removal and inspection of the tracheostomy tube. Medications included antibiotics and treatments for cardiovascular and pain management.
+- **Second Visit:** The patient experienced significant trauma, including fractures and acute respiratory failure, alongside an acute myocardial infarction. Procedures were intensive, addressing airway and vascular issues, and included nutritional support. Medications expanded to include respiratory and cardiovascular support, alongside pain management.
+- **Third Visit:** Complications from previous procedures led to sepsis and acute kidney failure. The patient also has chronic conditions such as hypertension and hyperlipidemia. Procedures were focused on managing surgical complications. Medications continued to address cardiovascular, respiratory, and pain management needs.
+
+**Patient #5643:**
+- **First Visit:** This patient has a complex history of malignant neoplasms affecting the liver and kidney, alongside chronic airway obstruction and congestive heart failure. They also have diabetes with complications and hypertension. Surgical interventions included organ resections and hernia repair. Medications addressed cancer, cardiovascular, and diabetes management.
+- **Second Visit:** The focus shifted to cerebrovascular issues with a cerebral embolism and infarction, alongside a history of cancer. Hypertension and diabetes persisted. Procedures were limited to thrombolytic therapy. Medications continued to support cardiovascular health and manage diabetes.
+
+**Patient #40695:**
+- **First Visit:** This patient experienced gastrointestinal hemorrhage and urinary tract infections, with underlying cardiovascular and mental health disorders. Diabetes with neurological and renal manifestations was present. Procedures included gastric interventions. Medications addressed cardiovascular, mental health, and diabetes management.
+- **Second Visit:** The patient faced acute vascular and renal issues, with anemia and embolism complications. Chronic conditions included hypertension and diabetes with neurological and renal manifestations. Procedures involved vascular access and blood transfusions. Medications continued to manage cardiovascular, diabetes, and mental health conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #13618** is the most plausible candidate for receiving N05C. This patient has a history of acute respiratory failure and myocardial infarction, conditions where N05C, a class of antipsychotics often used for sedation or managing agitation, could be beneficial in managing anxiety or agitation during recovery. The presence of chronic airway obstruction and cardiovascular issues further supports the potential utility of N05C in this context.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #13618:
+First visit:
+Original diagnoses: [@Other tracheostomy complications@, @Urinary tract infection, site not specified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Anemia, unspecified@]
+New diagnoses: [@Other tracheostomy complications@, @Urinary tract infection, site not specified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Anemia, unspecified@]
+Original procedures: [@Local excision or destruction of lesion or tissue of trachea@, @Tracheoscopy through artificial stoma@, @Removal of tracheostomy tube@]
+New procedures: [@Local excision or destruction of lesion or tissue of trachea@, @Tracheoscopy through artificial stoma@, @Removal of tracheostomy tube@]
+Original medications: [G04C, J01E, C10A, C07A, A01A, N02B]
+New medications: [N05C, G04C, J01E, C10A, C07A, A01A, N02B]
+
+Second visit:
+Original diagnoses: [@Closed fracture of mandible, unspecified site@, @Closed fracture of four ribs@, @Acute respiratory failure@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Open wound of tongue and floor of mouth, without mention of complication@]
+New diagnoses: [@Closed fracture of mandible, unspecified site@, @Closed fracture of four ribs@, @Acute respiratory failure@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Open wound of tongue and floor of mouth, without mention of complication@, @Takotsubo syndrome@]
+Original procedures: [@Repair of laryngeal fracture@, @Revision of tracheostomy@, @Endovascular (total) embolization or occlusion of head and neck vessels@, @Attachment of pedicle or flap graft to other sites@, @Laryngoscopy and other tracheoscopy@, @Replacement of tracheostomy tube@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Repair of laryngeal fracture@, @Revision of tracheostomy@, @Endovascular (total) embolization or occlusion of head and neck vessels@, @Attachment of pedicle or flap graft to other sites@, @Laryngoscopy and other tracheoscopy@, @Replacement of tracheostomy tube@, @Enteral infusion of concentrated nutritional substances@, @Sinogram of abdominal wall@]
+Original medications: [G04B, G04C, N05B, R01A, J01M, N01A, R03A, C10A, A12A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [N05C, G04B, G04C, N05B, R01A, J01M, N01A, R03A, C10A, A12A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Accidental puncture or laceration during a procedure, not elsewhere classified@, @Unspecified septicemia@, @Sepsis@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@, @Accidental cut, puncture, perforation or hemorrhage during surgical operation@, @Unspecified essential hypertension@, @Old myocardial infarction@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Other and unspecified hyperlipidemia@, @Chronic airway obstruction, not elsewhere classified@, @Anemia, unspecified@, @Other iatrogenic hypotension@, @Other specified cardiac dysrhythmias@, @Solitary pulmonary nodule@]
+New diagnoses: [@Accidental puncture or laceration during a procedure, not elsewhere classified@, @Unspecified septicemia@, @Sepsis@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@, @Accidental cut, puncture, perforation or hemorrhage during surgical operation@, @Unspecified essential hypertension@, @Old myocardial infarction@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Other and unspecified hyperlipidemia@, @Chronic airway obstruction, not elsewhere classified@, @Anemia, unspecified@, @Other iatrogenic hypotension@, @Other specified cardiac dysrhythmias@, @Solitary pulmonary nodule@, @Traumatic subcutaneous emphysema@]
+Original procedures: [@Suture of laceration of large intestine@, @Exteriorization of large intestine@]
+New procedures: [@Suture of laceration of large intestine@, @Exteriorization of large intestine@, @Other suture of abdominal wall@]
+Original medications: [A07D, G04C, H04A, D04A, A04A, J01C, C09A, R01A, N01A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N05C, A07D, G04C, H04A, D04A, A04A, J01C, C09A, R01A, N01A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+---

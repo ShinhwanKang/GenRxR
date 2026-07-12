@@ -1,0 +1,131 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01D.
+- We also have a list of medical variables possibly associated with J01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Macroglobulinemia@, @Cystitis, unspecified@, @Meningitis due to unspecified bacterium@, @Antineoplastic chemotherapy induced anemia@, @Closed fracture of fifth cervical vertebra@, @Traumatic compartment syndrome of lower extremity@, @Personal history of malignant neoplasm of other female genital organs@, @Fracture of calcaneus, closed@, @Lyme Disease@, @Acute pain due to trauma@].
+Procedures: [@Transplant from live related donor@, @Intracranial pressure monitoring@, @Sinogram of abdominal wall@, @Refusion of dorsal and dorsolumbar spine, posterior column, posterior technique@, @Refusion of other cervical spine, anterior column, anterior technique@, @Other diagnostic procedures on lung or bronchus@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Reconstruction of trachea and construction of artificial larynx@, @Endoscopic retrograde pancreatography [ERP]@, @Biopsy of joint structure, other specified sites@].
+Medications: [M01C, V04C, A12C, J01A, A06A, C03X, J01G, J02A, A07A, H04A, J01X].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #11321:
+First visit
+Diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Subendocardial infarction, initial episode of care@, @Pneumonitis due to inhalation of food or vomitus@, @Acute diastolic heart failure@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@]
+Medications: [R05D, A03B, C05A, J01E, C08C, D07A, B03B, A07E, N05A, C09A, N05B, R01A, J01M, R03A, C10A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Pneumonia, organism unspecified@, @Unspecified pleural effusion@, @Diastolic heart failure, unspecified@, @Cellulitis and abscess of trunk@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pain in limb@, @Other chronic pulmonary heart diseases@, @Long-term (current) use of steroids@, @Obesity, unspecified@, @Disturbance of skin sensation@, @Unspecified essential hypertension@]
+Procedures: [@Percutaneous aspiration of gallbladder@, @Thoracentesis@, @Non-invasive mechanical ventilation@, @Other cholangiogram@]
+Medications: [R06A, D07A, A07E, A02A, J01C, N05A, N05B, R01A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #28065:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Old myocardial infarction@, @Atrial fibrillation@, @Other iatrogenic hypotension@, @Other and unspecified angina pectoris@, @Percutaneous transluminal coronary angioplasty status@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Family history of other cardiovascular diseases@, @Mitral valve disorders@]
+Procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M01A, A10B, H04A, N07A, C05A, A03F, C08C, C01D, C01B, A02A, C02D, C01C, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Atrial flutter@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Atrial fibrillation@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Insertion of four or more vascular stents@, @Procedure on two vessels@, @Coronary arteriography using two catheters@, @Other electric countershock of heart@, @Injection or infusion of platelet inhibitor@]
+Medications: [C09C, H04A, C08C, C09A, C10A, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #22559:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Anxiety state, unspecified@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M01A, C09C, A10B, C01E, N07A, A02A, C02D, C01C, N05B, N01A, A10A, N06A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Mediastinitis@, @Acute kidney failure, unspecified@, @Hyperpotassemia@, @Unspecified osteomyelitis, other specified sites@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Aortocoronary bypass status@]
+Procedures: [@Local excision of lesion or tissue of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Graft of muscle or fascia@, @Attachment of pedicle or flap graft to other sites@, @Venous catheterization, not elsewhere classified@]
+Medications: [M03A, M01A, C09C, A10B, C01E, C08C, C01D, D04A, A02A, C02D, N03A, C01C, J01M, N01A, A10A, N06A, N05C, C10A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #11321:**
+During the first visit, this patient presented with severe respiratory and cardiac issues, including chronic bronchitis exacerbation, heart failure, and coronary artery disease. They underwent several cardiac procedures, such as stent insertion and catheterization, and were treated with a variety of medications for heart and respiratory conditions. In the second visit, the patient's condition included respiratory failure, pneumonia, and diabetes, with additional complications like cellulitis and obesity. Treatments included non-invasive ventilation and thoracentesis, with medications addressing respiratory, cardiovascular, and metabolic issues.
+
+**Patient #28065:**
+Initially, this patient had significant cardiovascular issues, including coronary artery disease, diabetes, and atrial fibrillation, and had undergone coronary bypass surgery. The medication regimen focused on managing cardiovascular and metabolic conditions. In the subsequent visit, the patient experienced an acute myocardial infarction and kidney failure, necessitating further coronary interventions. The medication list continued to focus on cardiovascular health, with adjustments for acute conditions.
+
+**Patient #22559:**
+This patient dealt with coronary artery disease and diabetes, along with psychological conditions like anxiety and depression. They had undergone coronary bypass surgery. The medication regimen was comprehensive, addressing cardiovascular, metabolic, and mental health needs. In the second visit, the patient faced complications such as postoperative infections and acute kidney failure, requiring surgical interventions and a medication regimen that included antibiotics and cardiovascular drugs.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #11321** is the most suitable candidate for receiving J01D. This patient has a history of severe respiratory and cardiac conditions, including pneumonia and respiratory failure, which could potentially benefit from the antibacterial properties of J01D. The presence of cellulitis and diabetes further supports the need for an antibiotic to manage potential infections.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #11321:
+
+First visit:
+Original diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Subendocardial infarction, initial episode of care@, @Pneumonitis due to inhalation of food or vomitus@, @Acute diastolic heart failure@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@]
+New diagnoses: [@Cystitis, unspecified@]
+Original procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@]
+New procedures: []
+Original medications: [R05D, A03B, C05A, J01E, C08C, D07A, B03B, A07E, N05A, C09A, N05B, R01A, J01M, R03A, C10A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+New medications: [J01D]
+
+Second visit:
+Original diagnoses: [@Acute and chronic respiratory failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Pneumonia, organism unspecified@, @Unspecified pleural effusion@, @Diastolic heart failure, unspecified@, @Cellulitis and abscess of trunk@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pain in limb@, @Other chronic pulmonary heart diseases@, @Long-term (current) use of steroids@, @Obesity, unspecified@, @Disturbance of skin sensation@, @Unspecified essential hypertension@]
+New diagnoses: [@Antineoplastic chemotherapy induced anemia@]
+Original procedures: [@Percutaneous aspiration of gallbladder@, @Thoracentesis@, @Non-invasive mechanical ventilation@, @Other cholangiogram@]
+New procedures: []
+Original medications: [R06A, D07A, A07E, A02A, J01C, N05A, N05B, R01A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01D]
+---

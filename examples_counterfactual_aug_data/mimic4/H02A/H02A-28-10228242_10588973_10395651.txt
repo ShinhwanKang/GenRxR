@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (H02A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed H02A.
+- We also have a list of medical variables possibly associated with H02A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Unspecified disorder of autonomic nervous system@, @Alcohol dependence with intoxication, unspecified@, @Liver replaced by transplant@, @Subarachnoid hemorrhage@, @Other amnesia@, @Mitral valve insufficiency and aortic valve insufficiency@, @Cocaine use, unspecified, uncomplicated@, @Unspecified transient cerebral ischemia@, @Takotsubo syndrome@, @Malignant neoplasm of other parts of bronchus or lung@].
+Procedures: [@Ultrasonography of Right Jugular Veins, Intravascular@, @Ultrasonography of Right Lower Extremity Veins, Guidance@, @Bypass Abdominal Aorta to Celiac Artery, Open Approach@, @Resection of Urethra, Open Approach@, @Bilateral adrenalectomy@, @Open heart valvuloplasty of tricuspid valve without replacement@, @Central venous pressure monitoring@, @Removal of catheter(s) from cranial cavity or tissue@, @Excision of Right Middle Lung Lobe, Open Approach, Diagnostic@, @Other bile duct anastomosis@].
+Medications: [C03X, N02C, J01A, M03A, R01B, L04A, J05A, A05A, R06A, J02A, G03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10228242:
+First visit
+Diagnoses: [@Regional enteritis of unspecified site@, @Chronic airway obstruction, not elsewhere classified@, @Esophageal reflux@, @Constipation, unspecified@, @Rheumatoid arthritis@, @Disorder of bone and cartilage, unspecified@, @Sicca syndrome@, @Hip joint replacement@, @Knee joint replacement@, @Retention of urine, unspecified@]
+Procedures: [@Pull-through resection of rectum, not otherwise specified@]
+Medications: [R03D, L01B, G04C, R01A, D07A, B03B, A07E, C01B, N05B, C03C, A04A, A02A, A12A, A01A, A02B, N02A, B05C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Regional enteritis of unspecified site@, @Other constipation@, @Rheumatoid arthritis@, @Unspecified essential hypertension@, @Chronic airway obstruction, not elsewhere classified@, @Sicca syndrome@, @Acute bronchitis@]
+Procedures: [@Manual reduction of rectal prolapse@]
+Medications: [R03D, J01F, L01B, R01A, D07A, B03B, A07E, R03A, N05B, C03C, A04A, A01A, A02B, N02B, B01A, A06A]
+
+Patient #10588973:
+First visit
+Diagnoses: [@Acute myeloid leukemia, without mention of having achieved remission@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Osteoporosis, unspecified@, @Anemia in neoplastic disease@]
+Procedures: [@Injection or infusion of immunoglobulin@, @Transfusion of packed cells@, @Transfusion of platelets@]
+Medications: [J02A, D06B, R05D, J01M, D04A, N05A, N03A, J01D, A10A, A01A, A02B, A12C, N02B, B01A]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Pancytopenia@, @Acute myeloid leukemia, without mention of having achieved remission@, @Hyposmolality and/or hyponatremia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Esophageal reflux@, @Personal history of tobacco use@]
+Procedures: [@Closed [percutaneous] [needle] biopsy of lung@, @Closed [endoscopic] biopsy of bronchus@, @Transfusion of packed cells@]
+Medications: [J02A, D06B, B02B, J01C, J01M, D04A, N03A, A10A, A07A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Fever@, @Acute myeloid leukemia, without mention of having achieved remission@, @Splenomegaly@, @Dermatitis due to drugs and medicines taken internally@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [L01X, J02A, D06B, D10A, J01M, D04A, N03A, A04A, A10A, A02B, N02A, A12C, A06A]
+
+Patient #10395651:
+First visit
+Diagnoses: [@Unspecified severe protein-calorie malnutrition@, @Secondary and unspecified malignant neoplasm of lymph nodes of head, face and neck@, @Hematemesis@, @Body mass index [BMI] 19.9 or less, adult@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Anemia in other chronic diseases classified elsewhere@, @Anxiety disorder, unspecified@, @Tobacco use@]
+Procedures: [@Insertion of Tunneled Vascular Access Device into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Infusion Device into Right Atrium, Percutaneous Approach@]
+Medications: [R05D, N05B, N02A, B01A, A06A]
+Second visit
+Diagnoses: [@Unspecified severe protein-calorie malnutrition@, @Pneumonitis due to inhalation of food and vomit@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Secondary and unspecified malignant neoplasm of axilla and upper limb lymph nodes@, @Secondary malignant neoplasm of other specified sites@, @Essential (primary) hypertension@, @Dysphagia, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Anemia in neoplastic disease@, @Exposure to other specified factors, initial encounter@, @Other nonspecific abnormal finding of lung field@, @Patient room in hospital as the place of occurrence of the external cause@]
+Procedures: [@Introduction of Other Antineoplastic into Central Vein, Percutaneous Approach@, @Excision of Right Neck Lymphatic, Open Approach, Diagnostic@, @Insertion of Feeding Device into Jejunum, Percutaneous Approach@, @Excision of Right Neck Subcutaneous Tissue and Fascia, Open Approach, Diagnostic@, @Introduction of Nutritional Substance into Upper GI, Via Natural or Artificial Opening@, @Excision of Stomach, Pylorus, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [L01B, R05D, N05A, N05B, N06A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing H02A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving H02A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received H02A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [H02A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #10228242:
+This patient has a history of chronic inflammatory and autoimmune conditions, including regional enteritis and rheumatoid arthritis, which are managed alongside respiratory issues like chronic airway obstruction. The patient has undergone joint replacements and experiences gastrointestinal problems such as esophageal reflux and constipation. During their first visit, they underwent a rectal resection, and in the second visit, a manual reduction of rectal prolapse was performed. Their medication regimen includes treatments for respiratory conditions, inflammation, and pain management.
+
+Patient #10588973:
+This patient is dealing with acute myeloid leukemia, which has not achieved remission, and associated conditions such as anemia and pancytopenia. They also have type II diabetes and hypercholesterolemia. The patient has undergone multiple transfusions and biopsies to manage their leukemia and related complications. Their medication list includes antifungal treatments, antibiotics, and diabetes management drugs. The patient's condition is further complicated by a history of tobacco use and episodes of hyponatremia.
+
+Patient #10395651:
+This patient suffers from severe malnutrition and multiple secondary malignant neoplasms affecting lymph nodes and other sites. They have a history of chronic anemia and anxiety disorder. Procedures have focused on nutritional support and diagnostic excisions. The patient is also managing hypertension and dysphagia. Their medication regimen includes treatments for anxiety, pain, and anticoagulation, reflecting their complex medical needs.
+
+2. Selection of the Most Suitable Patient:
+
+Patient #10588973 is the most plausible candidate for receiving H02A. This patient is dealing with acute myeloid leukemia, a condition that may benefit from corticosteroids like those in the H02A category, especially for managing inflammation or specific complications related to their cancer treatment. Additionally, their history of pancytopenia and hyponatremia suggests a complex clinical picture where H02A might be considered to address specific symptoms or complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10588973:
+First visit:
+Original diagnoses: [@Acute myeloid leukemia, without mention of having achieved remission@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Osteoporosis, unspecified@, @Anemia in neoplastic disease@]
+New diagnoses: [@Unspecified disorder of autonomic nervous system@]
+Original procedures: [@Injection or infusion of immunoglobulin@, @Transfusion of packed cells@, @Transfusion of platelets@]
+New procedures: [@Central venous pressure monitoring@]
+Original medications: [J02A, D06B, R05D, J01M, D04A, N05A, N03A, J01D, A10A, A01A, A02B, A12C, N02B, B01A]
+New medications: [H02A, L04A]
+
+Second visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Pancytopenia@, @Acute myeloid leukemia, without mention of having achieved remission@, @Hyposmolality and/or hyponatremia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Esophageal reflux@, @Personal history of tobacco use@]
+New diagnoses: [@Takotsubo syndrome@]
+Original procedures: [@Closed [percutaneous] [needle] biopsy of lung@, @Closed [endoscopic] biopsy of bronchus@, @Transfusion of packed cells@]
+New procedures: [@Ultrasonography of Right Jugular Veins, Intravascular@]
+Original medications: [J02A, D06B, B02B, J01C, J01M, D04A, N03A, A10A, A07A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [H02A, C03X]
+
+Third visit:
+Original diagnoses: [@Fever@, @Acute myeloid leukemia, without mention of having achieved remission@, @Splenomegaly@, @Dermatitis due to drugs and medicines taken internally@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Mitral valve insufficiency and aortic valve insufficiency@]
+Original procedures: [@Transfusion of packed cells@]
+New procedures: [@Open heart valvuloplasty of tricuspid valve without replacement@]
+Original medications: [L01X, J02A, D06B, D10A, J01M, D04A, N03A, A04A, A10A, A02B, N02A, A12C, A06A]
+New medications: [H02A, M03A]
+---

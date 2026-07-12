@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N06D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N06D.
+- We also have a list of medical variables possibly associated with N06D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Other disorders of bone and cartilage@, @Contusion of orbital tissues@, @Contusion of knee@, @Dementia with lewy bodies@, @Senile dementia, uncomplicated@, @Other persistent mental disorders due to conditions classified elsewhere@, @Dementia in conditions classified elsewhere with behavioral disturbance@, @Macroglobulinemia@].
+Procedures: [@Suprapubic prostatectomy@, @Bilateral repair of femoral hernia with graft or prosthesis@, @Revision of hip replacement, femoral component@, @Other reconstruction of other facial bone@, @Other operations on lacrimal system@, @Other eyelid repair@, @Percutaneous aspiration of prostate@, @Other destruction of lesion of small intestine, except duodenum@, @Closed reduction of fracture without internal fixation, femur@, @Other transurethral prostatectomy@].
+Medications: [G03X, N06B, L01A, L02B, R03D, N04B, N05A, C03A, N06A, B01A, A06A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #19568:
+First visit
+Diagnoses: [@Spontaneous bacterial peritonitis@, @Acute kidney failure, unspecified@, @Malignant ascites@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of kidney, except pelvis@, @Pressure ulcer, lower back@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Acidosis@, @Coma@, @Esophageal reflux@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Fiber-optic bronchoscopy@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@]
+Medications: [A04A, J01C, J01D, N05A, C01C, A10A, N06A, N05C, A07A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage complicating a procedure@, @Malignant neoplasm of main bronchus@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Esophageal reflux@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@, @Endoscopic excision or destruction of lesion or tissue of bronchus@, @Fiber-optic bronchoscopy@]
+Medications: [R05D, J01D, N01A, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #7804:
+First visit
+Diagnoses: [@Acute combined systolic and diastolic heart failure@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Retention of urine, unspecified@, @Paroxysmal ventricular tachycardia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Cardiac arrest@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Aortocoronary bypass status@, @Percutaneous transluminal coronary angioplasty status@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Other specified forms of chronic ischemic heart disease@, @Anemia in chronic kidney disease@, @Subendocardial infarction, subsequent episode of care@]
+Procedures: [@Implantation of cardiac resynchronization defibrillator, total system [CRT-D]@, @Other electric countershock of heart@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Insertion of indwelling urinary catheter@, @Cardiopulmonary resuscitation, not otherwise specified@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [D06B, G04C, C01A, C01D, B02B, C01B, C02D, J01D, C09A, C01C, R01A, J01M, N01A, A10A, N05C, R03A, C10A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute on chronic combined systolic and diastolic heart failure@, @End stage renal disease@, @Bacteremia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute kidney failure, unspecified@, @Hyposmolality and/or hyponatremia@, @Congestive heart failure, unspecified@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Atherosclerosis of native arteries of the extremities, unspecified@, @Other specified gastritis, without mention of hemorrhage@, @Cardiac pacemaker in situ@, @Automatic implantable cardiac defibrillator in situ@, @Other specified forms of chronic ischemic heart disease@, @Aortocoronary bypass status@, @Long-term (current) use of anticoagulants@, @Personal history of tobacco use@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@]
+Medications: [M03B, C03A, C03D, B03B, C01D, B02B, A04A, C02D, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #17336:
+First visit
+Diagnoses: [@Pulmonary collapse@, @Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Late effect of fracture of lower extremities@, @Late effects of motor vehicle accident@]
+Procedures: [@Graft of muscle or fascia@, @Other skin graft to other sites@, @Other repair of abdominal wall@, @Removal of implanted devices from bone, other bones@, @Local excision of lesion or tissue of bone, femur@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Application of pressure dressing@]
+Medications: [A07E, D04A, J01C, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Closed fracture of shaft of femur@, @Closed fracture of lumbar vertebra without mention of spinal cord injury@, @Motor vehicle traffic accident due to loss of control, without collision on the highway, injuring driver of motor vehicle other than motorcycle@]
+Procedures: [@Open reduction of fracture with internal fixation, femur@, @Open reduction of fracture with internal fixation, radius and ulna@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Debridement of open fracture site, radius and ulna@, @Other myectomy@, @Bone graft, radius and ulna@, @Tendon transfer or transplantation@, @Colostomy, not otherwise specified@, @Other local excision or destruction of vulva and perineum@, @Application of external fixator device, radius and ulna@, @Other skin graft to other sites@, @Injection or infusion of other therapeutic or prophylactic substance@, @Rigid proctosigmoidoscopy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R05D, C02A, N07B, D10A, S01E, D06A, B02B, D04A, J01C, N05B, N01A, A10A, R03A, A07A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N06D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N06D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N06D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N06D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #19568:**
+  - **First Visit:** This patient presents with severe systemic issues, including spontaneous bacterial peritonitis and acute kidney failure, alongside multiple malignancies affecting the lung and kidney. The patient's condition is critical, involving septic shock and severe sepsis, necessitating intensive respiratory support and invasive monitoring. The medication regimen includes antibiotics, antipsychotics, and cardiovascular support drugs.
+  - **Second Visit:** The patient experiences complications from surgical procedures, including hemorrhage and reactions to operations. The respiratory issues persist, requiring continued mechanical ventilation and bronchoscopic interventions. The medication profile remains focused on managing pain, infection, and cardiovascular stability.
+
+- **Patient #7804:**
+  - **First Visit:** This patient suffers from severe cardiac and renal conditions, including acute heart failure and end-stage renal disease. There is a history of cardiac interventions, such as bypass surgery and angioplasty, and the patient experiences urinary complications and infections. The treatment involves advanced cardiac devices and broad-spectrum medications for heart and kidney support.
+  - **Second Visit:** The patient's condition remains complex, with acute exacerbations of heart failure and persistent renal failure. Infections, including resistant strains, complicate the clinical picture. The patient continues to receive comprehensive cardiac and renal management, with a focus on infection control and electrolyte balance.
+
+- **Patient #17336:**
+  - **First Visit:** This patient deals with complications from previous trauma, including pulmonary collapse and infections following surgery. The treatment involves surgical interventions for bone and tissue repair, supported by antibiotics and pain management.
+  - **Second Visit:** The patient experiences fractures from a motor vehicle accident, requiring extensive orthopedic surgeries and prolonged mechanical ventilation. The focus is on surgical stabilization and recovery, with supportive care for pain and infection prevention.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #19568
+- **Reasoning:** This patient presents with severe systemic issues, including multiple malignancies and complications from surgical procedures. The presence of cognitive decline or mental disorders, potentially associated with the target medication N06D, could justify its use. The patient's complex clinical picture and the need for comprehensive management make them a plausible candidate for N06D.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19568:
+First visit:
+Original diagnoses: [@Spontaneous bacterial peritonitis@, @Acute kidney failure, unspecified@, @Malignant ascites@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of kidney, except pelvis@, @Pressure ulcer, lower back@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Acidosis@, @Coma@, @Esophageal reflux@]
+New diagnoses: [@Dementia in conditions classified elsewhere without behavioral disturbance@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Fiber-optic bronchoscopy@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [A04A, J01C, J01D, N05A, C01C, A10A, N06A, N05C, A07A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N06D, N06B]
+
+Second visit:
+Original diagnoses: [@Hemorrhage complicating a procedure@, @Malignant neoplasm of main bronchus@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Esophageal reflux@]
+New diagnoses: [@Senile dementia, uncomplicated@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@, @Endoscopic excision or destruction of lesion or tissue of bronchus@, @Fiber-optic bronchoscopy@]
+New procedures: []
+Original medications: [R05D, J01D, N01A, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [N06D, N06B]
+---

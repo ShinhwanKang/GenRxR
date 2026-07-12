@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03C.
+- We also have a list of medical variables possibly associated with C03C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Mitral stenosis with insufficiency@, @Rupture of chordae tendineae@, @Disorders of diaphragm@, @Acute glomerulonephritis with other specified pathological lesion in kidney@, @Other severe protein-calorie malnutrition@, @Other hyperalimentation@, @Other specified hypersensitivity angiitis@, @Other digestive system complications@, @Other bilateral bundle branch block@, @Psychophysical visual disturbances@].
+Procedures: [@Cardioplegia@, @Other operations on heart and pericardium@, @Open heart valvuloplasty of tricuspid valve without replacement@, @Endarterectomy, aorta@, @Trocar cholecystostomy@, @Total esophagectomy@, @Open and other replacement of tricuspid valve with tissue graft@, @Endarterectomy, abdominal arteries@, @Dermal regenerative graft@, @Other lobectomy of lung@].
+Medications: [C03B, A06A, C03X, P02B, M01C, C07A, C03D, N07A, B05C, A01A, A12B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #11932:
+First visit
+Diagnoses: [@Other septicemia due to gram-negative organisms@, @Acute kidney failure, unspecified@, @Septic shock@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Mitral valve disorders@, @Cirrhosis of liver without mention of alcohol@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Acidosis@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Severe sepsis@, @Candidiasis of other urogenital sites@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [C03D, D01A, R05C, A03F, C01C, R01A, A10A, N06A, R03A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cellulitis and abscess of neck@, @Other pulmonary insufficiency, not elsewhere classified@, @Stridor@, @Congestive heart failure, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Mitral valve disorders@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Thrombocytopenia, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anemia, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [D10A, B03B, J01C, N01A, R03A, A07A, A12A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #25403:
+First visit
+Diagnoses: [@Single liveborn, born in hospital, delivered by cesarean section@, @Respiratory distress syndrome in newborn@, @Neonatal jaundice associated with preterm delivery@, @Other preterm infants, 1,000-1,249 grams@, @27-28 completed weeks of gestation@, @Primary apnea of newborn@, @Anemia of prematurity@, @Retrolental fibroplasia@, @Hemangioma of other sites@, @Hemangioma of skin and subcutaneous tissue@, @Cutaneous hemorrhage of fetus or newborn@, @Ostium secundum type atrial septal defect@, @Observation for suspected infectious condition@, @Routine or ritual circumcision@, @Need for prophylactic vaccination and inoculation against viral hepatitis@, @Other specified vaccinations against streptococcus pneumoniae [pneumococcus]@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other oxygen enrichment@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@, @Other phototherapy@, @Umbilical vein catheterization@, @Circumcision@, @Prophylactic administration of vaccine against other diseases@, @Administration of diphtheria-tetanus-pertussis, combined@, @Administration of poliomyelitis vaccine@, @Prophylactic vaccination against influenza@]
+Medications: [D10A, D06A, J01C, A07A, A12B, N02B, B01A, A06A]
+
+Patient #24745:
+First visit
+Diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @Cardiac arrest@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Cardiac complications, not elsewhere classified@, @Congestive heart failure, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Other revision of vascular procedure@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [A03B, V03A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Cardiac arrest@, @Anoxic brain damage@, @Unspecified pleural effusion@, @End stage renal disease@, @Diastolic heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Cellulitis and abscess of leg, except foot@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Diarrhea@, @Polyneuropathy in diabetes@, @Aftercare for healing traumatic fracture of other bone@, @History of fall@, @Long-term (current) use of insulin@, @Redundant prepuce and phimosis@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Venous catheterization, not elsewhere classified@, @Hemodialysis@, @Thoracentesis@, @Percutaneous (endoscopic) jejunostomy [PEJ]@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Cardiopulmonary resuscitation, not otherwise specified@, @Arteriography of femoral and other lower extremity arteries@, @Procedure on single vessel@, @Procedure on two vessels@, @Insertion of one vascular stent@, @Infusion of vasopressor agent@]
+Medications: [A07D, D11A, J01F, A03B, V03A, C08C, C01D, B02B, D04A, A02A, J01C, N05A, C01C, N01A, A10A, N05C, C10A, A07A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #11932:**
+During the first visit, this patient presented with severe systemic infections, including septicemia and septic shock, which led to acute kidney failure and severe sepsis. The patient also had chronic conditions such as congestive heart failure, mitral valve disorders, and uncontrolled type II diabetes. Treatment included venous catheterization and blood transfusions, with a medication regimen addressing heart failure, diabetes, and electrolyte imbalances. In the second visit, the patient continued to experience heart failure and mitral valve issues, alongside new respiratory complications like stridor and pulmonary insufficiency. The patient's hypertension and atrial fibrillation were managed with medications, and mechanical ventilation was required for respiratory support.
+
+**Patient #25403:**
+This newborn was delivered via cesarean section and faced multiple complications associated with prematurity, such as respiratory distress syndrome, neonatal jaundice, and anemia. The infant required intensive respiratory support, including mechanical ventilation and oxygen therapy, and received vaccinations and nutritional support. The presence of an atrial septal defect was noted, and the infant underwent routine procedures like circumcision.
+
+**Patient #24745:**
+The first visit for this patient involved severe cardiac and renal issues, including cardiac arrest and end-stage renal disease, necessitating dialysis and cardiac catheterization. The patient had a history of diabetes and coronary artery disease, which were managed with medications. During the second visit, the patient experienced complications from atherosclerosis and heart failure, alongside new issues like anoxic brain damage and pleural effusion. Treatment included vascular interventions and intensive care procedures, with a focus on managing diabetes and heart conditions.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: Patient #11932**
+
+**Reasoning:** Patient #11932 is the most suitable candidate for receiving C03C due to the presence of congestive heart failure and mitral valve disorders, which are relevant conditions for considering diuretics like C03C. The patient’s history of hypertension also supports the potential benefit of this medication.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #11932:
+
+First visit:
+Original diagnoses: [@Other septicemia due to gram-negative organisms@, @Acute kidney failure, unspecified@, @Septic shock@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Mitral valve disorders@, @Cirrhosis of liver without mention of alcohol@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Acidosis@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Severe sepsis@, @Candidiasis of other urogenital sites@]
+New diagnoses: [@Mitral stenosis with insufficiency@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: [@Other operations on heart and pericardium@]
+Original medications: [C03D, D01A, R05C, A03F, C01C, R01A, A10A, N06A, R03A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03C, C03B]
+
+Second visit:
+Original diagnoses: [@Cellulitis and abscess of neck@, @Other pulmonary insufficiency, not elsewhere classified@, @Stridor@, @Congestive heart failure, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Mitral valve disorders@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Thrombocytopenia, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anemia, unspecified@]
+New diagnoses: [@Other bilateral bundle branch block@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Cardioplegia@]
+Original medications: [D10A, B03B, J01C, N01A, R03A, A07A, A12A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03C, C03X]
+
+---

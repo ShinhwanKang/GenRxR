@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03X.
+- We also have a list of medical variables possibly associated with C03X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Alcohol dependence with intoxication, unspecified@, @Other amnesia@, @Cocaine use, unspecified, uncomplicated@, @Disease of pericardium, unspecified@, @Traumatic subdural hemorrhage without loss of consciousness, initial encounter@, @Patient's noncompliance with dietary regimen@, @Dilated cardiomyopathy@, @Adverse effect of loop [high-ceiling] diuretics, initial encounter@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Acute on chronic systolic heart failure@].
+Procedures: [@Removal of Infusion Device from Heart, Percutaneous Approach@, @Insertion of Defibrillator Lead into Right Atrium, Percutaneous Approach@, @Supplement Mitral Valve with Synthetic Substitute, Percutaneous Approach@, @Pulmonary artery wedge monitoring@, @Insertion of Defibrillator Generator into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Defibrillator Lead into Right Ventricle, Percutaneous Approach@, @Cardiopulmonary resuscitation, not otherwise specified@, @Right heart cardiac catheterization@, @Destruction of Conduction Mechanism, Percutaneous Approach@, @Closed (percutaneous) [needle] biopsy of liver@].
+Medications: [C03D, C03B, H02A, C02D, C01C, C02A, B05C, C01A, S01E, D11A, C03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10004990:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Hyperkalemia@, @Nephropathy induced by other drugs, medicaments and biological substances@, @Adverse effect of other systemic antibiotics, initial encounter@, @Patient room in hospital as the place of occurrence of the external cause@, @Essential (primary) hypertension@, @Localized edema@]
+Procedures: [@Drainage of Left Upper Lung Lobe, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+Medications: [P01A, J01E, A10A, A02A, A12C, B01A, A06A]
+
+Patient #10124346:
+First visit
+Diagnoses: [@Orthostatic hypotension@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Dysuria@, @Personal history, urinary (tract) infection@, @Unspecified acquired hypothyroidism@, @Other specified forms of chronic ischemic heart disease@, @Other and unspecified angina pectoris@]
+Procedures: [@Coronary arteriography using two catheters@]
+Medications: [G04B, H03A, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Urinary tract infection, site not specified@, @Other and unspecified Escherichia coli [E. coli]@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Unspecified acquired hypothyroidism@, @Pure hypercholesterolemia@, @Memory loss@, @Depressive disorder, not elsewhere classified@, @Anemia, unspecified@, @Unspecified hearing loss@, @Insomnia, unspecified@, @Other acquired absence of organ@, @Personal history, urinary (tract) infection@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [G04B, H03A, J01M, C09A, A12B, C10A, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Other complications due to other cardiac device, implant, and graft@, @Intermediate coronary syndrome@, @Urinary tract infection, site not specified@, @Chronic systolic heart failure@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Percutaneous transluminal coronary angioplasty status@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Percutaneous transluminal coronary angioplasty [PTCA]@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+Medications: [C01D, H03A, J01M, C10A, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+
+Patient #10063770:
+First visit
+Diagnoses: [@Liver cell carcinoma@, @Acute posthemorrhagic anemia@, @Chronic viral hepatitis B without delta-agent@, @Unspecified cirrhosis of liver@, @Contact with and (suspected) exposure to COVID-19@, @Age-related osteoporosis without current pathological fracture@, @Other disorders of phosphorus metabolism@, @Hypocalcemia@]
+Procedures: [@Transplantation of Liver, Allogeneic, Open Approach@]
+Medications: [N01A, N02A, A12C]
+Second visit
+Diagnoses: [@Obstruction of bile duct@, @Personal history of other infectious and parasitic diseases@, @Personal history of nicotine dependence@, @Contact with and (suspected) exposure to COVID-19@, @Long term (current) use of aspirin@]
+Procedures: [@Dilation of Common Bile Duct with Intraluminal Device, Via Natural or Artificial Opening Endoscopic@, @Fluoroscopy of Bile Ducts using Low Osmolar Contrast@]
+Medications: [A12A, A12C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10004990:**
+This patient is experiencing acute kidney failure, which is accompanied by high potassium levels and drug-induced nephropathy. They also have essential hypertension and localized edema. The patient has undergone a diagnostic drainage procedure for the left upper lung lobe. Their medication regimen includes treatments for infections, diabetes, gastrointestinal issues, and blood clot prevention. The presence of hypertension and edema suggests a potential benefit from diuretics, but the acute kidney failure complicates this consideration.
+
+**Patient #10124346:**
+During the first visit, this patient presented with orthostatic hypotension, acute kidney failure, and coronary artery disease, with a history of coronary angioplasty. They also have hypothyroidism and a history of urinary tract infections. The second visit revealed a subendocardial infarction and chronic ischemic heart disease, along with memory loss and hypercholesterolemia. By the third visit, the patient developed chronic heart failure and complications from cardiac devices. The progression to heart failure and coronary issues makes them a candidate for medications addressing fluid overload, such as diuretics.
+
+**Patient #10063770:**
+This patient has liver cell carcinoma, chronic hepatitis B, and cirrhosis, with a history of liver transplantation. They also have osteoporosis and metabolic disorders. The second visit included bile duct obstruction and a history of nicotine dependence. Their treatment includes pain management and supplements. The liver conditions and transplant history make diuretic use risky due to potential fluid balance issues.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10124346** is the most suitable candidate for receiving C03X. The progression to chronic heart failure and coronary artery disease indicates potential benefits from diuretics to manage fluid overload and reduce cardiac workload. The presence of heart failure and coronary complications aligns with the conditions where C03X might be beneficial.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10124346:
+
+First visit:
+Original diagnoses: [@Orthostatic hypotension@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Dysuria@, @Personal history, urinary (tract) infection@, @Unspecified acquired hypothyroidism@, @Other specified forms of chronic ischemic heart disease@, @Other and unspecified angina pectoris@]
+New diagnoses: [@Orthostatic hypotension@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Dysuria@, @Personal history, urinary (tract) infection@, @Unspecified acquired hypothyroidism@, @Other specified forms of chronic ischemic heart disease@, @Other and unspecified angina pectoris@]
+Original procedures: [@Coronary arteriography using two catheters@]
+New procedures: [@Coronary arteriography using two catheters@]
+Original medications: [G04B, H03A, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+New medications: [C03X, G04B, H03A, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+
+Second visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Urinary tract infection, site not specified@, @Other and unspecified Escherichia coli [E. coli]@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Unspecified acquired hypothyroidism@, @Pure hypercholesterolemia@, @Memory loss@, @Depressive disorder, not elsewhere classified@, @Anemia, unspecified@, @Unspecified hearing loss@, @Insomnia, unspecified@, @Other acquired absence of organ@, @Personal history, urinary (tract) infection@, @Personal history of malignant neoplasm of large intestine@]
+New diagnoses: [@Subendocardial infarction, initial episode of care@, @Urinary tract infection, site not specified@, @Other and unspecified Escherichia coli [E. coli]@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Unspecified acquired hypothyroidism@, @Pure hypercholesterolemia@, @Memory loss@, @Depressive disorder, not elsewhere classified@, @Anemia, unspecified@, @Unspecified hearing loss@, @Insomnia, unspecified@, @Other acquired absence of organ@, @Personal history, urinary (tract) infection@, @Personal history of malignant neoplasm of large intestine@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+New procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Original medications: [G04B, H03A, J01M, C09A, A12B, C10A, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+New medications: [C03X, G04B, H03A, J01M, C09A, A12B, C10A, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+
+Third visit:
+Original diagnoses: [@Other complications due to other cardiac device, implant, and graft@, @Intermediate coronary syndrome@, @Urinary tract infection, site not specified@, @Chronic systolic heart failure@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Percutaneous transluminal coronary angioplasty status@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Depressive disorder, not elsewhere classified@]
+New diagnoses: [@Other complications due to other cardiac device, implant, and graft@, @Intermediate coronary syndrome@, @Urinary tract infection, site not specified@, @Chronic systolic heart failure@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Percutaneous transluminal coronary angioplasty status@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Depressive disorder, not elsewhere classified@, @Acute on chronic systolic heart failure@]
+Original procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Percutaneous transluminal coronary angioplasty [PTCA]@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+New procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Percutaneous transluminal coronary angioplasty [PTCA]@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+Original medications: [C01D, H03A, J01M, C10A, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+New medications: [C03X, C01D, H03A, J01M, C10A, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+---

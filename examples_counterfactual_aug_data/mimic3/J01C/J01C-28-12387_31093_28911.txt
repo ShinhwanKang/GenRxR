@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01C.
+- We also have a list of medical variables possibly associated with J01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Extreme immaturity, 500-749 grams@, @Neonatal hypoglycemia@, @Intraventricular hemorrhage, grade I@, @Other hemochromatosis@, @Hemolytic disease of fetus or newborn due to other and unspecified isoimmunization@, @Twin birth, mate liveborn, born in hospital, delivered without mention of cesarean section@, @Other multiple birth (three or more), mates all liveborn, born in hospital, delivered by cesarean section@, @Other preterm infants, 1,500-1,749 grams@, @Traumatic subcutaneous emphysema@, @Closed fracture of patella@].
+Procedures: [@Dermal regenerative graft@, @Incision and drainage of scrotum and tunica vaginalis@, @Excision of other bile duct@, @Other local excision or destruction of lesion of joint, ankle@, @Excision of inguinal lymph node@, @Other repair of stomach@, @Re-entry operation (aorta)@, @Scarification of pleura@, @Other incision of perirenal or periureteral tissue@, @Other excision of common duct@].
+Medications: [V04C, A16A, A12C, A07A, D01A, P02B, M01C, M03A, J04A, B05C, A07D].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #12387:
+First visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Ulcer of heel and midfoot@, @Atrial fibrillation@, @Chronic kidney disease, unspecified@, @Congestive heart failure, unspecified@, @Other specified disease of white blood cells@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Osteoporosis, unspecified@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Transfusion of other serum@, @Transfusion of packed cells@]
+Medications: [C08C, C09A, N06A, C10A, C03C, N02A, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Acute respiratory failure@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Other and unspecified angina pectoris@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Gout, unspecified@, @Other specified disorders resulting from impaired renal function@, @Coronary atherosclerosis of native coronary artery@, @Anemia, unspecified@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [M04A, C08C, D07A, C02D, C09A, R01A, R03A, C10A, C07A, A01A, B01A, A06A, A02B]
+
+Patient #31093:
+First visit
+Diagnoses: [@Malignant neoplasm of upper lobe, bronchus or lung@, @Human immunodeficiency virus [HIV] disease@, @Other specified diseases of pericardium@, @Cardiac tamponade@, @Enlargement of lymph nodes@, @Tachycardia, unspecified@]
+Procedures: [@Right heart cardiac catheterization@, @Pericardiocentesis@, @Injection or infusion of cancer chemotherapeutic substance@, @Diagnostic ultrasound of heart@]
+Medications: [L01X, R05D, J05A, M01A, N07B, C01E, D01A, A04A, N05A, N05B, R01A, R03A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of pleura@, @Malignant neoplasm of other parts of bronchus or lung@, @Secondary malignant neoplasm of brain and spinal cord@, @Hyposmolality and/or hyponatremia@, @Asthma, unspecified type, with (acute) exacerbation@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Depressive disorder, not elsewhere classified@, @Anemia, unspecified@]
+Procedures: [@Transpleural thoracoscopy@, @Injection into thoracic cavity@, @Insertion of intercostal catheter for drainage@, @Thoracentesis@, @Other radiotherapeutic procedure@]
+Medications: [R05D, R05C, B03B, A04A, J01D, N05A, N05B, R01A, J01M, N06A, N05C, R03A, A07A, C03C, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #28911:
+First visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Acute kidney failure, unspecified@, @Other and unspecified alcohol dependence, unspecified@, @Unspecified essential hypertension@, @Iron deficiency anemia secondary to blood loss (chronic)@]
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@]
+Medications: [C09C, B03B, B02B, J01D, N05B, A12A, B05C, N02B, A02B]
+Second visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Bacteremia@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Other ascites@, @Unspecified essential hypertension@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, other streptococcus@]
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Venous catheterization, not elsewhere classified@]
+Medications: [A11D, B03B, J01D, A07A, A12B, C07A, B05C, A01A, A06A, A02B]
+Third visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Portal hypertension@, @Acute kidney failure, unspecified@, @Other and unspecified coagulation defects@, @Unspecified essential hypertension@, @Other and unspecified alcohol dependence, unspecified@, @Other specified disorders of stomach and duodenum@, @Thrombocytopenia, unspecified@, @Anemia, unspecified@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Central venous catheter placement with guidance@]
+Medications: [B03B, B02B, J01D, J01M, C07A, B05C, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #12387:**
+  - **First Visit:** This patient presents with a combination of cardiovascular and metabolic issues, including atrial fibrillation, coronary artery disease, and type II diabetes. They also have chronic kidney disease and anemia, likely related to gastrointestinal bleeding. Treatments include blood transfusions and medications for heart failure, hypertension, and diabetes.
+  - **Second Visit:** The patient's condition has progressed to include acute respiratory failure and urinary tract infections, possibly related to catheter use. The existing cardiovascular issues persist, with additional renal complications. The treatment focus remains on managing heart and kidney conditions, alongside addressing acute infections.
+
+- **Patient #31093:**
+  - **First Visit:** This patient is dealing with advanced cancer, affecting the lungs and potentially the heart, as indicated by cardiac tamponade. They also have HIV, which complicates their immune status. Treatments include chemotherapy and procedures to manage cardiac and respiratory complications.
+  - **Second Visit:** The cancer has metastasized to the pleura and brain, and the patient experiences electrolyte imbalances and asthma exacerbations. The treatment plan continues to focus on managing cancer and its complications, alongside supportive care for HIV and mental health.
+
+- **Patient #28911:**
+  - **First Visit:** This patient has severe liver disease due to alcohol use, leading to complications like esophageal varices and acute kidney failure. They also have hypertension and anemia. Treatment includes endoscopic procedures and medications for anemia and hypertension.
+  - **Second Visit:** The patient develops bacteremia and ascites, indicating worsening liver function and infection. Treatment involves managing these complications with procedures and antibiotics.
+  - **Third Visit:** The patient's liver disease remains severe, with additional complications like portal hypertension and coagulation defects. Treatments continue to focus on managing liver-related complications and maintaining hemodynamic stability.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #28911** is the most suitable candidate for receiving J01C. This patient has a history of bacteremia and streptococcal infections, which could warrant the use of J01C, an antibiotic, to manage or prevent further bacterial infections. The presence of liver disease and complications like esophageal varices also suggests a need for careful infection management.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #28911:
+First visit:
+Original diagnoses: [@Alcoholic cirrhosis of liver@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Acute kidney failure, unspecified@, @Other and unspecified alcohol dependence, unspecified@, @Unspecified essential hypertension@, @Iron deficiency anemia secondary to blood loss (chronic)@]
+New diagnoses: [@Bacteremia@]
+Original procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@]
+New procedures: []
+Original medications: [C09C, B03B, B02B, J01D, N05B, A12A, B05C, N02B, A02B]
+New medications: [J01C, A07A]
+
+Second visit:
+Original diagnoses: [@Alcoholic cirrhosis of liver@, @Bacteremia@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Other ascites@, @Unspecified essential hypertension@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, other streptococcus@]
+New diagnoses: []
+Original procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [A11D, B03B, J01D, A07A, A12B, C07A, B05C, A01A, A06A, A02B]
+New medications: [J01C]
+
+Third visit:
+Original diagnoses: [@Alcoholic cirrhosis of liver@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Portal hypertension@, @Acute kidney failure, unspecified@, @Other and unspecified coagulation defects@, @Unspecified essential hypertension@, @Other and unspecified alcohol dependence, unspecified@, @Other specified disorders of stomach and duodenum@, @Thrombocytopenia, unspecified@, @Anemia, unspecified@, @Other specified cardiac dysrhythmias@]
+New diagnoses: []
+Original procedures: [@Endoscopic excision or destruction of lesion or tissue of esophagus@, @Central venous catheter placement with guidance@]
+New procedures: []
+Original medications: [B03B, B02B, J01D, J01M, C07A, B05C, A12C, B01A, A06A, A02B]
+New medications: [J01C]
+---

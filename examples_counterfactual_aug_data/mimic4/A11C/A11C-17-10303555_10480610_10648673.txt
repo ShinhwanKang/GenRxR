@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A11C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A11C.
+- We also have a list of medical variables possibly associated with A11C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic kidney disease, Stage V@, @Systemic lupus erythematosus, unspecified@, @Body mass index [BMI] 60.0-69.9, adult@, @Family history of stroke (cerebrovascular)@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Encounter for therapeutic drug monitoring@, @Auditory hallucinations@, @Malignant neoplasm of thyroid gland@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Above knee amputation status@].
+Procedures: [@Excision of Left Sphenoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Right Maxillary Sinus, Percutaneous Endoscopic Approach@, @Excision of Left Ethmoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Right Ethmoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Left Maxillary Sinus, Percutaneous Endoscopic Approach@, @Excision of Right Sphenoid Sinus, Percutaneous Endoscopic Approach@, @Excision of Nasal Turbinate, Percutaneous Endoscopic Approach, Diagnostic@, @Systemic Nuclear Medicine Therapy of Thyroid using Iodine 131 (I-131)@, @Other surgical occlusion of vessels, upper limb vessels@, @Extirpation of Matter from Upper Artery, Open Approach@].
+Medications: [V03A, P01B, L04A, D06A, H05B, B03A, C08C, C07A, A07E, C01B, H04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10303555:
+First visit
+Diagnoses: [@Acute alcoholic hepatitis@, @Hepatorenal syndrome@, @Acute kidney failure, unspecified@, @Jaundice, unspecified, not of newborn@, @Urinary tract infection, site not specified@, @Esophageal varices without mention of bleeding@, @Portal hypertension@, @Other and unspecified coagulation defects@, @Hyposmolality and/or hyponatremia@, @Other ascites@, @Anemia of other chronic disease@, @Alcohol abuse, continuous@, @Backache, unspecified@, @Oliguria and anuria@, @Leukocytosis, unspecified@]
+Procedures: [@Alcohol detoxification@, @Enteral infusion of concentrated nutritional substances@, @Other endoscopy of small intestine@, @Percutaneous abdominal drainage@]
+Medications: [H01C, A05A, V03A, B02B, C01C, B03B, A07E, J01M, C01B, N05B, A12B, A04A, A02B, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Paralytic ileus@, @Hepatorenal syndrome@, @Hepatic encephalopathy@, @Acute and subacute necrosis of liver@, @Pneumonitis due to inhalation of food or vomitus@, @Pneumonia, organism unspecified@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Other ascites@, @Hyperosmolality and/or hypernatremia@, @Acute kidney failure, unspecified@, @Mixed acid-base balance disorder@, @Candidiasis of other urogenital sites@, @Other and unspecified coagulation defects@, @Other primary cardiomyopathies@, @Alcoholic cirrhosis of liver@, @Anemia, unspecified@, @Acute alcoholic hepatitis@, @Other and unspecified alcohol dependence, continuous@, @Constipation, unspecified@, @Hypopotassemia@, @Thrombocytopenia, unspecified@, @Hypoxemia@, @Encounter for palliative care@, @Do not resuscitate status@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Percutaneous abdominal drainage@, @Other endoscopy of small intestine@, @Rigid proctosigmoidoscopy@, @Central venous catheter placement with guidance@]
+Medications: [H01C, D01A, A03B, R05D, R05C, C01C, A03F, R01A, B03B, A07E, J01M, D04A, C01B, R03A, N05B, H04A, A12B, C03C, A04A, J01D, A07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10480610:
+First visit
+Diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Unspecified sleep apnea@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Total knee replacement@]
+Medications: [G02C, C03A, M01A, C08C, C09A, D04A, N03A, N05B, C10A, A04A, J01D, A02A, A12A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Pulmonary collapse@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Total knee replacement@]
+Medications: [C03A, C08C, C01B, N05B, C10A, A04A, J01D, A02A, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Compression of brain@, @Obesity, unspecified@, @Body mass index [BMI] 36.0-36.9, adult@, @Abnormal weight loss@, @Unsteadiness on feet@, @Hyperuricemia without signs of inflammatory arthritis and tophaceous disease@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, stage 2 (mild)@, @Presence of artificial knee joint, bilateral@, @Hyperlipidemia, unspecified@, @Personal history of nicotine dependence@, @Other constipation@, @Thrombocytopenia, unspecified@, @Encounter for screening for other viral diseases@]
+Procedures: [@Restriction of Intracranial Artery with Intraluminal Device, Percutaneous Approach@]
+Medications: [C02D, A02A, A12C, A06A]
+
+Patient #10648673:
+First visit
+Diagnoses: [@Unilateral primary osteoarthritis, left knee@, @Unspecified atrial fibrillation@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Nontoxic single thyroid nodule@, @Personal history of nicotine dependence@]
+Procedures: [@Replacement of Left Knee Joint with Synthetic Substitute, Cemented, Open Approach@]
+Medications: [A07A, A02A, A12A, N02A, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Unilateral primary osteoarthritis, right knee@, @Unspecified atrial fibrillation@, @Essential (primary) hypertension@, @Long term (current) use of antithrombotics/antiplatelets@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Presence of left artificial knee joint@, @Personal history of malignant neoplasm of cervix uteri@, @Personal history of irradiation@, @Other specified disorders of bone density and structure, unspecified site@]
+Procedures: [@Replacement of Right Knee Joint with Synthetic Substitute, Cemented, Open Approach@]
+Medications: [J01D, A02A, A12A, N02A, A12C, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A11C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A11C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A11C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A11C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10303555:**
+This patient presents with severe liver-related conditions, including acute alcoholic hepatitis and hepatorenal syndrome, alongside complications such as acute kidney failure and jaundice. The patient has undergone procedures like alcohol detoxification and nutritional infusions, indicating a critical state of health. The second visit reveals worsening conditions, including hepatic encephalopathy and septic shock, necessitating intensive care measures like central venous catheter placement. The ongoing issues with liver function and kidney failure suggest a complex medical profile, potentially benefiting from medications that address systemic complications.
+
+**Patient #10480610:**
+Initially, this patient deals with osteoarthrosis and cardiovascular issues like hypertension and hyperlipidemia, leading to a total knee replacement. The second visit shows a similar profile with the addition of pulmonary collapse, suggesting respiratory complications. By the third visit, the patient develops more complex conditions, including chronic kidney disease and obesity, alongside a history of nicotine dependence. The presence of kidney disease and cardiovascular issues could make this patient a candidate for medications targeting metabolic and renal health.
+
+**Patient #10648673:**
+This patient primarily struggles with osteoarthritis and atrial fibrillation, alongside hypertension and hyperlipidemia. The first visit involves knee replacement surgery, while the second visit adds a history of cancer and bone density issues. The patient's cardiovascular and metabolic conditions, combined with a history of thyroid issues, suggest a stable but complex health profile. The presence of thyroid and bone density concerns could align with the potential benefits of medications affecting systemic metabolic pathways.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10480610** is the most suitable candidate for receiving A11C. The presence of chronic kidney disease, cardiovascular issues, and obesity aligns with the medical variables associated with A11C, such as chronic kidney disease and metabolic concerns. The potential benefits of A11C in managing these conditions make this patient a plausible candidate.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10480610:
+
+First visit:
+Original diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Unspecified sleep apnea@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+New diagnoses: [@Chronic kidney disease, Stage V@, @Body mass index [BMI] 60.0-69.9, adult@]
+Original procedures: [@Total knee replacement@]
+New procedures: []
+Original medications: [G02C, C03A, M01A, C08C, C09A, D04A, N03A, N05B, C10A, A04A, J01D, A02A, A12A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+New medications: [A11C, L04A]
+
+Second visit:
+Original diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Pulmonary collapse@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+New diagnoses: [@Peripheral autonomic neuropathy in disorders classified elsewhere@]
+Original procedures: [@Total knee replacement@]
+New procedures: []
+Original medications: [C03A, C08C, C01B, N05B, C10A, A04A, J01D, A02A, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [A11C]
+
+Third visit:
+Original diagnoses: [@Compression of brain@, @Obesity, unspecified@, @Body mass index [BMI] 36.0-36.9, adult@, @Abnormal weight loss@, @Unsteadiness on feet@, @Hyperuricemia without signs of inflammatory arthritis and tophaceous disease@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, stage 2 (mild)@, @Presence of artificial knee joint, bilateral@, @Hyperlipidemia, unspecified@, @Personal history of nicotine dependence@, @Other constipation@, @Thrombocytopenia, unspecified@, @Encounter for screening for other viral diseases@]
+New diagnoses: [@Diabetes with renal manifestations, type I [juvenile type], uncontrolled@]
+Original procedures: [@Restriction of Intracranial Artery with Intraluminal Device, Percutaneous Approach@]
+New procedures: []
+Original medications: [C02D, A02A, A12C, A06A]
+New medications: [A11C, V03A]
+---

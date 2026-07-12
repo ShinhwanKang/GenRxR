@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C09C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C09C.
+- We also have a list of medical variables possibly associated with C09C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute venous embolism and thrombosis of axillary veins@, @Struck accidentally by falling object@, @Acute post-thoracotomy pain@, @Closed fracture of unspecified part of upper end of humerus@, @Other accident caused by striking against or being struck accidentally by objects or persons@, @Secondary and unspecified malignant neoplasm of intrapelvic lymph nodes@, @Glaucoma stage, unspecified@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Malignant neoplasm of corpus uteri, except isthmus@, @Lupus erythematosus@].
+Procedures: [@Other enucleation of eyeball@, @Cervical esophagostomy@, @Replacement of any type pacemaker device with single-chamber device, not specified as rate responsive@, @Other excision of vessels, abdominal arteries@, @Thymectomy, not otherwise specified@, @Other and open repair of indirect inguinal hernia with graft or prosthesis@, @Removal of spinal neurostimulator lead(s)@, @Total ureterectomy@, @Other nonoperative measurements and examinations@, @Hip bearing surface, metal-on-polyethylene@].
+Medications: [M01C, H03B, A16A, C07A, C08C, C10A, C02A, G02C, R01B, C01D, G03C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7476:
+First visit
+Diagnoses: [@Staphylococcal septicemia, unspecified@, @Acute kidney failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Acute and subacute bacterial endocarditis@, @Ulcer of other part of foot@, @Subendocardial infarction, initial episode of care@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Atrial fibrillation@]
+Procedures: [@Other arthrotomy, hand and finger@, @Other arthrotomy, wrist@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [M01A, N07B, C05A, C08C, C01D, B02B, A07E, A02A, N05A, C09A, C01C, R01A, J01M, N01A, A10A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Ulcer of other part of foot@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Tobacco use disorder@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Old myocardial infarction@]
+Procedures: [@Other endoscopy of small intestine@]
+Medications: [A11C, C08C, A07E, D04A, N03A, C09A, J01M, N02A, N02B, A12C, A02B]
+
+Patient #23837:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Multiple sclerosis@, @Severe sepsis@, @Anemia, unspecified@, @Leukocytosis, unspecified@, @Hypovolemia@, @Carrier or suspected carrier of Methicillin resistant Staphylococcus aureus@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01C, A07A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Urinary tract infection, site not specified@, @Multiple sclerosis@, @Hypopotassemia@, @Severe sepsis@, @Anemia, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01C, J01M, A12A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #9791:
+First visit
+Diagnoses: [@Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Intermediate coronary syndrome@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Other specified cardiac dysrhythmias@, @Subendocardial infarction, subsequent episode of care@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Personal history of other diseases of circulatory system@, @Unspecified acquired hypothyroidism@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Transfusion of other serum@, @Transfusion of packed cells@]
+Medications: [C03D, S01E, N07A, C08C, H03A, A02A, C02D, C01C, N01A, A10A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Acute osteomyelitis, other specified sites@, @Disruption of external operation (surgical) wound@, @Atrial fibrillation@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Pure hypercholesterolemia@, @Unspecified disorder of kidney and ureter@, @Osteoporosis, unspecified@, @Long-term (current) use of anticoagulants@, @Infection with microorganisms resistant to penicillins@]
+Procedures: [@Local excision of lesion or tissue of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Graft of muscle or fascia@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [H03A, A02A, R01A, N01A, N06A, R03A, C10A, A07A, A12A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C09C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C09C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C09C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C09C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #7476:**
+During the first visit, this patient presented with several severe conditions, including staphylococcal septicemia, acute kidney failure, and bacterial endocarditis, alongside chronic issues like diabetes and atrial fibrillation. The treatments involved mechanical ventilation and cardiac monitoring. In the second visit, the patient showed signs of chronic conditions such as duodenal and gastric ulcers with bleeding, chronic airway obstruction, and hypertension. The presence of diabetes and atrial fibrillation persisted, indicating ongoing cardiovascular concerns. The patient's medication regimen included antihypertensives and anticoagulants, suggesting a focus on managing cardiovascular risks.
+
+**Patient #23837:**
+This patient experienced severe infections, including septicemia and septic shock, during both visits. They also have multiple sclerosis and anemia, with complications like hypovolemia and hypopotassemia. The treatment involved managing sepsis and electrolyte imbalances. The medication history indicates supportive care with nutritional supplements and antibiotics. The recurring infections and potential for cardiovascular strain due to sepsis suggest a complex clinical picture.
+
+**Patient #9791:**
+Initially, this patient dealt with significant cardiovascular issues such as coronary atherosclerosis, atrial fibrillation, and hypertension, alongside hyperlipidemia and benign prostatic hypertrophy. Surgical interventions included coronary artery bypass and other cardiac procedures. In the second visit, complications arose post-surgery, including infections and wound disruptions. The patient also had ongoing issues with cholesterol and hypertension, and a history of myocardial infarction. Medications focused on managing cholesterol, hypertension, and anticoagulation, indicating a high cardiovascular risk profile.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #9791** is the most plausible candidate for receiving C09C, an antihypertensive medication. This patient has a history of coronary artery disease, atrial fibrillation, hypertension, and hyperlipidemia, all of which could benefit from the addition of C09C to manage blood pressure and reduce cardiovascular risk. The patient's complex cardiovascular history makes them a suitable candidate for this medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #9791:
+First visit:
+Original diagnoses: [@Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Intermediate coronary syndrome@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Other specified cardiac dysrhythmias@, @Subendocardial infarction, subsequent episode of care@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Personal history of other diseases of circulatory system@, @Unspecified acquired hypothyroidism@]
+New diagnoses: [@Glaucoma stage, unspecified@]
+Original procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Transfusion of other serum@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [C03D, S01E, N07A, C08C, H03A, A02A, C02D, C01C, N01A, A10A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C09C]
+
+Second visit:
+Original diagnoses: [@Other postoperative infection@, @Acute osteomyelitis, other specified sites@, @Disruption of external operation (surgical) wound@, @Atrial fibrillation@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Pure hypercholesterolemia@, @Unspecified disorder of kidney and ureter@, @Osteoporosis, unspecified@, @Long-term (current) use of anticoagulants@, @Infection with microorganisms resistant to penicillins@]
+New diagnoses: []
+Original procedures: [@Local excision of lesion or tissue of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Graft of muscle or fascia@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [H03A, A02A, R01A, N01A, N06A, R03A, C10A, A07A, A12A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C09C]
+---

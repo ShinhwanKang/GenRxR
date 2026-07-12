@@ -1,0 +1,125 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01E.
+- We also have a list of medical variables possibly associated with C01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of one or more phalanges of foot@, @Closed fracture of eight or more ribs@, @Lyme Disease@, @Superficial injury of cornea@, @Assault by other and unspecified firearm@, @Closed fracture of shaft of clavicle@, @Other specified congenital anomalies of brain@, @Closed fracture of unspecified part of upper end of humerus@, @Injury to liver with open wound into cavity, laceration, unspecified@, @Accidental puncture or laceration of dura during a procedure@].
+Procedures: [@Other surgical occlusion of vessels, upper limb vessels@, @High-dose infusion interleukin-2 [IL-2]@, @Closed [percutaneous] [needle] biopsy of mediastinum@, @Other repair of nasal sinus@, @Refusion of dorsal and dorsolumbar spine, anterior column, anterior technique@, @Other incision of bone without division, other bones@, @Intravascular imaging, other specified vessel(s)@, @Intravascular imaging of intrathoracic vessels@, @Respiratory medication administered by nebulizer@, @Removal of spinal neurostimulator lead(s)@].
+Medications: [V04C, M01A, A16A, N02B, N07A, G03X, L01D, L01A, P03A, J01A, A03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #17299:
+First visit
+Diagnoses: [@Methicillin resistant Staphylococcus aureus septicemia@, @Acute kidney failure with lesion of tubular necrosis@, @Metabolic encephalopathy@, @Hyposmolality and/or hyponatremia@, @Acidosis@, @Urinary tract infection, site not specified@, @Chronic kidney disease, Stage IV (severe)@, @Other and unspecified hyperlipidemia@, @Anemia, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Hip joint replacement@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Personal history of tobacco use@, @Amphetamine or related acting sympathomimetic abuse, unspecified@, @Diarrhea@, @Alcohol abuse, continuous@, @Lumbago@, @Depressive disorder, not elsewhere classified@, @Disorders of magnesium metabolism@, @Hypopotassemia@, @Sepsis@]
+Procedures: [@Diagnostic ultrasound of heart@, @Central venous catheter placement with guidance@]
+Medications: [R06A, J05A, D11A, B03B, A04A, N05A, N03A, N05B, J01M, N06A, R03A, A07A, N02A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to internal joint prosthesis@, @Pressure ulcer, heel@, @Bacteremia@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Infection with microorganisms resistant to penicillins@, @Hip joint replacement@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Alcohol abuse, continuous@, @Opioid abuse, unspecified@]
+Procedures: [@Other arthrotomy, hip@, @Closed reduction of dislocation of hip@, @Arthrocentesis@, @Venous catheterization, not elsewhere classified@]
+Medications: [R06A, J05A, M01A, B03B, D04A, A04A, J01D, N05A, N03A, J01M, N06A, R03A, A07A, A12A, N02A, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Poisoning by benzodiazepine-based tranquilizers@, @Acute respiratory failure@, @Human immunodeficiency virus [HIV] disease@, @Other and unspecified alcohol dependence, continuous@, @Acute kidney failure, unspecified@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Other convulsions@, @Accidental poisoning by benzodiazepine-based tranquilizers@, @Major depressive affective disorder, single episode, severe, specified as with psychotic behavior@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [N06B, A11D, J05A, B03B, J01C, N05A, N03A, N05B, N06A, R03A, N02A, C07A, B05C, N02B, B01A, A06A, A02B]
+
+Patient #12834:
+First visit
+Diagnoses: [@Other iatrogenic hypotension@, @Acute kidney failure, unspecified@, @Alcoholic cirrhosis of liver@, @Hyperosmolality and/or hypernatremia@, @Hepatorenal syndrome@, @Acquired coagulation factor deficiency@, @Urinary tract infection, site not specified@, @Hepatic encephalopathy@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@]
+Medications: [G04B, D01A, C05A, B03B, B02B, C01B, C01C, N05B, J01M, N06A, A07A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Hemorrhage of gastrointestinal tract, unspecified@, @Other and unspecified coagulation defects@, @Other and unspecified alcohol dependence, unspecified@, @Compression of vein@, @Benign neoplasm of colon@, @Unspecified essential hypertension@]
+Procedures: [@Closed (percutaneous) [needle] biopsy of liver@, @Percutaneous abdominal drainage@, @Other endoscopy of small intestine@, @Colonoscopy@, @Venous catheterization, not elsewhere classified@]
+Medications: [C03D, B03B, B02B, D04A, J01C, N05B, J01M, N05C, C03C, N02A, A12B, B05C, A01A, A12C, A06A, A02B]
+
+Patient #20064:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Dissection of aorta, thoracic@, @Other complications due to heart valve prosthesis@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Iron deficiency anemia, unspecified@, @Unspecified essential hypertension@, @Abnormal coagulation profile@]
+Procedures: [@Open and other replacement of aortic valve@, @Revision of corrective procedure on heart@, @Other operations on vessels of heart@, @Extracorporeal circulation auxiliary to open heart surgery@, @Transfusion of packed cells@]
+Medications: [G04C, C09C, N07A, A03F, C08C, B02B, A02A, C02D, C09A, C01C, N01A, A10A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #17299:**
+- **First Visit:** This patient presents with a complex medical history, including severe kidney issues such as acute kidney failure and chronic kidney disease, alongside metabolic disturbances like hyposmolality and acidosis. The patient also has a history of infections, including MRSA septicemia and urinary tract infections, and is dealing with substance abuse issues, including alcohol and amphetamines. The presence of HIV infection and depressive disorders further complicates the clinical picture. Procedures included heart ultrasound and central venous catheter placement, indicating significant cardiovascular monitoring and support needs.
+- **Second Visit:** The patient continues to struggle with infections, now related to a hip joint prosthesis, and has developed bacteremia. Alcohol and opioid abuse persist, and the patient has undergone procedures related to hip joint issues, such as arthrotomy and hip dislocation reduction.
+- **Third Visit:** The clinical focus shifts to acute respiratory failure and complications from benzodiazepine poisoning, with ongoing HIV disease and alcohol dependence. The patient required mechanical ventilation, highlighting severe respiratory compromise.
+
+**Patient #12834:**
+- **First Visit:** This patient exhibits severe liver dysfunction, evidenced by alcoholic cirrhosis and hepatic encephalopathy, compounded by acute kidney failure and hepatorenal syndrome. The patient has coagulation issues and recurrent urinary tract infections. Procedures include nutritional support and abdominal drainage, suggesting significant gastrointestinal and fluid management needs.
+- **Second Visit:** The patient continues to deal with liver cirrhosis and gastrointestinal bleeding, with additional concerns of vein compression and hypertension. Procedures like liver biopsy and colonoscopy indicate ongoing investigation and management of gastrointestinal and hepatic conditions.
+
+**Patient #20064:**
+- **First Visit:** This patient has complex cardiovascular issues, including aortic valve disorders and complications from heart valve prosthesis. The presence of hypertension and anemia suggests a chronic cardiovascular burden. The patient has undergone significant cardiac procedures, including aortic valve replacement and extracorporeal circulation, indicating severe cardiac pathology requiring surgical intervention.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #20064** is the most plausible candidate for receiving C01E. This patient has significant cardiovascular issues, including aortic valve disorders and hypertension, which are relevant to the therapeutic effects of C01E, a cardiovascular medication. The potential benefits of C01E in managing such conditions make this patient a suitable candidate.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #20064:
+First visit:
+Original diagnoses: [@Aortic valve disorders@, @Dissection of aorta, thoracic@, @Other complications due to heart valve prosthesis@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Iron deficiency anemia, unspecified@, @Unspecified essential hypertension@, @Abnormal coagulation profile@]
+New diagnoses: [@Aortic valve disorders@, @Dissection of aorta, thoracic@, @Other complications due to heart valve prosthesis@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Iron deficiency anemia, unspecified@, @Unspecified essential hypertension@, @Abnormal coagulation profile@, @Closed fracture of shaft of clavicle@]
+Original procedures: [@Open and other replacement of aortic valve@, @Revision of corrective procedure on heart@, @Other operations on vessels of heart@, @Extracorporeal circulation auxiliary to open heart surgery@, @Transfusion of packed cells@]
+New procedures: [@Open and other replacement of aortic valve@, @Revision of corrective procedure on heart@, @Other operations on vessels of heart@, @Extracorporeal circulation auxiliary to open heart surgery@, @Transfusion of packed cells@, @Other surgical occlusion of vessels, upper limb vessels@]
+Original medications: [G04C, C09C, N07A, A03F, C08C, B02B, A02A, C02D, C09A, C01C, N01A, A10A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01E, G04C, C09C, N07A, A03F, C08C, B02B, A02A, C02D, C09A, C01C, N01A, A10A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+---

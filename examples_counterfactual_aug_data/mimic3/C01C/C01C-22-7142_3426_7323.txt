@@ -1,0 +1,150 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01C.
+- We also have a list of medical variables possibly associated with C01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Benign neoplasm of heart@, @Flail chest@, @Takotsubo syndrome@, @Toxic shock syndrome@, @Alcoholic fatty liver@, @Other specified disorders of the teeth and supporting structures@, @Closed fracture of scapula, unspecified part@, @Atrioventricular block, unspecified@, @Injury to diaphragm, without mention of open wound into cavity@, @Suicide and self-inflicted injury by hanging@].
+Procedures: [@Operations on other structures adjacent to valves of heart@, @Other repair of heart and pericardium@, @Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Open and other replacement of tricuspid valve with tissue graft@, @Other nonoperative replacements@, @Repair of fistula involving bladder and intestine@, @Other repair of esophagus@, @Other arthrotomy, shoulder@, @Repair of atrial septal defect with prosthesis, open technique@, @Other excision of pleura@].
+Medications: [B05C, A12C, C03X, V04C, A12A, A01A, N07A, N01A, M03A, J01A, A07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7142:
+First visit
+Diagnoses: [@Complications of transplanted liver@, @Abscess of liver@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Cholangitis@, @Other iatrogenic hypotension@, @Anemia, unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Long-term (current) use of other medications@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Percutaneous aspiration of liver@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [L04A, J01F, J01X, A07E, J01C, J01M, B05C, A01A, B01A, A02B]
+Second visit
+Diagnoses: [@Complications of transplanted liver@, @Malignant neoplasm of ascending colon@, @Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Abscess of liver@, @Unspecified septicemia@, @Embolism and thrombosis of other specified artery@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Other restorative surgery causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Ulcerative colitis, unspecified@]
+Procedures: [@Other revision of vascular procedure@, @Open and other right hemicolectomy@, @Arteriography of other intra-abdominal arteries@, @Closed (percutaneous) [needle] biopsy of liver@, @Parenteral infusion of concentrated nutritional substances@, @Pulmonary artery wedge monitoring@, @Incision of vessel, abdominal arteries@]
+Medications: [L04A, J05A, D10A, D07A, B02B, A07E, D04A, N05B, J01M, N01A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Hematoma complicating a procedure@, @Unspecified intestinal obstruction@, @Complications of transplanted liver@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Other small-to-large intestinal anastomosis@, @Exploratory laparotomy@, @Other gastrostomy@, @Biopsy of peritoneum@, @Reopening of recent laparotomy site@, @Transfusion of other serum@, @Transfusion of packed cells@, @Injection or infusion of oxazolidinone class of antibiotics@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [L04A, J01X, D01A, C05A, J01E, A07E, J01C, N06A, N05C, A12A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #3426:
+First visit
+Diagnoses: [@Cardiac arrest@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Coronary atherosclerosis of native coronary artery@, @Hypotension, unspecified@, @Acute kidney failure, unspecified@, @Anemia, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Unspecified glaucoma@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Other electric countershock of heart@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [C01A, R05C, R01A, R03A, C10A, C07A, B05C, A01A, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute kidney failure, unspecified@, @Pneumonia, organism unspecified@, @Hypovolemia@, @Chronic airway obstruction, not elsewhere classified@, @Severe sepsis@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anemia, unspecified@, @Peripheral vascular disease, unspecified@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [A10B, B03B, A07E, C09A, R01A, J01M, R03A, C10A, A07A, C07A, A01A, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Pneumonia, organism unspecified@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Cardiogenic shock@, @Acidosis@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Mitral valve disorders@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@]
+Procedures: [@Implant of pulsation balloon@, @Combined right and left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using two catheters@, @Aortography@, @Arteriography of cerebral arteries@]
+Medications: [M01A, A03B, B03B, C01D, A07E, C09A, N05B, R01A, J01M, A10A, N05C, C10A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #7323:
+First visit
+Diagnoses: [@Rheumatic heart failure (congestive)@, @Subendocardial infarction, initial episode of care@, @Calculus of gallbladder with acute cholecystitis, without mention of obstruction@, @Acute kidney failure, unspecified@, @Mitral valve insufficiency and aortic valve insufficiency@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Other and unspecified hyperlipidemia@, @Occlusion and stenosis of multiple and bilateral precerebral arteries without mention of cerebral infarction@]
+Procedures: [@Percutaneous aspiration of gallbladder@, @Venous catheterization, not elsewhere classified@]
+Medications: [D11A, H03A, C01D, J01C, N05A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #7142:**
+- **First Visit:** This patient has a complex medical history centered around liver complications, including liver abscesses and hepatitis B. They have undergone procedures like liver aspiration and transfusions, indicating severe liver dysfunction. The presence of anemia and a history of colon cancer suggest a fragile health state. Medications include immunosuppressants and antibiotics, reflecting ongoing infection management and post-transplant care.
+- **Second Visit:** The patient's condition has escalated with malignant neoplasms and septicemia, requiring surgical interventions like hemicolectomy and vascular revisions. This suggests a progression in cancer and infection management. The medication regimen includes antivirals and sedatives, indicating a need for comprehensive care.
+- **Third Visit:** The focus remains on managing complications from liver transplantation and cancer. Procedures like intestinal anastomosis and laparotomies are indicative of ongoing surgical interventions. The medication list suggests continued management of infections and post-surgical complications.
+
+**Patient #3426:**
+- **First Visit:** This patient presents with severe cardiac issues, including cardiac arrest and atrial fibrillation, alongside chronic conditions like diabetes and hypercholesterolemia. Procedures such as mechanical ventilation and electric countershock highlight critical cardiac interventions. The medication list includes cardiovascular drugs, reflecting a focus on heart health.
+- **Second Visit:** The patient experiences acute kidney failure and severe sepsis, requiring intensive care. Conditions like pneumonia and coronary artery disease persist, indicating a complex interplay of cardiac and infectious issues. Medications include antibiotics and antihypertensives, showing a need for broad-spectrum management.
+- **Third Visit:** The patient suffers from a subendocardial infarction and congestive heart failure, necessitating advanced cardiac procedures like balloon implants and catheterizations. The medication regimen continues to focus on cardiovascular and metabolic health, with the addition of diuretics and antipsychotics.
+
+**Patient #7323:**
+- **First Visit:** This patient has a history of rheumatic heart disease and recent myocardial infarction, coupled with gallbladder issues and acute kidney failure. Procedures focus on gallbladder management and vascular access. Medications include heart failure treatments and antibiotics, reflecting a need for both cardiac and infection control.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: Patient #3426**
+
+**Reasoning:** Patient #3426 is the most suitable candidate for C01C, which is typically used for cardiovascular conditions. This patient has a history of severe cardiac issues, including cardiac arrest, atrial fibrillation, and coronary artery disease, alongside episodes of heart failure and myocardial infarction. The potential benefits of C01C in managing heart conditions make this patient a plausible candidate for the medication.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #3426:
+
+**First visit:**
+- Original diagnoses: [@Cardiac arrest@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Coronary atherosclerosis of native coronary artery@, @Hypotension, unspecified@, @Acute kidney failure, unspecified@, @Anemia, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Unspecified glaucoma@]
+- New diagnoses: [@Atrioventricular block, unspecified@]
+- Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Other electric countershock of heart@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+- New procedures: [@Operations on other structures adjacent to valves of heart@]
+- Original medications: [C01A, R05C, R01A, R03A, C10A, C07A, B05C, A01A, A12C, B01A, A06A]
+- New medications: [C01C, C03X]
+
+**Second visit:**
+- Original diagnoses: [@Unspecified septicemia@, @Acute kidney failure, unspecified@, @Pneumonia, organism unspecified@, @Hypovolemia@, @Chronic airway obstruction, not elsewhere classified@, @Severe sepsis@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anemia, unspecified@, @Peripheral vascular disease, unspecified@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@]
+- New diagnoses: [@Takotsubo syndrome@]
+- Original procedures: [@Venous catheterization, not elsewhere classified@]
+- New procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@]
+- Original medications: [A10B, B03B, A07E, C09A, R01A, J01M, R03A, C10A, A07A, C07A, A01A, A12C, B01A, A06A]
+- New medications: [C01C, N07A]
+
+**Third visit:**
+- Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Pneumonia, organism unspecified@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Cardiogenic shock@, @Acidosis@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Mitral valve disorders@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@]
+- New diagnoses: [@Benign neoplasm of heart@]
+- Original procedures: [@Implant of pulsation balloon@, @Combined right and left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using two catheters@, @Aortography@, @Arteriography of cerebral arteries@]
+- New procedures: [@Open and other replacement of tricuspid valve with tissue graft@]
+- Original medications: [M01A, A03B, B03B, C01D, A07E, C09A, N05B, R01A, J01M, A10A, N05C, C10A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+- New medications: [C01C, B05C]
+
+---

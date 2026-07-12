@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01G).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01G.
+- We also have a list of medical variables possibly associated with J01G (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Acute alcoholic intoxication in alcoholism, unspecified@, @Family history of other mental and behavioral disorders@, @Family history of alcohol abuse and dependence@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Type 1 diabetes mellitus with ketoacidosis without coma@, @Subdural hemorrhage@, @Closed fracture of pubis@, @Unemployment@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@].
+Procedures: [@Other diagnostic procedures on lung or bronchus@, @Debridement of open fracture site, radius and ulna@, @Excision of Right Lower Femur, Open Approach@, @Drainage of Right Vitreous, Percutaneous Approach@, @Introduction of Other Anti-infective into Eye, Percutaneous Approach@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Intracranial pressure monitoring@, @Application of external fixator device, monoplanar system@, @Removal of Internal Fixation Device from Right Lower Femur, Open Approach@].
+Medications: [G03C, N01B, S01E, N04A, D01A, R05C, M03A, R01A, A01A, J01C, D10A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10333449:
+First visit
+Diagnoses: [@Diverticulosis of colon with hemorrhage@, @Hyposmolality and/or hyponatremia@, @Benign essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Atrial fibrillation@, @Benign neoplasm of colon@, @Retention of urine, unspecified@, @Chronic obstructive asthma, unspecified@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Endoscopic polypectomy of large intestine@]
+Medications: [G04C, C02D, C09A, C01B, N05A, C10A, A01A, A02B, A12C, A06A]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Unspecified schizophrenia, unspecified@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Atrial fibrillation@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Procedure on two vessels@, @Insertion of two vascular stents@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@]
+Medications: [A03B, N05A, C10A, C07A, A01A, B01A, A06A]
+Third visit
+Diagnoses: [@Unspecified disorder of autonomic nervous system@, @Hyposmolality and/or hyponatremia@, @Orthostatic hypotension@, @Barrett's esophagus@, @Esophagitis, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Chronic obstructive asthma, unspecified@, @Unspecified essential hypertension@, @Unspecified schizophrenia, unspecified@, @Asthma, unspecified type, unspecified@, @Atrial fibrillation@, @Depressive disorder, not elsewhere classified@, @Internal hemorrhoids without mention of complication@, @Other constipation@, @Old myocardial infarction@, @Personal history of tobacco use@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [H02A, R06A, C01B, N05A, R03A, C10A, A04A, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+
+Patient #10581759:
+First visit
+Diagnoses: [@Paroxysmal ventricular tachycardia@, @Chronic systolic heart failure@, @Compression of vein@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Other specified forms of chronic ischemic heart disease@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Automatic implantable cardiac defibrillator in situ@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Other complications due to other cardiac device, implant, and graft@]
+Procedures: [@Replacement of transvenous atrial and/or ventricular lead(s) [electrode]@, @Phlebography of other specified sites using contrast material@]
+Medications: [B02B, C09A, C10A, A07A, C07A, A01A, A02B, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Paroxysmal ventricular tachycardia@, @Other specified forms of chronic ischemic heart disease@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Old myocardial infarction@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Diaphragmatic hernia without mention of obstruction or gangrene@]
+Procedures: [@Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@]
+Medications: [N05C, C08C, C09A, A12B, C10A, J01D, A02A, C07A, A01A, A02B, N02B, B01A]
+Third visit
+Diagnoses: [@Acute on chronic systolic heart failure@, @Unspecified transient cerebral ischemia@, @Intestinal infection due to Clostridium difficile@, @Atrial fibrillation@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Other specified forms of chronic ischemic heart disease@, @Hypopotassemia@, @Retention of urine, unspecified@, @Esophageal reflux@, @Congestive heart failure, unspecified@, @Dysarthria@, @Coronary atherosclerosis of native coronary artery@, @Automatic implantable cardiac defibrillator in situ@, @Hypoxemia@, @Unspecified essential hypertension@, @Percutaneous transluminal coronary angioplasty status@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Old myocardial infarction@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Long-term (current) use of aspirin@, @Long-term (current) use of anticoagulants@, @Personal history of other malignant neoplasm of skin@, @Personal history of tobacco use@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [G04B, C03D, R01A, C08C, C09A, C01B, A12B, C10A, J01D, C07A, A01A, A02B, N02B, B01A, A06A]
+
+Patient #10301296:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Major depressive disorder, single episode, unspecified@, @Other constipation@, @Panic disorder [episodic paroxysmal anxiety]@, @Other muscle spasm@, @Long term (current) use of anticoagulants@, @Personal history of irradiation@, @Personal history of antineoplastic chemotherapy@, @Family history of malignant neoplasm of breast@, @Family history of malignant neoplasm of trachea, bronchus and lung@, @Family history of malignant neoplasm of digestive organs@, @Personal history of nicotine dependence@]
+Procedures: [@Resection of Left Fallopian Tube, Open Approach@, @Resection of Left Ovary, Open Approach@, @Excision of Pelvis Lymphatic, Open Approach, Diagnostic@, @Excision of Peritoneum, Open Approach, Diagnostic@, @Irrigation of Peritoneal Cavity using Irrigating Substance, Percutaneous Approach, Diagnostic@, @Dilation of Bilateral Ureters with Intraluminal Device, Open Approach@, @Inspection of Bladder, Via Natural or Artificial Opening Endoscopic@]
+Medications: [C01E, N03A, N05B, A12A, N02A, B05C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Urinary tract infection, site not specified@, @Neutropenia, unspecified@, @Anemia due to antineoplastic chemotherapy@, @Hypo-osmolality and hyponatremia@, @Peptic ulcer, site unspecified, unspecified as acute or chronic, without hemorrhage or perforation@, @Hypovolemia@, @Dehydration@, @Proteus (mirabilis) (morganii) as the cause of diseases classified elsewhere@, @Essential (primary) hypertension@, @Anemia in neoplastic disease@, @Other specified bacterial agents as the cause of diseases classified elsewhere@, @Other constipation@, @Gastro-esophageal reflux disease without esophagitis@, @Panic disorder [episodic paroxysmal anxiety]@, @Major depressive disorder, single episode, unspecified@, @Anxiety disorder, unspecified@, @Personal history of nicotine dependence@, @Personal history of antineoplastic chemotherapy@, @Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter@]
+Procedures: [@High Dose Rate (HDR) Brachytherapy of Cervix using Iridium 192 (Ir-192)@, @Beam Radiation of Cervix using Photons 1 - 10 MeV@]
+Medications: [M01A, J01M, N03A, N05B, A12A, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01G, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01G.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01G.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01G, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10333449:**
+This patient has a history of cardiovascular issues, including coronary artery disease and atrial fibrillation, which have required multiple interventions such as angioplasty and stent placements. They also have chronic conditions like hypertension and asthma, and a history of mental health issues, including schizophrenia and depression. Across visits, the patient has been treated for electrolyte imbalances and gastrointestinal issues, such as Barrett's esophagus and constipation. The patient’s medication regimen includes cardiovascular drugs, antipsychotics, and treatments for asthma and gastrointestinal symptoms.
+
+**Patient #10581759:**
+This patient presents with significant cardiac conditions, including heart failure, coronary artery disease, and atrial fibrillation, necessitating procedures like the implantation of a defibrillator. They have a history of myocardial infarction and ischemic heart disease, along with hypertension and hyperlipidemia. The patient also suffers from esophageal reflux and has experienced complications related to cardiac devices. Their treatment includes anticoagulants, cardiovascular medications, and drugs for managing gastrointestinal symptoms.
+
+**Patient #10301296:**
+This patient has a complex oncological history, including secondary malignant neoplasms and a history of chemotherapy. They also experience psychiatric conditions such as depression and anxiety, and have a history of anticoagulant use. The patient has undergone various surgical procedures related to cancer treatment and has been treated for urinary tract infections and anemia. Their medication regimen includes antiepileptics, antidepressants, and medications for pain management and constipation.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10581759** is the most plausible candidate for receiving J01G. This patient has a history of infections, including a Clostridium difficile infection, which could justify the use of an antibiotic like J01G. Additionally, the presence of cardiac device complications and recurrent hospitalizations suggest a potential benefit from an antibiotic to prevent or treat infections related to these devices.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10581759:
+
+First visit:
+Original diagnoses: [@Paroxysmal ventricular tachycardia@, @Chronic systolic heart failure@, @Compression of vein@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Other specified forms of chronic ischemic heart disease@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Automatic implantable cardiac defibrillator in situ@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Other complications due to other cardiac device, implant, and graft@]
+New diagnoses: [@Infection and inflammatory reaction due to indwelling urinary catheter@]
+Original procedures: [@Replacement of transvenous atrial and/or ventricular lead(s) [electrode]@, @Phlebography of other specified sites using contrast material@]
+New procedures: [@Intracranial pressure monitoring@]
+Original medications: [B02B, C09A, C10A, A07A, C07A, A01A, A02B, N02B, B01A, A06A]
+New medications: [J01G, G03C]
+
+Second visit:
+Original diagnoses: [@Paroxysmal ventricular tachycardia@, @Other specified forms of chronic ischemic heart disease@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Old myocardial infarction@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Diaphragmatic hernia without mention of obstruction or gangrene@]
+New diagnoses: [@Type 1 diabetes mellitus with ketoacidosis without coma@]
+Original procedures: [@Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@]
+New procedures: [@Debridement of open fracture site, radius and ulna@]
+Original medications: [N05C, C08C, C09A, A12B, C10A, J01D, A02A, C07A, A01A, A02B, N02B, B01A]
+New medications: [J01G, N04A]
+
+Third visit:
+Original diagnoses: [@Acute on chronic systolic heart failure@, @Unspecified transient cerebral ischemia@, @Intestinal infection due to Clostridium difficile@, @Atrial fibrillation@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Other specified forms of chronic ischemic heart disease@, @Hypopotassemia@, @Retention of urine, unspecified@, @Esophageal reflux@, @Congestive heart failure, unspecified@, @Dysarthria@, @Coronary atherosclerosis of native coronary artery@, @Automatic implantable cardiac defibrillator in situ@, @Hypoxemia@, @Unspecified essential hypertension@, @Percutaneous transluminal coronary angioplasty status@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Old myocardial infarction@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Long-term (current) use of aspirin@, @Long-term (current) use of anticoagulants@, @Personal history of other malignant neoplasm of skin@, @Personal history of tobacco use@]
+New diagnoses: [@Subdural hemorrhage@]
+Original procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+New procedures: [@Application of external fixator device, monoplanar system@]
+Original medications: [G04B, C03D, R01A, C08C, C09A, C01B, A12B, C10A, J01D, C07A, A01A, A02B, N02B, B01A, A06A]
+New medications: [J01G, D01A]
+---

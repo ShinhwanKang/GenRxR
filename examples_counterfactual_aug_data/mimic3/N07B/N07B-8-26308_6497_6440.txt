@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N07B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N07B.
+- We also have a list of medical variables possibly associated with N07B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Poisoning by methadone@, @Closed fracture of patella@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Open wound of other and multiple sites of face, without mention of complication@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Opioid type dependence, continuous@, @Opioid type dependence, unspecified@].
+Procedures: [@Closed reduction of fracture with internal fixation, phalanges of hand@, @Closed reduction of fracture with internal fixation, tarsals and metatarsals@, @Laparoscopic incisional hernia repair with graft or prosthesis@, @Injection of hemorrhoids@, @Open reduction of dislocation of ankle@, @Debridement of open fracture site, other specified bone@, @Control of (postoperative) hemorrhage of anus@, @Other incision of bone without division, other bones@, @Cisternal puncture@, @Alcohol rehabilitation and detoxification@].
+Medications: [M01C, A03A, R01B, P03A, G02C, M03B, A11D, L01C, N05B, N03A, J04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #26308:
+First visit
+Diagnoses: [@Thoracic aneurysm, ruptured@, @Septicemia due to escherichia coli [E. coli]@, @Atrial fibrillation@, @Urinary complications, not elsewhere classified@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Unspecified essential hypertension@, @Paraplegia@, @Anxiety state, unspecified@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Fiber-optic bronchoscopy@, @Other lavage of bronchus and trachea@, @Spinal tap@, @Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@]
+Medications: [M03B, C02A, M01A, C05A, B02B, A02A, J01C, C02D, N05A, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Thoracoabdominal aneurysm, without mention of rupture@, @Cardiac arrest@, @Acute vascular insufficiency of intestine@, @Other specified septicemias@, @Acute kidney failure with lesion of tubular necrosis@, @Acute and subacute necrosis of liver@, @Perforation of intestine@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Temporary tracheostomy@, @Flexible sigmoidoscopy@, @Other partial resection of small intestine@, @Reopening of recent laparotomy site@, @Incision of vessel, abdominal arteries@, @Repair of blood vessel with tissue patch graft@, @Temporary ileostomy@, @Injection or infusion of oxazolidinone class of antibiotics@, @Hemodialysis@, @Other nonoperative replacements@, @Percutaneous abdominal drainage@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [A07D, C02A, J01X, D06A, C01D, J01C, C02D, J01D, N03A, C01C, N05B, R01A, N01A, A10A, N06A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #6497:
+First visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Aortic valve disorders@, @Immune thrombocytopenic purpura@, @Nutritional marasmus@, @Asbestosis@]
+Procedures: [@Endoscopic polypectomy of large intestine@, @Transfusion of packed cells@]
+Medications: [A12A, A12B, B05C, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Aortic valve disorders@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Other postoperative infection@, @Septicemia due to gram-negative organism, unspecified@, @Septic shock@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Pressure ulcer, lower back@, @Severe sepsis@, @Iatrogenic pneumothorax@, @Diarrhea@, @Stricture and stenosis of esophagus@, @Infection with microorganisms resistant to penicillins@, @Personal history of malignant neoplasm of gastrointestinal tract, unspecified@, @Intestinal bypass or anastomosis status@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Insertion of intercostal catheter for drainage@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@]
+Medications: [G04C, C01A, N07A, D07A, C01B, J01D, C01C, R01A, J01M, N01A, A10A, R03A, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Septic shock@, @Acute kidney failure with lesion of tubular necrosis@, @Atrial flutter@, @Hydronephrosis@, @Hyperosmolality and/or hypernatremia@, @Other septicemia due to gram-negative organisms@, @Severe sepsis@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Atrial fibrillation@, @Diarrhea@, @Asbestosis@, @Retention of urine, unspecified@, @Heart valve replaced by other means@, @Long-term (current) use of anticoagulants@, @Other persistent mental disorders due to conditions classified elsewhere@, @Iron deficiency anemia, unspecified@, @Unspecified hearing loss@, @Anemia of other chronic disease@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Diverticulosis of colon (without mention of hemorrhage)@, @Personal history of malignant neoplasm of large intestine@, @Other postprocedural status@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [N06D, J01D, C01C, J01M, A07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #6440:
+First visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Cardiomyopathy in other diseases classified elsewhere@, @Hemorrhage of gastrointestinal tract, unspecified@, @Other acute and subacute forms of ischemic heart disease, other@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@]
+Procedures: [@Peritoneal dialysis@, @Other endoscopy of small intestine@]
+Medications: [C09C, C03D, A03F, C08C, B02B, D04A, C01B, A02A, C09A, N05B, J01M, A10A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Unspecified pleural effusion@, @Pneumonia, organism unspecified@, @Gastroesophageal laceration-hemorrhage syndrome@, @Congestive heart failure, unspecified@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Background diabetic retinopathy@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Thoracentesis@]
+Medications: [D10A, A03B, A03F, C08C, C01D, A07E, D04A, C02D, J01M, A10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, A02B]
+Third visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@]
+Procedures: [@Creation of cutaneoperitoneal fistula@, @Peritoneal dialysis@]
+Medications: [A03F, C08C, C01D, C02D, A10A, N05C, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N07B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N07B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N07B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N07B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #26308:**
+During the first visit, this patient presented with severe cardiovascular and respiratory issues, including a ruptured thoracic aneurysm, atrial fibrillation, and acute respiratory failure. They also experienced septicemia and acute kidney failure. The treatments involved significant surgical interventions, such as thoracic vessel replacement and temporary tracheostomy, alongside intensive care measures like mechanical ventilation. The second visit was marked by continued cardiovascular complications, including a thoracoabdominal aneurysm and cardiac arrest, compounded by acute intestinal and liver conditions. The patient underwent further vascular surgeries and required dialysis, indicating a complex and deteriorating health status.
+
+**Patient #6497:**
+Initially, this patient dealt with gastrointestinal bleeding and anemia, alongside chronic conditions like aortic valve disorders and asbestosis. Treatment included endoscopic procedures and blood transfusions. In the second visit, the patient's condition worsened with heart failure, atrial fibrillation, and severe infections leading to septic shock. Surgical interventions were necessary, including aortic valve replacement and mechanical ventilation. The third visit continued to show severe infections and kidney failure, with additional complications like hydronephrosis and mental health disorders. The patient's medical history includes persistent anemia and a history of cancer, indicating a complex, multi-system involvement.
+
+**Patient #6440:**
+This patient consistently faced severe diabetes-related complications, including ketoacidosis and chronic kidney disease, compounded by heart failure and ischemic heart disease. Initial treatments involved dialysis and gastrointestinal procedures. The second visit showed respiratory and gastrointestinal issues, with continued heart and kidney complications. The third visit maintained the pattern of diabetes complications affecting multiple systems, alongside heart failure and pneumonia. The treatments focused on managing diabetes and heart conditions, with ongoing dialysis indicating chronic renal failure.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #6497** is the most plausible candidate for receiving N07B. This patient has a history of severe infections, septic shock, and mental health disorders, which might benefit from medications affecting the nervous system. The presence of persistent mental disorders and complex multi-system involvement suggests potential benefits from N07B, which is often used in treating conditions related to the nervous system.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #6497:
+
+First visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Aortic valve disorders@, @Immune thrombocytopenic purpura@, @Nutritional marasmus@, @Asbestosis@]
+New diagnoses: [@Opioid type dependence, unspecified@]
+Original procedures: [@Endoscopic polypectomy of large intestine@, @Transfusion of packed cells@]
+New procedures: [@Alcohol rehabilitation and detoxification@]
+Original medications: [A12A, A12B, B05C, A12C, A06A, A02B]
+New medications: [N07B, A12A, A12B, B05C, A12C, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Aortic valve disorders@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Other postoperative infection@, @Septicemia due to gram-negative organism, unspecified@, @Septic shock@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Pressure ulcer, lower back@, @Severe sepsis@, @Iatrogenic pneumothorax@, @Diarrhea@, @Stricture and stenosis of esophagus@, @Infection with microorganisms resistant to penicillins@, @Personal history of malignant neoplasm of gastrointestinal tract, unspecified@, @Intestinal bypass or anastomosis status@]
+New diagnoses: [@Opioid type dependence, continuous@]
+Original procedures: [@Open and other replacement of aortic valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Insertion of intercostal catheter for drainage@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@]
+New procedures: [@Alcohol rehabilitation and detoxification@]
+Original medications: [G04C, C01A, N07A, D07A, C01B, J01D, C01C, R01A, J01M, N01A, A10A, R03A, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N07B, G04C, C01A, N07A, D07A, C01B, J01D, C01C, R01A, J01M, N01A, A10A, R03A, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Septic shock@, @Acute kidney failure with lesion of tubular necrosis@, @Atrial flutter@, @Hydronephrosis@, @Hyperosmolality and/or hypernatremia@, @Other septicemia due to gram-negative organisms@, @Severe sepsis@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Atrial fibrillation@, @Diarrhea@, @Asbestosis@, @Retention of urine, unspecified@, @Heart valve replaced by other means@, @Long-term (current) use of anticoagulants@, @Other persistent mental disorders due to conditions classified elsewhere@, @Iron deficiency anemia, unspecified@, @Unspecified hearing loss@, @Anemia of other chronic disease@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Diverticulosis of colon (without mention of hemorrhage)@, @Personal history of malignant neoplasm of large intestine@, @Other postprocedural status@]
+New diagnoses: [@Opioid type dependence, continuous@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Alcohol rehabilitation and detoxification@]
+Original medications: [N06D, J01D, C01C, J01M, A07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N07B, N06D, J01D, C01C, J01M, A07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+---

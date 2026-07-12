@@ -1,0 +1,132 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R03A.
+- We also have a list of medical variables possibly associated with R03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@, @Asthma, unspecified type, with (acute) exacerbation@, @Delusional disorder@, @Contusion of lung without mention of open wound into thorax@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Acute and chronic respiratory failure@, @Acute respiratory failure following trauma and surgery@, @Other diseases of trachea and bronchus@, @Chronic obstructive asthma, unspecified@, @Pulmonary insufficiency following trauma and surgery@].
+Procedures: [@Removal of intraluminal foreign body from trachea and bronchus without incision@, @Truncal vagotomy@, @Administration of inhaled nitric oxide@, @Percutaneous ablation of lung lesion or tissue@, @Excision or destruction of lesion or tissue of mediastinum@, @Endoscopic removal of bronchial device(s) or substances@, @Removal of gastrostomy tube@, @Excision of Left Main Bronchus, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Other pyloroplasty@, @Extraction of Trachea, Via Natural or Artificial Opening Endoscopic, Diagnostic@].
+Medications: [R01A, R03D, M03A, G03X, J01G, R05C, J01F, D07A, S01E, A02B, J01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10328831:
+First visit
+Diagnoses: [@Hemorrhage of rectum and anus@, @Internal hemorrhoids without mention of complication@, @Other specified cardiac dysrhythmias@, @Atrial fibrillation@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Other and unspecified hyperlipidemia@, @Mitral valve disorders@, @Personal history of tobacco use@, @Radiological procedure and radiotherapy as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in unspecified place@, @Personal history of colonic polyps@, @Personal history of malignant neoplasm of prostate@, @Long-term (current) use of aspirin@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Colonoscopy@]
+Medications: [B03B, A07E, C10A, C07A, A06A]
+Second visit
+Diagnoses: [@Compression of brain@, @Acute kidney failure, unspecified@, @Acidosis@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Personal history of nicotine dependence@, @Unspecified atrial fibrillation@, @Fall from bed, initial encounter@, @Bedroom of unspecified non-institutional (private) residence as the place of occurrence of the external cause@, @Dementia in other diseases classified elsewhere, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, stage 3 (moderate)@, @Pure hypercholesterolemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Laceration without foreign body of other part of head, initial encounter@, @Elevated white blood cell count, unspecified@, @Do not resuscitate@, @Encounter for palliative care@, @Long term (current) use of anticoagulants@]
+Procedures: [@Respiratory Ventilation, 24-96 Consecutive Hours@, @Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening@]
+Medications: [B03B, N01A, C07A, A02B, A12C, A06A]
+
+Patient #10044923:
+First visit
+Diagnoses: [@Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Acute posthemorrhagic anemia@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Personal history of malignant neoplasm of breast@, @Unspecified acquired hypothyroidism@, @Other B-complex deficiencies@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Aortocoronary bypass status@, @Intestinal bypass or anastomosis status@, @Colostomy status@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Transfusion of packed cells@]
+Medications: [B02B, C05A, H03A, C10A, N06A, A02A, C07A, A02B, B05C, A12C, N02B]
+Second visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Acute kidney failure, unspecified@, @Blood in stool@, @Urinary tract infection, site not specified@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other B-complex deficiencies@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Atrial fibrillation@, @Unspecified acquired hypothyroidism@, @Anemia, unspecified@, @Tobacco use disorder@, @Abdominal pain, right lower quadrant@, @Aortocoronary bypass status@, @Personal history of peptic ulcer disease@, @Personal history of malignant neoplasm of breast@, @Colostomy status@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [C05A, J01C, H03A, J01M, C03C, C10A, N06A, A10A, A07A, A02A, C07A, A12A, A01A, A02B, B05C, A12C, N02B, B01A]
+
+Patient #10327560:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Arterial embolism and thrombosis of lower extremity@, @Atrial fibrillation@, @Other iatrogenic hypotension@, @Dehydration@, @Percutaneous transluminal coronary angioplasty status@, @Other chest pain@, @Long-term (current) use of anticoagulants@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Other and unspecified hyperlipidemia@, @Aortic valve disorders@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@]
+Procedures: [@Other endovascular procedures on other vessels@, @Other (peripheral) vascular shunt or bypass@, @Arteriography of femoral and other lower extremity arteries@, @Injection or infusion of thrombolytic agent@]
+Medications: [B02B, C01B, N03A, C03C, C10A, A04A, A02A, C07A, A12A, A01A, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Heart valve replaced by transplant@, @Personal history of venous thrombosis and embolism@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Percutaneous transluminal coronary angioplasty status@, @Long-term (current) use of other medications@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Other endovascular procedures on other vessels@]
+Medications: [N03A, C10A, C07A, A01A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10328831:**
+This patient has a complex medical history involving cardiovascular and renal issues. During the first visit, the patient was primarily dealing with cardiac conditions such as atrial fibrillation and coronary atherosclerosis, alongside chronic kidney disease and hyperlipidemia. The patient also had a history of tobacco use and was on long-term anticoagulants. The second visit revealed acute complications, including brain compression and acute kidney failure, with a continuation of cardiovascular issues. The patient was under palliative care, indicating a severe and possibly terminal condition. The presence of respiratory ventilation procedures suggests potential respiratory complications, which could be relevant for R03A consideration.
+
+**Patient #10044923:**
+This patient presented with gastrointestinal bleeding due to a gastric ulcer, anemia, and chronic heart failure during the first visit. The patient had a history of breast cancer and chronic kidney disease, with ongoing anticoagulant use. In the second visit, the patient experienced severe sepsis and acute kidney failure, with ongoing heart failure and atrial fibrillation. The presence of tobacco use disorder and a history of peptic ulcer disease were noted. The patient's conditions indicate significant systemic involvement, but respiratory issues were not prominent.
+
+**Patient #10327560:**
+This patient had significant cardiovascular issues, including atherosclerosis and atrial fibrillation, during the first visit. They also experienced dehydration and hypotension, with a history of epilepsy and prostate hypertrophy. The second visit continued to focus on cardiovascular health, with a history of heart valve replacement and venous thrombosis. The patient was on long-term anticoagulants and other medications. Respiratory issues were not highlighted, making the relevance of R03A less clear.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10328831** is the most suitable candidate for receiving R03A. This patient has a history of acute respiratory complications, as evidenced by the need for respiratory ventilation and endotracheal airway insertion. These conditions align with the potential benefits of R03A, which is often used to manage respiratory issues such as asthma or chronic obstructive pulmonary disease (COPD).
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10328831:
+
+First visit:
+Original diagnoses: [@Hemorrhage of rectum and anus@, @Internal hemorrhoids without mention of complication@, @Other specified cardiac dysrhythmias@, @Atrial fibrillation@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Other and unspecified hyperlipidemia@, @Mitral valve disorders@, @Personal history of tobacco use@, @Radiological procedure and radiotherapy as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in unspecified place@, @Personal history of colonic polyps@, @Personal history of malignant neoplasm of prostate@, @Long-term (current) use of aspirin@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@]
+Original procedures: [@Colonoscopy@]
+New procedures: []
+Original medications: [B03B, A07E, C10A, C07A, A06A]
+New medications: [R03A]
+
+Second visit:
+Original diagnoses: [@Compression of brain@, @Acute kidney failure, unspecified@, @Acidosis@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Personal history of nicotine dependence@, @Unspecified atrial fibrillation@, @Fall from bed, initial encounter@, @Bedroom of unspecified non-institutional (private) residence as the place of occurrence of the external cause@, @Dementia in other diseases classified elsewhere, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, stage 3 (moderate)@, @Pure hypercholesterolemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Laceration without foreign body of other part of head, initial encounter@, @Elevated white blood cell count, unspecified@, @Do not resuscitate@, @Encounter for palliative care@, @Long term (current) use of anticoagulants@]
+New diagnoses: [@Acute and chronic respiratory failure@]
+Original procedures: [@Respiratory Ventilation, 24-96 Consecutive Hours@, @Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening@]
+New procedures: [@Administration of inhaled nitric oxide@]
+Original medications: [B03B, N01A, C07A, A02B, A12C, A06A]
+New medications: [R03A]
+
+---

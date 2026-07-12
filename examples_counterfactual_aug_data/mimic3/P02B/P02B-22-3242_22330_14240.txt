@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (P02B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed P02B.
+- We also have a list of medical variables possibly associated with P02B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Calculus of bile duct without mention of cholecystitis, with obstruction@, @Cardiac rhythm regulators causing adverse effects in therapeutic use@, @Other sequelae of chronic liver disease@, @Other septicemia due to gram-negative organisms@, @Cholangitis@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Hepatic encephalopathy@, @Other ascites@].
+Procedures: [@Endoscopic removal of stone(s) from biliary tract@, @Endoscopic sphincterotomy and papillotomy@, @Transplant from cadaver@, @Endoscopic insertion of stent (tube) into bile duct@, @Other transplant of liver@, @Percutaneous abdominal drainage@, @Other endoscopy of small intestine@, @Enteral infusion of concentrated nutritional substances@, @Pericardiectomy@, @Diagnostic ultrasound of heart@].
+Medications: [J05A, C01B, D11A, C03D, A10B, R01A, J01M, D01A, J01E, R03A, C10A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #3242:
+First visit
+Diagnoses: [@Closed fracture of intertrochanteric section of neck of femur@, @Acute posthemorrhagic anemia@, @Atrial fibrillation@, @Heart valve replaced by transplant@, @Pulmonary collapse@, @Mitral valve disorders@, @Fall from other slipping, tripping, or stumbling@, @Long-term (current) use of anticoagulants@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Unspecified essential hypertension@]
+Procedures: [@Open reduction of fracture with internal fixation, femur@, @Transfusion of other serum@]
+Medications: [D10A, D04A, C10A, A07A, C03C, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute on chronic diastolic heart failure@, @Acute respiratory failure@, @Unspecified pleural effusion@, @Urinary tract infection, site not specified@, @Mitral stenosis with insufficiency@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Encounter for palliative care@, @Other dependence on machines, supplemental oxygen@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Other chronic pulmonary heart diseases@, @Constipation, unspecified@, @Abdominal pain, unspecified site@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Long-term (current) use of anticoagulants@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Heart valve replaced by transplant@]
+Procedures: [@Thoracentesis@]
+Medications: [C03B, C05A, B02B, A02A, N05B, J01M, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Aortic valve disorders@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Other chronic pulmonary heart diseases@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+Medications: [C01E, N07A, C05A, A02A, C02D, C01C, N01A, A10A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #22330:
+First visit
+Diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute kidney failure with lesion of tubular necrosis@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Other pulmonary embolism and infarction@, @Other and unspecified coagulation defects@, @Atrial fibrillation@, @Chronic combined systolic and diastolic heart failure@, @Pressure ulcer, lower back@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@]
+Procedures: [@Interruption of the vena cava@, @Hemodialysis@, @Pericardiocentesis@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Transfusion of other serum@, @Venous catheterization for renal dialysis@, @Arteriography of other specified sites@, @Infusion of vasopressor agent@, @Transfusion of packed cells@]
+Medications: [A11C, R05D, C02A, C09C, C05A, V03A, B03B, H03A, B02B, C01B, N05A, N05C, C10A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cholangitis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Acute and chronic cholecystitis@, @Obstruction of bile duct@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Hypotension, unspecified@]
+Procedures: [@Laparoscopic cholecystectomy@, @Endoscopic sphincterotomy and papillotomy@, @Closed (percutaneous) [needle] biopsy of liver@, @Hemodialysis@, @Transfusion of packed cells@, @Non-invasive mechanical ventilation@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@, @Infusion of vasopressor agent@, @Arterial catheterization@]
+Medications: [C09C, A10B, R05C, B03B, H03A, N03A, C01C, A07A, A12A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #14240:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to internal joint prosthesis@, @Closed fracture of acetabulum@, @Other disorders of neurohypophysis@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Peripheral vascular disease, unspecified@, @Osteoporosis, unspecified@]
+Procedures: [@Arthrotomy for removal of prosthesis without replacement, hip@, @Venous catheterization, not elsewhere classified@]
+Medications: [G03X, M03B, G04B, A11C, C01E, C05A, A02A, N05A, N03A, C01C, N05B, N06A, A12A, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Chronic airway obstruction, not elsewhere classified@, @Depressive disorder, not elsewhere classified@, @Obsessive-compulsive disorders@, @Unspecified essential hypertension@, @Neurogenic bladder NOS@, @Hip joint replacement@, @Personal history of Methicillin resistant Staphylococcus aureus@, @Infection and inflammatory reaction due to nervous system device, implant, and graft@, @Staphylococcal meningitis@, @Hyposmolality and/or hyponatremia@, @Obstructive hydrocephalus@, @Epilepsia partialis continua, without mention of intractable epilepsy@, @Secondary hyperparathyroidism (of renal origin)@, @Bacteremia@, @Hemiplegia, unspecified, affecting unspecified side@]
+Procedures: [@Replacement of ventricular shunt@, @Incision of peritoneum@, @Ventriculopuncture through previously implanted catheter@, @Venous catheterization, not elsewhere classified@]
+Medications: [G03X, R06A, G04B, D10A, C01E, C01B, A02A, J01C, J01D, N05A, N03A, N06A, A07A, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Infection and inflammatory reaction due to nervous system device, implant, and graft@, @Cellulitis and abscess of neck@, @Localization-related (focal) (partial) epilepsy and epileptic syndromes with complex partial seizures, with intractable epilepsy@, @Hemiplegia, unspecified, affecting unspecified side@, @Secondary hyperparathyroidism (of renal origin)@, @Cervical spondylosis without myelopathy@, @Neurogenic bladder NOS@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Obsessive-compulsive disorders@]
+Procedures: [@Removal of ventricular shunt@, @Ventriculopuncture through previously implanted catheter@, @Aspiration of skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@]
+Medications: [G03X, R06A, G04B, D06A, A02A, J01C, J01D, N05A, N03A, N05B, N06A, A07A, A12B, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing P02B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving P02B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received P02B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [P02B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #3242:**
+- **First Visit:** This patient experienced a fracture in the femur, requiring surgical intervention. They have a history of cardiovascular issues, including atrial fibrillation and coronary artery disease, and are on anticoagulants. The presence of hypercholesterolemia and hypertension suggests a complex cardiovascular profile.
+- **Second Visit:** The patient presented with heart failure and respiratory issues, necessitating thoracentesis. The ongoing use of anticoagulants and history of coronary interventions highlight their chronic cardiac conditions.
+- **Third Visit:** The focus was on aortic valve disorders, requiring valve replacement surgery. The patient continues to manage hypertension and hyperlipidemia, with ongoing cardiac monitoring.
+
+**Patient #22330:**
+- **First Visit:** This patient has advanced kidney disease and diabetes, with complications including heart failure and atrial fibrillation. They are undergoing hemodialysis and have had multiple cardiovascular procedures, indicating significant renal and cardiac comorbidities.
+- **Second Visit:** The patient developed cholangitis and bile duct obstruction, requiring surgical intervention. The interplay of diabetes, kidney disease, and new biliary issues complicates their clinical picture.
+
+**Patient #14240:**
+- **First Visit:** The patient has a history of joint prosthesis infection and epilepsy. They also suffer from osteoporosis and peripheral vascular disease, indicating a complex musculoskeletal and neurological profile.
+- **Second Visit:** The focus shifted to infections related to nervous system implants and mental health disorders. The presence of hypertension and neurogenic bladder adds to their chronic conditions.
+- **Third Visit:** The patient continues to deal with infections and neurological issues, including epilepsy and hemiplegia. Their mental health and hypertension remain ongoing concerns.
+
+2. Selection of the Most Suitable Patient:
+- **Selected Patient:** Patient #22330
+- **Reasoning:** Patient #22330 presents with cholangitis and bile duct obstruction, which are directly associated with the potential effects of P02B. The presence of these conditions, alongside diabetes and kidney disease, makes them a plausible candidate for P02B, which may address some of their biliary complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #22330:
+
+First visit:
+Original diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute kidney failure with lesion of tubular necrosis@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Other pulmonary embolism and infarction@, @Other and unspecified coagulation defects@, @Atrial fibrillation@, @Chronic combined systolic and diastolic heart failure@, @Pressure ulcer, lower back@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@]
+New diagnoses: [@Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@]
+Original procedures: [@Interruption of the vena cava@, @Hemodialysis@, @Pericardiocentesis@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Transfusion of other serum@, @Venous catheterization for renal dialysis@, @Arteriography of other specified sites@, @Infusion of vasopressor agent@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [A11C, R05D, C02A, C09C, C05A, V03A, B03B, H03A, B02B, C01B, N05A, N05C, C10A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [P02B]
+
+Second visit:
+Original diagnoses: [@Cholangitis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Acute and chronic cholecystitis@, @Obstruction of bile duct@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Hypotension, unspecified@]
+New diagnoses: [@Other sequelae of chronic liver disease@]
+Original procedures: [@Laparoscopic cholecystectomy@, @Endoscopic sphincterotomy and papillotomy@, @Closed (percutaneous) [needle] biopsy of liver@, @Hemodialysis@, @Transfusion of packed cells@, @Non-invasive mechanical ventilation@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@, @Infusion of vasopressor agent@, @Arterial catheterization@]
+New procedures: [@Endoscopic removal of stone(s) from biliary tract@]
+Original medications: [C09C, A10B, R05C, B03B, H03A, N03A, C01C, A07A, A12A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [P02B]
+
+---

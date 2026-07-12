@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C10A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C10A.
+- We also have a list of medical variables possibly associated with C10A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute myocardial infarction of anterolateral wall, initial episode of care@, @Giant cell arteritis@, @Acute myocardial infarction of other inferior wall, subsequent episode of care@, @Postmyocardial infarction syndrome@, @Other agents affecting blood constituents causing adverse effects in therapeutic use@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, uncontrolled@, @Right bundle branch block and left anterior fascicular block@, @Occlusion and stenosis of multiple and bilateral precerebral arteries with cerebral infarction@, @True posterior wall infarction, initial episode of care@, @Lupus erythematosus@].
+Procedures: [@Internal fixation of bone without fracture reduction, scapula, clavicle, and thorax [ribs and sternum]@, @Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Double internal mammary-coronary artery bypass@, @Revision or relocation of cardiac device pocket@, @Removal of external heart assist system(s) or device(s)@, @Initial insertion of single-chamber device, not specified as rate responsive@, @Aorta-renal bypass@, @Incision of chest wall@, @Complete thyroidectomy@, @Diagnostic ultrasound of peripheral vascular system@].
+Medications: [C07A, P02B, V04C, A01A, C01D, C09A, N07A, C09C, A10B, A03B, B01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #8075:
+First visit
+Diagnoses: [@Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Atrial flutter@, @Unspecified essential hypertension@]
+Procedures: [@Partial hip replacement@, @Other partial ostectomy, femur@, @Transfusion of packed cells@]
+Medications: [D10A, B02B, D04A, A02A, N05C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to internal joint prosthesis@, @Cellulitis and abscess of leg, except foot@, @Acute posthemorrhagic anemia@, @Atrial fibrillation@, @Other thalassemia@, @Disruption of internal operation (surgical) wound@, @Other iatrogenic hypotension@, @Other disorders of muscle, ligament, and fascia@, @Nontoxic multinodular goiter@, @Unspecified essential hypertension@, @Intestinal bypass or anastomosis status@, @Diarrhea@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Arthrotomy for removal of prosthesis without replacement, hip@, @Injection or infusion of oxazolidinone class of antibiotics@, @Excision of lesion of other soft tissue@, @Local excision of lesion or tissue of bone, femur@, @Insertion or replacement of (cement) spacer@, @Other immobilization, pressure, and attention to wound@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@]
+Medications: [G04B, J01X, B02B, D04A, A02A, N05B, N05C, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #30247:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Unspecified viral hepatitis C without hepatic coma@, @Other specified cardiac dysrhythmias@, @Macular degeneration (senile), unspecified@, @Osteoporosis, unspecified@, @Arthrodesis status@, @Atrial fibrillation@, @Other acquired deformities of ankle and foot@, @Anemia, unspecified@, @Other iatrogenic hypotension@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+Medications: [N07A, A03F, C01D, C01B, J01D, C01C, N01A, A10A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cholangitis@, @Calculus of bile duct without mention of cholecystitis, with obstruction@, @Paroxysmal supraventricular tachycardia@, @Chronic hepatitis C without mention of hepatic coma@, @Osteoporosis, unspecified@, @Macular degeneration (senile), unspecified@, @Heart valve replaced by other means@, @Arthrodesis status@]
+Procedures: [@Endoscopic removal of stone(s) from biliary tract@, @Endoscopic sphincterotomy and papillotomy@, @Endoscopic insertion of stent (tube) into bile duct@]
+Medications: [D06A, A04A, J01M, A07A, N02A, C07A, A01A, A12C, B01A, A06A]
+
+Patient #40851:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Cholangitis@, @Malignant neoplasm of head of pancreas@, @Malignant neoplasm of liver, secondary@, @Obstruction of bile duct@, @Acidosis@, @Severe sepsis@, @Dehydration@, @Esophageal reflux@, @Urinary incontinence, unspecified@]
+Procedures: [@Endoscopic insertion of stent (tube) into bile duct@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Removal of T-tube, other bile duct tube, or liver tube@]
+Medications: [N07B, D06A, B02B, A02A, J01C, C01C, N05B, N01A, N05C, A07A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cholangitis@, @Unspecified septicemia@, @Sepsis@, @Malignant neoplasm of head of pancreas@, @Malignant neoplasm of liver, secondary@, @Acute kidney failure, unspecified@, @Other disorders of neurohypophysis@, @Obstruction of bile duct@, @Esophageal reflux@, @Tobacco use disorder@, @Diarrhea@]
+Procedures: [@Endoscopic retrograde cholangiopancreatography [ERCP]@, @Replacement of stent (tube) in biliary or pancreatic duct@, @Endoscopic insertion of stent (tube) into bile duct@]
+Medications: [N07B, D01A, B02B, A02A, J01D, J01M, N01A, A07A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C10A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C10A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C10A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C10A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #8075:**
+- **First Visit:** This patient presents with cardiac complications, including atrial fibrillation and flutter, alongside hypertension. They underwent a partial hip replacement and received a blood transfusion, suggesting a significant surgical intervention. Medications include antihypertensives and anticoagulants, indicating ongoing management of cardiovascular issues.
+- **Second Visit:** The patient experienced complications from a hip prosthesis, leading to infections and anemia. They also have a history of atrial fibrillation and hypertension. Surgical interventions focused on addressing the prosthesis complications, with medications continuing to manage cardiovascular and infection-related issues.
+
+**Patient #30247:**
+- **First Visit:** The patient has aortic valve disorders and cardiac dysrhythmias, including atrial fibrillation, alongside viral hepatitis C and osteoporosis. They underwent aortic valve replacement surgery. Medications include cardiovascular agents and those for managing osteoporosis and anemia.
+- **Second Visit:** The patient developed biliary tract issues, including cholangitis and bile duct obstruction, alongside chronic hepatitis C. Procedures focused on endoscopic interventions for the biliary tract. Medications continue to address cardiovascular and biliary conditions.
+
+**Patient #40851:**
+- **First Visit:** This patient presents with severe septicemia and septic shock, alongside cholangitis and malignancies in the pancreas and liver. They underwent procedures to manage bile duct obstructions. Medications include antibiotics and supportive care for sepsis and cancer-related symptoms.
+- **Second Visit:** The patient continues to struggle with cholangitis and septicemia, alongside acute kidney failure and ongoing malignancies. Procedures remain focused on managing bile duct obstructions. Medications continue to support sepsis management and address cancer-related symptoms.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #30247** is the most suitable candidate for receiving C10A. This patient has a history of aortic valve disorders and cardiac dysrhythmias, including atrial fibrillation, which are conditions that could benefit from lipid-lowering therapy to reduce cardiovascular risk. The presence of chronic hepatitis C and biliary tract issues may require careful management, but the potential cardiovascular benefits of C10A make this patient a plausible candidate.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #30247:
+First visit:
+Original diagnoses: [@Aortic valve disorders@, @Unspecified viral hepatitis C without hepatic coma@, @Other specified cardiac dysrhythmias@, @Macular degeneration (senile), unspecified@, @Osteoporosis, unspecified@, @Arthrodesis status@, @Atrial fibrillation@, @Other acquired deformities of ankle and foot@, @Anemia, unspecified@, @Other iatrogenic hypotension@]
+New diagnoses: [@Aortic valve disorders@, @Unspecified viral hepatitis C without hepatic coma@, @Other specified cardiac dysrhythmias@, @Macular degeneration (senile), unspecified@, @Osteoporosis, unspecified@, @Arthrodesis status@, @Atrial fibrillation@, @Other acquired deformities of ankle and foot@, @Anemia, unspecified@, @Other iatrogenic hypotension@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, uncontrolled@]
+Original procedures: [@Open and other replacement of aortic valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+New procedures: [@Open and other replacement of aortic valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+Original medications: [N07A, A03F, C01D, C01B, J01D, C01C, N01A, A10A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C10A, N07A, A03F, C01D, C01B, J01D, C01C, N01A, A10A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Cholangitis@, @Calculus of bile duct without mention of cholecystitis, with obstruction@, @Paroxysmal supraventricular tachycardia@, @Chronic hepatitis C without mention of hepatic coma@, @Osteoporosis, unspecified@, @Macular degeneration (senile), unspecified@, @Heart valve replaced by other means@, @Arthrodesis status@]
+New diagnoses: [@Cholangitis@, @Calculus of bile duct without mention of cholecystitis, with obstruction@, @Paroxysmal supraventricular tachycardia@, @Chronic hepatitis C without mention of hepatic coma@, @Osteoporosis, unspecified@, @Macular degeneration (senile), unspecified@, @Heart valve replaced by other means@, @Arthrodesis status@, @Right bundle branch block and left anterior fascicular block@]
+Original procedures: [@Endoscopic removal of stone(s) from biliary tract@, @Endoscopic sphincterotomy and papillotomy@, @Endoscopic insertion of stent (tube) into bile duct@]
+New procedures: [@Endoscopic removal of stone(s) from biliary tract@, @Endoscopic sphincterotomy and papillotomy@, @Endoscopic insertion of stent (tube) into bile duct@]
+Original medications: [D06A, A04A, J01M, A07A, N02A, C07A, A01A, A12C, B01A, A06A]
+New medications: [C10A, D06A, A04A, J01M, A07A, N02A, C07A, A01A, A12C, B01A, A06A]
+---

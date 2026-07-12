@@ -1,0 +1,128 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01X).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01X.
+- We also have a list of medical variables possibly associated with L01X (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Unspecified disease of spinal cord@, @Fever presenting with conditions classified elsewhere@, @Infectious colitis, enteritis, and gastroenteritis@, @Unspecified personality disorder@, @Polycythemia vera@, @Ulcer of thigh@, @Ankylosing spondylitis@, @Occlusion and stenosis of vertebral artery without mention of cerebral infarction@, @Lichenification and lichen simplex chronicus@].
+Procedures: [@Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Removal of implanted devices from bone, carpals and metacarpals@, @Biopsy of uvula and soft palate@, @Other diagnostic procedures on rectum, rectosigmoid and perirectal tissue@, @Closed [needle] biopsy of tongue@, @Injection or infusion of cancer chemotherapeutic substance@, @Closed [percutaneous] [needle] biopsy of lung@, @Endoscopic retrograde pancreatography [ERP]@, @Repair of blood vessel with unspecified type of patch graft@, @Alveoloplasty@].
+Medications: [L01C, L01D, L01B, L01A, M04A, J02A, D06B, P01A, P01B, B02A, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #16802:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Sepsis@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anxiety state, unspecified@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [R06A, M01A, J01F, C09C, C01E, A07E, C01C, N05B, R01A, A10A, R03A, C10A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Pneumonia, organism unspecified@, @Chronic obstructive asthma, unspecified@, @Hyposmolality and/or hyponatremia@, @Hypovolemia@, @Unspecified essential hypertension@, @Long-term (current) use of insulin@, @Other and unspecified hyperlipidemia@, @Other chronic pulmonary heart diseases@, @Enlargement of lymph nodes@, @Unspecified sinusitis (chronic)@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [R06A, C03A, A11D, C09C, C01E, C08C, D07A, B03B, A04A, J01D, N05A, R01A, J01M, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, B05C, N02B, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Unspecified pleural effusion@, @Asthma, unspecified type, with (acute) exacerbation@, @Sepsis@, @Diabetes with ketoacidosis, type II or unspecified type, not stated as uncontrolled@, @Anemia, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+Procedures: [@Arterial catheterization@]
+Medications: [G02C, R06A, M01A, J01F, C09C, C01C, R01A, J01M, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11512:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Aortic valve disorders@, @Atrial fibrillation@, @Pneumonia, organism unspecified@, @Ulcer of ankle@, @Other chronic pulmonary heart diseases@, @Venous (peripheral) insufficiency, unspecified@, @Unspecified acquired hypothyroidism@, @Depressive disorder, not elsewhere classified@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [C01A, D06A, D07A, H03A, C09A, R01A, J01M, N01A, N05C, C10A, A07A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #28496:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Acute respiratory failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Acute on chronic combined systolic and diastolic heart failure@, @Bipolar disorder, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other left bundle branch block@, @Unspecified acquired hypothyroidism@, @Knee joint replacement@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [M03A, J01F, A10B, C05A, D07A, H03A, A07E, A02A, J01D, N05A, N03A, C09A, R01A, N01A, A10A, N06A, N05C, R03A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute on chronic combined systolic and diastolic heart failure@, @Acute respiratory failure@, @Toxic encephalopathy@, @Bacterial pneumonia, unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Obesity hypoventilation syndrome@, @Acidosis@, @Hyperosmolality and/or hypernatremia@, @Unspecified protein-calorie malnutrition@, @Congestive heart failure, unspecified@, @Other diseases of lung, not elsewhere classified@, @Obesity, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Foreign body in larynx@, @Foreign body accidentally entering other orifice@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Long-term (current) use of insulin@, @Other specified forms of chronic ischemic heart disease@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Hyperpotassemia@, @Other iatrogenic hypotension@, @Other diuretics causing adverse effects in therapeutic use@, @Bipolar disorder, unspecified@, @Unspecified acquired hypothyroidism@, @Anemia of other chronic disease@, @Other alteration of consciousness@, @Hematuria, unspecified@, @Unspecified accident@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Knee joint replacement@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Non-invasive mechanical ventilation@, @Insertion of endotracheal tube@, @Central venous catheter placement with guidance@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [H04A, R05C, D07A, H03A, D04A, A02A, J01D, N05A, N03A, C09A, R01A, J01M, A10A, N06A, N05C, R03A, C10A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01X, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01X.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01X.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01X, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #16802:**
+  - **First Visit:** This patient presents with a complex medical profile, including type I diabetes and hypertension, alongside respiratory issues like asthma and pneumonia. The presence of sepsis and anxiety suggests a potentially compromised immune system and psychological stress. Treatment includes a range of medications for respiratory, cardiovascular, and metabolic conditions, with venous catheterization performed.
+  - **Second Visit:** The patient's condition has worsened, with uncontrolled diabetes leading to ketoacidosis and additional complications like hyponatremia and hypovolemia. Chronic pulmonary and sinus issues persist, indicating ongoing respiratory challenges. The treatment regimen expands to include medications for fluid management and chronic conditions.
+  - **Third Visit:** The patient continues to struggle with respiratory and metabolic issues, now with pleural effusion and anemia. The diabetes is now type II or unspecified, and hypertension remains a concern. Arterial catheterization is performed, reflecting the need for intensive monitoring and intervention.
+
+- **Patient #11512:**
+  - **First Visit:** This patient has significant cardiovascular issues, including a recent heart attack and heart failure, alongside atrial fibrillation and aortic valve disorders. Respiratory concerns are present with pneumonia, and there is a history of breast cancer. The treatment includes cardiac catheterization and mechanical ventilation, indicating severe heart and lung involvement. Depression and hypothyroidism add complexity to the management plan.
+
+- **Patient #28496:**
+  - **First Visit:** The patient presents with severe cardiovascular and respiratory issues, including heart failure and acute respiratory failure. Neurological and metabolic conditions, such as hemiplegia and diabetes, complicate the clinical picture. The treatment involves mechanical ventilation and venous catheterization, highlighting the critical nature of the patient's condition.
+  - **Second Visit:** The patient's condition remains critical with acute kidney failure, toxic encephalopathy, and severe respiratory and metabolic disturbances. Obesity and chronic kidney disease further complicate the management. The treatment includes advanced respiratory support and nutritional interventions, reflecting the need for comprehensive care.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #11512** is the most suitable candidate for receiving L01X. The history of malignant neoplasm of the breast and the presence of severe cardiovascular issues suggest a potential benefit from an antineoplastic agent like L01X. The patient's complex medical history, including depression and hypothyroidism, further supports the need for a comprehensive treatment approach that could include L01X.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+
+Counterfactual Data for Patient #11512:
+
+First visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Aortic valve disorders@, @Atrial fibrillation@, @Pneumonia, organism unspecified@, @Ulcer of ankle@, @Other chronic pulmonary heart diseases@, @Venous (peripheral) insufficiency, unspecified@, @Unspecified acquired hypothyroidism@, @Depressive disorder, not elsewhere classified@, @Personal history of malignant neoplasm of breast@]
+New diagnoses: [@Tumor lysis syndrome@, @Fever presenting with conditions classified elsewhere@]
+Original procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [C01A, D06A, D07A, H03A, C09A, R01A, J01M, N01A, N05C, C10A, A07A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01X, L01C]
+
+---

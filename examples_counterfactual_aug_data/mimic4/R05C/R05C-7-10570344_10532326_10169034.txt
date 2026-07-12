@@ -1,0 +1,129 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R05C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R05C.
+- We also have a list of medical variables possibly associated with R05C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Traumatic subarachnoid hemorrhage with loss of consciousness of unspecified duration, initial encounter@, @Other diseases of bronchus, not elsewhere classified@, @Dementia in conditions classified elsewhere with behavioral disturbance@, @Secondary malignant neoplasm of adrenal gland@, @Other specified diseases of upper respiratory tract@, @Other diseases of trachea and bronchus@, @Suicide and self-inflicted poisoning by analgesics, antipyretics, and antirheumatics@, @Pressure ulcer, stage I@, @Asthma, unspecified type, with (acute) exacerbation@, @Chronic obstructive asthma with (acute) exacerbation@].
+Procedures: [@Endoscopic removal of bronchial device(s) or substances@, @Revision of Tracheostomy Device in Trachea, Via Natural or Artificial Opening Endoscopic@, @Revision of Tracheostomy Device in Trachea, External Approach@, @Other operations on larynx@, @Destruction of Right Upper Lung Lobe, Via Natural or Artificial Opening Endoscopic@, @Biopsy of heart@, @Drainage of Left Lung, Via Natural or Artificial Opening, Diagnostic@, @Excision of Trachea, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision or destruction of lesion of chest wall@, @Excision of lesion or tissue of diaphragm@].
+Medications: [J01A, J01G, R01A, R01B, R05D, R03A, R03D, M03A, L01C, J01F, A03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10570344:
+First visit
+Diagnoses: [@Diverticulitis of large intestine with perforation and abscess without bleeding@, @Peritoneal abscess@, @Obstructive sleep apnea (adult) (pediatric)@, @Long term (current) use of antithrombotics/antiplatelets@, @Anxiety disorder, unspecified@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Operating room of hospital as the place of occurrence of the external cause@, @Anesthesia of skin@, @Nicotine dependence, cigarettes, uncomplicated@, @Contact with and (suspected) exposure to COVID-19@]
+Procedures: [@Resection of Sigmoid Colon, Percutaneous Endoscopic Approach@, @Bypass Ileum to Cutaneous, Percutaneous Endoscopic Approach@, @Supplement Abdominal Wall with Autologous Tissue Substitute, Percutaneous Endoscopic Approach@, @Excision of Rectum, Percutaneous Endoscopic Approach@, @Robotic Assisted Procedure of Trunk Region, Percutaneous Endoscopic Approach@]
+Medications: [A12A, N02A]
+Second visit
+Diagnoses: [@Encounter for attention to ileostomy@, @Peritoneal adhesions (postprocedural) (postinfection)@, @Tobacco use@, @Contact with and (suspected) exposure to COVID-19@]
+Procedures: [@Excision of Ileum, Open Approach@]
+Medications: [A12A, N02A]
+
+Patient #10532326:
+First visit
+Diagnoses: [@Encephalopathy, unspecified@, @Aphasia@, @Fall from other slipping, tripping, or stumbling@, @Atrial fibrillation@, @Iron deficiency anemia, unspecified@, @Contact dermatitis and other eczema, unspecified cause@, @Tobacco use disorder@]
+Procedures: [@Spinal tap@, @Video and radio-telemetered electroencephalographic monitoring@]
+Medications: [C01A, C05A, B03B, N05A, N03A, H04A, C07A, A01A, A02B, B05C, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Benign neoplasm of colon@, @Diverticulosis of colon (without mention of hemorrhage)@, @Unspecified schizophrenia, unspecified@]
+Procedures: [@Endoscopic polypectomy of large intestine@, @Other puncture of vein@]
+Medications: [B02B, A10B, C05A, C09A, N05A, N06A, C07A, B05C]
+
+Patient #10169034:
+First visit
+Diagnoses: [@Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic diastolic (congestive) heart failure@, @Acute kidney failure, unspecified@, @Other postprocedural cardiac functional disturbances following cardiac surgery@, @Acute posthemorrhagic anemia@, @Encounter for examination for normal comparison and control in clinical research program@, @Chronic kidney disease, stage 3 (moderate)@, @Atrioventricular block, second degree@, @Unspecified atrial fibrillation@, @Bradycardia, unspecified@, @Other secondary thrombocytopenia@, @Hyperlipidemia, unspecified@, @Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of nicotine dependence@, @Presence of artificial knee joint, bilateral@, @Surgical operation with anastomosis, bypass or graft as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Patient room in hospital as the place of occurrence of the external cause@]
+Procedures: [@Replacement of Aortic Valve with Zooplastic Tissue, Open Approach@, @Supplement Tricuspid Valve with Synthetic Substitute, Open Approach@, @Performance of Cardiac Output, Continuous@]
+Medications: [N01B, C01D, N01A, C03C, A10A, A07A, C07A, A12A, A02B, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Aortic valve disorders@, @Unspecified pleural effusion@, @Spinal stenosis in cervical region@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @First degree atrioventricular block@, @Other second degree atrioventricular block@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Knee joint replacement@, @Other and unspecified angina pectoris@, @Other testicular hypofunction@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Esophageal reflux@, @Personal history of tobacco use@, @Long-term (current) use of aspirin@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Accidents occurring in residential institution@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [N07A, C09C, C01C, R01A, N05C, C01D, C02D, H04A, A12B, C03C, J01D, A10A, A02A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R05C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R05C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R05C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R05C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #10570344:
+This patient initially presented with gastrointestinal issues, including diverticulitis with complications and a peritoneal abscess. They also have obstructive sleep apnea and a history of anxiety and nicotine dependence. Their treatment involved multiple abdominal surgeries, including colon resection and ileostomy, and they are on antithrombotics and pain management medications. During a subsequent visit, the focus was on managing post-surgical complications, including ileostomy care and peritoneal adhesions, with continued tobacco use noted. The patient's respiratory condition (obstructive sleep apnea) might make them a candidate for R05C, which is often used for respiratory conditions.
+
+Patient #10532326:
+This patient has a complex neurological and cardiovascular profile, including encephalopathy, aphasia, and atrial fibrillation. They experienced a fall and have iron deficiency anemia and a tobacco use disorder. Their treatment included neurological monitoring and cardiovascular medications. In a later visit, they were treated for a benign colon neoplasm and schizophrenia, with procedures like polypectomy performed. The patient's respiratory system does not appear to be significantly impacted, making R05C less relevant.
+
+Patient #10169034:
+This patient has significant cardiovascular and renal issues, including hypertensive heart disease, chronic kidney disease, and atrial fibrillation. They have undergone cardiac surgeries and have a history of anemia and hyperlipidemia. Their treatment includes various cardiac and renal medications. In a follow-up visit, they continued to manage cardiovascular complications and hypertension, with additional concerns like pleural effusion and esophageal reflux. Despite the extensive cardiac and renal conditions, there is no clear indication of respiratory issues that would justify prescribing R05C.
+
+2. Selection of the Most Suitable Patient:
+Patient #10570344 is the most plausible candidate for receiving R05C. This decision is based on their diagnosis of obstructive sleep apnea, a respiratory condition that could potentially benefit from medications targeting respiratory symptoms. The other patients do not have primary respiratory conditions that would warrant the use of R05C.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10570344:
+First visit:
+Original diagnoses: [@Diverticulitis of large intestine with perforation and abscess without bleeding@, @Peritoneal abscess@, @Obstructive sleep apnea (adult) (pediatric)@, @Long term (current) use of antithrombotics/antiplatelets@, @Anxiety disorder, unspecified@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Operating room of hospital as the place of occurrence of the external cause@, @Anesthesia of skin@, @Nicotine dependence, cigarettes, uncomplicated@, @Contact with and (suspected) exposure to COVID-19@]
+New diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@]
+Original procedures: [@Resection of Sigmoid Colon, Percutaneous Endoscopic Approach@, @Bypass Ileum to Cutaneous, Percutaneous Endoscopic Approach@, @Supplement Abdominal Wall with Autologous Tissue Substitute, Percutaneous Endoscopic Approach@, @Excision of Rectum, Percutaneous Endoscopic Approach@, @Robotic Assisted Procedure of Trunk Region, Percutaneous Endoscopic Approach@]
+New procedures: []
+Original medications: [A12A, N02A]
+New medications: [R05C, A12A, N02A]
+
+Second visit:
+Original diagnoses: [@Encounter for attention to ileostomy@, @Peritoneal adhesions (postprocedural) (postinfection)@, @Tobacco use@, @Contact with and (suspected) exposure to COVID-19@]
+New diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@]
+Original procedures: [@Excision of Ileum, Open Approach@]
+New procedures: []
+Original medications: [A12A, N02A]
+New medications: [R05C, A12A, N02A]
+---

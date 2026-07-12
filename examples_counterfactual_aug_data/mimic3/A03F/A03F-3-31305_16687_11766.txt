@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A03F).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A03F.
+- We also have a list of medical variables possibly associated with A03F (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Complications affecting other specified body systems, not elsewhere classified, hypertension@, @Motor vehicle traffic accident involving collision with other vehicle injuring pedal cyclist@, @Body Mass Index 45.0-49.9, adult@, @Rheumatic aortic stenosis@, @Acute post-thoracotomy pain@, @Open wound of other and multiple sites of face, without mention of complication@, @Other accident caused by striking against or being struck accidentally by objects or persons@, @Elevated blood pressure reading without diagnosis of hypertension@, @Unspecified congenital anomaly of heart@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@].
+Procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Repair of atrial septal defect with tissue graft@, @Re-entry operation (aorta)@, @Anastomosis of small intestine to rectal stump@, @Endoscopic retrograde pancreatography [ERP]@, @Replacement of automatic cardioverter/defibrillator lead(s) only@, @Removal of pancreatic tube or drain@, @Insertion of sternal fixation device with rigid plates@, @Other miscellaneous procedures@, @Resection of vessel with replacement, abdominal veins@].
+Medications: [N07A, A02B, M01C, A10A, H03B, C01D, A12A, N01A, C01C, A12C, N02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #31305:
+First visit
+Diagnoses: [@Chronic hepatitis C with hepatic coma@, @Portal vein thrombosis@, @Acute respiratory failure@, @Hemorrhage of gastrointestinal tract, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Long-term (current) use of anticoagulants@, @Awaiting organ transplant status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obstructive sleep apnea (adult)(pediatric)@, @Chronic kidney disease, unspecified@, @Duodenitis, without mention of hemorrhage@, @Other specified disorders of stomach and duodenum@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Lumbago@, @Other chronic pain@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Spinal tap@, @Other endoscopy of small intestine@]
+Medications: [R05D, C08C, C01B, J01D, J01M, N01A, A10A, N06A, A07A, A12B, C07A, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Cirrhosis of liver without mention of alcohol@, @Unspecified viral hepatitis C without hepatic coma@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Portal vein thrombosis@, @Acute vascular insufficiency of intestine@, @Portal hypertension@, @Other specified disorders of stomach and duodenum@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Backache, unspecified@, @Tobacco use disorder@, @Edema@, @Anxiety state, unspecified@]
+Procedures: [@Intra-abdominal venous shunt@, @Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@]
+Medications: [N07B, C03D, C01B, N05B, R01A, A10A, N05C, R03A, C03C, C07A, B05C, A12C, B01A, A06A, A02B]
+
+Patient #16687:
+First visit
+Diagnoses: [@Ulcer of thigh@, @Other respiratory abnormalities@, @Atrial fibrillation@, @Rash and other nonspecific skin eruption@, @Esophageal reflux@, @Unspecified glaucoma@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Nonexcisional debridement of wound, infection or burn@, @Biopsy of bone marrow@, @Transfusion of packed cells@, @Transfusion of platelets@, @Venous catheterization, not elsewhere classified@]
+Medications: [L01B, L01X, G04B, M04A, D01A, D07A, A07E, A02A, J01C, R01A, J01M, N06A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Acute myeloid leukemia, without mention of having achieved remission@, @Acute kidney failure, unspecified@, @Cellulitis and abscess of oral soft tissues@, @Intestinal infection due to Clostridium difficile@, @Hyperpotassemia@, @Acidosis@, @Acute respiratory failure@, @Cardiac arrest@, @Anoxic brain damage@, @Ulcer of thigh@, @Herpes simplex with other specified complications@, @Other convulsions@, @Defibrination syndrome@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Unspecified glaucoma@, @Anemia in neoplastic disease@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Venous catheterization, not elsewhere classified@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Other electric countershock of heart@]
+Medications: [L01B, L01X, D06B, J02A, M04A, J01E, V03A, D07A, B02B, A07E, D04A, A04A, A02A, J01C, C01C, N01A, A10A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Obstructive chronic bronchitis with acute bronchitis@, @Other pulmonary insufficiency, not elsewhere classified@, @Ulcer of thigh@, @Herpetic gingivostomatitis@, @Other diseases of spleen@, @Unspecified essential hypertension@, @Esophageal reflux@, @Unspecified glaucoma@, @Pain in joint, lower leg@, @Atrial fibrillation@, @Long-term (current) use of steroids@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Closed [endoscopic] biopsy of bronchus@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of platelets@]
+Medications: [L01B, L01X, D06B, J02A, J01F, M04A, D01A, J01E, D07A, A07E, D04A, C01B, A02A, N05B, R01A, N05C, R03A, A07A, C03C, N02A, A12B, C07A, N02B, A12C, A06A, A02B]
+
+Patient #11766:
+First visit
+Diagnoses: [@Malignant neoplasm of liver, secondary@, @Acute respiratory failure@, @Candidiasis of other urogenital sites@, @Acute and subacute necrosis of liver@, @Acute on chronic systolic heart failure@, @Severe sepsis@, @Metabolic encephalopathy@, @Unspecified septicemia@, @Acute kidney failure with lesion of tubular necrosis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Other artificial opening of urinary tract status@, @Aortocoronary bypass status@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Malignant neoplasm of other specified sites of bladder@, @Hyperpotassemia@, @Anemia in chronic kidney disease@, @Secondary malignant neoplasm of bone and bone marrow@, @End stage renal disease@, @Pathologic fracture of other specified site@, @Secondary malignant neoplasm of lung@]
+Procedures: [@Biopsy of bone, other bones@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Transfusion of packed cells@, @Non-invasive mechanical ventilation@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Replacement of nephrostomy tube@]
+Medications: [J02A, A11D, C09C, C01A, V03A, R05C, B02B, A04A, J01C, J01D, N03A, C01C, J01M, A10A, N05C, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of other specified sites of bladder@, @Paralytic ileus@, @Congestive heart failure, unspecified@, @Secondary malignant neoplasm of other specified sites@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Aortocoronary bypass status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Transureteroureterostomy@, @Exploratory laparotomy@, @Pulmonary artery wedge monitoring@]
+Medications: [N01B, C09A, J01M, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A03F, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A03F.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A03F.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A03F, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #31305:**
+  - **First Visit:** This patient is dealing with significant liver issues, including chronic hepatitis C and cirrhosis, alongside complications like portal vein thrombosis and acute respiratory failure. They also have diabetes and chronic kidney disease, which are managed with medications. The patient is on anticoagulants and awaiting an organ transplant, indicating severe health challenges. Procedures include mechanical ventilation and spinal tap, reflecting acute care needs.
+  - **Second Visit:** The liver condition persists with added complications like esophageal varices and portal hypertension. The patient continues to manage diabetes and hypertension, with additional anxiety and edema. Procedures focus on managing portal hypertension and venous access, indicating ongoing complex care.
+
+- **Patient #16687:**
+  - **First Visit:** This patient is undergoing treatment for atrial fibrillation and esophageal reflux, alongside managing a skin ulcer and respiratory abnormalities. They are receiving cancer chemotherapy, suggesting an underlying malignancy. Procedures include wound care and blood transfusions, indicating active management of multiple conditions.
+  - **Second Visit:** The focus shifts to acute myeloid leukemia treatment, with complications like acute kidney failure and respiratory failure. The patient experiences cardiac arrest and brain damage, requiring intensive interventions like dialysis and mechanical ventilation.
+  - **Third Visit:** The patient deals with heart failure, chronic bronchitis, and ongoing atrial fibrillation. They continue chemotherapy and manage hypertension and esophageal reflux, indicating persistent complex health issues.
+
+- **Patient #11766:**
+  - **First Visit:** This patient faces severe health challenges with liver cancer, heart failure, and septicemia. They have acute kidney failure and are on dialysis, with hypertension and diabetes complicating the picture. Procedures include mechanical ventilation and nutritional support, reflecting critical care needs.
+  - **Second Visit:** The focus is on managing bladder cancer and heart failure, with ongoing hypertension and diabetes. Procedures are surgical and diagnostic, indicating a shift towards managing cancer and heart conditions.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #16687** is the most plausible candidate for receiving A03F. This patient has a history of gastrointestinal issues like esophageal reflux and is undergoing chemotherapy, which can lead to gastrointestinal side effects. A03F, often used for gastrointestinal conditions, could potentially alleviate some of these symptoms and improve their quality of life.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #16687:
+
+First visit:
+Original diagnoses: [@Ulcer of thigh@, @Other respiratory abnormalities@, @Atrial fibrillation@, @Rash and other nonspecific skin eruption@, @Esophageal reflux@, @Unspecified glaucoma@]
+New diagnoses: [@Elevated blood pressure reading without diagnosis of hypertension@]
+Original procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Nonexcisional debridement of wound, infection or burn@, @Biopsy of bone marrow@, @Transfusion of packed cells@, @Transfusion of platelets@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Endoscopic retrograde pancreatography [ERP]@]
+Original medications: [L01B, L01X, G04B, M04A, D01A, D07A, A07E, A02A, J01C, R01A, J01M, N06A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A03F, N07A]
+
+Second visit:
+Original diagnoses: [@Encounter for antineoplastic chemotherapy@, @Acute myeloid leukemia, without mention of having achieved remission@, @Acute kidney failure, unspecified@, @Cellulitis and abscess of oral soft tissues@, @Intestinal infection due to Clostridium difficile@, @Hyperpotassemia@, @Acidosis@, @Acute respiratory failure@, @Cardiac arrest@, @Anoxic brain damage@, @Ulcer of thigh@, @Herpes simplex with other specified complications@, @Other convulsions@, @Defibrination syndrome@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Unspecified glaucoma@, @Anemia in neoplastic disease@]
+New diagnoses: [@Body Mass Index 45.0-49.9, adult@]
+Original procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Venous catheterization, not elsewhere classified@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Other electric countershock of heart@]
+New procedures: [@Other miscellaneous procedures@]
+Original medications: [L01B, L01X, D06B, J02A, M04A, J01E, V03A, D07A, B02B, A07E, D04A, A04A, A02A, J01C, C01C, N01A, A10A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [A03F, M01C]
+
+Third visit:
+Original diagnoses: [@Congestive heart failure, unspecified@, @Obstructive chronic bronchitis with acute bronchitis@, @Other pulmonary insufficiency, not elsewhere classified@, @Ulcer of thigh@, @Herpetic gingivostomatitis@, @Other diseases of spleen@, @Unspecified essential hypertension@, @Esophageal reflux@, @Unspecified glaucoma@, @Pain in joint, lower leg@, @Atrial fibrillation@, @Long-term (current) use of steroids@]
+New diagnoses: [@Complications affecting other specified body systems, not elsewhere classified@]
+Original procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Closed [endoscopic] biopsy of bronchus@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of platelets@]
+New procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@]
+Original medications: [L01B, L01X, D06B, J02A, J01F, M04A, D01A, J01E, D07A, A07E, D04A, C01B, A02A, N05B, R01A, N05C, R03A, A07A, C03C, N02A, A12B, C07A, N02B, A12C, A06A, A02B]
+New medications: [A03F, H03B]
+---

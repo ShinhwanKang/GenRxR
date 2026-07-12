@@ -1,0 +1,151 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01A.
+- We also have a list of medical variables possibly associated with J01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of T7-T12 level with unspecified spinal cord injury@, @Infected postoperative seroma@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@, @Postmenopausal bleeding@, @Salicylates causing adverse effects in therapeutic use@, @Chronic lymphocytic thyroiditis@, @Antidepressants causing adverse effects in therapeutic use@, @Other agents affecting blood constituents causing adverse effects in therapeutic use@, @Dementia, unspecified, without behavioral disturbance@, @Malignant neoplasm of other specified sites of large intestine@].
+Procedures: [@Closure of gastrostomy@, @Ligation of thoracic duct@, @Closed reduction of dislocation of shoulder@, @Other destruction of lesion of liver@, @Refusion of dorsal and dorsolumbar spine, posterior column, posterior technique@, @Repair of pericolostomy hernia@, @Endoscopic dilation of ampulla and biliary duct@, @Other hernia repair@, @Percutaneous aspiration of liver@, @Injection of therapeutic substance into joint or ligament@].
+Medications: [J01X, A07A, J02A, J01G, B05C, J01D, A12C, C01C, D06A, A04A, H04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #21651:
+First visit
+Diagnoses: [@Other pulmonary insufficiency, not elsewhere classified@, @Acidosis@, @Alcohol withdrawal@, @Poisoning by benzodiazepine-based tranquilizers@, @Home accidents@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Iron deficiency anemia, unspecified@, @Unspecified viral hepatitis C without hepatic coma@, @Poisoning by tranquilizers and other psychotropic agents, undetermined whether accidentally or purposely inflicted@, @Acute alcoholic intoxication in alcoholism, continuous@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Arterial catheterization@]
+Medications: [A11D, B03B, A02A, N05B, N01A, N05C, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Gastroesophageal laceration-hemorrhage syndrome@, @Alcohol withdrawal@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Late effect of intracranial injury without mention of skull fracture@, @Late effects of motor vehicle accident@, @Acute alcoholic intoxication in alcoholism, continuous@, @Personal history of malignant neoplasm of bronchus and lung@, @Acquired absence of organ, lung@, @Unspecified viral hepatitis C without hepatic coma@]
+Procedures: [@Other endoscopy of small intestine@]
+Medications: [N03A, N05B, N02B, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Alcohol withdrawal@, @Other convulsions@, @Chronic hepatitis C without mention of hepatic coma@, @Acidosis@, @Systemic inflammatory response syndrome, unspecified@, @Acute kidney failure, unspecified@, @Other chest pain@, @Acute alcoholic intoxication in alcoholism, continuous@, @Cocaine abuse, in remission@, @Opioid abuse, in remission@, @Posttraumatic stress disorder@, @Diarrhea@, @Anemia, unspecified@, @Family history of diabetes mellitus@, @Family history of ischemic heart disease@, @Personal history of malignant neoplasm of bronchus and lung@, @Personal history of tobacco use@, @Other toe(s) amputation status@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01E, B03B, N03A, N05B, N05C, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #17125:
+First visit
+Diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Acute respiratory failure@, @Other convulsions@, @Other disorders of neurohypophysis@, @Other specified hypotension@, @Other specified cardiac dysrhythmias@, @Personal history of tobacco use@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other oxygen enrichment@]
+Medications: [C05A, D07A, A07E, N05A, N03A, N05B, R01A, J01M, N01A, R03A, C10A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Other disorders of neurohypophysis@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of large intestine@, @Iron deficiency anemia, unspecified@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@]
+Medications: [A07E, N05A, N05B, R01A, J01M, N05C, R03A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute respiratory failure@, @Pneumonia, organism unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Intestinal infection due to Clostridium difficile@, @Other pulmonary embolism and infarction@, @Congestive heart failure, unspecified@, @Hyposmolality and/or hyponatremia@, @Other impaction of intestine@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Hemorrhage of gastrointestinal tract, unspecified@, @Hypotension, unspecified@, @Ulcerative colitis, unspecified@, @Iron deficiency anemia, unspecified@, @Unspecified essential hypertension@, @Personal history of tobacco use@, @Other persistent mental disorders due to conditions classified elsewhere@, @Anxiety state, unspecified@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@]
+Procedures: [@Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Arteriography of pulmonary arteries@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Arterial catheterization@, @Removal of impacted feces@, @Other intubation of respiratory tract@]
+Medications: [J01F, D07A, A07E, N05A, R01A, J01M, N01A, A10A, N05C, R03A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #21819:
+First visit
+Diagnoses: [@Cellulitis and abscess of trunk@, @Kidney replaced by transplant@, @Pancreas replaced by transplant@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Abscess of anal and rectal regions@, @Personal history of malignant neoplasm of esophagus@, @Gastroparesis@, @Polyneuropathy in diabetes@, @Unspecified essential hypertension@, @Other specified diseases of pancreas@]
+Procedures: [@Other incision of perianal tissue@, @Other incision with drainage of skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@, @Percutaneous abdominal drainage@]
+Medications: [D11A, C05A, R05C, A07E, J01C, A07A, A12A, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure with lesion of tubular necrosis@, @Acute pancreatitis@, @Complications of transplanted pancreas@, @Kidney replaced by transplant@, @Acidosis@, @Vascular disorders of kidney@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Volume depletion, unspecified@, @Dehydration@, @Atherosclerosis of native arteries of the extremities with rest pain@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Diarrhea@, @Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Disorders of phosphorus metabolism@, @Hyperparathyroidism, unspecified@, @Other vitamin B12 deficiency anemia@, @Iron deficiency anemia, unspecified@, @Other and unspecified hyperlipidemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Personal history of malignant neoplasm of esophagus@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Arteriography of femoral and other lower extremity arteries@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [A11C, L04A, J05A, D11A, C05A, J01E, R05C, D07A, B03B, A07E, D04A, A04A, C02D, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #21651:**
+- **First Visit:** This patient presents with a complex mix of conditions, including respiratory issues, acidosis, and substance withdrawal symptoms. They have a history of viral hepatitis C and anemia, alongside acute alcohol-related conditions. Treatment involved mechanical ventilation and various medications to manage withdrawal and anemia.
+- **Second Visit:** The patient continues to struggle with alcohol withdrawal and epilepsy, with additional complications from past injuries and a history of lung cancer. The treatment focus remains on managing withdrawal symptoms and the effects of previous injuries.
+- **Third Visit:** The patient's condition is marked by chronic hepatitis C and kidney failure, compounded by systemic inflammation and substance abuse history. The presence of PTSD and anemia suggests ongoing mental and physical health challenges. Treatment includes catheterization and supportive medications.
+
+**Patient #17125:**
+- **First Visit:** This patient suffers from chronic bronchitis with acute exacerbations, leading to respiratory failure. They also have cardiac dysrhythmias and a history of tobacco use and colorectal cancer. Mechanical ventilation and oxygen therapy are critical components of their treatment.
+- **Second Visit:** The patient's respiratory issues persist, now accompanied by hypertension and anemia. The treatment continues with mechanical ventilation and supportive medications to address mental health and respiratory conditions.
+- **Third Visit:** The patient experiences pneumonia and intestinal infections, alongside chronic bronchitis and heart failure. Gastrointestinal issues and anemia are also present, requiring comprehensive respiratory support and nutritional interventions.
+
+**Patient #21819:**
+- **First Visit:** This patient has a history of cellulitis, diabetes with neurological complications, and organ transplants. They also have a history of esophageal cancer and gastroparesis. Treatment involves drainage procedures and medications for diabetes and hypertension.
+- **Second Visit:** The patient faces acute kidney failure and pancreatitis, with complications from previous transplants. They also suffer from dehydration and anemia, requiring vascular procedures and transfusions. The treatment plan addresses kidney and metabolic disorders.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #17125** is the most plausible candidate for receiving J01A. This patient has a history of chronic bronchitis, respiratory infections, and pneumonia, which are conditions that could potentially benefit from the administration of an antibiotic like J01A. The presence of respiratory failure and infections suggests a need for targeted antimicrobial therapy.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #17125:
+
+First visit:
+Original diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Acute respiratory failure@, @Other convulsions@, @Other disorders of neurohypophysis@, @Other specified hypotension@, @Other specified cardiac dysrhythmias@, @Personal history of tobacco use@, @Personal history of malignant neoplasm of large intestine@]
+New diagnoses: [@Infected postoperative seroma@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other oxygen enrichment@]
+New procedures: [@Endoscopic dilation of ampulla and biliary duct@]
+Original medications: [C05A, D07A, A07E, N05A, N03A, N05B, R01A, J01M, N01A, R03A, C10A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01A, J01X]
+
+Second visit:
+Original diagnoses: [@Acute and chronic respiratory failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Other disorders of neurohypophysis@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of large intestine@, @Iron deficiency anemia, unspecified@, @Other persistent mental disorders due to conditions classified elsewhere@]
+New diagnoses: [@Salicylates causing adverse effects in therapeutic use@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@]
+New procedures: [@Percutaneous aspiration of liver@]
+Original medications: [A07E, N05A, N05B, R01A, J01M, N05C, R03A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01A, J02A]
+
+Third visit:
+Original diagnoses: [@Acute respiratory failure@, @Pneumonia, organism unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Intestinal infection due to Clostridium difficile@, @Other pulmonary embolism and infarction@, @Congestive heart failure, unspecified@, @Hyposmolality and/or hyponatremia@, @Other impaction of intestine@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Hemorrhage of gastrointestinal tract, unspecified@, @Hypotension, unspecified@, @Ulcerative colitis, unspecified@, @Iron deficiency anemia, unspecified@, @Unspecified essential hypertension@, @Personal history of tobacco use@, @Other persistent mental disorders due to conditions classified elsewhere@, @Anxiety state, unspecified@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@]
+New diagnoses: [@Chronic lymphocytic thyroiditis@]
+Original procedures: [@Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Arteriography of pulmonary arteries@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Arterial catheterization@, @Removal of impacted feces@, @Other intubation of respiratory tract@]
+New procedures: [@Injection of therapeutic substance into joint or ligament@]
+Original medications: [J01F, D07A, A07E, N05A, R01A, J01M, N01A, A10A, N05C, R03A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01A, H04A]
+---

@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01D.
+- We also have a list of medical variables possibly associated with J01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Head injury, unspecified@, @Dementia in conditions classified elsewhere with behavioral disturbance@, @Contusion of lung without mention of open wound into thorax@, @Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Cephalosporin group causing adverse effects in therapeutic use@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, other streptococcus@, @Closed fracture of lumbar vertebra without mention of spinal cord injury@, @Closed fracture of intertrochanteric section of neck of femur@, @Encounter for antineoplastic immunotherapy@].
+Procedures: [@Laparoscopic gastroenterostomy@, @Refusion of lumbar and lumbosacral spine, posterior column, posterior technique@, @Other arthrotomy, knee@, @Replacement of Right Shoulder Joint with Reverse Ball and Socket Synthetic Substitute, Open Approach@, @Debridement of open fracture site, tibia and fibula@, @Replacement of Right Hip Joint with Ceramic on Polyethylene Synthetic Substitute, Open Approach@, @Allogeneic bone marrow transplant without purging@, @Radical neck dissection, unilateral@, @Removal of Internal Fixation Device from Lumbar Vertebra, Open Approach@, @Bypass Coronary Artery, Three Arteries from Coronary Artery with Autologous Venous Tissue, Open Approach@].
+Medications: [J01A, P03A, M03A, N07A, L01A, G02C, A06A, N02B, C01C, G03X, J01F].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10078936:
+First visit
+Diagnoses: [@Attention to ileostomy@, @Digestive system complications, not elsewhere classified@, @Other ureteric obstruction@, @Accidents occurring in other specified places@, @Peritoneal adhesions (postoperative) (postinfection)@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@, @Unspecified essential hypertension@, @Gross hematuria@]
+Procedures: [@Permanent colostomy@, @Closure of stoma of small intestine@, @Other and unspecified partial excision of large intestine@, @Other partial resection of small intestine@, @Other repair of rectum@, @Other lysis of peritoneal adhesions@, @Ureteral catheterization@, @Other cystoscopy@]
+Medications: [M01A, C01E, C01B, A12A, N02A, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Unspecified essential hypertension@, @Hypovolemia@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@]
+Procedures: [@Exteriorization of small intestine@, @Other anterior resection of rectum@]
+Medications: [A07D, A03F, M01A, J01M, C09A, N03A, A12B, C10A, A04A, A12A, A02B, N02A, B05C, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of trunk@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Percutaneous abdominal drainage@, @Nonexcisional debridement of wound, infection or burn@]
+Medications: [C01E, A12A, N02A, B05C, A12C, B01A, A06A]
+
+Patient #10258176:
+First visit
+Diagnoses: [@Disseminated intravascular coagulation [defibrination syndrome]@, @Acute respiratory failure with hypoxia@, @Unspecified systolic (congestive) heart failure@, @Human immunodeficiency virus [HIV] disease@, @Acidosis@, @Acute kidney failure, unspecified@, @Hypoglycemia, unspecified@, @Hypotension, unspecified@, @Contact with and (suspected) exposure to COVID-19@, @Cardiac arrest, cause unspecified@, @Cardiogenic shock@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Hypertensive heart disease with heart failure@, @Long term (current) use of anticoagulants@, @Hyperkalemia@, @Other disorders of phosphorus metabolism@, @Personal history of pulmonary embolism@, @Old myocardial infarction@]
+Procedures: [@Respiratory Ventilation, 24-96 Consecutive Hours@, @Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening@, @Insertion of Infusion Device into Lower Vein, Percutaneous Approach@, @Introduction of Vasopressor into Central Vein, Percutaneous Approach@]
+Medications: [D06A, N01A, B05C, A12C]
+Second visit
+Diagnoses: [@Sepsis, unspecified organism@, @Acute and subacute hepatic failure without coma@, @Human immunodeficiency virus [HIV] disease@, @Acute on chronic systolic (congestive) heart failure@, @Pneumonia, unspecified organism@, @Acute respiratory failure with hypoxia@, @Other cardiomyopathies@, @Hemorrhage of anus and rectum@, @Unspecified atrial flutter@, @Other primary thrombophilia@, @Hypertensive heart disease with heart failure@, @Unspecified atrial fibrillation@, @Long term (current) use of anticoagulants@, @Personal history of pulmonary embolism@, @Personal history of other venous thrombosis and embolism@, @Anxiety disorder, unspecified@, @Unspecified symptoms and signs involving cognitive functions and awareness@, @Other chronic pain@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Iron deficiency anemia, unspecified@, @Hyperlipidemia, unspecified@, @Old myocardial infarction@]
+Procedures: [@Excision of Sigmoid Colon, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+Medications: [G02C, B02B, C01E, A02A, C07A, A12A, N02A, B05C, A12C, B01A, A06A]
+
+Patient #10595153:
+First visit
+Diagnoses: [@Ulcerative colitis, unspecified, without complications@, @Awaiting organ transplant status@, @Chronic systolic (congestive) heart failure@, @Paroxysmal atrial fibrillation@, @Cellulitis of right upper limb@, @Long term (current) use of anticoagulants@, @Obstructive sleep apnea (adult) (pediatric)@, @Personal history of malignant melanoma of skin@, @Personal history of nicotine dependence@, @Hypothyroidism, unspecified@, @Gout, unspecified@, @Chronic kidney disease, stage 3 (moderate)@, @Methicillin susceptible Staphylococcus aureus infection as the cause of diseases classified elsewhere@, @Unspecified place in single-family (private) house as the place of occurrence of the external cause@, @Presence of automatic (implantable) cardiac defibrillator@, @Sarcoidosis, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@]
+Procedures: [@Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [C01C, M04A, R01A, D07A, A07E, N05B, C03C, N06A, A07A, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Unspecified diastolic (congestive) heart failure@, @Atrioventricular block, complete@, @Other staphylococcus as the cause of diseases classified elsewhere@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Other place in single-family (private) house as the place of occurrence of the external cause@, @Presence of automatic (implantable) cardiac defibrillator@, @Paroxysmal atrial fibrillation@, @Long term (current) use of anticoagulants@, @Chronic kidney disease, unspecified@, @Awaiting organ transplant status@, @Personal history of sudden cardiac arrest@, @Obstructive sleep apnea (adult) (pediatric)@, @Gout, unspecified@, @Alcohol dependence, in remission@, @Personal history of other malignant neoplasm of skin@, @Personal history of nicotine dependence@, @Polyneuropathy, unspecified@, @Thrombocytopenia, unspecified@, @Hypothyroidism, unspecified@, @Hyperlipidemia, unspecified@]
+Procedures: [@Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [C03D, A07E, A02A, B01A]
+Third visit
+Diagnoses: [@Acute on chronic diastolic (congestive) heart failure@, @Ventricular tachycardia@, @Atrioventricular block, complete@, @Awaiting organ transplant status@, @Ulcerative colitis, unspecified, without complications@, @Paroxysmal atrial fibrillation@, @Obstructive sleep apnea (adult) (pediatric)@, @Personal history of other malignant neoplasm of skin@, @Personal history of nicotine dependence@, @Long term (current) use of anticoagulants@, @Encounter for adjustment and management of automatic implantable cardiac defibrillator@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Ischemic cardiomyopathy@, @Chronic kidney disease, stage 3 (moderate)@, @Hypothyroidism, unspecified@, @Gout, unspecified@]
+Procedures: [@Measurement of Cardiac Sampling and Pressure, Right Heart, Percutaneous Approach@, @Insertion of Cardiac Resynchronization Defibrillator Pulse Generator into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Removal of Cardiac Rhythm Related Device from Trunk Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [C01C, M04A, A07E, H03A, C01B, N05B, C03C, A02A, A01A, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10078936:**
+  - **First Visit:** This patient has a history of digestive system issues, including complications from previous surgeries and hypertension. They have undergone multiple gastrointestinal procedures, such as colostomy and ureteral catheterization. Their medication regimen includes pain relievers, cardiovascular drugs, and supplements.
+  - **Second Visit:** The patient presents with malignant neoplasms and hypertension, along with complications from surgical procedures. They have undergone additional intestinal surgeries. The medication list now includes drugs for gastrointestinal issues and anticonvulsants.
+  - **Third Visit:** The patient experiences postoperative infections and cellulitis, alongside chronic conditions like hypertension and hyperlipidemia. Procedures focus on managing infections, and the medication list remains consistent with previous visits, emphasizing cardiovascular and pain management.
+
+- **Patient #10258176:**
+  - **First Visit:** This patient is critically ill, with conditions like acute respiratory failure, heart failure, and HIV. They have undergone life-supporting procedures, including ventilation and vasopressor administration. Medications address infection, pain, and electrolyte imbalances.
+  - **Second Visit:** The patient continues to struggle with severe conditions, including sepsis, heart failure, and pneumonia. They have undergone diagnostic procedures for gastrointestinal issues. The medication regimen now includes treatments for cardiovascular and gastrointestinal conditions.
+
+- **Patient #10595153:**
+  - **First Visit:** This patient has chronic conditions such as ulcerative colitis, heart failure, and sleep apnea. They are awaiting an organ transplant and have a history of skin cancer and nicotine dependence. Medications focus on heart health, inflammation, and mental health.
+  - **Second Visit:** The patient presents with heart and kidney disease, alongside a history of cardiac arrest and sleep apnea. They continue to manage chronic conditions with medications for heart health and gastrointestinal issues.
+  - **Third Visit:** The patient experiences worsening heart failure and ventricular tachycardia. They are undergoing cardiac device management and continue to manage chronic conditions with a comprehensive medication regimen.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #10258176
+- **Reasoning:** This patient presents with severe infections and respiratory issues, making them a plausible candidate for receiving J01D, an antibiotic. The presence of sepsis and pneumonia, along with their critical condition, suggests that an antibiotic could be beneficial in managing potential bacterial infections.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10258176:
+
+First visit:
+Original diagnoses: [@Disseminated intravascular coagulation [defibrination syndrome]@, @Acute respiratory failure with hypoxia@, @Unspecified systolic (congestive) heart failure@, @Human immunodeficiency virus [HIV] disease@, @Acidosis@, @Acute kidney failure, unspecified@, @Hypoglycemia, unspecified@, @Hypotension, unspecified@, @Contact with and (suspected) exposure to COVID-19@, @Cardiac arrest, cause unspecified@, @Cardiogenic shock@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Hypertensive heart disease with heart failure@, @Long term (current) use of anticoagulants@, @Hyperkalemia@, @Other disorders of phosphorus metabolism@, @Personal history of pulmonary embolism@, @Old myocardial infarction@]
+New diagnoses: [@Streptococcus infection in conditions classified elsewhere and of unspecified site, other streptococcus@]
+Original procedures: [@Respiratory Ventilation, 24-96 Consecutive Hours@, @Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening@, @Insertion of Infusion Device into Lower Vein, Percutaneous Approach@, @Introduction of Vasopressor into Central Vein, Percutaneous Approach@]
+New procedures: []
+Original medications: [D06A, N01A, B05C, A12C]
+New medications: [J01D, D06A, N01A, B05C, A12C]
+
+Second visit:
+Original diagnoses: [@Sepsis, unspecified organism@, @Acute and subacute hepatic failure without coma@, @Human immunodeficiency virus [HIV] disease@, @Acute on chronic systolic (congestive) heart failure@, @Pneumonia, unspecified organism@, @Acute respiratory failure with hypoxia@, @Other cardiomyopathies@, @Hemorrhage of anus and rectum@, @Unspecified atrial flutter@, @Other primary thrombophilia@, @Hypertensive heart disease with heart failure@, @Unspecified atrial fibrillation@, @Long term (current) use of anticoagulants@, @Personal history of pulmonary embolism@, @Personal history of other venous thrombosis and embolism@, @Anxiety disorder, unspecified@, @Unspecified symptoms and signs involving cognitive functions and awareness@, @Other chronic pain@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Iron deficiency anemia, unspecified@, @Hyperlipidemia, unspecified@, @Old myocardial infarction@]
+New diagnoses: [@Cephalosporin group causing adverse effects in therapeutic use@]
+Original procedures: [@Excision of Sigmoid Colon, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+New procedures: []
+Original medications: [G02C, B02B, C01E, A02A, C07A, A12A, N02A, B05C, A12C, B01A, A06A]
+New medications: [J01D, G02C, B02B, C01E, A02A, C07A, A12A, N02A, B05C, A12C, B01A, A06A]
+
+---

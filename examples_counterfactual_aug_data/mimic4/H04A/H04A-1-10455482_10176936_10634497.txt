@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (H04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed H04A.
+- We also have a list of medical variables possibly associated with H04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Peripheral autonomic neuropathy in disorders classified elsewhere@, @Contusion of lung without mention of open wound into thorax@, @Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Bipolar I disorder, most recent episode (or current) manic, unspecified@, @Long-term (current) use of insulin@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Subarachnoid hemorrhage@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Insulins and antidiabetic agents causing adverse effects in therapeutic use@, @Acute respiratory failure following trauma and surgery@].
+Procedures: [@Endovascular replacement of aortic valve@, @Bypass Coronary Artery, One Artery from Left Internal Mammary with Autologous Venous Tissue, Open Approach@, @Control Bleeding in Mediastinum, Open Approach@, @Other diagnostic procedures on lung or bronchus@, @Transcatheter embolization for gastric or duodenal bleeding@, @Other partial pancreatectomy@, @Other arthrotomy, shoulder@, @Total hepatectomy@, @Incision of vessel, lower limb veins@, @Other repair of heart and pericardium@].
+Medications: [B05C, A10A, C09X, J01A, A10B, B01A, N07A, M03A, A01A, C10A, C01D].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10455482:
+First visit
+Diagnoses: [@Alcoholic cirrhosis of liver with ascites@, @Acute respiratory failure, unspecified whether with hypoxia or hypercapnia@, @Hypovolemic shock@, @Unspecified severe protein-calorie malnutrition@, @Acquired coagulation factor deficiency@, @Acute posthemorrhagic anemia@, @Acute kidney failure, unspecified@, @Hypo-osmolality and hyponatremia@, @Melena@, @Personal history of malignant neoplasm of thyroid@, @Epilepsy, unspecified, not intractable, without status epilepticus@, @Major depressive disorder, single episode, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Alcohol abuse, uncomplicated@, @Body mass index [BMI] 23.0-23.9, adult@]
+Procedures: [@Occlusion of Esophageal Vein with Extraluminal Device, Percutaneous Endoscopic Approach@, @Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@, @Respiratory Ventilation, 24-96 Consecutive Hours@, @Drainage of Peritoneal Cavity, Percutaneous Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [H01C, A11D, C03D, N01A, H03A, N03A, N05B, C03C, J01D, N06A, A02A, C07A, A12A, A12C, N02B, B01A]
+Second visit
+Diagnoses: [@Alcoholic cirrhosis of liver with ascites@, @Portal vein thrombosis@, @Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter@, @Chronic systolic (congestive) heart failure@, @Cardiomyopathy, unspecified@, @Portal hypertension@, @Secondary esophageal varices without bleeding@, @Hypo-osmolality and hyponatremia@, @Other chronic pain@, @Chronic obstructive pulmonary disease, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Hyperlipidemia, unspecified@, @Alcoholic hepatic failure without coma@, @Postprocedural hypothyroidism@, @Personal history of malignant neoplasm of thyroid@, @Nicotine dependence, cigarettes, uncomplicated@, @Hypertensive heart disease with heart failure@, @Incisional hernia without obstruction or gangrene@, @Alcohol abuse, in remission@, @Personal history of other malignant neoplasm of skin@, @Abnormal coagulation profile@]
+Procedures: [@Bypass Portal Vein to Hepatic Vein with Synthetic Substitute, Percutaneous Approach@, @Removal of Drainage Device from Peritoneal Cavity, Percutaneous Approach@, @Dilation of Superior Mesenteric Vein, Percutaneous Approach@, @Dilation of Splenic Vein, Percutaneous Approach@, @Revision of Synthetic Substitute in Lower Vein, Percutaneous Approach@, @Dilation of Portal Vein, Percutaneous Approach@, @Drainage of Peritoneal Cavity, Percutaneous Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@, @Introduction of Other Thrombolytic into Central Vein, Percutaneous Approach@]
+Medications: [D07A, C03C, C07A, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Portal vein thrombosis@, @Portal hypertension@, @Secondary esophageal varices without bleeding@, @Chronic diastolic (congestive) heart failure@, @Ventricular tachycardia@, @Moderate protein-calorie malnutrition@, @Alcoholic cirrhosis of liver with ascites@, @Other diseases of stomach and duodenum@, @Hypertensive heart disease with heart failure@, @Hyperlipidemia, unspecified@, @Postprocedural hypothyroidism@, @Chronic obstructive pulmonary disease, unspecified@, @Abnormal levels of other serum enzymes@, @Anemia, unspecified@, @Other chronic pain@, @Major depressive disorder, single episode, unspecified@, @Other muscle spasm@, @Gastro-esophageal reflux disease without esophagitis@, @Nicotine dependence, cigarettes, uncomplicated@, @Contact with and (suspected) exposure to COVID-19@, @Patient's intentional underdosing of medication regimen for other reason@, @Personal history of malignant neoplasm of thyroid@]
+Procedures: [@Extirpation of Matter from Portal Vein, Open Approach@, @Revision of Synthetic Substitute in Lower Vein, Percutaneous Approach@, @Dilation of Portal Vein, Percutaneous Approach@, @Drainage of Peritoneal Cavity, Percutaneous Approach@, @Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@]
+Medications: [B03B, N02A, N02B, B01A, A06A]
+
+Patient #10176936:
+First visit
+Diagnoses: [@Atrial fibrillation@, @Atrial flutter@, @Long-term (current) use of anticoagulants@, @Cardiac pacemaker in situ@, @Other and unspecified hyperlipidemia@, @Chronic airway obstruction, not elsewhere classified@, @Personal history of malignant neoplasm of prostate@, @Personal history of other malignant neoplasm of skin@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Cardiac mapping@]
+Medications: [C01B, A02A, N02B, B01A]
+Second visit
+Diagnoses: [@Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Cardiac pacemaker in situ@, @Other respiratory abnormalities@, @Personal history of malignant neoplasm of prostate@, @Personal history of other malignant neoplasm of skin@, @Asthma, unspecified type, unspecified@, @Other iatrogenic hypotension@]
+Procedures: [@Other operations on septa of heart@, @Pericardiocentesis@, @Intracardiac echocardiography@]
+Medications: [C01B, A06A]
+
+Patient #10634497:
+First visit
+Diagnoses: [@Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Other and unspecified alcohol dependence, continuous@, @Pain in joint, pelvic region and thigh@, @Myalgia and myositis, unspecified@, @Rash and other nonspecific skin eruption@, @Lumbago@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Coronary atherosclerosis of native coronary artery@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Long-term (current) use of anticoagulants@, @Sepsis@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [N04A, M03B, C01E, C01B, N05A, N05B, A12B, C10A, J01D, N06A, C07A, A01A, N02A, A12C, N02B, B01A]
+Second visit
+Diagnoses: [@Bacteremia@, @Cocaine abuse, unspecified@, @Opioid abuse, unspecified@, @Infection with microorganisms without mention of resistance to multiple drugs@, @Other chronic pain@, @Tobacco use disorder@, @Tachycardia, unspecified@, @Other chest pain@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Old myocardial infarction@, @Long-term (current) use of aspirin@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Other endovascular procedures on other vessels@, @Arteriography of other specified sites@, @Venous catheterization, not elsewhere classified@, @Monitoring of cardiac output by other technique@]
+Medications: [M03B, C01B, N05A, C10A, J01D, N06A, C07A, A12A, A01A, N02A, A12C, N02B, B01A]
+Third visit
+Diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Defibrination syndrome@, @Acute respiratory failure@, @Septic shock@, @Acidosis@, @Opioid type dependence, continuous@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Cellulitis and abscess of trunk@, @Acute kidney failure, unspecified@, @Severe sepsis@, @Methicillin resistant Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Other late effects of cerebrovascular disease@, @Other musculoskeletal symptoms referable to limbs@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Altered mental status@, @Other and unspecified special symptoms or syndromes, not elsewhere classified@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Closed [endoscopic] biopsy of bronchus@, @Arthrocentesis@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J01X, N07B, N05C, N05A, A12B, J01D, N06A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing H04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving H04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received H04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [H04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10455482:**
+This patient has a complex medical history primarily involving liver disease, heart conditions, and complications from alcohol use. The first visit highlights severe liver cirrhosis with ascites, acute respiratory failure, and hypovolemic shock, alongside a history of thyroid cancer and depression. Procedures included managing esophageal varices and respiratory support. The second visit shows progression to portal vein thrombosis and heart failure, with ongoing liver issues and a history of nicotine dependence. The third visit continues to focus on portal hypertension and heart failure, with additional concerns like ventricular tachycardia and malnutrition. The patient’s conditions suggest a need for comprehensive cardiovascular and metabolic management, but the liver and heart complications are central.
+
+**Patient #10176936:**
+This patient primarily deals with cardiac issues, including atrial fibrillation and a pacemaker, alongside a history of prostate cancer. The first visit focuses on managing atrial fibrillation and hyperlipidemia, with procedures targeting cardiac lesions. The second visit continues with similar cardiac concerns, adding respiratory abnormalities and asthma. The patient’s stable cardiac condition and history of anticoagulant use suggest a focus on cardiovascular health, with no direct indication for H04A, which is more relevant for metabolic or neurological conditions.
+
+**Patient #10634497:**
+This patient presents with a history of venous thrombosis, alcohol dependence, and coronary artery disease. The first visit includes joint pain and sepsis, with a focus on managing embolism and coronary issues. The second visit introduces substance abuse and infection management, with a history of myocardial infarction. The third visit is marked by severe sepsis, respiratory failure, and acute kidney failure, indicating critical care needs. The patient’s conditions suggest a focus on managing infections and cardiovascular stability, with potential metabolic concerns.
+
+2. Selection of the Most Suitable Patient:
+Patient #10455482 is the most suitable candidate for receiving H04A. This decision is based on the presence of metabolic and cardiovascular complications, such as chronic heart failure and hypertension, which could potentially benefit from the metabolic effects of H04A. Additionally, the patient's history of depression and thyroid issues could align with the broader therapeutic effects of H04A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10455482:
+First visit:
+Original diagnoses: [@Alcoholic cirrhosis of liver with ascites@, @Acute respiratory failure, unspecified whether with hypoxia or hypercapnia@, @Hypovolemic shock@, @Unspecified severe protein-calorie malnutrition@, @Acquired coagulation factor deficiency@, @Acute posthemorrhagic anemia@, @Acute kidney failure, unspecified@, @Hypo-osmolality and hyponatremia@, @Melena@, @Personal history of malignant neoplasm of thyroid@, @Epilepsy, unspecified, not intractable, without status epilepticus@, @Major depressive disorder, single episode, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Alcohol abuse, uncomplicated@, @Body mass index [BMI] 23.0-23.9, adult@]
+New diagnoses: [@Long-term (current) use of insulin@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@]
+Original procedures: [@Occlusion of Esophageal Vein with Extraluminal Device, Percutaneous Endoscopic Approach@, @Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@, @Respiratory Ventilation, 24-96 Consecutive Hours@, @Drainage of Peritoneal Cavity, Percutaneous Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+New procedures: [@Endovascular replacement of aortic valve@]
+Original medications: [H01C, A11D, C03D, N01A, H03A, N03A, N05B, C03C, J01D, N06A, A02A, C07A, A12A, A12C, N02B, B01A]
+New medications: [H04A, A10B]
+
+Second visit:
+Original diagnoses: [@Alcoholic cirrhosis of liver with ascites@, @Portal vein thrombosis@, @Thrombosis due to vascular prosthetic devices, implants and grafts, initial encounter@, @Chronic systolic (congestive) heart failure@, @Cardiomyopathy, unspecified@, @Portal hypertension@, @Secondary esophageal varices without bleeding@, @Hypo-osmolality and hyponatremia@, @Other chronic pain@, @Chronic obstructive pulmonary disease, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Hyperlipidemia, unspecified@, @Alcoholic hepatic failure without coma@, @Postprocedural hypothyroidism@, @Personal history of malignant neoplasm of thyroid@, @Nicotine dependence, cigarettes, uncomplicated@, @Hypertensive heart disease with heart failure@, @Incisional hernia without obstruction or gangrene@, @Alcohol abuse, in remission@, @Personal history of other malignant neoplasm of skin@, @Abnormal coagulation profile@]
+New diagnoses: [@Peripheral autonomic neuropathy in disorders classified elsewhere@]
+Original procedures: [@Bypass Portal Vein to Hepatic Vein with Synthetic Substitute, Percutaneous Approach@, @Removal of Drainage Device from Peritoneal Cavity, Percutaneous Approach@, @Dilation of Superior Mesenteric Vein, Percutaneous Approach@, @Dilation of Splenic Vein, Percutaneous Approach@, @Revision of Synthetic Substitute in Lower Vein, Percutaneous Approach@, @Dilation of Portal Vein, Percutaneous Approach@, @Drainage of Peritoneal Cavity, Percutaneous Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@, @Introduction of Other Thrombolytic into Central Vein, Percutaneous Approach@]
+New procedures: [@Other diagnostic procedures on lung or bronchus@]
+Original medications: [D07A, C03C, C07A, A12C, B01A, A06A]
+New medications: [H04A, C09X]
+
+Third visit:
+Original diagnoses: [@Portal vein thrombosis@, @Portal hypertension@, @Secondary esophageal varices without bleeding@, @Chronic diastolic (congestive) heart failure@, @Ventricular tachycardia@, @Moderate protein-calorie malnutrition@, @Alcoholic cirrhosis of liver with ascites@, @Other diseases of stomach and duodenum@, @Hypertensive heart disease with heart failure@, @Hyperlipidemia, unspecified@, @Postprocedural hypothyroidism@, @Chronic obstructive pulmonary disease, unspecified@, @Abnormal levels of other serum enzymes@, @Anemia, unspecified@, @Other chronic pain@, @Major depressive disorder, single episode, unspecified@, @Other muscle spasm@, @Gastro-esophageal reflux disease without esophagitis@, @Nicotine dependence, cigarettes, uncomplicated@, @Contact with and (suspected) exposure to COVID-19@, @Patient's intentional underdosing of medication regimen for other reason@, @Personal history of malignant neoplasm of thyroid@]
+New diagnoses: [@Insulins and antidiabetic agents causing adverse effects in therapeutic use@]
+Original procedures: [@Extirpation of Matter from Portal Vein, Open Approach@, @Revision of Synthetic Substitute in Lower Vein, Percutaneous Approach@, @Dilation of Portal Vein, Percutaneous Approach@, @Drainage of Peritoneal Cavity, Percutaneous Approach@, @Drainage of Peritoneal Cavity, Percutaneous Approach, Diagnostic@]
+New procedures: [@Transcatheter embolization for gastric or duodenal bleeding@]
+Original medications: [B03B, N02A, N02B, B01A, A06A]
+New medications: [H04A, A10A]
+---

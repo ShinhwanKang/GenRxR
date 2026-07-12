@@ -1,0 +1,129 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L04A.
+- We also have a list of medical variables possibly associated with L04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other hemochromatosis@, @Complications of transplanted kidney@, @Pancreas replaced by transplant@, @Complications of transplanted pancreas@, @Complications of transplanted liver@, @Liver replaced by transplant@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Encounter for antineoplastic immunotherapy@, @Kidney replaced by transplant@, @Herpes simplex with other specified complications@].
+Procedures: [@Other kidney transplantation@, @Transplant from live non-related donor@, @Homotransplant of pancreas@, @Pancreatic transplant, not otherwise specified@, @Other incision of perirenal or periureteral tissue@, @Allogeneic bone marrow transplant without purging@, @Other destruction of lesion of liver@, @Percutaneous extraction of common duct stones@, @Ureterotomy@, @Suture of laceration of scrotum and tunica vaginalis@].
+Medications: [J01E, A07E, J05A, C03X, D11A, L01A, D01A, J01A, J02A, L01D, A02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #3678:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Acute kidney failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Unspecified essential hypertension@, @Other abnormal blood chemistry@, @Other chronic pulmonary heart diseases@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Biopsy of bone marrow@, @Transfusion of packed cells@]
+Medications: [J01F, M04A, C08C, A07E, C09A, R01A, N06A, R03A, C10A, C03C, A12B, C07A, B05C, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Other specified hypotension@, @Intestinal infection due to Clostridium difficile@, @Chronic airway obstruction, not elsewhere classified@, @Acute kidney failure, unspecified@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Urinary incontinence, unspecified@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Peripheral vascular disease, unspecified@, @Pure hypercholesterolemia@, @Personal history of malignant neoplasm of prostate@, @Aortocoronary bypass status@]
+Procedures: [@Insertion of rectal tube@]
+Medications: [R01A, J01M, R03A, A07A, A01A, N02B, A12C, A06A, A02B]
+
+Patient #8075:
+First visit
+Diagnoses: [@Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Atrial flutter@, @Unspecified essential hypertension@]
+Procedures: [@Partial hip replacement@, @Other partial ostectomy, femur@, @Transfusion of packed cells@]
+Medications: [D10A, B02B, D04A, A02A, N05C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to internal joint prosthesis@, @Cellulitis and abscess of leg, except foot@, @Acute posthemorrhagic anemia@, @Atrial fibrillation@, @Other thalassemia@, @Disruption of internal operation (surgical) wound@, @Other iatrogenic hypotension@, @Other disorders of muscle, ligament, and fascia@, @Nontoxic multinodular goiter@, @Unspecified essential hypertension@, @Intestinal bypass or anastomosis status@, @Diarrhea@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Arthrotomy for removal of prosthesis without replacement, hip@, @Injection or infusion of oxazolidinone class of antibiotics@, @Excision of lesion of other soft tissue@, @Local excision of lesion or tissue of bone, femur@, @Insertion or replacement of (cement) spacer@, @Other immobilization, pressure, and attention to wound@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@]
+Medications: [G04B, J01X, B02B, D04A, A02A, N05B, N05C, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11382:
+First visit
+Diagnoses: [@Closed fracture of dorsal [thoracic] vertebra without mention of spinal cord injury@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Alcohol withdrawal delirium@, @Cardiac arrest@, @Pneumonitis due to inhalation of food or vomitus@, @Acute respiratory failure@, @Acute alcoholic intoxication in alcoholism, continuous@, @Unspecified essential hypertension@, @Closed fracture of nasal bones@, @Unspecified fall@, @Infection with microorganisms resistant to penicillins@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [C08D, C03B, A11D, C02A, A03B, C05A, B03B, C01B, J01C, C02D, N03A, N05B, J01M, R03A, A07A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Closed fracture of dorsal [thoracic] vertebra without mention of spinal cord injury@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Urinary tract infection, site not specified@, @Alcohol withdrawal delirium@, @Cardiac arrest@, @Acute respiratory failure@, @Dependence on respirator, status@, @Closed fracture of nasal bones@, @Accidental fall on or from other stairs or steps@, @Contusion of face, scalp, and neck except eye(s)@, @Acute alcoholic intoxication in alcoholism, continuous@, @Unspecified essential hypertension@, @Infection with microorganisms resistant to penicillins@]
+Procedures: [@Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Alcohol detoxification@, @Venous catheterization, not elsewhere classified@]
+Medications: [A11D, M03A, B03B, C02D, N01A, A10A, R03A, A07A, A12A, C03C, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #3678:**
+During the first visit, this patient presented with significant cardiovascular issues, including congestive heart failure and hypertension, alongside respiratory problems like chronic bronchitis and pulmonary insufficiency. They also had a history of prostate cancer. Treatment included a bone marrow biopsy and blood transfusion, with medications targeting heart conditions, hypertension, and respiratory issues. In the second visit, the patient continued to struggle with heart failure and hypertension, now complicated by an intestinal infection and thrombocytopenia. The care plan included managing these conditions with medications for infection control and heart support.
+
+**Patient #8075:**
+Initially, this patient experienced cardiac complications, including atrial fibrillation and hypertension, requiring a partial hip replacement and blood transfusion. The medication regimen focused on managing cardiac rhythm and pain. By the second visit, the patient faced complications from a joint prosthesis, including infection and anemia, alongside continued cardiac issues. Treatments involved wound care and additional transfusions, with medications addressing infection, pain, and cardiac conditions.
+
+**Patient #11382:**
+The first visit for this patient involved severe respiratory and cardiac issues, including heart failure and respiratory failure, compounded by alcohol-related conditions and fractures. They required intensive procedures like mechanical ventilation and nutritional support, with medications for cardiac support and infection control. In the second visit, the patient continued to deal with respiratory dependency and cardiac issues, alongside alcohol withdrawal and fractures. The treatment plan remained focused on respiratory support and detoxification.
+
+2. Selection of the Most Suitable Patient:
+Patient #3678 is the most plausible candidate for receiving L04A. This decision is based on their complex cardiovascular and renal issues, alongside a history of prostate cancer, which could potentially benefit from immunosuppressive therapy like L04A, especially if there were any underlying transplant considerations or autoimmune components.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #3678:
+First visit:
+Original diagnoses: [@Congestive heart failure, unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Acute kidney failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Unspecified essential hypertension@, @Other abnormal blood chemistry@, @Other chronic pulmonary heart diseases@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Personal history of malignant neoplasm of prostate@]
+New diagnoses: [@Complications of transplanted kidney@, @Other hemochromatosis@]
+Original procedures: [@Biopsy of bone marrow@, @Transfusion of packed cells@]
+New procedures: [@Other kidney transplantation@]
+Original medications: [J01F, M04A, C08C, A07E, C09A, R01A, N06A, R03A, C10A, C03C, A12B, C07A, B05C, A12C, A06A, A02B]
+New medications: [L04A, J05A]
+
+Second visit:
+Original diagnoses: [@Other specified hypotension@, @Intestinal infection due to Clostridium difficile@, @Chronic airway obstruction, not elsewhere classified@, @Acute kidney failure, unspecified@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Urinary incontinence, unspecified@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Peripheral vascular disease, unspecified@, @Pure hypercholesterolemia@, @Personal history of malignant neoplasm of prostate@, @Aortocoronary bypass status@]
+New diagnoses: [@Complications of transplanted liver@]
+Original procedures: [@Insertion of rectal tube@]
+New procedures: [@Other destruction of lesion of liver@]
+Original medications: [R01A, J01M, R03A, A07A, A01A, N02B, A12C, A06A, A02B]
+New medications: [L04A, L01A]
+---

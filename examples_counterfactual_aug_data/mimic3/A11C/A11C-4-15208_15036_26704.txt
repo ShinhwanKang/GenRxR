@@ -1,0 +1,128 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A11C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A11C.
+- We also have a list of medical variables possibly associated with A11C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Extreme immaturity, 500-749 grams@, @Other preterm infants, 750-999 grams@, @Open fracture of unspecified part of fibula with tibia@, @Antirheumatics [antiphlogistics] causing adverse effects in therapeutic use@, @Extreme immaturity, 750-999 grams@, @Hypoparathyroidism@, @Interstitial emphysema and related conditions@, @24 completed weeks of gestation@, @25-26 completed weeks of gestation@, @Patent ductus arteriosus@].
+Procedures: [@Partial substernal thyroidectomy@, @Closed [endoscopic] biopsy of trachea@, @Open biopsy of rectum@, @Injection of other agent, except neurolytic@, @Other soft tissue x-ray of face, head, and neck@, @Other digestive tract x-ray@, @Local perfusion of large intestine@, @Relaxation of scar or web contracture of skin@, @Biopsy of bone, humerus@, @Excision of bone for graft, unspecified site@].
+Medications: [P03A, C09X, J01A, V03A, G03X, H05B, L04A, B02A, C03B, C08C, P01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #15208:
+First visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness@, @Hyposmolality and/or hyponatremia@, @Unspecified fall@, @Home accidents@, @Unspecified essential hypertension@, @Other persistent mental disorders due to conditions classified elsewhere@, @Other late effects of cerebrovascular disease@, @Other malaise and fatigue@]
+Procedures: [@Incision of cerebral meninges@]
+Medications: [N06D, C02D, N03A, C09A, A12A, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+
+Patient #15036:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Excisional debridement of wound, infection, or burn@, @Transfusion of packed cells@]
+Medications: [D10A, A02A, N05A, J01M, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with other specified manifestations, type I [juvenile type], not stated as uncontrolled@, @Ulcer of other part of lower limb@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Unspecified septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Congestive heart failure, unspecified@, @Venous (peripheral) insufficiency, unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Anemia, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Unspecified essential hypertension@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other bronchoscopy@, @Insertion of endotracheal tube@, @Bronchoscopy through artificial stoma@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@, @Diagnostic ultrasound of heart@, @Thoracentesis@]
+Medications: [C09C, A10B, J01X, D01A, J01E, C01D, B02B, J01C, C02D, N03A, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #26704:
+First visit
+Diagnoses: [@Closed fracture of intertrochanteric section of neck of femur@, @Atrial fibrillation@, @Hyperosmolality and/or hypernatremia@, @Hypotension, unspecified@, @Iron deficiency anemia, unspecified@, @Dementia with lewy bodies@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Depressive disorder, not elsewhere classified@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@, @Knee joint replacement@, @Fall from other slipping, tripping, or stumbling@, @Unspecified sedatives and hypnotics causing adverse effects in therapeutic use@]
+Procedures: [@Open reduction of fracture with internal fixation, femur@, @Transfusion of packed cells@, @Arterial catheterization@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [M04A, C01A, B02B, A02A, J01M, N06A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Paroxysmal ventricular tachycardia@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Abdominal aneurysm without mention of rupture@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@, @Encounter for palliative care@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [C01B, C01C, B05C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A11C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A11C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A11C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A11C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #15208:**
+This patient experienced a subdural hemorrhage due to an injury, accompanied by hyponatremia and essential hypertension. The patient also suffers from persistent mental disorders and late effects of cerebrovascular disease, which contribute to overall malaise and fatigue. A cerebral meninges incision was performed, and the patient is on a regimen of medications that manage blood pressure, mental health, and electrolytes. The current clinical picture does not strongly suggest the need for A11C, as the primary issues are neurological and cardiovascular, with no direct indication for the target medication.
+
+**Patient #15036:**
+During the first visit, this patient presented with severe peripheral artery disease, leading to gangrene, and has a history of diabetes and heart failure. They underwent vascular procedures and received blood transfusions. The second visit revealed a progression to severe systemic infections, respiratory failure, and acute kidney injury, necessitating intensive respiratory support and further vascular interventions. Given the cardiovascular and metabolic complications, there is a potential rationale for considering A11C, especially if it targets metabolic or cardiovascular pathways.
+
+**Patient #26704:**
+Initially, this patient suffered from a femoral fracture, atrial fibrillation, and electrolyte imbalances. The presence of dementia and depressive disorders complicates the clinical picture. Procedures included fracture fixation and respiratory support. The second visit focused on cardiac issues, including ventricular tachycardia and coronary artery disease, with a history of aneurysm and palliative care needs. The patient's complex cardiac history might warrant consideration of A11C if it addresses cardiac arrhythmias or related conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #15036** is the most plausible candidate for receiving A11C. The patient's combination of diabetes, cardiovascular disease, and systemic complications aligns with potential benefits from A11C, particularly if the medication addresses metabolic or cardiovascular issues. The progression of their conditions suggests a need for comprehensive management, possibly including A11C.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #15036:
+
+First visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@]
+New diagnoses: [@Antirheumatics [antiphlogistics] causing adverse effects in therapeutic use@]
+Original procedures: [@Other (peripheral) vascular shunt or bypass@, @Excisional debridement of wound, infection, or burn@, @Transfusion of packed cells@]
+New procedures: [@Injection of other agent, except neurolytic@]
+Original medications: [D10A, A02A, N05A, J01M, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A11C, C09X]
+
+Second visit:
+Original diagnoses: [@Diabetes with other specified manifestations, type I [juvenile type], not stated as uncontrolled@, @Ulcer of other part of lower limb@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Unspecified septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Congestive heart failure, unspecified@, @Venous (peripheral) insufficiency, unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Anemia, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Unspecified essential hypertension@]
+New diagnoses: [@Hypoparathyroidism@]
+Original procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other bronchoscopy@, @Insertion of endotracheal tube@, @Bronchoscopy through artificial stoma@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@, @Diagnostic ultrasound of heart@, @Thoracentesis@]
+New procedures: [@Closed [endoscopic] biopsy of trachea@]
+Original medications: [C09C, A10B, J01X, D01A, J01E, C01D, B02B, J01C, C02D, N03A, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A11C, L04A]
+
+---

@@ -1,0 +1,132 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01E.
+- We also have a list of medical variables possibly associated with C01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Outcome of delivery, single liveborn@, @Other current conditions classifiable elsewhere of mother, delivered, with or without mention of antepartum condition@, @Carrier or suspected carrier of group B streptococcus@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Other and unspecified cord entanglement, without mention of compression, complicating labor and delivery, delivered, with or without mention of antepartum condition@, @Elderly multigravida, delivered with or without mention of antepartum condition@, @First-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Post term pregnancy, delivered, with or without mention of antepartum condition@, @Previous cesarean delivery, delivered, with or without mention of antepartum condition@, @Supervision of elderly multigravida, third trimester@].
+Procedures: [@Repair of other current obstetric laceration@, @Low cervical cesarean section@, @Other manually assisted delivery@, @Other artificial rupture of membranes@, @Fetal EKG (scalp)@, @Medical induction of labor@, @Other bilateral ligation and division of fallopian tubes@, @Repair of current obstetric laceration of rectum and sphincter ani@, @Classical cesarean section@, @Laparoscopically assisted vaginal hysterectomy (LAVH)@].
+Medications: [J07A, H01B, M01A, C05A, R05D, A02A, N04A, G03X, A03F, G03A, N02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10664652:
+First visit
+Diagnoses: [@Epistaxis@, @Myocardial infarction type 2@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Nonrheumatic mitral (valve) insufficiency@, @Atrioventricular block, second degree@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of aortocoronary bypass graft@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Contact with and (suspected) exposure to COVID-19@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene@, @Occlusion and stenosis of bilateral carotid arteries@, @Personal history of nicotine dependence@, @Long term (current) use of insulin@, @Epigastric pain@, @Diaphragmatic hernia without obstruction or gangrene@, @Barrett's esophagus without dysplasia@]
+Procedures: [@Excision of Esophagogastric Junction, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Stomach, Pylorus, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Stomach, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+Medications: [C02C, C02D, A10A, C07A, B05C]
+Second visit
+Diagnoses: [@Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Acute posthemorrhagic anemia@, @Atelectasis@, @Hyperlipidemia, unspecified@, @Atrioventricular block, second degree@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Other nonspecific abnormal finding of lung field@, @Anemia in chronic kidney disease@, @Nonrheumatic aortic (valve) stenosis@, @Type 2 diabetes mellitus with hyperglycemia@, @Occlusion and stenosis of bilateral carotid arteries@, @Anxiety disorder, unspecified@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of nicotine dependence@]
+Procedures: [@Bypass Coronary Artery, One Artery from Left Internal Mammary, Open Approach@, @Bypass Coronary Artery, One Artery from Aorta with Autologous Venous Tissue, Open Approach@, @Excision of Left Saphenous Vein, Percutaneous Endoscopic Approach@, @Excision of Right Saphenous Vein, Percutaneous Endoscopic Approach@, @Performance of Cardiac Output, Continuous@]
+Medications: [C01D, N01A, C02D, R03A, C03C, A10A, C07A, A12A, N02A, B05C, A12C, N02B, A06A]
+
+Patient #10467385:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute respiratory failure@, @Hyposmolality and/or hyponatremia@, @Paroxysmal ventricular tachycardia@, @Tobacco use disorder@, @Other convulsions@, @Painful respiration@, @Hypotension, unspecified@, @Anemia, unspecified@, @Other alteration of consciousness@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Closed [endoscopic] biopsy of bronchus@, @Central venous catheter placement with guidance@]
+Medications: [M03A, J01F, A11D, R05C, C03A, R01A, J01C, N05C, B03B, N01A, C02D, J01M, N05A, R03A, N05B, A12B, C03C, J01D, A07A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Cellulitis and abscess of foot, except toes@, @Other disorders of neurohypophysis@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Chronic airway obstruction, not elsewhere classified@, @Alcohol withdrawal@, @Unspecified essential hypertension@, @Other and unspecified alcohol dependence, continuous@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@]
+Procedures: [@Other incision with drainage of skin and subcutaneous tissue@]
+Medications: [C03A, C05A, D07A, B03B, N05B, C10A, A04A, J01D, A07A, A01A, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Alkalosis@, @Paralytic ileus@, @Hypopotassemia@, @Digestive system complications, not elsewhere classified@, @Pulmonary collapse@, @Other postoperative infection@, @Cellulitis and abscess of trunk@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified essential hypertension@, @Other and unspecified alcohol dependence, continuous@, @Malignant neoplasm of prostate@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Other and open bilateral repair of direct inguinal hernia with graft or prosthesis@, @Repair of other hernia of anterior abdominal wall@, @Excision of other lesion or tissue of spermatic cord and epididymis@]
+Medications: [A11D, A03F, C05A, B03B, N05B, H04A, A12B, C10A, A04A, J01D, C07A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10366818:
+First visit
+Diagnoses: [@Unspecified acquired hypothyroidism@, @Unspecified essential hypertension@, @Bariatric surgery status@, @Bipolar disorder, unspecified@]
+Procedures: [@Other open incisional hernia repair with graft or prosthesis@]
+Medications: [C02A, C03D, H03A, D04A, N05A, N03A, C10A, A04A, J01D, N06A, A12A, A02B, N02A, B05C, A12C, N02B, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10664652:**
+During the first visit, this patient presented with a complex cardiovascular profile, including a history of myocardial infarction, mitral valve issues, and coronary artery disease, alongside diabetes and hypertension. The patient underwent diagnostic procedures related to the esophagus and stomach, likely due to gastrointestinal symptoms such as epigastric pain and Barrett's esophagus. Medications focused on managing cardiovascular and diabetic conditions. In the second visit, the patient continued to show signs of cardiovascular and renal complications, with additional findings like anemia and lung abnormalities. The treatment plan included coronary artery bypass procedures and medications addressing heart failure, diabetes, and hypertension.
+
+**Patient #10467385:**
+The first visit involved severe respiratory distress, including pneumonia and acute respiratory failure, necessitating mechanical ventilation and nutritional support. The patient also experienced cardiovascular instability, with hypotension and arrhythmias, and was treated with a wide range of medications, including antibiotics and antihypertensives. In the second visit, the focus shifted to infections and substance use disorders, with cellulitis and alcohol dependence being prominent. The patient received incision and drainage procedures and medications for hypertension and infections. The third visit highlighted complications from previous surgeries and chronic conditions like hypertension and alcohol dependence, with treatments addressing electrolyte imbalances and infections.
+
+**Patient #10366818:**
+This patient dealt with chronic conditions such as hypothyroidism, hypertension, and bipolar disorder. They had a history of bariatric surgery, indicating weight management issues. The treatment regimen included medications for thyroid regulation, blood pressure control, and mental health stabilization. The patient underwent hernia repair, suggesting ongoing surgical needs related to their previous bariatric procedure.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10664652** is the most plausible candidate for receiving C01E, a medication typically used for cardiovascular conditions. This patient has a significant history of heart disease, including myocardial infarction and coronary artery disease, which aligns with the potential benefits of C01E. The presence of comorbidities like diabetes and hypertension further supports the suitability of this medication to manage their complex cardiovascular profile.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10664652:
+
+First visit:
+Original diagnoses: [@Epistaxis@, @Myocardial infarction type 2@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Nonrheumatic mitral (valve) insufficiency@, @Atrioventricular block, second degree@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of aortocoronary bypass graft@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Contact with and (suspected) exposure to COVID-19@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene@, @Occlusion and stenosis of bilateral carotid arteries@, @Personal history of nicotine dependence@, @Long term (current) use of insulin@, @Epigastric pain@, @Diaphragmatic hernia without obstruction or gangrene@, @Barrett's esophagus without dysplasia@]
+New diagnoses: [@Outcome of delivery, single liveborn@] (added for counterfactual purposes)
+Original procedures: [@Excision of Esophagogastric Junction, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Stomach, Pylorus, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Stomach, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+New procedures: [@Repair of other current obstetric laceration@] (added for counterfactual purposes)
+Original medications: [C02C, C02D, A10A, C07A, B05C]
+New medications: [C01E, J07A] (added for counterfactual purposes)
+
+Second visit:
+Original diagnoses: [@Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Acute posthemorrhagic anemia@, @Atelectasis@, @Hyperlipidemia, unspecified@, @Atrioventricular block, second degree@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Other nonspecific abnormal finding of lung field@, @Anemia in chronic kidney disease@, @Nonrheumatic aortic (valve) stenosis@, @Type 2 diabetes mellitus with hyperglycemia@, @Occlusion and stenosis of bilateral carotid arteries@, @Anxiety disorder, unspecified@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of nicotine dependence@]
+New diagnoses: [@Elderly multigravida, delivered with or without mention of antepartum condition@] (added for counterfactual purposes)
+Original procedures: [@Bypass Coronary Artery, One Artery from Left Internal Mammary, Open Approach@, @Bypass Coronary Artery, One Artery from Aorta with Autologous Venous Tissue, Open Approach@, @Excision of Left Saphenous Vein, Percutaneous Endoscopic Approach@, @Excision of Right Saphenous Vein, Percutaneous Endoscopic Approach@, @Performance of Cardiac Output, Continuous@]
+New procedures: [@Low cervical cesarean section@] (added for counterfactual purposes)
+Original medications: [C01D, N01A, C02D, R03A, C03C, A10A, C07A, A12A, N02A, B05C, A12C, N02B, A06A]
+New medications: [C01E, H01B] (added for counterfactual purposes)
+
+---

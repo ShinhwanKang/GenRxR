@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03C.
+- We also have a list of medical variables possibly associated with C03C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Dementia in conditions classified elsewhere with behavioral disturbance@, @Contusion of lung without mention of open wound into thorax@, @Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Antisocial personality disorder@, @Other diuretics causing adverse effects in therapeutic use@, @Acute on chronic diastolic heart failure@, @Fluid overload disorder@, @Obesity hypoventilation syndrome@, @Acute on chronic combined systolic and diastolic heart failure@, @Acute edema of lung, unspecified@].
+Procedures: [@Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of three coronary arteries@, @Open heart valvuloplasty of mitral valve without replacement@, @Resection of vessel with replacement, aorta, abdominal@, @Bypass Coronary Artery, One Artery from Left Internal Mammary with Autologous Venous Tissue, Open Approach@, @Cardioplegia@, @Bypass Coronary Artery, Four or More Arteries from Aorta with Autologous Venous Tissue, Open Approach@, @Other injection of therapeutic substance into liver@, @Bypass Coronary Artery, Three Arteries from Coronary Artery with Autologous Venous Tissue, Open Approach@, @Bypass Coronary Artery, Two Arteries from Aorta with Autologous Arterial Tissue, Open Approach@].
+Medications: [N07A, J01A, C03D, C01C, M03A, C07A, C01D, C01A, R01A, C03X, C03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10564949:
+First visit
+Diagnoses: [@Loss of weight@, @Major depressive affective disorder, single episode, unspecified@, @Abdominal pain, generalized@, @Nausea with vomiting@, @Anorexia@, @Asthma, unspecified type, unspecified@, @Spondylosis of unspecified site, without mention of myelopathy@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [D07A, N01A, N05A, N05B, A04A, N06A, A12A, A02B, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Other constipation@, @Lumbago@, @Retention of urine, unspecified@]
+Procedures: [@Other puncture of vein@, @Other x-ray of abdomen@]
+Medications: [D07A, N01A, C01B, R03A, N05B, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Other constipation@, @Degeneration of lumbar or lumbosacral intervertebral disc@, @Leukocytosis, unspecified@]
+Procedures: [@Other nonoperative respiratory measurements@]
+Medications: [D07A, N01A, R03A, N05B, N06A, N02A, A12C, N02B, B01A, A06A]
+
+Patient #10203383:
+First visit
+Diagnoses: [@Agranulocytosis secondary to cancer chemotherapy@, @Malignant pleural effusion@, @Unspecified viral hepatitis B without hepatic coma@, @Influenza due to unidentified influenza virus with other respiratory manifestations@, @Hypothyroidism, unspecified@, @Personal history of malignant neoplasm of thyroid@, @Thalassemia minor@, @Fever presenting with conditions classified elsewhere@, @Anemia in other chronic diseases classified elsewhere@, @Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter@, @Unspecified place or not applicable@]
+Procedures: [@Extraction of Iliac Bone Marrow, Percutaneous Approach, Diagnostic@, @Transfusion of Nonautologous Globulin into Peripheral Vein, Percutaneous Approach@]
+Medications: [J05A, R05D, R05C, M04A, B03B, H03A, C01E, D04A, C01B, A04A, J01D, A07A, A02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Malignant pleural effusion@, @Neutropenia, unspecified@, @Unspecified viral hepatitis B without hepatic coma@, @Vitamin D deficiency, unspecified@, @Hypothyroidism, unspecified@, @Thalassemia minor@, @Generalized enlarged lymph nodes@, @Residual hemorrhoidal skin tags@, @Anemia in other chronic diseases classified elsewhere@, @Personal history of antineoplastic chemotherapy@, @Personal history of malignant neoplasm of thyroid@]
+Procedures: [@Drainage of Right Pleural Cavity with Drainage Device, Percutaneous Approach@, @Extraction of Iliac Bone Marrow, Percutaneous Approach, Diagnostic@]
+Medications: [R05C, H03A, D04A, C01B, R03A, A04A, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Urinary tract infection, site not specified@, @Unspecified viral hepatitis B without hepatic coma@, @Fever presenting with conditions classified elsewhere@, @Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter@, @Unspecified place in single-family (private) house as the place of occurrence of the external cause@, @Postprocedural hypothyroidism@, @Personal history of malignant neoplasm of thyroid@, @Fall on same level from slipping, tripping and stumbling without subsequent striking against object, initial encounter@, @Patient room in hospital as the place of occurrence of the external cause@]
+Procedures: [@Extraction of Iliac Bone Marrow, Percutaneous Approach, Diagnostic@]
+Medications: [G04B, H03A, J01M, C01B, A12C, N02B, B01A]
+
+Patient #10122093:
+First visit
+Diagnoses: [@Fever, unspecified@, @Toxic gastroenteritis and colitis@, @Liver transplant status@, @Acute kidney failure, unspecified@, @Encounter for immunization@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Personal history of malignant neoplasm of liver@, @Hyperlipidemia, unspecified@, @Hypomagnesemia@, @Adverse effect of other systemic antibiotics, initial encounter@, @Bacteriuria@, @Pseudomonas (aeruginosa) (mallei) (pseudomallei) as the cause of diseases classified elsewhere@, @Anemia in other chronic diseases classified elsewhere@, @Hypothyroidism, unspecified@, @Age-related osteoporosis without current pathological fracture@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Surgical operation with transplant of whole organ as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Hyperkalemia@, @Encounter for adjustment and management of other part of cardiac pacemaker@, @Gastric ulcer, unspecified as acute or chronic, without hemorrhage or perforation@, @Duodenal ulcer, unspecified as acute or chronic, without hemorrhage or perforation@, @Gastritis, unspecified, without bleeding@]
+Procedures: [@Measurement of Cardiac Pacemaker, External Approach@, @Excision of Descending Colon, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Large Intestine, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Duodenum, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Stomach, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+Medications: [H02A, A07D, D11A, A07E, J01D, A10A, A02A, B05C, A12C, N02B]
+Second visit
+Diagnoses: [@Atrioventricular block, complete@, @Liver transplant status@, @Hyperkalemia@, @Sick sinus syndrome@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Hypothyroidism, unspecified@, @Anxiety disorder, unspecified@, @Age-related osteoporosis without current pathological fracture@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place in unspecified non-institutional (private) residence as the place of occurrence of the external cause@, @Encounter for adjustment and management of other part of cardiac pacemaker@]
+Procedures: [@Insertion of Pacemaker, Dual Chamber into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Atrium, Percutaneous Approach@, @Insertion of Pacemaker Lead into Right Ventricle, Percutaneous Approach@]
+Medications: [H02A, D11A, C08C, D04A, N06A, A02A, N02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10564949:**
+  - **First Visit:** This patient presents with a range of gastrointestinal and psychological symptoms, including weight loss, depression, abdominal pain, and nausea. They also have asthma and spinal issues. The treatment involves a diagnostic endoscopy and a variety of medications for pain, depression, and gastrointestinal issues.
+  - **Second Visit:** The focus shifts to constipation and back pain, with urinary retention also noted. The procedures include vein puncture and abdominal imaging, indicating ongoing monitoring of abdominal issues.
+  - **Third Visit:** Constipation persists, and there is a new diagnosis of lumbar disc degeneration and leukocytosis, suggesting a possible inflammatory or infectious process. Respiratory measurements are conducted, possibly related to the patient's asthma.
+
+- **Patient #10203383:**
+  - **First Visit:** This patient is dealing with complications from cancer treatment, including agranulocytosis and pleural effusion. They have a history of thyroid cancer and thalassemia, and are experiencing anemia and fever. Procedures focus on bone marrow extraction and transfusion, indicating hematological management.
+  - **Second Visit:** The pleural effusion persists, and neutropenia is noted. Vitamin D deficiency and hypothyroidism are managed alongside the patient's cancer history. Procedures continue to address pleural issues and bone marrow diagnostics.
+  - **Third Visit:** The patient has a urinary tract infection and continues to manage hepatitis B and hypothyroidism. There are adverse effects from cancer treatment, and a fall is documented. Bone marrow extraction remains a key procedure.
+
+- **Patient #10122093:**
+  - **First Visit:** This patient has a complex medical history, including liver transplant status, acute kidney failure, and hypertension-related kidney disease. They are also managing hyperlipidemia, hypothyroidism, and anemia. Gastrointestinal issues are present, and procedures focus on gastrointestinal diagnostics.
+  - **Second Visit:** Cardiac issues come to the forefront with complete heart block and sick sinus syndrome, necessitating pacemaker management. Hypertension and hyperlipidemia continue to be managed, alongside anxiety and hypothyroidism. Procedures involve pacemaker insertion and adjustments.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #10122093
+- **Reasoning:** This patient has hypertension and kidney disease, conditions that could benefit from diuretic therapy like C03C. The presence of cardiac issues, such as complete heart block and pacemaker management, also aligns with potential benefits from diuretic use to manage fluid balance and blood pressure.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10122093:
+First visit:
+Original diagnoses: [@Fever, unspecified@, @Toxic gastroenteritis and colitis@, @Liver transplant status@, @Acute kidney failure, unspecified@, @Encounter for immunization@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Personal history of malignant neoplasm of liver@, @Hyperlipidemia, unspecified@, @Hypomagnesemia@, @Adverse effect of other systemic antibiotics, initial encounter@, @Bacteriuria@, @Pseudomonas (aeruginosa) (mallei) (pseudomallei) as the cause of diseases classified elsewhere@, @Anemia in other chronic diseases classified elsewhere@, @Hypothyroidism, unspecified@, @Age-related osteoporosis without current pathological fracture@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Surgical operation with transplant of whole organ as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Hyperkalemia@, @Encounter for adjustment and management of other part of cardiac pacemaker@, @Gastric ulcer, unspecified as acute or chronic, without hemorrhage or perforation@, @Duodenal ulcer, unspecified as acute or chronic, without hemorrhage or perforation@, @Gastritis, unspecified, without bleeding@]
+New diagnoses: [@Fluid overload disorder@]
+Original procedures: [@Measurement of Cardiac Pacemaker, External Approach@, @Excision of Descending Colon, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Large Intestine, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Duodenum, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Stomach, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+New procedures: []
+Original medications: [H02A, A07D, D11A, A07E, J01D, A10A, A02A, B05C, A12C, N02B]
+New medications: [C03C, C03D]
+
+Second visit:
+Original diagnoses: [@Atrioventricular block, complete@, @Liver transplant status@, @Hyperkalemia@, @Sick sinus syndrome@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Hypothyroidism, unspecified@, @Anxiety disorder, unspecified@, @Age-related osteoporosis without current pathological fracture@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place in unspecified non-institutional (private) residence as the place of occurrence of the external cause@, @Encounter for adjustment and management of other part of cardiac pacemaker@]
+New diagnoses: [@Acute on chronic diastolic heart failure@]
+Original procedures: [@Insertion of Pacemaker, Dual Chamber into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Atrium, Percutaneous Approach@, @Insertion of Pacemaker Lead into Right Ventricle, Percutaneous Approach@]
+New procedures: []
+Original medications: [H02A, D11A, C08C, D04A, N06A, A02A, N02B]
+New medications: [C03C, C03D]
+
+---

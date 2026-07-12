@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N05A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N05A.
+- We also have a list of medical variables possibly associated with N05A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Dementia in conditions classified elsewhere with behavioral disturbance@, @Contusion of lung without mention of open wound into thorax@, @Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Homicidal ideations@, @Unspecified schizophrenia, unspecified@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@, @Family history of psychiatric condition@, @Anorexia nervosa@, @Suicidal ideation@].
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Other counseling@, @Other injection of therapeutic substance into liver@, @Endoscopic insertion of colonic stent(s)@, @Introduction of Other Antineoplastic into Subcutaneous Tissue, Percutaneous Approach@, @Other excision of soft tissue@, @Drainage of Right Upper Lobe Bronchus, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @High gastric bypass@, @Drainage of Cerebral Ventricle with Drainage Device, Open Approach@, @Excision of Left Upper Lobe Bronchus, Via Natural or Artificial Opening Endoscopic, Diagnostic@].
+Medications: [A16A, N04A, L01C, L01A, L01X, L01D, M03A, L01B, D06B, J01A, N05B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10587552:
+First visit
+Diagnoses: [@Esophageal reflux@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypotension, unspecified@, @Other and unspecified hyperlipidemia@, @Other diseases of lung, not elsewhere classified@, @Unspecified essential hypertension@]
+Procedures: [@Total hip replacement@, @Synovectomy, hip@, @Other local excision or destruction of lesion of joint, hip@, @Biopsy of joint structure, hip@]
+Medications: [G02C, B03A, C09C, A10B, M04A, N05C, C08C, J01M, D04A, N03A, A04A, N06A, A07A, A02A, A12A, A01A, A02B, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Headache@, @Other specified visual disturbances@, @Cervical spondylosis without myelopathy@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Obstructive sleep apnea (adult)(pediatric)@, @Esophageal reflux@, @Gout, unspecified@, @Personal history of other infectious and parasitic diseases@, @Long-term (current) use of aspirin@, @Long-term (current) use of insulin@, @Hip joint replacement@, @Personal history of tobacco use@]
+Procedures: [@Biopsy of blood vessel@]
+Medications: [C09C, A10B, M04A, C08C, H04A, J01D, A10A, C07A, A01A, A02B, B05C, B01A, A06A]
+Third visit
+Diagnoses: [@Streptococcal septicemia@, @Acute kidney failure, unspecified@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Hydronephrosis@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Calculus of ureter@, @Severe sepsis@, @Calculus of kidney@, @Unspecified essential hypertension@, @Insulins and antidiabetic agents causing adverse effects in therapeutic use@, @Other and unspecified hyperlipidemia@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Esophageal reflux@, @Gout, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@]
+Procedures: [@Percutaneous nephrostomy without fragmentation@, @Percutaneous pyelogram@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01X, R06A, G04C, C09C, A10B, M04A, C08C, J01M, N03A, C03C, A04A, A07A, A02A, C07A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10595473:
+First visit
+Diagnoses: [@Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@]
+Procedures: [@Repair of other current obstetric laceration@]
+Medications: [A09A, J07A, C05A, C01E, A02A, A12A, N02B, A06A]
+Second visit
+Diagnoses: [@Streptococcus B carrier state complicating childbirth@, @Single live birth@, @Second degree perineal laceration during delivery@, @38 weeks gestation of pregnancy@]
+Procedures: [@Drainage of Amniotic Fluid, Therapeutic from Products of Conception, Via Natural or Artificial Opening@, @Delivery of Products of Conception, External Approach@, @Repair Perineum Muscle, Open Approach@]
+Medications: [A02A, A12A, A06A]
+Third visit
+Diagnoses: [@Other and unspecified cord entanglement, without mention of compression, complicating labor and delivery, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@]
+Procedures: [@Episiotomy@, @Other artificial rupture of membranes@, @Fetal EKG (scalp)@]
+Medications: [R05D, C05A, C01E, A02A, N02B, A06A]
+
+Patient #10309045:
+First visit
+Diagnoses: [@Mitral valve insufficiency and aortic valve stenosis@, @Acute kidney failure, unspecified@, @Chronic diastolic heart failure@, @Other primary cardiomyopathies@, @Atrial flutter@, @Blood in stool@, @Other chronic pulmonary heart diseases@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Chronic airway obstruction, not elsewhere classified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Other specified retention of urine@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Combined right and left heart cardiac catheterization@, @(Aorto)coronary bypass of one coronary artery@, @Single internal mammary-coronary artery bypass@, @Open and other replacement of mitral valve with tissue graft@, @Coronary arteriography using two catheters@, @Venous catheterization, not elsewhere classified@, @Extracorporeal circulation auxiliary to open heart surgery@, @Transfusion of packed cells@]
+Medications: [B03A, A11C, N07A, G04C, A03B, A10B, D11A, C03A, C01C, A03F, C05A, R01A, C01D, N01A, C08C, C02D, C09A, C01B, R03A, A12B, C10A, A04A, N06A, A10A, A07A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N05A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N05A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N05A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N05A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10587552:**
+- **First Visit:** This patient presents with a mix of metabolic and cardiovascular issues, including type II diabetes, hypertension, and hyperlipidemia. They also have esophageal reflux and unspecified lung diseases. Orthopedic concerns are evident, as they've undergone hip-related procedures, including a total hip replacement. Medications include those for diabetes, hypertension, and gout management.
+- **Second Visit:** The patient continues to manage diabetes, now with neurological complications, and hypertension. They experience headaches and visual disturbances, possibly related to cervical spondylosis. Sleep apnea and a history of tobacco use are noted, alongside ongoing management of hyperlipidemia and esophageal reflux.
+- **Third Visit:** The patient experiences significant renal and infectious complications, including acute kidney failure and severe sepsis, alongside ongoing diabetes management. Hypertension and hyperlipidemia persist, with additional urinary issues like hydronephrosis and kidney stones. Medications remain consistent with prior visits, focusing on managing these chronic conditions.
+
+**Patient #10595473:**
+- **First Visit:** This patient has experienced childbirth with complications such as a second-degree perineal laceration. The focus is on obstetric care, with procedures addressing laceration repair. Medications are supportive, likely addressing pain and recovery.
+- **Second Visit:** The patient continues to navigate childbirth-related issues, including being a Streptococcus B carrier. Procedures are related to childbirth management, including fluid drainage and perineum repair.
+- **Third Visit:** The patient deals with labor complications, specifically cord entanglement, but successfully delivers a single liveborn. Procedures focus on delivery assistance, such as episiotomy and membrane rupture.
+
+**Patient #10309045:**
+- **First Visit:** This patient has complex cardiovascular issues, including mitral valve insufficiency, aortic valve stenosis, and chronic heart failure. They also face kidney challenges, both acute and chronic. Procedures are extensive, involving valve replacements and coronary bypasses. Medications address heart failure, hypertension, and kidney disease.
+  
+2. Selection of the Most Suitable Patient:
+
+**Patient #10587552** is the most plausible candidate for receiving N05A. This patient has a history of neurological manifestations due to diabetes, sleep apnea, and a history of tobacco use, which could potentially benefit from the psychiatric effects of N05A. Additionally, the presence of headaches and visual disturbances might suggest a need for medications affecting the central nervous system.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10587552:
+
+First visit:
+Original diagnoses: [@Esophageal reflux@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypotension, unspecified@, @Other and unspecified hyperlipidemia@, @Other diseases of lung, not elsewhere classified@, @Unspecified essential hypertension@]
+New diagnoses: [@Unspecified schizophrenia, unspecified@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@]
+Original procedures: [@Total hip replacement@, @Synovectomy, hip@, @Other local excision or destruction of lesion of joint, hip@, @Biopsy of joint structure, hip@]
+New procedures: []
+Original medications: [G02C, B03A, C09C, A10B, M04A, N05C, C08C, J01M, D04A, N03A, A04A, N06A, A07A, A02A, A12A, A01A, A02B, N02B, B01A, A06A]
+New medications: [N05A]
+
+Second visit:
+Original diagnoses: [@Headache@, @Other specified visual disturbances@, @Cervical spondylosis without myelopathy@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Obstructive sleep apnea (adult)(pediatric)@, @Esophageal reflux@, @Gout, unspecified@, @Personal history of other infectious and parasitic diseases@, @Long-term (current) use of aspirin@, @Long-term (current) use of insulin@, @Hip joint replacement@, @Personal history of tobacco use@]
+New diagnoses: [@Family history of psychiatric condition@]
+Original procedures: [@Biopsy of blood vessel@]
+New procedures: [@Other counseling@]
+Original medications: [C09C, A10B, M04A, C08C, H04A, J01D, A10A, C07A, A01A, A02B, B05C, B01A, A06A]
+New medications: [N05A]
+
+Third visit:
+Original diagnoses: [@Streptococcal septicemia@, @Acute kidney failure, unspecified@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Hydronephrosis@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Calculus of ureter@, @Severe sepsis@, @Calculus of kidney@, @Unspecified essential hypertension@, @Insulins and antidiabetic agents causing adverse effects in therapeutic use@, @Other and unspecified hyperlipidemia@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Esophageal reflux@, @Gout, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@]
+New diagnoses: [@Suicidal ideation@]
+Original procedures: [@Percutaneous nephrostomy without fragmentation@, @Percutaneous pyelogram@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [J01X, R06A, G04C, C09C, A10B, M04A, C08C, J01M, N03A, C03C, A04A, A07A, A02A, C07A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [N05A]
+---

@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03A.
+- We also have a list of medical variables possibly associated with C03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Motor vehicle traffic accident of unspecified nature injuring driver of motor vehicle other than motorcycle@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@, @Flail chest@, @Traumatic subcutaneous emphysema@, @Closed fracture of scapula, unspecified part@, @Accidental fall from ladder@, @Unspecified antibiotic causing adverse effects in therapeutic use@, @Dissection of other artery@, @Chronic respiratory disease arising in the perinatal period@, @Autoimmune hepatitis@].
+Procedures: [@Alcohol rehabilitation and detoxification@, @Dilation and manipulation of enterostomy stoma@, @Laparoscopic robotic assisted procedure@, @Other diagnostic procedures on spinal cord and spinal canal structures@, @Bone graft, other bones@, @Percutaneous aspiration of seminal vesicle@, @Revision of anastomosis of biliary tract@, @Insertion of totally implantable infusion pump@, @Other change in muscle or tendon length@, @Re-entry operation (aorta)@].
+Medications: [C03B, C03C, C01D, M03A, A03A, B05C, B02A, R01B, C02D, R05C, C08C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #29481:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Intestinal infection due to Clostridium difficile@, @Urinary tract infection, site not specified@, @Pulmonary collapse@, @Delirium due to conditions classified elsewhere@, @Other specified cardiac dysrhythmias@, @Essential thrombocythemia@, @Anemia of other chronic disease@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Background diabetic retinopathy@, @Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Polyneuropathy in diabetes@, @Long-term (current) use of insulin@, @Spondylosis of unspecified site, without mention of myelopathy@, @Gastrostomy status@]
+Procedures: [@Spinal tap@, @Computerized axial tomography of head@, @Computerized axial tomography of thorax@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Injection of antibiotic@, @Transfusion of packed cells@]
+Medications: [N04B, A02A, J01D, N03A, A10A, R03A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Closed fracture of base of skull with subarachnoid, subdural, and extradural hemorrhage, with loss of consciousness of unspecified duration@, @Closed fracture of vault of skull with subarachnoid, subdural, and extradural hemorrhage, with loss of consciousness of unspecified duration@, @Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Diabetes with ketoacidosis, type II or unspecified type, uncontrolled@, @Accidental fall on or from other stairs or steps@, @Background diabetic retinopathy@, @Polyneuropathy in diabetes@, @Dermatitis due to drugs and medicines taken internally@, @Retention of urine, unspecified@, @Family history of diabetes mellitus@, @Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Anemia of other chronic disease@, @Other convulsions@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Transfusion of packed cells@]
+Medications: [A07D, A02A, J01D, N03A, J01M, N01A, A10A, N05C, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #19048:
+First visit
+Diagnoses: [@Septicemia due to gram-negative organism, unspecified@, @Acute respiratory failure@, @Septic shock@, @Other specified aplastic anemias@, @Malignant pleural effusion@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of bone and bone marrow@, @Hyposmolality and/or hyponatremia@, @Severe sepsis@, @Neutropenia, unspecified@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Cardiogenic shock@, @Thrombocytopenia, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Esophageal reflux@, @Atrial fibrillation@, @Personal history of malignant neoplasm of breast@, @Personal history of malignant neoplasm of kidney@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@]
+Medications: [C01A, C08C, A04A, J01D, N05A, C09A, C01C, J01M, N05C, A07A, A12A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of malignant neoplasm of kidney@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Insertion of two vascular stents@, @Procedure on single vessel@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+Medications: [C03D, A03B, C01D, C09A, N05C, C10A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+
+Patient #25337:
+First visit
+Diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute posthemorrhagic anemia@, @Acute kidney failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Atrial fibrillation@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Aortocoronary bypass status@, @Pure hypercholesterolemia@, @Gout, unspecified@, @Anemia in chronic kidney disease@]
+Procedures: [@Revision of arteriovenous shunt for renal dialysis@, @Transfusion of packed cells@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [C02A, C01D, C02D, C09A, A12A, A12B, C07A, B05C, A01A, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Subendocardial infarction, initial episode of care@, @Urinary tract infection, site not specified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrial fibrillation@, @Anemia, unspecified@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+Procedures: [@Rigid proctosigmoidoscopy@, @Venous catheterization, not elsewhere classified@, @Other irrigation of (naso-)gastric tube@, @Transfusion of packed cells@, @Hemodialysis@]
+Medications: [C02A, C01D, C02D, C09A, A12B, C07A, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #29481:**
+During the first visit, this patient presented with respiratory issues, including pneumonitis and pulmonary collapse, alongside infections such as a urinary tract infection and Clostridium difficile intestinal infection. They also have complex chronic conditions, notably uncontrolled diabetes with complications affecting the eyes and nerves, and essential thrombocythemia. Procedures included nutritional support and transfusions, while medications addressed a range of needs from diabetes management to pain relief. In the second visit, the patient suffered head injuries with hemorrhages and loss of consciousness due to a fall, alongside ongoing diabetes complications and anemia. Treatment involved mechanical ventilation and nutritional support. The presence of cardiovascular and neurological conditions may suggest potential benefits from C03A, which is a diuretic used for cardiovascular issues.
+
+**Patient #19048:**
+Initially, this patient was in critical condition with septicemia leading to septic shock and acute respiratory failure. They also had a history of various cancers and cardiovascular issues, including hypertension and atrial fibrillation. Treatment involved intensive respiratory support and catheterization. In the second visit, the focus shifted to cardiovascular care, with procedures like angioplasty and stent placement following a myocardial infarction. Medications were adjusted to manage heart conditions and hypertension. Given the cardiovascular focus, C03A could be considered to manage hypertension and fluid balance.
+
+**Patient #25337:**
+This patient has chronic kidney disease and heart failure, with complications from renal dialysis devices. They also suffer from diabetes, atrial fibrillation, and hypercholesterolemia. Treatment included dialysis and transfusions, with medications for heart and kidney conditions. In the second visit, they experienced gastrointestinal bleeding and a heart attack, requiring further dialysis and transfusions. The presence of heart failure and hypertension suggests that C03A might be beneficial for managing fluid overload and blood pressure.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #25337** is the most suitable candidate for receiving C03A. This decision is based on their chronic kidney disease with hypertension and heart failure, conditions where diuretics like C03A are commonly used to manage fluid overload and blood pressure.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #25337:
+First visit:
+Original diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute posthemorrhagic anemia@, @Acute kidney failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Atrial fibrillation@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Aortocoronary bypass status@, @Pure hypercholesterolemia@, @Gout, unspecified@, @Anemia in chronic kidney disease@]
+New diagnoses: [@Hyposmolality and/or hyponatremia@]
+Original procedures: [@Revision of arteriovenous shunt for renal dialysis@, @Transfusion of packed cells@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+New procedures: [@Insertion of totally implantable infusion pump@]
+Original medications: [C02A, C01D, C02D, C09A, A12A, A12B, C07A, B05C, A01A, B01A, A06A, A02B]
+New medications: [C03A, C03B]
+
+Second visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Subendocardial infarction, initial episode of care@, @Urinary tract infection, site not specified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrial fibrillation@, @Anemia, unspecified@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+New diagnoses: [@Autoimmune hepatitis@]
+Original procedures: [@Rigid proctosigmoidoscopy@, @Venous catheterization, not elsewhere classified@, @Other irrigation of (naso-)gastric tube@, @Transfusion of packed cells@, @Hemodialysis@]
+New procedures: [@Laparoscopic robotic assisted procedure@]
+Original medications: [C02A, C01D, C02D, C09A, A12B, C07A, A12C, A06A, A02B]
+New medications: [C03A, C03C]
+---

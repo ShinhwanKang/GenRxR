@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D06B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D06B.
+- We also have a list of medical variables possibly associated with D06B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute lymphoid leukemia, without mention of having achieved remission@, @Tumor lysis syndrome@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Open wound of chest (wall), without mention of complication@, @Rheumatic aortic stenosis@, @Herpetic gingivostomatitis@, @Complications of transplanted bone marrow@, @Chronic graft-versus-host disease@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Therapeutic photopheresis@, @Allogeneic bone marrow transplant without purging@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Ventricular shunt to thoracic cavity@, @Insertion of vessel-to-vessel cannula@, @Lysis of adhesions of trachea or larynx@, @Perineal prostatectomy@, @Other repair and reconstruction of skin and subcutaneous tissue@, @Biopsy of uvula and soft palate@].
+Medications: [L01D, L01A, L01B, J02A, P01A, L01C, B02A, L01X, J01E, J01G, J05A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #25782:
+First visit
+Diagnoses: [@Subdural hemorrhage@, @Congestive heart failure, unspecified@, @Long-term (current) use of anticoagulants@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of irradiation, presenting hazards to health@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Incision of cerebral meninges@]
+Medications: [A10B, S01E, D06A, C01E, C08C, H03A, C02D, N03A, N06A, N05C, C10A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Atrial fibrillation@, @Cerebral artery occlusion, unspecified with cerebral infarction@, @Other and unspecified coagulation defects@, @Acute posthemorrhagic anemia@, @Accidental fall from bed@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Homonymous bilateral field defects@, @Constipation, unspecified@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of breast@, @Personal history of other diseases of circulatory system@]
+Procedures: [@Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Arterial catheterization@]
+Medications: [A10B, S01E, C08C, H03A, B02B, C02D, C09A, N06A, C10A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #26027:
+First visit
+Diagnoses: [@Alcohol withdrawal@, @Acute alcoholic intoxication in alcoholism, continuous@, @Other, mixed, or unspecified drug abuse, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Bipolar disorder, unspecified@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Lack of housing@]
+Procedures: [@Alcohol detoxification@]
+Medications: [N07B, B03B, N05A, N03A, C09A, N05B, N06A, C10A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Alcohol withdrawal@, @Other protein-calorie malnutrition@, @Mixed acid-base balance disorder@, @Acute alcoholic intoxication in alcoholism, continuous@, @Unspecified viral hepatitis C without hepatic coma@, @History of fall@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Tobacco use disorder@, @Lack of housing@, @Hypoxemia@, @Disorders of phosphorus metabolism@, @Disorders of magnesium metabolism@, @Volume depletion, unspecified@, @Opioid type dependence, unspecified@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Alcohol detoxification@]
+Medications: [D06A, B03B, A04A, A02A, N05A, N03A, C09A, N05B, N06A, R03A, A12A, N02A, A12B, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Alcohol withdrawal delirium@, @Other convulsions@, @Acute alcoholic intoxication in alcoholism, continuous@, @Bipolar disorder, unspecified@, @Unspecified essential hypertension@, @Chest pain, unspecified@, @Pain in joint, shoulder region@, @Pain in joint, pelvic region and thigh@, @Unspecified fall@, @Tobacco use disorder@, @Lack of housing@]
+Procedures: [@Alcohol detoxification@]
+Medications: [N07B, C01E, R05C, B03B, N03A, N05B, N06A, N02A, A12B, C07A, B05C, N02B, A12C, A06A]
+
+Patient #29052:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Chronic kidney disease, Stage IV (severe)@, @Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Acute on chronic diastolic heart failure@, @Anemia in chronic kidney disease@, @Hyperpotassemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Congestive heart failure, unspecified@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@, @Gastrostomy status@, @Aortocoronary bypass status@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A11C, C01D, A07E, C02D, J01D, N05A, C09A, N05B, R01A, N01A, A10A, N06A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Acute kidney failure, unspecified@, @Cardiac complications, not elsewhere classified@, @Atrial flutter@, @Pulmonary collapse@, @Unspecified protein-calorie malnutrition@, @Cardiogenic shock@, @Urinary tract infection, site not specified@, @Mobitz (type) II atrioventricular block@, @Pressure ulcer, heel@, @Hyposmolality and/or hyponatremia@, @Diastolic heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Atrial fibrillation@, @Anemia, unspecified@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Congestive heart failure, unspecified@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Percutaneous transluminal coronary angioplasty [PTCA]@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Procedure on single vessel@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Other intubation of respiratory tract@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [A11C, C03A, J01X, A03B, N07A, A03F, C08C, C01D, B02B, A02A, J01C, C02D, J01D, N03A, C09A, C01C, R01A, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D06B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D06B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D06B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D06B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #25782:**
+During the first visit, this patient presented with a range of cardiovascular issues, including congestive heart failure and carotid artery stenosis, alongside chronic conditions like diabetes and hypothyroidism. The patient also had a history of anticoagulant use and irradiation exposure. Treatment included a procedure on the cerebral meninges. In the second visit, the patient experienced complications such as subdural hemorrhage and cerebral infarction, necessitating blood transfusions and arterial catheterization. The patient's history of breast cancer and circulatory diseases was noted, with continued anticoagulant therapy.
+
+**Patient #26027:**
+This patient struggled with substance-related conditions, including alcohol withdrawal and drug abuse, compounded by epilepsy and bipolar disorder. The first visit focused on alcohol detoxification and managing hypertension and hyperlipidemia. The second visit revealed malnutrition and mixed acid-base disorders, alongside hepatitis C and opioid dependence. The third visit highlighted alcohol withdrawal delirium and joint pain, with continued detoxification efforts. The patient's unstable housing situation and tobacco use were persistent issues.
+
+**Patient #29052:**
+Initially, this patient faced acute respiratory failure and kidney-related issues, including chronic kidney disease and acute kidney failure. Cardiovascular problems were prominent, with heart failure and a history of myocardial infarction. The patient required mechanical ventilation and nutritional support. In the second visit, the patient experienced a myocardial infarction and cardiogenic shock, necessitating coronary procedures and dialysis. The patient's diabetes and hypertension were complicated by kidney disease.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #29052** is the most plausible candidate for receiving D06B. This patient has a complex medical history involving cardiovascular and kidney issues, which align with the potential benefits of D06B, especially considering the associated conditions like anemia and heart failure. The patient's need for advanced treatments and the presence of chronic conditions make them a suitable candidate for exploring the effects of D06B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #29052:
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Chronic kidney disease, Stage IV (severe)@, @Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Acute on chronic diastolic heart failure@, @Anemia in chronic kidney disease@, @Hyperpotassemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Congestive heart failure, unspecified@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@, @Gastrostomy status@, @Aortocoronary bypass status@]
+New diagnoses: [@Chronic graft-versus-host disease@, @Complications of transplanted bone marrow@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Autologous hematopoietic stem cell transplant without purging@]
+Original medications: [A11C, C01D, A07E, C02D, J01D, N05A, C09A, N05B, R01A, N01A, A10A, N06A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D06B, L01D]
+
+Second visit:
+Original diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Acute kidney failure, unspecified@, @Cardiac complications, not elsewhere classified@, @Atrial flutter@, @Pulmonary collapse@, @Unspecified protein-calorie malnutrition@, @Cardiogenic shock@, @Urinary tract infection, site not specified@, @Mobitz (type) II atrioventricular block@, @Pressure ulcer, heel@, @Hyposmolality and/or hyponatremia@, @Diastolic heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Atrial fibrillation@, @Anemia, unspecified@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Congestive heart failure, unspecified@]
+New diagnoses: [@Rheumatic aortic stenosis@]
+Original procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Percutaneous transluminal coronary angioplasty [PTCA]@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Procedure on single vessel@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Other intubation of respiratory tract@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [A11C, C03A, J01X, A03B, N07A, A03F, C08C, C01D, B02B, A02A, J01C, C02D, J01D, N03A, C09A, C01C, R01A, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D06B, L01A]
+---

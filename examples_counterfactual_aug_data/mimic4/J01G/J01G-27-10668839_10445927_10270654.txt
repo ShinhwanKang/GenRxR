@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01G).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01G.
+- We also have a list of medical variables possibly associated with J01G (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Motor vehicle traffic accident involving collision with pedestrian injuring pedestrian@, @Acute alcoholic intoxication in alcoholism, unspecified@, @Family history of other mental and behavioral disorders@, @Family history of alcohol abuse and dependence@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Type 1 diabetes mellitus with ketoacidosis without coma@, @Subdural hemorrhage@, @Closed fracture of pubis@, @Unemployment@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@].
+Procedures: [@Other diagnostic procedures on lung or bronchus@, @Debridement of open fracture site, radius and ulna@, @Excision of Right Lower Femur, Open Approach@, @Drainage of Right Vitreous, Percutaneous Approach@, @Introduction of Other Anti-infective into Eye, Percutaneous Approach@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Intracranial pressure monitoring@, @Application of external fixator device, monoplanar system@, @Removal of Internal Fixation Device from Right Lower Femur, Open Approach@].
+Medications: [G03C, N01B, S01E, N04A, D01A, R05C, M03A, R01A, A01A, J01C, D10A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10668839:
+First visit
+Diagnoses: [@Atherosclerosis of renal artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Arteriography of femoral and other lower extremity arteries@, @Insertion of one vascular stent@, @Procedure on single vessel@]
+Medications: [C09X, A10B, C03D, H04A, C10A, A10A, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Duodenitis without bleeding@, @Unspecified severe protein-calorie malnutrition@, @Acute kidney failure, unspecified@, @Acidosis@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Toxic gastroenteritis and colitis@, @Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter@, @Unspecified place or not applicable@, @Other cirrhosis of liver@, @Essential (primary) hypertension@, @Postprocedural hypothyroidism@, @Personal history of nicotine dependence@, @Other disorders of phosphorus metabolism@, @Hypocalcemia@, @Body mass index [BMI] 25.0-25.9, adult@, @Insomnia, unspecified@, @Dehydration@, @Hyperlipidemia, unspecified@, @Other secondary thrombocytopenia@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Type 2 diabetes mellitus with hyperglycemia@, @Long term (current) use of insulin@]
+Procedures: [@Excision of Jejunum, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Introduction of Nutritional Substance into Central Vein, Percutaneous Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [P01A, L04A, C02A, A07D, D07A, A07E, J01M, A10A, A02A, A12A, A01A, B05C, A12C, B01A]
+Third visit
+Diagnoses: [@Unspecified viral hepatitis C without hepatic coma@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Personal history of tobacco use@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Procedure on single vessel@]
+Medications: [C02A, C09C, A10B, C03D, B03B, N03A, H04A, A10A, A02A, A12A, N02A, B05C, B01A]
+
+Patient #10445927:
+First visit
+Diagnoses: [@Other diseases of trachea and bronchus@, @Other postprocedural status@, @Chronic obstructive asthma, unspecified@, @Esophageal reflux@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Insulin pump status@, @Obesity, unspecified@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Abnormal coagulation profile@, @Depressive disorder, not elsewhere classified@, @Anxiety state, unspecified@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Personal history of pneumonia (recurrent)@]
+Procedures: [@Other operations on trachea@, @Other lavage of bronchus and trachea@, @Fiber-optic bronchoscopy@]
+Medications: [R05D, R05C, J01C, N03A, H04A, A12B, A02A, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Other diseases of trachea and bronchus@, @Chronic obstructive asthma, unspecified@, @Glucocorticoid deficiency@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Anemia, unspecified@, @Esophageal reflux@, @Obesity, unspecified@, @Osteoarthrosis, unspecified whether generalized or localized, pelvic region and thigh@, @Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Depressive disorder, not elsewhere classified@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Anxiety state, unspecified@, @Other chronic pain@, @Gout, unspecified@, @Long-term (current) use of insulin@, @Long-term (current) use of steroids@]
+Procedures: [@Reconstruction of trachea and construction of artificial larynx@, @Closed [endoscopic] biopsy of bronchus@]
+Medications: [R05D, R05C, R03A, N03A, H04A, A12B, A04A, A10A, A02A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10270654:
+First visit
+Diagnoses: [@Hemiplegia, unspecified, affecting unspecified side@, @Schizoaffective disorder, unspecified@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Irritable bowel syndrome@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Pure hypercholesterolemia@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@]
+Medications: [N07B, N05A, N03A, N05B, H04A, A12B, C10A, A04A, J01D, N06A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Cerebral edema@, @Pneumonia, organism unspecified@, @Other iatrogenic hypotension@, @Other and unspecified hyperlipidemia@, @Other emphysema@, @Schizoaffective disorder, unspecified@, @Borderline personality disorder@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [N01A, N03A, J01D, A07A, A01A, A02B, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01G, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01G.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01G.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01G, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10668839:**
+- **First Visit:** This patient has a history of vascular issues, including renal artery atherosclerosis and type II diabetes. They underwent several vascular procedures, such as angioplasty and stent insertion, indicating significant cardiovascular concerns. Medications include those for blood pressure, diabetes, and pain management.
+- **Second Visit:** The patient's condition appears to have worsened, with acute kidney failure and liver issues, possibly related to cancer. There is also evidence of malnutrition and metabolic imbalances. The patient is on a complex regimen of medications, including antineoplastics and insulin.
+- **Third Visit:** The focus shifts to managing chronic conditions like hepatitis C and diabetes. The patient continues to use insulin and has a history of tobacco use. Vascular procedures are repeated, suggesting ongoing cardiovascular management.
+
+**Patient #10445927:**
+- **First Visit:** This patient presents with respiratory issues, including asthma and tracheal diseases, alongside type I diabetes managed with an insulin pump. They also have obesity and mental health conditions such as depression and anxiety. Treatment includes medications for respiratory and gastrointestinal issues.
+- **Second Visit:** The patient's respiratory and metabolic conditions persist, with additional diagnoses of anemia and chronic pain. Long-term use of insulin and steroids is noted, indicating ongoing management of diabetes and possibly inflammatory conditions.
+
+**Patient #10270654:**
+- **First Visit:** This patient has neurological and psychiatric conditions, including hemiplegia and schizoaffective disorder, alongside gastrointestinal issues like gastritis. They are on a regimen that includes antipsychotics and migraine medications.
+- **Second Visit:** The patient's condition includes cerebral edema and pneumonia, requiring mechanical ventilation. There is a history of schizoaffective disorder and personality disorder, with treatment focusing on managing infections and psychiatric symptoms.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10445927** is the most plausible candidate for receiving J01G. This patient has chronic respiratory issues, including asthma and tracheal diseases, which could potentially benefit from J01G, an antibiotic class often used to treat respiratory infections. The presence of diabetes and obesity may also increase the risk of infections, making antibiotic treatment relevant.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10445927:
+First visit:
+Original diagnoses: [@Other diseases of trachea and bronchus@, @Other postprocedural status@, @Chronic obstructive asthma, unspecified@, @Esophageal reflux@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Insulin pump status@, @Obesity, unspecified@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Abnormal coagulation profile@, @Depressive disorder, not elsewhere classified@, @Anxiety state, unspecified@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Personal history of pneumonia (recurrent)@]
+New diagnoses: [@Infection and inflammatory reaction due to indwelling urinary catheter@]
+Original procedures: [@Other operations on trachea@, @Other lavage of bronchus and trachea@, @Fiber-optic bronchoscopy@]
+New procedures: [@Other diagnostic procedures on lung or bronchus@]
+Original medications: [R05D, R05C, J01C, N03A, H04A, A12B, A02A, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+New medications: [J01G, R05C, J01C, N03A, H04A, A12B, A02A, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+
+Second visit:
+Original diagnoses: [@Other diseases of trachea and bronchus@, @Chronic obstructive asthma, unspecified@, @Glucocorticoid deficiency@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Anemia, unspecified@, @Esophageal reflux@, @Obesity, unspecified@, @Osteoarthrosis, unspecified whether generalized or localized, pelvic region and thigh@, @Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Depressive disorder, not elsewhere classified@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Anxiety state, unspecified@, @Other chronic pain@, @Gout, unspecified@, @Long-term (current) use of insulin@, @Long-term (current) use of steroids@]
+New diagnoses: [@Type 1 diabetes mellitus with ketoacidosis without coma@]
+Original procedures: [@Reconstruction of trachea and construction of artificial larynx@, @Closed [endoscopic] biopsy of bronchus@]
+New procedures: [@Intracranial pressure monitoring@]
+Original medications: [R05D, R05C, R03A, N03A, H04A, A12B, A04A, A10A, A02A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [J01G, R03A, N03A, H04A, A12B, A04A, A10A, A02A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+---

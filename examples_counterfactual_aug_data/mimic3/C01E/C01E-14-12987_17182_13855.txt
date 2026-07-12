@@ -1,0 +1,127 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01E.
+- We also have a list of medical variables possibly associated with C01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of one or more phalanges of foot@, @Closed fracture of eight or more ribs@, @Lyme Disease@, @Superficial injury of cornea@, @Assault by other and unspecified firearm@, @Closed fracture of shaft of clavicle@, @Other specified congenital anomalies of brain@, @Closed fracture of unspecified part of upper end of humerus@, @Injury to liver with open wound into cavity, laceration, unspecified@, @Accidental puncture or laceration of dura during a procedure@].
+Procedures: [@Other surgical occlusion of vessels, upper limb vessels@, @High-dose infusion interleukin-2 [IL-2]@, @Closed [percutaneous] [needle] biopsy of mediastinum@, @Other repair of nasal sinus@, @Refusion of dorsal and dorsolumbar spine, anterior column, anterior technique@, @Other incision of bone without division, other bones@, @Intravascular imaging, other specified vessel(s)@, @Intravascular imaging of intrathoracic vessels@, @Respiratory medication administered by nebulizer@, @Removal of spinal neurostimulator lead(s)@].
+Medications: [V04C, M01A, A16A, N02B, N07A, G03X, L01D, L01A, P03A, J01A, A03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #12987:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Other complications due to other cardiac device, implant, and graft@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other specified forms of chronic ischemic heart disease@, @Unspecified essential hypertension@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Right heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@]
+Medications: [A03B, C09A, C10A, A12B, C07A, A01A, B01A, A06A]
+Second visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Acidosis@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Aneurysm of heart (wall)@, @Coronary atherosclerosis of native coronary artery@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@]
+Procedures: [@Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Injection or infusion of platelet inhibitor@]
+Medications: [N07B, B02B, N05B, C10A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+
+Patient #17182:
+First visit
+Diagnoses: [@Obstructive chronic bronchitis with (acute) exacerbation@, @Acute and chronic respiratory failure@, @Cardiac arrest@, @Defibrination syndrome@, @Acute and subacute necrosis of liver@, @Congestive heart failure, unspecified@, @Aortic valve disorders@, @Urinary tract infection, site not specified@, @Bacteremia@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Non-invasive mechanical ventilation@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of bronchus@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Cardiopulmonary resuscitation, not otherwise specified@, @Arterial catheterization@]
+Medications: [J01G, J01F, D07A, B03B, B02B, A07E, C01B, A02A, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #13855:
+First visit
+Diagnoses: [@Hypoglycemia, unspecified@, @Alcohol abuse, continuous@, @Other convulsions@, @Chronic airway obstruction, not elsewhere classified@, @Chronic hepatitis C without mention of hepatic coma@, @Posttraumatic stress disorder@, @Depressive disorder, not elsewhere classified@, @Knee joint replacement@]
+Procedures: [@Spinal tap@]
+Medications: [B03B, N05B, R01A, N06A, R03A, A12B, N02B, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #12987:**
+During the first visit, this patient presented with a range of cardiac issues, including a subendocardial infarction and complications from cardiac devices. Treatments focused on coronary interventions, such as stent insertions and cardiac catheterizations, accompanied by medications targeting heart failure, hypertension, and cholesterol management. In the second visit, the patient's condition evolved to include an acute myocardial infarction and heart aneurysm, with continued emphasis on coronary procedures and a similar medication regimen, now including pain management.
+
+**Patient #17182:**
+This patient has a complex history of respiratory and cardiac conditions, including chronic bronchitis, respiratory failure, and cardiac arrest. The treatment approach involved extensive mechanical ventilation and nutritional support, alongside procedures like bronchial biopsies and catheterizations. Medications addressed infections, heart conditions, and mental health, reflecting the patient's multifaceted health challenges.
+
+**Patient #13855:**
+The primary concerns for this patient are metabolic and mental health issues, including hypoglycemia, alcohol abuse, and depression. The patient also has a history of convulsions and chronic airway obstruction. Treatment has been relatively limited, with a focus on managing symptoms through medications for mental health and pain relief, as well as a spinal tap procedure.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #12987** is the most suitable candidate for receiving C01E. This patient has a significant history of cardiac issues, including myocardial infarctions and heart failure, which are relevant to the potential benefits of C01E, a medication typically used for heart conditions. The patient's ongoing management of ischemic heart disease and hypertension aligns with the therapeutic goals of C01E.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #12987:
+
+First visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Other complications due to other cardiac device, implant, and graft@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other specified forms of chronic ischemic heart disease@, @Unspecified essential hypertension@]
+New diagnoses: [@Subendocardial infarction, initial episode of care@, @Other complications due to other cardiac device, implant, and graft@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other specified forms of chronic ischemic heart disease@, @Unspecified essential hypertension@]
+
+Original procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Right heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@]
+New procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Right heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Intravascular imaging of intrathoracic vessels@]
+
+Original medications: [A03B, C09A, C10A, A12B, C07A, A01A, B01A, A06A]
+New medications: [C01E, A03B, C09A, C10A, A12B, C07A, A01A, B01A, A06A]
+
+Second visit:
+Original diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Acidosis@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Aneurysm of heart (wall)@, @Coronary atherosclerosis of native coronary artery@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@]
+New diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Acidosis@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Aneurysm of heart (wall)@, @Coronary atherosclerosis of native coronary artery@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Closed fracture of shaft of clavicle@]
+
+Original procedures: [@Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Injection or infusion of platelet inhibitor@]
+New procedures: [@Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Injection or infusion of platelet inhibitor@, @Other surgical occlusion of vessels, upper limb vessels@]
+
+Original medications: [N07B, B02B, N05B, C10A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+New medications: [C01E, N07B, B02B, N05B, C10A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+---

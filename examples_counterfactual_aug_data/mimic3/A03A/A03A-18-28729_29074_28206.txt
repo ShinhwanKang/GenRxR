@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A03A.
+- We also have a list of medical variables possibly associated with A03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other obstructive defects of renal pelvis and ureter@, @Acute pharyngitis@, @Calculus of gallbladder and bile duct without cholecystitis, with obstruction@, @Major depressive affective disorder, single episode, severe, specified as with psychotic behavior@, @Malignant neoplasm of temporal lobe@, @Esophageal varices with bleeding@, @Other acute pain@, @Opioid abuse, continuous@, @Unspecified disorder of autonomic nervous system@, @Digestive-genital tract fistula, female@].
+Procedures: [@Repair of colovaginal fistula@, @Other mastoidectomy@, @Excision of inguinal lymph node@, @Suture of laceration of bladder@, @Other anterior resection of rectum@, @Endoscopic dilation of ampulla and biliary duct@, @Other nonoperative cardiac and vascular measurements@, @Dilation of intestine@, @Immunization for allergy@, @Revision of stoma of small intestine@].
+Medications: [B02A, G02C, N06B, M03B, B01A, A07D, N07B, C02A, N06A, N02B, D06B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #28729:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Pneumonia due to Hemophilus influenzae [H. influenzae]@, @Chronic airway obstruction, not elsewhere classified@, @Hyperosmolality and/or hypernatremia@, @Hyperpotassemia@, @Bipolar I disorder, most recent episode (or current) unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obstructive sleep apnea (adult)(pediatric)@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of bronchus@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [G04B, J01F, S01E, A07E, J01D, N05A, N03A, R01A, N01A, A10A, N05C, R03A, C10A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute respiratory failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Pulmonary collapse@, @Other bipolar disorders@, @Obstructive sleep apnea (adult)(pediatric)@, @Obsessive-compulsive disorders@, @Attention deficit disorder without mention of hyperactivity@, @Tobacco use disorder@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Diarrhea@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Urinary incontinence, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [N07B, S01E, H04A, D07A, J01D, N05A, N03A, R01A, J01M, N01A, R03A, B05C, B01A, A06A]
+Third visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute respiratory failure@, @Unspecified pleural effusion@, @Paroxysmal ventricular tachycardia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obstructive sleep apnea (adult)(pediatric)@, @Unspecified essential hypertension@, @Chronic airway obstruction, not elsewhere classified@, @Bipolar disorder, unspecified@]
+Procedures: [@Sequestrectomy of facial bone@, @Biopsy of facial bone@, @Venous catheterization, not elsewhere classified@]
+Medications: [A07D, N07B, S01E, H04A, C01E, J01C, J01D, N05A, N03A, R01A, N06A, R03A, A07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #29074:
+First visit
+Diagnoses: [@Pathologic fracture of vertebrae@, @Complications of transplanted bone marrow@, @Urinary tract infection, site not specified@, @Ulcer of calf@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Neoplasm related pain (acute) (chronic)@, @Other specified acquired deformity of head@, @Hypercalcemia@, @Unspecified essential hypertension@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+Procedures: [@Other craniectomy@, @Other cranial osteoplasty@]
+Medications: [C03A, D06A, C08C, B03B, D04A, A04A, A02A, C02D, N05A, N03A, C09A, N05B, J01M, N06A, A07A, N02A, A12B, A01A, N02B, A12C, B01A, A06A]
+
+Patient #28206:
+First visit
+Diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@, @Malignant neoplasm of cardia@, @Cardiac arrest@, @Tachypnea@, @Tachycardia, unspecified@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [R03D, J01F, D10A, A03F, D07A, H03A, A07E, A04A, J01D, R01A, N01A, A10A, N06A, R03A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Malignant neoplasm of cardia@, @Mechanical complication of other vascular device, implant, and graft@, @Acquired hypertrophic pyloric stenosis@, @Atrial fibrillation@, @Chronic obstructive asthma, unspecified@, @Hypotension, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Diarrhea@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Unspecified acquired hypothyroidism@, @Anemia, unspecified@, @Pure hypercholesterolemia@, @Other postprocedural status@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Dilation of esophagus@, @Other endoscopy of small intestine@, @Angiocardiography of venae cavae@, @Replacement of (naso-)gastric or esophagostomy tube@, @Enteral infusion of concentrated nutritional substances@, @Irrigation of vascular catheter@, @Routine chest x-ray, so described@]
+Medications: [R03D, A03F, D07A, H03A, A04A, C01B, C01C, R01A, J01M, N01A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Malignant neoplasm of cardia@, @Atrial flutter@, @Unspecified pleural effusion@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Dyskinesia of esophagus@, @Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@, @Gout, unspecified@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Mononeuritis of unspecified site@, @Atrial fibrillation@]
+Procedures: [@Other total gastrectomy@, @Laparoscopy@, @Other enterostomy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R03D, C05A, H03A, A07E, C01B, N05A, R01A, N01A, R03A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #28729:**
+This patient has a complex respiratory and psychiatric profile. Across three visits, they have consistently experienced acute respiratory failure, pneumonia, and chronic airway obstruction. They also have a history of bipolar disorder, diabetes, and obstructive sleep apnea. Treatments have included mechanical ventilation and endotracheal intubation, indicating severe respiratory distress. The presence of psychiatric conditions like bipolar disorder and obsessive-compulsive disorder suggests a multifaceted treatment approach. The patient has also been treated for hypertension and diabetes, with medications covering a wide range of therapeutic areas.
+
+**Patient #29074:**
+This patient presents with a mix of orthopedic, infectious, and oncological challenges. They have experienced pathologic fractures, complications from bone marrow transplants, and urinary tract infections. The presence of neoplasm-related pain suggests a cancer diagnosis, possibly contributing to their hypercalcemia. Hypertension is another ongoing concern. Surgical interventions include craniectomy and cranial osteoplasty, indicating significant cranial issues. The medication regimen is broad, addressing cardiovascular, neurological, and gastrointestinal needs.
+
+**Patient #28206:**
+This patient has a history of respiratory and cardiovascular issues, including asthma exacerbations, cardiac arrest, and atrial fibrillation. They also have a malignant neoplasm of the cardia, which has necessitated procedures like total gastrectomy and enterostomy. Chronic conditions include hypertension, hypothyroidism, and chronic kidney disease, with treatments involving mechanical ventilation and nutritional support. The medication list suggests management of respiratory, cardiovascular, and metabolic conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #28206** is the most suitable candidate for receiving A03A. This patient has a history of gastrointestinal issues, including a malignant neoplasm of the cardia and esophageal reflux, which could benefit from the antispasmodic effects of A03A. The presence of chronic kidney disease and cardiovascular conditions further supports the potential benefit of addressing gastrointestinal symptoms that may exacerbate these issues.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #28206:
+
+First visit:
+Original diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@, @Malignant neoplasm of cardia@, @Cardiac arrest@, @Tachypnea@, @Tachycardia, unspecified@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@]
+New diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@, @Malignant neoplasm of cardia@, @Cardiac arrest@, @Tachypnea@, @Tachycardia, unspecified@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Other acute pain@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+New procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Dilation of intestine@]
+Original medications: [R03D, J01F, D10A, A03F, D07A, H03A, A07E, A04A, J01D, R01A, N01A, A10A, N06A, R03A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [A03A, R03D, J01F, D10A, A03F, D07A, H03A, A07E, A04A, J01D, R01A, N01A, A10A, N06A, R03A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Malignant neoplasm of cardia@, @Mechanical complication of other vascular device, implant, and graft@, @Acquired hypertrophic pyloric stenosis@, @Atrial fibrillation@, @Chronic obstructive asthma, unspecified@, @Hypotension, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Diarrhea@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Unspecified acquired hypothyroidism@, @Anemia, unspecified@, @Pure hypercholesterolemia@, @Other postprocedural status@]
+New diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Malignant neoplasm of cardia@, @Mechanical complication of other vascular device, implant, and graft@, @Acquired hypertrophic pyloric stenosis@, @Atrial fibrillation@, @Chronic obstructive asthma, unspecified@, @Hypotension, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Diarrhea@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Unspecified acquired hypothyroidism@, @Anemia, unspecified@, @Pure hypercholesterolemia@, @Other postprocedural status@, @Unspecified disorder of autonomic nervous system@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Dilation of esophagus@, @Other endoscopy of small intestine@, @Angiocardiography of venae cavae@, @Replacement of (naso-)gastric or esophagostomy tube@, @Enteral infusion of concentrated nutritional substances@, @Irrigation of vascular catheter@, @Routine chest x-ray, so described@]
+New procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Dilation of esophagus@, @Other endoscopy of small intestine@, @Angiocardiography of venae cavae@, @Replacement of (naso-)gastric or esophagostomy tube@, @Enteral infusion of concentrated nutritional substances@, @Irrigation of vascular catheter@, @Routine chest x-ray, so described@, @Endoscopic dilation of ampulla and biliary duct@]
+Original medications: [R03D, A03F, D07A, H03A, A04A, C01B, C01C, R01A, J01M, N01A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A03A, R03D, A03F, D07A, H03A, A04A, C01B, C01C, R01A, J01M, N01A, N05C, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Malignant neoplasm of cardia@, @Atrial flutter@, @Unspecified pleural effusion@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Dyskinesia of esophagus@, @Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@, @Gout, unspecified@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Mononeuritis of unspecified site@, @Atrial fibrillation@]
+New diagnoses: [@Malignant neoplasm of cardia@, @Atrial flutter@, @Unspecified pleural effusion@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Dyskinesia of esophagus@, @Asthma, unspecified type, unspecified@, @Unspecified acquired hypothyroidism@, @Gout, unspecified@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Mononeuritis of unspecified site@, @Atrial fibrillation@, @Digestive-genital tract fistula, female@]
+Original procedures: [@Other total gastrectomy@, @Laparoscopy@, @Other enterostomy@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Other total gastrectomy@, @Laparoscopy@, @Other enterostomy@, @Enteral infusion of concentrated nutritional substances@, @Repair of colovaginal fistula@]
+Original medications: [R03D, C05A, H03A, A07E, C01B, N05A, R01A, N01A, R03A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A03A, R03D, C05A, H03A, A07E, C01B, N05A, R01A, N01A, R03A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+---

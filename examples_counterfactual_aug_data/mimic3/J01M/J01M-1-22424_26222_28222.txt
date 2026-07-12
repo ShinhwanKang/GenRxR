@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01M).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01M.
+- We also have a list of medical variables possibly associated with J01M (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other specified transient cerebral ischemias@, @Acute, but ill-defined, cerebrovascular disease@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Other adrenal hypofunction@, @Closed fracture of one or more phalanges of foot@, @Tumor lysis syndrome@, @Accidents occurring in industrial places and premises@, @Traumatic compartment syndrome of lower extremity@, @Takotsubo syndrome@, @Contusion of buttock@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Other incision of bone without division, scapula, clavicle, and thorax [ribs and sternum]@, @Biopsy of bone, tibia and fibula@, @Other local excision or destruction of lesion of joint, foot and toe@, @Closure of gastrostomy@, @Radical dissection of thoracic structures@, @Other bypass anastomosis for heart revascularization@, @Closure of fistula of large intestine@, @Other counseling@, @Debridement of open fracture site, tarsals and metatarsals@].
+Medications: [P02B, L01A, P01A, L01D, L01B, B02A, L01C, D06B, A07A, J02A, R01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #22424:
+First visit
+Diagnoses: [@Poisoning by methadone@, @Acute respiratory failure@, @Combinations of opioid type drug with any other drug dependence, continuous@, @Malignant neoplasm of other parts of bronchus or lung@, @Chronic hepatitis C without mention of hepatic coma@, @Poisoning by benzodiazepine-based tranquilizers@, @Poisoning by analgesics, antipyretics, and antirheumatics, undetermined whether accidentally or purposely inflicted@, @Poisoning by tranquilizers and other psychotropic agents, undetermined whether accidentally or purposely inflicted@, @Depressive disorder, not elsewhere classified@, @Asthma, unspecified type, unspecified@, @Lumbago@, @Nonspecific abnormal electrocardiogram [ECG] [EKG]@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [M03B, A11D, C02A, N07B, C01E, B03B, C01B, N03A, N05B, R01A, N01A, R03A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #26222:
+First visit
+Diagnoses: [@Scoliosis [and kyphoscoliosis], idiopathic@, @Acute posthemorrhagic anemia@, @Lumbosacral spondylosis without myelopathy@, @Unspecified essential hypertension@, @M?ni?re's disease, unspecified@, @Other acquired deformities of ankle and foot@, @Tobacco use disorder@]
+Procedures: [@Dorsal and dorsolumbar fusion of the anterior column, anterior technique@, @Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Other excision of joint, other specified sites@, @Fusion or refusion of 4-8 vertebrae@, @Insertion of interbody spinal fusion device@, @Insertion of recombinant bone morphogenetic protein@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@, @Contrast myelogram@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@]
+Medications: [R01B, N01B, R06A, C03D, D07A, D04A, N05A, N03A, N01A, R03A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Embolism and thrombosis of iliac artery@, @Hypopotassemia@, @Arterial embolism and thrombosis of lower extremity@, @Hyposmolality and/or hyponatremia@, @Ulcer of other part of foot@, @M?ni?re's disease, unspecified@, @Pure hypercholesterolemia@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Arteriography of femoral and other lower extremity arteries@, @Arteriography of other intra-abdominal arteries@]
+Medications: [R06A, C03D, C01E, A02A, N03A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #28222:
+First visit
+Diagnoses: [@Acute on chronic systolic heart failure@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Aortic valve disorders@, @Mitral valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Personal history of urinary calculi@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Personal history of other malignant neoplasm of skin@, @Personal history of tobacco use@]
+Procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Hemodialysis@]
+Medications: [H05B, D06B, V03A, C01D, D04A, C01B, N05C, A07A, N02A, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Traumatic hemothorax without mention of open wound into thorax@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Closed fracture of six ribs@, @Unspecified pleural effusion@, @Accidental fall from chair@, @Home accidents@, @Long-term (current) use of anticoagulants@, @Anemia, unspecified@, @Other specified cardiac dysrhythmias@, @Personal history of tobacco use@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Contusion of chest wall@, @Coronary atherosclerosis of native coronary artery@, @Personal history of other diseases of circulatory system@, @Chronic airway obstruction, not elsewhere classified@, @Mitral valve insufficiency and aortic valve insufficiency@]
+Procedures: [@Thoracoscopic drainage of pleural cavity@, @Fiber-optic bronchoscopy@, @Insertion of intercostal catheter for drainage@, @Hemodialysis@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@]
+Medications: [N06B, D11A, V03A, B03B, C01B, N05B, A12A, N02A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute respiratory failure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Chronic systolic heart failure@, @Acidosis@, @Severe sepsis@, @Mitral valve insufficiency and aortic valve stenosis@, @Congestive heart failure, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Anemia, unspecified@, @Peripheral vascular disease, unspecified@, @Atrial fibrillation@, @Cardiac pacemaker in situ@, @Renal dialysis status@, @Other acquired absence of organ@, @Personal history of other malignant neoplasm of skin@, @Personal history of tobacco use@, @Personal history of Methicillin resistant Staphylococcus aureus@, @Coronary atherosclerosis of native coronary artery@, @Other specified forms of chronic ischemic heart disease@]
+Procedures: [@Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01G, H05B, J05A, V03A, R05C, B03B, J01C, J01D, N05A, C01C, R01A, R03A, A07A, A12A, B05C, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01M, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01M.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01M.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01M, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #22424:**
+This patient has a complex medical history characterized by substance-related issues, including methadone and benzodiazepine poisoning, alongside chronic conditions such as hepatitis C and asthma. The patient also suffers from a depressive disorder and has experienced acute respiratory failure, necessitating mechanical ventilation and endotracheal intubation. The presence of a malignant lung neoplasm suggests a significant oncological concern. The patient's medication regimen includes treatments for cardiovascular issues, pain management, and respiratory support. Given the respiratory complications and potential for infections, prescribing J01M, an antibiotic, might be considered if bacterial infections are suspected.
+
+**Patient #26222:**
+Initially, this patient presents with musculoskeletal and cardiovascular issues, including scoliosis and hypertension, alongside tobacco use disorder. Surgical interventions for spinal fusion and joint excisions indicate significant orthopedic concerns. In a subsequent visit, the patient develops severe vascular issues, such as arterial embolism and gangrene, requiring vascular shunts and arteriography. The medication profile supports cardiovascular and respiratory management. The progression to severe vascular conditions might justify the use of J01M if infections or prophylactic measures against bacterial complications are needed.
+
+**Patient #28222:**
+This patient has a history of severe cardiovascular and renal conditions, including heart failure, end-stage renal disease, and atrial fibrillation. The patient has undergone cardiac device implantation and requires regular hemodialysis. Subsequent visits reveal traumatic injuries and septic conditions, including septic shock and severe sepsis, necessitating intensive care measures like thoracoscopic drainage and transfusions. The medication regimen includes antibiotics, suggesting ongoing infection management. Given the recurrent septic episodes and complex cardiovascular history, J01M could be considered to address potential bacterial infections or prophylaxis.
+
+2. Selection of the Most Suitable Patient:
+Patient #28222 is the most plausible candidate for receiving J01M. This decision is based on the patient's recurrent septic conditions and complex cardiovascular and renal history, which increase the risk of bacterial infections. The use of J01M could be beneficial in managing or preventing bacterial complications, especially given the patient's history of severe sepsis and septic shock.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #28222:
+
+First visit:
+Original diagnoses: [@Acute on chronic systolic heart failure@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Aortic valve disorders@, @Mitral valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Personal history of urinary calculi@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Personal history of other malignant neoplasm of skin@, @Personal history of tobacco use@]
+New diagnoses: [@Acute on chronic systolic heart failure@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Aortic valve disorders@, @Mitral valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Personal history of urinary calculi@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Personal history of other malignant neoplasm of skin@, @Personal history of tobacco use@, @Other specified transient cerebral ischemias@]
+Original procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Hemodialysis@]
+New procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Hemodialysis@]
+Original medications: [H05B, D06B, V03A, C01D, D04A, C01B, N05C, A07A, N02A, C07A, A01A, N02B, B01A, A06A, A02B]
+New medications: [J01M, H05B, D06B, V03A, C01D, D04A, C01B, N05C, A07A, N02A, C07A, A01A, N02B, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Traumatic hemothorax without mention of open wound into thorax@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Closed fracture of six ribs@, @Unspecified pleural effusion@, @Accidental fall from chair@, @Home accidents@, @Long-term (current) use of anticoagulants@, @Anemia, unspecified@, @Other specified cardiac dysrhythmias@, @Personal history of tobacco use@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Contusion of chest wall@, @Coronary atherosclerosis of native coronary artery@, @Personal history of other diseases of circulatory system@, @Chronic airway obstruction, not elsewhere classified@, @Mitral valve insufficiency and aortic valve insufficiency@]
+New diagnoses: [@Traumatic hemothorax without mention of open wound into thorax@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Closed fracture of six ribs@, @Unspecified pleural effusion@, @Accidental fall from chair@, @Home accidents@, @Long-term (current) use of anticoagulants@, @Anemia, unspecified@, @Other specified cardiac dysrhythmias@, @Personal history of tobacco use@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Contusion of chest wall@, @Coronary atherosclerosis of native coronary artery@, @Personal history of other diseases of circulatory system@, @Chronic airway obstruction, not elsewhere classified@, @Mitral valve insufficiency and aortic valve insufficiency@, @Acute, but ill-defined, cerebrovascular disease@]
+Original procedures: [@Thoracoscopic drainage of pleural cavity@, @Fiber-optic bronchoscopy@, @Insertion of intercostal catheter for drainage@, @Hemodialysis@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@]
+New procedures: [@Thoracoscopic drainage of pleural cavity@, @Fiber-optic bronchoscopy@, @Insertion of intercostal catheter for drainage@, @Hemodialysis@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@]
+Original medications: [N06B, D11A, V03A, B03B, C01B, N05B, A12A, N02A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01M, N06B, D11A, V03A, B03B, C01B, N05B, A12A, N02A, N02B, A12C, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute respiratory failure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Chronic systolic heart failure@, @Acidosis@, @Severe sepsis@, @Mitral valve insufficiency and aortic valve stenosis@, @Congestive heart failure, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Anemia, unspecified@, @Peripheral vascular disease, unspecified@, @Atrial fibrillation@, @Cardiac pacemaker in situ@, @Renal dialysis status@, @Other acquired absence of organ@, @Personal history of other malignant neoplasm of skin@, @Personal history of tobacco use@, @Personal history of Methicillin resistant Staphylococcus aureus@, @Coronary atherosclerosis of native coronary artery@, @Other specified forms of chronic ischemic heart disease@]
+New diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute respiratory failure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Chronic systolic heart failure@, @Acidosis@, @Severe sepsis@, @Mitral valve insufficiency and aortic valve stenosis@, @Congestive heart failure, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Anemia, unspecified@, @Peripheral vascular disease, unspecified@, @Atrial fibrillation@, @Cardiac pacemaker in situ@, @Renal dialysis status@, @Other acquired absence of organ@, @Personal history of other malignant neoplasm of skin@, @Personal history of tobacco use@, @Personal history of Methicillin resistant Staphylococcus aureus@, @Coronary atherosclerosis of native coronary artery@, @Other specified forms of chronic ischemic heart disease@, @Takotsubo syndrome@]
+Original procedures: [@Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Other counseling@]
+Original medications: [J01G, H05B, J05A, V03A, R05C, B03B, J01C, J01D, N05A, C01C, R01A, R03A, A07A, A12A, B05C, A12C, A06A, A02B]
+New medications: [J01M, J01G, H05B, J05A, V03A, R05C, B03B, J01C, J01D, N05A, C01C, R01A, R03A, A07A, A12A, B05C, A12C, A06A, A02B]
+---

@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (M01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed M01C.
+- We also have a list of medical variables possibly associated with M01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Aspiration of fluid as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Personal history of contact with and (suspected) exposure to asbestos@, @Other specified forms of effusion, except tuberculous@, @Hypoglycemia, unspecified@, @Abscess of intestine@, @Fitting and adjustment of automatic implantable cardiac defibrillator@, @Pneumonia due to escherichia coli [E. coli]@, @Other and unspecified mycoses@, @Other colostomy and enterostomy complication@, @Metabolic encephalopathy@].
+Procedures: [@Dermal regenerative graft@, @Thoracoscopic decortication of lung@, @Other permanent ileostomy@, @Other repair of abdominal wall@, @Injection into thoracic cavity@, @Small-to-small intestinal anastomosis@, @Other incision of pleura@, @Thoracentesis@, @Other partial resection of small intestine@, @Other enterostomy@].
+Medications: [N06B, J01G, H05B, R03D, J02A, A07D, G04C, A07E, C02A, J01D, N07B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #14716:
+First visit
+Diagnoses: [@Hepatic encephalopathy@, @Pneumonitis due to inhalation of food or vomitus@, @Cirrhosis of liver without mention of alcohol@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Unspecified pleural effusion@, @Congestive heart failure, unspecified@, @Chronic hepatitis C without mention of hepatic coma@, @Ulcerative colitis, unspecified@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Thoracentesis@, @Percutaneous abdominal drainage@, @Transfusion of other serum@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D10A, C03D, C05A, B02B, A07E, A04A, A02A, R01A, R03A, C10A, A07A, C03C, A12B, C07A, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Hepatic encephalopathy@, @Pneumonia, organism unspecified@, @Cirrhosis of liver without mention of alcohol@, @Cholangitis@, @Chronic hepatitis C without mention of hepatic coma@, @Hypopotassemia@, @Urinary tract infection, site not specified@, @Malnutrition of moderate degree@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Percutaneous abdominal drainage@]
+Medications: [C03D, A07E, J01M, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Portal hypertension@, @Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Cholangitis@, @Acquired coagulation factor deficiency@, @Unspecified protein-calorie malnutrition@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Anemia in chronic kidney disease@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Endoscopic excision or destruction of lesion or tissue of esophagus@, @Thoracentesis@]
+Medications: [C03D, B02B, A07E, J01M, A10A, N06A, N05C, C03C, N02A, C07A, B05C, N02B, A12C, A06A, A02B]
+
+Patient #21458:
+First visit
+Diagnoses: [@Diastolic heart failure, unspecified@, @Atrial fibrillation@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic kidney disease, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Esophageal reflux@]
+Procedures: [@Atrial cardioversion@, @Diagnostic ultrasound of heart@]
+Medications: [C08C, C09A, J01M, N05C, R03A, C10A, C03C, A12B, C07A, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @Pneumonia, organism unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Chronic airway obstruction, not elsewhere classified@, @Atrial fibrillation@, @Pulmonary collapse@, @Compression of vein@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Home accidents@, @Chronic pulmonary heart disease, unspecified@, @Anemia, unspecified@, @Peripheral vascular disease, unspecified@, @Headache@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Injection or infusion of thrombolytic agent@, @Procedure on two vessels@, @Hemodialysis@]
+Medications: [V03A, C08C, D07A, D04A, A04A, A02A, J01D, C09A, R01A, J01M, N05C, R03A, C10A, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Peripheral vascular disease, unspecified@, @Chronic pulmonary heart disease, unspecified@, @Foreign body in main bronchus@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Fiber-optic bronchoscopy@, @Insertion of endotracheal tube@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [R05D, V03A, J01D, N05B, R01A, J01M, N01A, R03A, C10A, A07A, N02A, C07A, A01A, N02B, A12C, B01A, A02B]
+
+Patient #32429:
+First visit
+Diagnoses: [@Acute on chronic diastolic heart failure@, @Acute kidney failure with other specified pathological lesion in kidney@, @End stage renal disease@, @Hemoperitoneum (nontraumatic)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Kidney replaced by transplant@, @Hemorrhage complicating a procedure@, @Acute posthemorrhagic anemia@, @Congestive heart failure, unspecified@, @Subendocardial infarction, subsequent episode of care@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Percutaneous transluminal coronary angioplasty status@, @Hyperpotassemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Anemia in chronic kidney disease@, @Other iatrogenic hypotension@, @Mitral valve disorders@, @Other specified disorders resulting from impaired renal function@, @Other chronic pulmonary heart diseases@, @Other dependence on machines, supplemental oxygen@, @Personal history of tobacco use@]
+Procedures: [@Closed [percutaneous] [needle] biopsy of kidney@, @Venous catheterization, not elsewhere classified@]
+Medications: [C03B, D11A, H04A, J01E, C08C, H03A, A04A, A02A, J01M, A10A, C10A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing M01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving M01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received M01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [M01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #14716:**
+This patient has a complex history of liver-related issues, including cirrhosis and chronic hepatitis C, which are compounded by hepatic encephalopathy and portal hypertension. They have experienced respiratory complications, such as pneumonia and pleural effusion, and have undergone procedures like thoracentesis and nutritional infusions. Their medication regimen includes treatments for heart failure, asthma, and gastrointestinal issues. Across visits, the patient's condition evolves with additional complications like cholangitis and malnutrition, indicating a deteriorating liver function and associated systemic effects.
+
+**Patient #21458:**
+This patient presents with severe cardiovascular and renal conditions, including heart failure, atrial fibrillation, and end-stage renal disease. They have undergone procedures such as atrial cardioversion and hemodialysis. The patient also suffers from respiratory issues, evidenced by pulmonary collapse and chronic airway obstruction. Their medication list includes cardiovascular and respiratory treatments, alongside antibiotics and anticoagulants. Over multiple visits, the patient's condition remains critical, with recurrent respiratory failures and complications from dialysis.
+
+**Patient #32429:**
+This patient deals with a combination of cardiac, renal, and metabolic issues. They have heart failure, end-stage renal disease, and diabetes, managed with insulin. The patient has a history of coronary interventions and presents with anemia and hyperlipidemia. Procedures include kidney biopsy and catheterization, reflecting ongoing renal monitoring. Their medication regimen covers cardiovascular, diabetic, and thyroid management. The patient's complex medical history suggests a high burden of chronic disease management.
+
+2. Selection of the Most Suitable Patient:
+Patient #21458 is the most plausible candidate for receiving M01C. This patient has a history of severe cardiovascular and respiratory conditions, including heart failure and chronic airway obstruction, which could potentially benefit from the anti-inflammatory and analgesic effects of M01C. The presence of recurrent respiratory issues and complications from dialysis also suggests a need for additional therapeutic strategies to manage inflammation and pain.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #21458:
+First visit:
+Original diagnoses: [@Diastolic heart failure, unspecified@, @Atrial fibrillation@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic kidney disease, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Anemia, unspecified@, @Esophageal reflux@]
+New diagnoses: [@Other specified forms of effusion, except tuberculous@]
+Original procedures: [@Atrial cardioversion@, @Diagnostic ultrasound of heart@]
+New procedures: [@Thoracentesis@]
+Original medications: [C08C, C09A, J01M, N05C, R03A, C10A, C03C, A12B, C07A, B01A, A06A, A02B]
+New medications: [M01C, N06B]
+
+Second visit:
+Original diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @Pneumonia, organism unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Chronic airway obstruction, not elsewhere classified@, @Atrial fibrillation@, @Pulmonary collapse@, @Compression of vein@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Home accidents@, @Chronic pulmonary heart disease, unspecified@, @Anemia, unspecified@, @Peripheral vascular disease, unspecified@, @Headache@]
+New diagnoses: [@Hypoglycemia, unspecified@]
+Original procedures: [@Angioplasty of other non-coronary vessel(s)@, @Injection or infusion of thrombolytic agent@, @Procedure on two vessels@, @Hemodialysis@]
+New procedures: [@Injection into thoracic cavity@]
+Original medications: [V03A, C08C, D07A, D04A, A04A, A02A, J01D, C09A, R01A, J01M, N05C, R03A, C10A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [M01C, J01G]
+
+Third visit:
+Original diagnoses: [@Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Peripheral vascular disease, unspecified@, @Chronic pulmonary heart disease, unspecified@, @Foreign body in main bronchus@]
+New diagnoses: [@Metabolic encephalopathy@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Fiber-optic bronchoscopy@, @Insertion of endotracheal tube@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+New procedures: [@Other incision of pleura@]
+Original medications: [R05D, V03A, J01D, N05B, R01A, J01M, N01A, R03A, C10A, A07A, N02A, C07A, A01A, N02B, A12C, B01A, A02B]
+New medications: [M01C, H05B]
+---

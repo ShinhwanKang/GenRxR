@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01F).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01F.
+- We also have a list of medical variables possibly associated with J01F (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Helicobacter pylori [H. pylori]@, @Acute bronchitis@, @Influenza with other respiratory manifestations@, @Chronic obstructive asthma with (acute) exacerbation@, @Bacterial pneumonia, unspecified@, @Asthma, unspecified type, with (acute) exacerbation@, @Pneumonia, organism unspecified@, @Bronchiectasis without acute exacerbation@, @Human immunodeficiency virus [HIV] disease@, @Malignant neoplasm of other parts of bronchus or lung@].
+Procedures: [@Biopsy of anus@, @Drainage of Lumbar Vertebral Joint, Percutaneous Approach, Diagnostic@, @Change Pressure Dressing on Neck@, @Manual reduction of rectal prolapse@, @Drainage of Right Hip Joint, Percutaneous Approach@, @Fluoroscopy of Right Jugular Veins using High Osmolar Contrast, Guidance@, @Excision of Multiple Parathyroid Glands, Open Approach@, @Release Ileum, Percutaneous Endoscopic Approach@, @Extraction of Trachea, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Repair Chest Wall, External Approach@].
+Medications: [P01A, R01A, D06B, J05A, G03A, J02A, M03A, R03A, J01A, L01D, A12C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10110584:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Urinary tract infection, site not specified@, @Chronic obstructive pulmonary disease, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Neurocognitive disorder with Lewy bodies@, @Dementia in other diseases classified elsewhere, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Personal history of other malignant neoplasm of kidney@, @Personal history of nicotine dependence@, @Anemia, unspecified@, @Hypothyroidism, unspecified@, @Other constipation@, @Major depressive disorder, single episode, unspecified@, @Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, stage 3 (moderate)@]
+Procedures: [@Excision of Liver, Percutaneous Approach, Diagnostic@]
+Medications: [A12A, N02A]
+Second visit
+Diagnoses: [@Acquired spondylolisthesis@, @Pneumonia, organism unspecified@, @Toxic encephalopathy@, @Unspecified essential hypertension@, @Other specified vaccinations against streptococcus pneumoniae [pneumococcus]@, @Spinal stenosis, lumbar region, without neurogenic claudication@, @Depressive disorder, not elsewhere classified@, @Anxiety state, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Personal history of malignant neoplasm of kidney@, @Acquired absence of kidney@, @Personal history of tobacco use@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@]
+Procedures: [@Lumbar and lumbosacral fusion of the posterior column, posterior technique@, @Excision of bone for graft, other bones@, @Other exploration and decompression of spinal canal@, @Other repair and plastic operations on spinal cord structures@, @Fusion or refusion of 2-3 vertebrae@]
+Medications: [J01C, C01D, B03B, C08C, H03A, C02D, N03A, A12B, C10A, J01D, N06A, A07A, C07A, B05C, A12C, N02B, A06A]
+
+Patient #10198664:
+First visit
+Diagnoses: [@Malignant neoplasm of pancreas, unspecified@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Neoplasm related pain (acute) (chronic)@, @Other specified diseases of pancreas@, @Other nonspecific abnormal finding of lung field@, @Elevated white blood cell count, unspecified@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Other place in hospital as the place of occurrence of the external cause@, @Gastro-esophageal reflux disease without esophagitis@, @Major depressive disorder, single episode, unspecified@, @Presence of right artificial knee joint@, @Personal history of nicotine dependence@, @Tobacco use@, @Other problems related to lifestyle@]
+Procedures: [@Excision of Omentum, Percutaneous Approach, Diagnostic@]
+Medications: [A02A, N02A, A12C, B01A]
+Second visit
+Diagnoses: [@Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter@, @Unspecified severe protein-calorie malnutrition@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Malignant ascites@, @Hypo-osmolality and hyponatremia@, @Portal hypertension@, @Unspecified injury of head, initial encounter@, @Tachycardia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Abnormal electrocardiogram [ECG] [EKG]@, @Neoplasm related pain (acute) (chronic)@, @Hypokalemia@, @Nausea with vomiting, unspecified@, @Anemia, unspecified@, @Thrombocytopenia, unspecified@, @Other nonspecific abnormal finding of lung field@, @Presence of right artificial knee joint@, @Personal history of nicotine dependence@, @Do not resuscitate@, @Body mass index [BMI] 30.0-30.9, adult@, @Fall from bed, initial encounter@, @Patient room in hospital as the place of occurrence of the external cause@]
+Procedures: [@Drainage of Peritoneal Cavity, Percutaneous Approach@, @Drainage of Peritoneal Cavity with Drainage Device, Percutaneous Approach@]
+Medications: [A09A, N06A, A07A, A02A, A01A, A02B, N02A, A12C, A06A]
+
+Patient #10003019:
+First visit
+Diagnoses: [@Sarcoidosis@, @Lung involvement in other diseases classified elsewhere@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Depressive disorder, not elsewhere classified@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Long-term (current) use of steroids@, @Obstructive sleep apnea (adult)(pediatric)@]
+Procedures: [@Laparoscopic right hemicolectomy@]
+Medications: [M01A, C10A, N06A, A12A, A01A, N02A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Incisional hernia without mention of obstruction or gangrene@, @Long-term (current) use of steroids@, @Esophageal reflux@, @Obstructive sleep apnea (adult)(pediatric)@, @Asthma, unspecified type, unspecified@, @Depressive disorder, not elsewhere classified@, @Unspecified hearing loss@, @Personal history of tobacco use@]
+Procedures: [@Laparoscopic incisional hernia repair with graft or prosthesis@, @Biopsy of peritoneum@, @Laparoscopy@]
+Medications: [L04A, D07A, C10A, N06A, C07A, A12A, A02B, N02A, A12C, N02B, B01A]
+Third visit
+Diagnoses: [@Nonrheumatic mitral (valve) insufficiency@, @Chronic diastolic (congestive) heart failure@, @Encounter for examination for normal comparison and control in clinical research program@, @Hyperlipidemia, unspecified@, @Unspecified asthma, uncomplicated@, @Gastro-esophageal reflux disease without esophagitis@, @Benign prostatic hyperplasia without lower urinary tract symptoms@, @Family history of malignant neoplasm of prostate@, @Obstructive sleep apnea (adult) (pediatric)@, @Personal history of non-Hodgkin lymphomas@, @Personal history of nicotine dependence@, @Unspecified hearing loss, unspecified ear@]
+Procedures: [@Supplement Mitral Valve with Synthetic Substitute, Percutaneous Approach@, @Ultrasonography of Left Heart, Transesophageal@]
+Medications: [C03C, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01F, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01F.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01F.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01F, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #10110584:
+During the first visit, this patient presented with a complex medical history including liver cancer, urinary infections, and chronic obstructive pulmonary disease (COPD). They also had cardiovascular issues and a history of kidney disease. The treatment involved liver biopsy and medications for pain and anemia. In the second visit, the patient developed pneumonia and hypertension, alongside ongoing mental health challenges. The treatment plan included spinal surgeries and a variety of medications targeting infections, cardiovascular health, and mental health. The presence of pneumonia and COPD suggests potential respiratory complications, which could justify considering J01F for its antibacterial properties.
+
+Patient #10198664:
+Initially, this patient was dealing with pancreatic cancer and secondary liver cancer, accompanied by chronic pain and gastrointestinal issues. They underwent a diagnostic procedure on the omentum and received medications for pain and digestive health. In the subsequent visit, the patient's condition worsened with severe malnutrition, liver complications, and electrolyte imbalances. Procedures focused on managing abdominal fluid accumulation. The patient was on a broad spectrum of medications addressing pain, digestive issues, and nutritional deficiencies. The presence of lung field abnormalities and potential respiratory complications could make J01F relevant.
+
+Patient #10003019:
+The first visit highlighted respiratory and gastrointestinal issues, including sarcoidosis and esophageal reflux, alongside prostate and mental health concerns. The patient underwent a laparoscopic procedure and was on medications for pain, cholesterol, and mental health. In the second visit, the focus shifted to hernia repair and asthma management, with continued steroid use and respiratory support. The third visit centered on heart valve issues and asthma, with ongoing respiratory and gastrointestinal management. The recurrent asthma and respiratory conditions suggest a potential benefit from J01F.
+
+2. Selection of the Most Suitable Patient:
+Patient #10003019 is the most plausible candidate for receiving J01F. This patient has recurrent respiratory issues, including asthma and sarcoidosis, which could benefit from the antibacterial properties of J01F, especially if bacterial infections are suspected as exacerbating factors.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10003019:
+First visit:
+Original diagnoses: [@Sarcoidosis@, @Lung involvement in other diseases classified elsewhere@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Depressive disorder, not elsewhere classified@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Long-term (current) use of steroids@, @Obstructive sleep apnea (adult)(pediatric)@]
+New diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@]
+Original procedures: [@Laparoscopic right hemicolectomy@]
+New procedures: []
+Original medications: [M01A, C10A, N06A, A12A, A01A, N02A, N02B, B01A, A06A]
+New medications: [J01F]
+
+Second visit:
+Original diagnoses: [@Incisional hernia without mention of obstruction or gangrene@, @Long-term (current) use of steroids@, @Esophageal reflux@, @Obstructive sleep apnea (adult)(pediatric)@, @Asthma, unspecified type, unspecified@, @Depressive disorder, not elsewhere classified@, @Unspecified hearing loss@, @Personal history of tobacco use@]
+New diagnoses: [@Bacterial pneumonia, unspecified@]
+Original procedures: [@Laparoscopic incisional hernia repair with graft or prosthesis@, @Biopsy of peritoneum@, @Laparoscopy@]
+New procedures: []
+Original medications: [L04A, D07A, C10A, N06A, C07A, A12A, A02B, N02A, A12C, N02B, B01A]
+New medications: [J01F]
+
+Third visit:
+Original diagnoses: [@Nonrheumatic mitral (valve) insufficiency@, @Chronic diastolic (congestive) heart failure@, @Encounter for examination for normal comparison and control in clinical research program@, @Hyperlipidemia, unspecified@, @Unspecified asthma, uncomplicated@, @Gastro-esophageal reflux disease without esophagitis@, @Benign prostatic hyperplasia without lower urinary tract symptoms@, @Family history of malignant neoplasm of prostate@, @Obstructive sleep apnea (adult) (pediatric)@, @Personal history of non-Hodgkin lymphomas@, @Personal history of nicotine dependence@, @Unspecified hearing loss, unspecified ear@]
+New diagnoses: []
+Original procedures: [@Supplement Mitral Valve with Synthetic Substitute, Percutaneous Approach@, @Ultrasonography of Left Heart, Transesophageal@]
+New procedures: []
+Original medications: [C03C, B01A]
+New medications: [J01F]
+---

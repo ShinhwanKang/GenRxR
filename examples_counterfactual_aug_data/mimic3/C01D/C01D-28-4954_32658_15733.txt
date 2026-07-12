@@ -1,0 +1,153 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01D.
+- We also have a list of medical variables possibly associated with C01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Malignant neoplasm of bladder, part unspecified@, @Encounter for antineoplastic immunotherapy@, @Body Mass Index 45.0-49.9, adult@, @Rheumatic aortic stenosis@, @Accidents occurring in public building@, @Accidental fall from commode@, @Elevated blood pressure reading without diagnosis of hypertension@, @Open fracture of unspecified part of fibula with tibia@, @Glaucoma stage, unspecified@, @Unspecified congenital anomaly of heart@].
+Procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Revision of lead [electrode]@, @Repair of atrial septal defect with tissue graft@, @Replacement of automatic cardioverter/defibrillator lead(s) only@, @Percutaneous nephrostomy with fragmentation@, @Allogeneic bone marrow transplant without purging@, @Insertion of sternal fixation device with rigid plates@, @Aspiration of bursa@, @Heart revascularization by arterial implant@, @Phacoemulsification and aspiration of cataract@].
+Medications: [C07A, N07A, C10A, A01A, A03F, C03C, C02D, A10A, C03B, C03A, C08C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #4954:
+First visit
+Diagnoses: [@Pulmonary collapse@, @Multiple myeloma, without mention of having achieved remission@, @Lung involvement in other diseases classified elsewhere@, @Chronic kidney disease, Stage V@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Peripheral stem cells replaced by transplant@, @Unspecified pleural effusion@, @Hypoxemia@, @Hypotension, unspecified@, @Other amyloidosis@, @Diaphragmatic hernia without mention of obstruction or gangrene@]
+Procedures: [@Insertion of intercostal catheter for drainage@, @Injection into thoracic cavity@, @Hemodialysis@]
+Medications: [L04A, A07D, J01E, A02A, N05B, N02A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hypercalcemia@, @Acute respiratory failure@, @Multiple myeloma, without mention of having achieved remission@, @Other amyloidosis@, @End stage renal disease@, @Bone marrow replaced by transplant@, @Hypotension, unspecified@, @Renal dialysis status@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [H05B, J01E, V03A, B02B, C01B, C01C, N05B, J01M, A07A, N02A, B05C, A01A, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Subdural hemorrhage@, @Bone marrow replaced by transplant@, @Other amyloidosis@, @Long-term (current) use of anticoagulants@, @Personal history of venous thrombosis and embolism@, @Unspecified essential hypertension@, @Other specified disorders of pancreatic internal secretion@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Abnormal coagulation profile@]
+Procedures: [@Injection or infusion of immunoglobulin@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Transfusion of other serum@]
+Medications: [M03B, G04B, D04A, A02A, J01C, C02D, N05C, A07A, A12A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #32658:
+First visit
+Diagnoses: [@Acute vascular insufficiency of intestine@, @Other shock without mention of trauma@, @Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Other ascites@, @Hyposmolality and/or hyponatremia@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Unspecified essential hypertension@, @Unspecified psychosis@, @Dysthymic disorder@, @Esophageal reflux@, @Tobacco use disorder@, @Backache, unspecified@, @Other specified disorders of stomach and duodenum@, @Portal hypertension@, @Anemia, unspecified@]
+Procedures: [@Other endoscopy of small intestine@, @Flexible sigmoidoscopy@, @Closed [endoscopic] biopsy of large intestine@]
+Medications: [C03D, B02B, A04A, J01D, C01C, N06A, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Spontaneous bacterial peritonitis@, @Acute kidney failure with lesion of tubular necrosis@, @Hepatorenal syndrome@, @Unspecified septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Hepatic encephalopathy@, @Hyposmolality and/or hyponatremia@, @Hemorrhage of gastrointestinal tract, unspecified@, @Other ascites@, @Mixed acid-base balance disorder@, @Paroxysmal ventricular tachycardia@, @Chronic hepatitis C without mention of hepatic coma@, @Cirrhosis of liver without mention of alcohol@, @Thrombocytopenia, unspecified@, @Hypopotassemia@, @Unspecified vascular insufficiency of intestine@, @Other and unspecified coagulation defects@, @Other specified peritonitis@, @Varices of other sites@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@, @Unspecified essential hypertension@, @Dysthymic disorder@, @Esophageal reflux@, @Lumbago@, @Backache, unspecified@, @Other chronic pain@, @Tobacco use disorder@]
+Procedures: [@Open and other left hemicolectomy@, @Ileostomy, not otherwise specified@, @Parenteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Diagnostic ultrasound of other sites of thorax@, @Percutaneous abdominal drainage@, @Injection of antibiotic@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J02A, M03A, J01X, D01A, A03F, B02B, A04A, J01C, J01D, N05A, C01C, N01A, N06A, R03A, A07A, A12A, N02A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #15733:
+First visit
+Diagnoses: [@Unspecified intracranial hemorrhage@, @Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Chronic hepatitis C without mention of hepatic coma@, @Cirrhosis of liver without mention of alcohol@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Arteriography of cerebral arteries@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C02A, B03B, C02D, N05A, N03A, J01M, N01A, A10A, A07A, A12A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other late effects of cerebrovascular disease@, @Other convulsions@, @Chronic hepatitis C without mention of hepatic coma@, @Cirrhosis of liver without mention of alcohol@, @Hypopotassemia@, @Opioid type dependence, continuous@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Spinal tap@]
+Medications: [N07B, B03B, N03A, N05B, N01A, A12A, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Intraspinal abscess@, @Pneumonitis due to inhalation of food or vomitus@, @Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Ulcer of heel and midfoot@, @Other disorders of neurohypophysis@, @Osteoporosis, unspecified@]
+Procedures: [@Local excision of lesion or tissue of bone, tarsals and metatarsals@, @Other partial ostectomy, tarsals and metatarsals@, @Excision of intervertebral disc@, @Percutaneous abdominal drainage@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Diagnostic ultrasound of heart@, @Spinal tap@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [R05D, C03D, B03B, B02B, J01C, N05A, N05B, J01M, N01A, A07A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #4954:**
+  - **First Visit:** This patient is dealing with multiple severe conditions, including advanced kidney disease and multiple myeloma, which have led to respiratory complications and hypotension. Treatments include dialysis and interventions for fluid management.
+  - **Second Visit:** The patient's condition has progressed to acute respiratory failure and hypercalcemia, with ongoing management of multiple myeloma and renal failure. The focus remains on stabilizing vital functions and managing complications.
+  - **Third Visit:** The patient now presents with a subdural hemorrhage and continues to manage multiple myeloma and coagulation issues. There is a history of hypertension and adverse reactions to steroid use, requiring careful monitoring of blood pressure and coagulation.
+
+- **Patient #32658:**
+  - **First Visit:** This patient has significant liver disease, including cirrhosis and chronic hepatitis C, leading to complications like ascites and portal hypertension. There are also signs of vascular issues and psychosis, requiring a multifaceted treatment approach.
+  - **Second Visit:** The patient experiences severe complications, including spontaneous bacterial peritonitis and acute kidney failure. The focus is on managing life-threatening conditions like sepsis and hepatic encephalopathy, alongside ongoing liver disease management.
+
+- **Patient #15733:**
+  - **First Visit:** The patient presents with severe neurological and respiratory issues, including intracranial hemorrhage and pneumonitis. There is also a background of chronic liver disease, requiring intensive care and nutritional support.
+  - **Second Visit:** The focus shifts to managing neurological sequelae of cerebrovascular disease and convulsions, alongside ongoing liver disease and electrolyte imbalances.
+  - **Third Visit:** The patient now deals with infections, including septicemia and intraspinal abscess, while managing chronic liver disease and osteoporosis. There is a need for surgical interventions and continued respiratory support.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #4954
+- **Reasoning:** This patient has a complex cardiovascular profile, including hypertension and hypotension, which could potentially benefit from C01D. The presence of multiple myeloma and amyloidosis suggests a need for careful cardiovascular management, making C01D a plausible addition to their treatment regimen.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #4954:
+
+First visit:
+Original diagnoses: [@Pulmonary collapse@, @Multiple myeloma, without mention of having achieved remission@, @Lung involvement in other diseases classified elsewhere@, @Chronic kidney disease, Stage V@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Peripheral stem cells replaced by transplant@, @Unspecified pleural effusion@, @Hypoxemia@, @Hypotension, unspecified@, @Other amyloidosis@, @Diaphragmatic hernia without mention of obstruction or gangrene@]
+New diagnoses: [@Elevated blood pressure reading without diagnosis of hypertension@]
+Original procedures: [@Insertion of intercostal catheter for drainage@, @Injection into thoracic cavity@, @Hemodialysis@]
+New procedures: []
+Original medications: [L04A, A07D, J01E, A02A, N05B, N02A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01D]
+
+Second visit:
+Original diagnoses: [@Hypercalcemia@, @Acute respiratory failure@, @Multiple myeloma, without mention of having achieved remission@, @Other amyloidosis@, @End stage renal disease@, @Bone marrow replaced by transplant@, @Hypotension, unspecified@, @Renal dialysis status@]
+New diagnoses: []
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [H05B, J01E, V03A, B02B, C01B, C01C, N05B, J01M, A07A, N02A, B05C, A01A, A12C, A06A, A02B]
+New medications: [C01D]
+
+Third visit:
+Original diagnoses: [@Subdural hemorrhage@, @Bone marrow replaced by transplant@, @Other amyloidosis@, @Long-term (current) use of anticoagulants@, @Personal history of venous thrombosis and embolism@, @Unspecified essential hypertension@, @Other specified disorders of pancreatic internal secretion@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Abnormal coagulation profile@]
+New diagnoses: []
+Original procedures: [@Injection or infusion of immunoglobulin@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Transfusion of other serum@]
+New procedures: []
+Original medications: [M03B, G04B, D04A, A02A, J01C, C02D, N05C, A07A, A12A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [C01D]
+---

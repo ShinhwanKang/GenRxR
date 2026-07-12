@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C02C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C02C.
+- We also have a list of medical variables possibly associated with C02C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Fracture of medial malleolus, closed@, @Struck accidentally by falling object@, @Poisoning by salicylates@, @Hydroureter@, @Hypertensive heart and chronic kidney disease, unspecified, with heart failure and with chronic kidney disease stage I through stage IV, or unspecified@, @Open wound of nose, unspecified site, without mention of complication@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Closed fracture of base of skull without mention of intra cranial injury, with no loss of consciousness@, @Injury to spleen without mention of open wound into cavity, unspecified injury@, @Other pulmonary insufficiency, not elsewhere classified, following trauma and surgery@].
+Procedures: [@Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Other division of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Other diagnostic procedures on large intestine@, @Other excision of joint, foot and toe@, @Other pull-through resection of rectum@, @Other skin traction of limbs@, @Radical dissection of thoracic structures@].
+Medications: [C07A, M04A, A06A, C03B, L04A, L01C, C05A, C02D, D11A, C02A, A11C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #32810:
+First visit
+Diagnoses: [@Other and unspecified complications of medical care, not elsewhere classified@, @Pneumonitis due to inhalation of food or vomitus@, @Anoxic brain damage@, @Alkalosis@, @Late effect of intracranial injury without mention of skull fracture@, @Unspecified essential hypertension@, @Hypopotassemia@, @Tracheostomy status@, @Personal history of venous thrombosis and embolism@, @Gastrostomy status@, @Late effects of motor vehicle accident@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [N04B, C02A, C02D, J01D, R01A, R03A, A07A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other and unspecified cerebral laceration and contusion, without mention of open intracranial wound, with loss of consciousness of unspecified duration@, @Closed fracture of fifth cervical vertebra@, @Anoxic brain damage@, @Cerebral edema@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Unspecified protein-calorie malnutrition@, @Pulmonary collapse@, @Pressure ulcer, buttock@, @Hyposmolality and/or hyponatremia@, @Dermatitis due to drugs and medicines taken internally@, @Other specified antibiotics causing adverse effects in therapeutic use@, @Motor vehicle traffic accident due to loss of control, without collision on the highway, injuring driver of motor vehicle other than motorcycle@]
+Procedures: [@Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Intracranial pressure monitoring@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@]
+Medications: [D10A, J01X, C01E, D01A, A03F, D07A, D04A, C02D, J01D, C01C, R01A, J01M, N01A, R03A, A07A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #10736:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]@, @Hyperosmolality and/or hypernatremia@, @Unspecified essential hypertension@, @Esophageal reflux@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Arterial catheterization@]
+Medications: [N05C, R03A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Intracerebral hemorrhage@, @Pneumonitis due to inhalation of food or vomitus@, @Intestinal infection due to Clostridium difficile@, @Hyperosmolality and/or hypernatremia@, @Unspecified essential hypertension@, @Anemia, unspecified@]
+Procedures: [@Other gastroenterostomy without gastrectomy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D06A, R05C, J01C, C02D, N05A, C09A, R01A, J01M, R03A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #14909:
+First visit
+Diagnoses: [@Angiodysplasia of stomach and duodenum with hemorrhage@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Urinary tract infection, site not specified@, @Contusion of knee@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Personal history of venous thrombosis and embolism@, @Heart valve replaced by transplant@, @Cardiac pacemaker in situ@, @Aortocoronary bypass status@, @Anticoagulants causing adverse effects in therapeutic use@, @Unspecified fall@]
+Procedures: [@Other endoscopy of small intestine@, @Colonoscopy@]
+Medications: [G04C, D11A, B02B, J01M, A10A, N06A, C10A, B05C, B01A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Pneumonia, organism unspecified@, @Pulmonary collapse@, @Congestive heart failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Peripheral vascular complications, not elsewhere classified@, @Thoracic aneurysm without mention of rupture@, @Mitral valve disorders@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other specified anemias@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Obesity, unspecified@, @Cardiac pacemaker in situ@, @Long-term (current) use of insulin@]
+Procedures: [@Open and other replacement of mitral valve with tissue graft@, @(Aorto)coronary bypass of one coronary artery@, @Single internal mammary-coronary artery bypass@, @Resection of vessel with replacement, thoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@, @Other lavage of bronchus and trachea@, @Injection or infusion of nesiritide@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Transfusion of packed cells@, @Closed [endoscopic] biopsy of bronchus@, @Diagnostic ultrasound of heart@]
+Medications: [D11A, N07A, A03F, D07A, C01D, C01B, J01C, C02D, J01D, C09A, C01C, R01A, J01M, N01A, A10A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C02C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C02C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C02C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C02C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #32810:**
+  - **First Visit:** This patient has a complex medical history marked by respiratory issues, brain damage, and hypertension. They have experienced complications from medical care and are on long-term anticoagulants. Procedures include nutritional support and venous catheterization. Medications cover a broad spectrum, including antihypertensives and anticoagulants.
+  - **Second Visit:** The patient experienced a severe accident resulting in brain injury and pneumonia. They have nutritional deficiencies and require mechanical ventilation. The medication regimen remains extensive, focusing on managing infections and cardiovascular issues.
+
+- **Patient #10736:**
+  - **First Visit:** The patient presents with acute respiratory failure and pneumonia, alongside hypertension and esophageal reflux. They require mechanical ventilation and endotracheal intubation. Medications include antihypertensives and supplements.
+  - **Second Visit:** The patient's condition worsens with an intracerebral hemorrhage and intestinal infection. Hypertension persists, and anemia is noted. Gastrointestinal procedures are performed, and the medication list expands to include treatments for infections and hypertension.
+
+- **Patient #14909:**
+  - **First Visit:** This patient has a history of gastrointestinal bleeding, kidney failure, and coronary artery disease. They also have diabetes and hypertension, with a history of anticoagulant use. Procedures focus on gastrointestinal and cardiac evaluations. Medications include treatments for diabetes and cardiovascular conditions.
+  - **Second Visit:** The patient continues to struggle with coronary artery disease and heart failure. They have undergone significant cardiac surgeries and have diabetes and hypertension. The medication regimen is extensive, addressing cardiovascular, metabolic, and respiratory needs.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #10736
+- **Reasoning:** This patient has persistent hypertension and cardiovascular issues, which could potentially benefit from the addition of C02C, a medication typically used for managing blood pressure. Their condition involves significant cardiovascular strain, making them a plausible candidate for this treatment.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10736:
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]@, @Hyperosmolality and/or hypernatremia@, @Unspecified essential hypertension@, @Esophageal reflux@]
+New diagnoses: [@Hypertensive heart and chronic kidney disease, unspecified, with heart failure and with chronic kidney disease stage I through stage IV, or unspecified@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Arterial catheterization@]
+New procedures: []
+Original medications: [N05C, R03A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C02C]
+
+Second visit:
+Original diagnoses: [@Intracerebral hemorrhage@, @Pneumonitis due to inhalation of food or vomitus@, @Intestinal infection due to Clostridium difficile@, @Hyperosmolality and/or hypernatremia@, @Unspecified essential hypertension@, @Anemia, unspecified@]
+New diagnoses: [@Hypertensive heart and chronic kidney disease, unspecified, with heart failure and with chronic kidney disease stage I through stage IV, or unspecified@]
+Original procedures: [@Other gastroenterostomy without gastrectomy@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [D06A, R05C, J01C, C02D, N05A, C09A, R01A, J01M, R03A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [C02C]
+---

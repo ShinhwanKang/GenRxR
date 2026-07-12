@@ -1,0 +1,125 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A07E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A07E.
+- We also have a list of medical variables possibly associated with A07E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Pneumocystosis@, @Polymyositis@, @Viral pneumonia, unspecified@, @Other adrenal hypofunction@, @Cellulitis and abscess of buttock@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Open wound of knee, leg [except thigh], and ankle, without mention of complication@, @Late effects of cerebrovascular disease, dysarthria@, @Open wound of chest (wall), without mention of complication@, @Vascular disorders of male genital organs@].
+Procedures: [@Other transplant of liver@, @Total hepatectomy@, @Other mechanical vitrectomy@, @Therapeutic photopheresis@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Biopsy of blood vessel@, @Excision of semilunar cartilage of knee@, @Removal of intraluminal foreign body from larynx without incision@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@].
+Medications: [M01C, C09X, L04A, L01D, P01A, D07A, J01E, J05A, L01B, L01A, H03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #31728:
+First visit
+Diagnoses: [@Accidental puncture or laceration during a procedure, not elsewhere classified@, @Pulmonary collapse@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@]
+Procedures: [@Revision of knee replacement, total (all components)@, @Suture of vein@, @Other (peripheral) vascular shunt or bypass@, @Removal of (cement) spacer@, @Arteriography of femoral and other lower extremity arteries@, @Transfusion of packed cells@]
+Medications: [M03B, J01X, D01A, D04A, A04A, A02A, N05A, N03A, N05B, N06A, A07A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to internal joint prosthesis@, @Pulmonary collapse@, @Acute posthemorrhagic anemia@, @Chronic systolic heart failure@, @Hypovolemia@, @Osteoporosis, unspecified@, @Knee joint replacement@, @Congestive heart failure, unspecified@]
+Procedures: [@Other partial ostectomy, femur@, @Arthrotomy for removal of prosthesis without replacement, knee@, @Open reduction of fracture with internal fixation, femur@, @Removal of (cement) spacer@, @Insertion or replacement of (cement) spacer@]
+Medications: [R01B, J04A, N01B, M03B, J05A, M01A, J01X, D01A, D04A, A04A, A02A, N03A, C01C, N05B, J01M, N06A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #2045:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Acute kidney failure with lesion of tubular necrosis@, @Acute diastolic heart failure@, @Bacteremia@, @Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Congestive heart failure, unspecified@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Gastroparesis@, @Chronic kidney disease, unspecified@, @Unspecified acquired hypothyroidism@, @Dysthymic disorder@, @Hypertensive chronic kidney disease, benign, with chronic kidney disease stage I through stage IV, or unspecified@]
+Procedures: [@Central venous catheter placement with guidance@, @Diagnostic ultrasound of heart@]
+Medications: [C08D, H04A, A03F, H03A, D04A, A04A, C01B, J01C, C02D, J01D, N05A, N03A, A10A, N06A, A07A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+
+Patient #7059:
+First visit
+Diagnoses: [@Subarachnoid hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Acute respiratory failure@, @Other convulsions@, @Atrial fibrillation@, @Pneumonia, organism unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Fall from other slipping, tripping, or stumbling@]
+Procedures: [@Temporary tracheostomy@, @Other craniotomy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [G04B, C02A, C01E, D01A, B03B, B02B, J01C, C02D, N03A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Other convulsions@, @Chronic hepatitis C without mention of hepatic coma@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Accidental fall from wheelchair@, @Tracheostomy status@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Replacement of tracheostomy tube@]
+Medications: [C02D, N03A, A12B, C07A, N02B, A02B]
+Third visit
+Diagnoses: [@Subdural hemorrhage@, @Acute respiratory failure@, @Pneumonia due to escherichia coli [E. coli]@, @Unspecified protein-calorie malnutrition@, @Atrial fibrillation@, @Other convulsions@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@]
+Procedures: [@Other incision of brain@, @Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@]
+Medications: [C02A, C05A, B02B, J01C, C02D, N03A, N01A, A10A, A07A, A12A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A07E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A07E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A07E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A07E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #31728:**
+  - **First Visit:** This patient experienced complications related to surgical procedures, including accidental punctures and pulmonary issues. The treatments involved knee replacement revisions and vascular procedures. The medication regimen was extensive, addressing conditions like anxiety, pain, and gastrointestinal issues.
+  - **Second Visit:** The patient faced infections due to joint prostheses and heart failure. Procedures focused on addressing joint issues, including prosthesis removal and replacement. The medication list included antibiotics and heart failure treatments, reflecting the patient's complex medical needs.
+
+- **Patient #2045:**
+  - **First Visit:** This patient dealt with severe cardiovascular and renal issues, including heart failure and acute kidney injury. The presence of diabetes and hypothyroidism added complexity. Procedures included catheter placements, indicating critical care needs. Medications were tailored to manage heart, kidney, and metabolic conditions.
+
+- **Patient #7059:**
+  - **First Visit:** The patient suffered from neurological and respiratory issues, including brain hemorrhages and respiratory failure. Procedures were intensive, involving tracheostomy and mechanical ventilation. Medications addressed hypertension, diabetes, and infections.
+  - **Second Visit:** The focus shifted to managing chronic conditions like hepatitis C and diabetes, with a history of falls and tracheostomy status. The medication regimen was simplified, reflecting ongoing management of chronic issues.
+  - **Third Visit:** The patient continued to face respiratory and nutritional challenges, with new infections and atrial fibrillation. Procedures included brain surgery and nutritional support, indicating a complex clinical picture. Medications remained focused on managing chronic and acute conditions.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #2045** is the most suitable candidate for receiving A07E. The patient's complex medical history, including gastrointestinal issues like gastroparesis and gastrointestinal hemorrhage, aligns with the potential usage of A07E, which is often prescribed for gastrointestinal conditions. Additionally, the presence of infections and cardiovascular issues suggests that managing gastrointestinal symptoms could improve overall health outcomes.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #2045:
+First visit:
+Original diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Acute kidney failure with lesion of tubular necrosis@, @Acute diastolic heart failure@, @Bacteremia@, @Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Congestive heart failure, unspecified@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Gastroparesis@, @Chronic kidney disease, unspecified@, @Unspecified acquired hypothyroidism@, @Dysthymic disorder@, @Hypertensive chronic kidney disease, benign, with chronic kidney disease stage I through stage IV, or unspecified@]
+New diagnoses: [@Viral pneumonia, unspecified@, @Other adrenal hypofunction@]
+Original procedures: [@Central venous catheter placement with guidance@, @Diagnostic ultrasound of heart@]
+New procedures: [@Diagnostic ultrasound of abdomen and retroperitoneum@]
+Original medications: [C08D, H04A, A03F, H03A, D04A, A04A, C01B, J01C, C02D, J01D, N05A, N03A, A10A, N06A, A07A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+New medications: [A07E, L04A, J05A]
+---

@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (B02B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed B02B.
+- We also have a list of medical variables possibly associated with B02B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Contusion of buttock@, @Toxic shock syndrome@, @Alcoholic fatty liver@, @Secondary and unspecified malignant neoplasm of lymph nodes of multiple sites@, @Closed fracture of shaft of clavicle@, @Contusion of knee@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Open wound of chest (wall), without mention of complication@, @Fracture of medial malleolus, closed@].
+Procedures: [@Other arthrotomy, wrist@, @Removal of foreign body from peritoneal cavity@, @Therapeutic photopheresis@, @Closure of gastrostomy@, @Endoscopic retrograde pancreatography [ERP]@, @Other arthrotomy, hand and finger@, @Other surgical occlusion of vessels, upper limb vessels@, @Other miscellaneous procedures@, @Other fasciectomy@, @Closed [percutaneous] [needle] biopsy of mediastinum@].
+Medications: [L01A, L01D, A12C, B02A, P03A, M01C, B05C, L01B, J01A, J02A, L01C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #23380:
+First visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Acute kidney failure, unspecified@, @Malignant neoplasm of esophagus, unspecified site@, @Dehydration@, @Other and unspecified hyperlipidemia@, @Spondylosis of unspecified site, without mention of myelopathy@, @Anemia in neoplastic disease@, @Constipation, unspecified@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Other radiotherapeutic procedure@]
+Medications: [D04A, A10A, R03A, C10A, A12A, A12B, B05C, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Pressure ulcer, lower back@, @Dehydration@, @Gastroparesis@, @Atrial fibrillation@, @Personal history of malignant neoplasm of esophagus@, @Anemia in neoplastic disease@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@]
+Medications: [R05D, A03F, A04A, N05A, N05B, J01M, N01A, N06A, A07A, A12A, N02A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Malignant neoplasm of lower third of esophagus@, @Iatrogenic pneumothorax@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Cardiac complications, not elsewhere classified@, @Acute posthemorrhagic anemia@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Atrial fibrillation@, @Other and unspecified hyperlipidemia@, @Family history of malignant neoplasm of trachea, bronchus, and lung@, @Personal history of irradiation, presenting hazards to health@, @Personal history of venous thrombosis and embolism@, @Displacement of lumbar intervertebral disc without myelopathy@]
+Procedures: [@Partial esophagectomy@, @Partial gastrectomy with anastomosis to esophagus@, @Transpleural thoracoscopy@, @Laparoscopy@, @Other enterostomy@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Insertion of intercostal catheter for drainage@]
+Medications: [G04C, M01A, D07A, C01B, N03A, N01A, A10A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #631:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Diastolic heart failure, unspecified@, @Aortic valve disorders@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Hypoxemia@, @Coronary atherosclerosis of native coronary artery@, @Diverticulosis of colon (without mention of hemorrhage)@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Cardiac pacemaker in situ@, @Cyst of kidney, acquired@, @Other chronic pulmonary heart diseases@]
+Procedures: [@Diagnostic ultrasound of heart@, @Non-invasive mechanical ventilation@]
+Medications: [J01F, C08C, C01D, C02D, J01D, N05B, R01A, N06A, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Subendocardial infarction, initial episode of care@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Acidosis@, @Chronic kidney disease, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Aortic valve disorders@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Sinoatrial node dysfunction@, @Diverticulosis of colon (without mention of hemorrhage)@, @Old myocardial infarction@, @Cardiac pacemaker in situ@, @Anemia in chronic kidney disease@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Closed [endoscopic] biopsy of large intestine@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@]
+Medications: [D07A, C01D, C02D, N05B, R01A, J01M, N01A, N06A, N05C, R03A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #10742:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other genitourinary device, implant, and graft@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of other urinary organs@, @Secondary malignant neoplasm of kidney@, @Secondary malignant neoplasm of other specified sites@, @Urinary tract infection, site not specified@, @Secondary malignant neoplasm of lung@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Replacement of nephrostomy tube@, @Transfusion of packed cells@]
+Medications: [A10B, J01X, C02D, J01M, N06A, A07A, C03C, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Acidosis@, @Hydronephrosis@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Secondary malignant neoplasm of other urinary organs@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01F, J01C, C02D, N05A, C01C, J01M, A10A, N05C, R03A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing B02B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving B02B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received B02B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [B02B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #23380:**
+- **First Visit:** This patient presents with a complex medical history, including type I diabetes with ketoacidosis, acute kidney failure, and esophageal cancer. They are also experiencing dehydration and anemia related to their cancer. Treatment includes nutritional support and radiotherapy, with a medication regimen addressing diabetes, anemia, and hyperlipidemia.
+- **Second Visit:** The patient's condition evolves with the development of pneumonitis and pressure ulcers, alongside existing kidney failure and diabetes. Atrial fibrillation and gastroparesis are noted, with a history of esophageal cancer. Treatments now include parenteral nutrition and endoscopic procedures, with medications for respiratory and gastrointestinal symptoms.
+- **Third Visit:** The focus shifts to managing complications from esophageal cancer, including lymph node metastasis and post-surgical anemia. The patient has a history of atrial fibrillation and diabetes, with additional concerns of hyperlipidemia and a family history of lung cancer. Surgical interventions and blood transfusions are prominent, with medications targeting pain, diabetes, and cardiovascular issues.
+
+**Patient #631:**
+- **First Visit:** This patient suffers from severe cardiovascular and renal issues, including heart failure, aortic valve disorders, and end-stage renal disease. Respiratory failure and coronary artery disease complicate the picture. They are managed with cardiac and respiratory support, alongside medications for heart failure and hypertension.
+- **Second Visit:** The patient's condition includes a gastric ulcer with bleeding, myocardial infarction, and persistent heart failure. Chronic kidney disease and anemia are ongoing concerns. Endoscopic and respiratory interventions are employed, with medications for cardiac, respiratory, and renal support.
+
+**Patient #10742:**
+- **First Visit:** This patient is dealing with multiple secondary malignancies affecting the liver, kidneys, and lungs, alongside a urinary tract infection and a history of prostate cancer. Septicemia is a critical concern. Procedures focus on nephrostomy management and blood transfusions, with antibiotics and cancer-related medications.
+- **Second Visit:** The patient experiences septic shock and acute kidney failure, with ongoing respiratory and urinary infections. Mechanical ventilation and catheterization are necessary, with medications targeting infection control and respiratory support.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #23380** is the most plausible candidate for receiving B02B. This patient has a history of cancer with associated anemia and has undergone multiple surgical interventions, which could potentially lead to bleeding complications. B02B, an antihemorrhagic medication, could be beneficial in managing or preventing bleeding episodes, especially given the patient's history of posthemorrhagic anemia and the need for blood transfusions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #23380:
+
+First visit:
+Original diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Acute kidney failure, unspecified@, @Malignant neoplasm of esophagus, unspecified site@, @Dehydration@, @Other and unspecified hyperlipidemia@, @Spondylosis of unspecified site, without mention of myelopathy@, @Anemia in neoplastic disease@, @Constipation, unspecified@]
+New diagnoses: [@Closed fracture of shaft of clavicle@]
+Original procedures: [@Enteral infusion of concentrated nutritional substances@, @Other radiotherapeutic procedure@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [D04A, A10A, R03A, C10A, A12A, A12B, B05C, A12C, B01A, A06A, A02B]
+New medications: [B02B]
+
+Second visit:
+Original diagnoses: [@Acute kidney failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Pressure ulcer, lower back@, @Dehydration@, @Gastroparesis@, @Atrial fibrillation@, @Personal history of malignant neoplasm of esophagus@, @Anemia in neoplastic disease@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Contusion of knee@]
+Original procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@]
+New procedures: [@Other miscellaneous procedures@]
+Original medications: [R05D, A03F, A04A, N05A, N05B, J01M, N01A, N06A, A07A, A12A, N02A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [B02B]
+
+Third visit:
+Original diagnoses: [@Malignant neoplasm of lower third of esophagus@, @Iatrogenic pneumothorax@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Cardiac complications, not elsewhere classified@, @Acute posthemorrhagic anemia@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Atrial fibrillation@, @Other and unspecified hyperlipidemia@, @Family history of malignant neoplasm of trachea, bronchus, and lung@, @Personal history of irradiation, presenting hazards to health@, @Personal history of venous thrombosis and embolism@, @Displacement of lumbar intervertebral disc without myelopathy@]
+New diagnoses: [@Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@]
+Original procedures: [@Partial esophagectomy@, @Partial gastrectomy with anastomosis to esophagus@, @Transpleural thoracoscopy@, @Laparoscopy@, @Other enterostomy@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Insertion of intercostal catheter for drainage@]
+New procedures: [@Other arthrotomy, wrist@]
+Original medications: [G04C, M01A, D07A, C01B, N03A, N01A, A10A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [B02B]
+---

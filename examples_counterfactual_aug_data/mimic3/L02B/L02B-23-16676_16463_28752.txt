@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L02B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L02B.
+- We also have a list of medical variables possibly associated with L02B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Diabetes with hyperosmolarity, type II or unspecified type, not stated as uncontrolled@, @Malignant neoplasm of other specified sites of female breast@, @Pathologic fracture of other specified site@, @Personal history of poliomyelitis@, @Personal history of malignant neoplasm of breast@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Hypoparathyroidism@, @Personal history of hodgkin's disease@, @Hallucinations@, @Malignant neoplasm of ovary@].
+Procedures: [@Sinogram of abdominal wall@, @Biopsy of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Biopsy of cul-de-sac@, @Ureteroscopy@, @Repair of arteriovenous fistula@, @Incision of chest wall@, @Suture of laceration of stomach@, @Other arthrotomy, knee@, @Closed [endoscopic] biopsy of small intestine@, @Endarterectomy, aorta@].
+Medications: [G03X, L01C, G02C, L01X, A06A, N02B, M04A, A10B, H03A, N06D, C01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #16676:
+First visit
+Diagnoses: [@Cardiac arrest@, @Accidental fall on or from other stairs or steps@, @Traumatic hemothorax without mention of open wound into thorax@, @Closed fracture of six ribs@, @Closed fracture of seventh cervical vertebra@, @Closed fracture of dorsal [thoracic] vertebra without mention of spinal cord injury@, @Alcohol abuse, unspecified@, @Acute and subacute necrosis of liver@, @Acquired coagulation factor deficiency@, @Unspecified essential hypertension@, @Unspecified osteomyelitis, other specified sites@]
+Procedures: [@Pericardiotomy@, @Exploratory laparotomy@, @Open chest cardiac massage@, @Insertion of intercostal catheter for drainage@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Transfusion of packed cells@, @Arterial catheterization@]
+Medications: [N01A, A12A, B05C, A01A, A02B]
+Second visit
+Diagnoses: [@Hepatic encephalopathy@, @Alcoholic cirrhosis of liver@, @Acute and subacute bacterial endocarditis@, @Other and unspecified alcohol dependence, unspecified@, @Hyperosmolality and/or hypernatremia@, @Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@, @Acquired coagulation factor deficiency@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@, @Unspecified osteomyelitis, other specified sites@, @Other and unspecified diseases of the oral soft tissues@, @Candidiasis of other urogenital sites@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D01A, B02B, J01C, N05A, N02A, A12B, B05C, A01A, A12C, A06A, A02B]
+
+Patient #16463:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Paroxysmal ventricular tachycardia@, @Mitral valve disorders@, @Secondary cardiomyopathy, unspecified@, @Primary hypercoagulable state@, @Hemorrhage complicating a procedure@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Implantation of cardiac resynchronization defibrillator, total system [CRT-D]@, @Catheter based invasive electrophysiologic testing@, @Cardiac mapping@, @Transfusion of packed cells@, @Other nonoperative cardiac and vascular measurements@]
+Medications: [C09C, C03D, C01A, H03A, C01B, N05B, J01M, C10A, C03C, A12B, A01A, N02B, B01A]
+Second visit
+Diagnoses: [@Acute on chronic systolic heart failure@, @Acute kidney failure, unspecified@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Primary hypercoagulable state@, @Paroxysmal ventricular tachycardia@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Chronic respiratory failure@, @Paralytic ileus@, @Congestive heart failure, unspecified@, @Unspecified acquired hypothyroidism@, @Coronary atherosclerosis of native coronary artery@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Automatic implantable cardiac defibrillator in situ@, @Diverticulosis of colon (without mention of hemorrhage)@, @Flatulence, eructation, and gas pain@, @Cardiac arrest@, @Hypovolemia@, @Hypoxemia@, @Hypopotassemia@, @Constipation, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Cardiopulmonary resuscitation, not otherwise specified@, @Parenteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Automatic implantable cardioverter/defibrillator (AICD) check@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [R05D, M03A, M04A, C01A, N07A, H03A, A07E, A04A, C01B, N05A, C09A, C01C, R01A, N01A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, B05C, N02B, A12C, A06A]
+
+Patient #28752:
+First visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Pneumonia due to Klebsiella pneumoniae@, @Acute kidney failure, unspecified@, @Acute on chronic systolic heart failure@, @Pressure ulcer, heel@, @Hyperosmolality and/or hypernatremia@, @Other and unspecified complications of medical care, not elsewhere classified@, @Hyperpotassemia@, @Chronic kidney disease, unspecified@, @Congestive heart failure, unspecified@, @Heart valve replaced by transplant@, @Gastrostomy status@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Ulcer of other part of foot@, @Atrial fibrillation@, @Aortocoronary bypass status@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C01D, C01B, C02D, N05A, C09A, J01M, A10A, R03A, C10A, C03C, C07A, B05C, A01A, N02B, B01A, A02B]
+Second visit
+Diagnoses: [@Aortic valve disorders@, @Ulcer of other part of foot@, @Atrial fibrillation@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Pulmonary collapse@, @Diabetes with unspecified complication, type II or unspecified type, uncontrolled@, @Retention of urine, unspecified@, @Hypoxemia@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Cellulitis and abscess of toe, unspecified@, @Other chronic pulmonary heart diseases@, @Other iatrogenic hypotension@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in residential institution@, @Anticoagulants causing adverse effects in therapeutic use@, @Personal history of other diseases of circulatory system@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Temporary tracheostomy@, @(Aorto)coronary bypass of one coronary artery@, @Single internal mammary-coronary artery bypass@, @Combined right and left heart cardiac catheterization@, @Arteriography of other intra-abdominal arteries@, @Coronary arteriography using two catheters@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+Medications: [M03A, D10A, A10B, C01A, A03B, N07A, R05C, A03F, C01D, C01B, J01C, C02D, N05A, C09A, C01C, J01M, N01A, A10A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Bacteremia@, @Acute kidney failure, unspecified@, @Pressure ulcer, heel@, @Chronic diastolic heart failure@, @Urinary tract infection, site not specified@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Congestive heart failure, unspecified@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Hypopotassemia@, @Chronic kidney disease, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Atrial fibrillation@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Tracheostomy status@, @Gastrostomy status@, @Heart valve replaced by transplant@, @Aortocoronary bypass status@]
+Procedures: [@Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C01D, C01B, C02D, J01D, N05A, R01A, N01A, A10A, N05C, R03A, C10A, A07A, C03C, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L02B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L02B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L02B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L02B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #16676:**
+During the first visit, this patient experienced a traumatic event resulting in multiple fractures, cardiac arrest, and liver issues, likely exacerbated by alcohol abuse. The treatment involved surgical interventions and supportive care, including mechanical ventilation and blood transfusions. In the second visit, the patient's condition progressed to liver cirrhosis and bacterial infections, with complications such as kidney failure and coagulation disorders. The treatment focused on managing liver and kidney issues, infections, and nutritional support. The patient's history of alcohol-related liver damage and coagulation problems might intersect with conditions treated by L02B, which is often used in cancer and hormone-related therapies.
+
+**Patient #16463:**
+This patient suffers from complex cardiac conditions, including heart failure and arrhythmias, alongside a history of malignant lymphomas. The first visit involved cardiac device implantation and management of heart and coagulation issues. In the second visit, the patient's heart failure worsened, accompanied by respiratory and gastrointestinal complications. Treatments included cardiac monitoring, respiratory support, and nutritional interventions. The presence of lymphoma and cardiac issues could potentially align with L02B's therapeutic applications, particularly if hormone-sensitive cancers are involved.
+
+**Patient #28752:**
+This patient has a history of severe cardiac and respiratory conditions, complicated by diabetes and kidney failure. The first visit focused on managing heart failure, respiratory distress, and diabetes-related complications. In the second visit, the patient continued to struggle with heart and respiratory issues, alongside diabetes and infections. The third visit involved further complications, including infections and kidney problems. The patient's diabetes and cardiac conditions, coupled with the potential for hormone-sensitive complications, might make them a candidate for L02B, especially if cancer-related issues arise.
+
+2. Selection of the Most Suitable Patient:
+Patient #16463 is the most plausible candidate for receiving L02B. The presence of malignant lymphomas and complex cardiac issues suggests a potential benefit from L02B, especially if the lymphomas have a hormonal component. The patient's history of cardiac and coagulation problems also aligns with potential side effects and considerations for L02B therapy.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #16463:
+First visit:
+Original diagnoses: [@Congestive heart failure, unspecified@, @Paroxysmal ventricular tachycardia@, @Mitral valve disorders@, @Secondary cardiomyopathy, unspecified@, @Primary hypercoagulable state@, @Hemorrhage complicating a procedure@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Coronary atherosclerosis of native coronary artery@]
+New diagnoses: [@Malignant neoplasm of other specified sites of female breast@, @Personal history of malignant neoplasm of breast@]
+Original procedures: [@Implantation of cardiac resynchronization defibrillator, total system [CRT-D]@, @Catheter based invasive electrophysiologic testing@, @Cardiac mapping@, @Transfusion of packed cells@, @Other nonoperative cardiac and vascular measurements@]
+New procedures: [@Biopsy of bone, scapula, clavicle, and thorax [ribs and sternum]@]
+Original medications: [C09C, C03D, C01A, H03A, C01B, N05B, J01M, C10A, C03C, A12B, A01A, N02B, B01A]
+New medications: [L02B, G03X]
+
+Second visit:
+Original diagnoses: [@Acute on chronic systolic heart failure@, @Acute kidney failure, unspecified@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Primary hypercoagulable state@, @Paroxysmal ventricular tachycardia@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Chronic respiratory failure@, @Paralytic ileus@, @Congestive heart failure, unspecified@, @Unspecified acquired hypothyroidism@, @Coronary atherosclerosis of native coronary artery@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Automatic implantable cardiac defibrillator in situ@, @Diverticulosis of colon (without mention of hemorrhage)@, @Flatulence, eructation, and gas pain@, @Cardiac arrest@, @Hypovolemia@, @Hypoxemia@, @Hypopotassemia@, @Constipation, unspecified@]
+New diagnoses: [@Malignant neoplasm of ovary@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Cardiopulmonary resuscitation, not otherwise specified@, @Parenteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Automatic implantable cardioverter/defibrillator (AICD) check@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: [@Ureteroscopy@]
+Original medications: [R05D, M03A, M04A, C01A, N07A, H03A, A07E, A04A, C01B, N05A, C09A, C01C, R01A, N01A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, B05C, N02B, A12C, A06A]
+New medications: [L02B, L01C]
+---

@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A07E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A07E.
+- We also have a list of medical variables possibly associated with A07E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Pneumocystosis@, @Polymyositis@, @Viral pneumonia, unspecified@, @Other adrenal hypofunction@, @Cellulitis and abscess of buttock@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Open wound of knee, leg [except thigh], and ankle, without mention of complication@, @Late effects of cerebrovascular disease, dysarthria@, @Open wound of chest (wall), without mention of complication@, @Vascular disorders of male genital organs@].
+Procedures: [@Other transplant of liver@, @Total hepatectomy@, @Other mechanical vitrectomy@, @Therapeutic photopheresis@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Biopsy of blood vessel@, @Excision of semilunar cartilage of knee@, @Removal of intraluminal foreign body from larynx without incision@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@].
+Medications: [M01C, C09X, L04A, L01D, P01A, D07A, J01E, J05A, L01B, L01A, H03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #21123:
+First visit
+Diagnoses: [@Human immunodeficiency virus [HIV] disease@, @Secondary cardiomyopathy, unspecified@, @Congestive heart failure, unspecified@, @Hyposmolality and/or hyponatremia@, @Alcoholic cirrhosis of liver@, @Congenital deficiency of other clotting factors@, @Bacteremia@, @Unspecified intestinal obstruction@]
+Procedures: [@Other endoscopy of small intestine@, @Biopsy of bone marrow@, @Closed [endoscopic] biopsy of large intestine@, @Venous catheterization, not elsewhere classified@, @Monitoring of cardiac output by other technique@, @Colonoscopy@]
+Medications: [J05A, D10A, J01X, B03B, B02B, D04A, J01D, N05A, C09A, R01A, J01M, N06A, N05C, C03C, N02A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Diverticulitis of colon with hemorrhage@, @Human immunodeficiency virus [HIV] disease@, @Candidiasis of mouth@, @Congenital deficiency of other clotting factors@, @Other and unspecified alcohol dependence, unspecified@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Other primary cardiomyopathies@, @Intestinal infection due to Clostridium difficile@]
+Procedures: [@Closed (percutaneous) [needle] biopsy of liver@, @Closed biopsy of skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Monitoring of cardiac output by other technique@]
+Medications: [D01A, B02B, D04A, J01C, N05A, C09A, N05B, J01M, N06A, N05C, C10A, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #7698:
+First visit
+Diagnoses: [@Disruption of internal operation (surgical) wound@, @Portal hypertension@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Unspecified essential hypertension@, @Peripheral vascular disease, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Alcoholic cirrhosis of liver@, @Other and unspecified alcohol dependence, in remission@, @Other dependence on machines, supplemental oxygen@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Asthma, unspecified type, unspecified@, @Thrombocytopenia, unspecified@, @Anemia, unspecified@, @Congestive heart failure, unspecified@]
+Procedures: [@Local excision of lesion or tissue of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Other repair or plastic operations on bone, scapula, clavicle, and thorax [ribs and sternum]@, @Graft of muscle or fascia@, @Transfusion of other serum@, @Transfusion of platelets@]
+Medications: [R03D, C03D, A10B, H04A, C01D, N03A, C01C, N01A, A10A, N06A, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Anxiety state, unspecified@, @Asthma, unspecified type, unspecified@, @Other chronic nonalcoholic liver disease@, @Osteoporosis, unspecified@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Transfusion of packed cells@, @Diagnostic ultrasound of heart@]
+Medications: [R03D, M01A, C09C, A10B, N07A, A02A, C02D, J01D, N03A, C09A, C01C, R01A, N01A, A10A, N06A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #20071:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Septicemia due to pseudomonas@, @Acute and subacute bacterial endocarditis@, @End stage renal disease@, @Chronic hepatitis C without mention of hepatic coma@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Other esophagitis@, @Anemia in chronic kidney disease@, @Leukocytopenia, unspecified@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Hemodialysis@, @Venous catheterization for renal dialysis@]
+Medications: [D06A, C01E, V03A, A02A, J01C, C09A, A07A, N02A, A12B, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Human immunodeficiency virus [HIV] disease@, @Renal dialysis status@, @Chronic hepatitis C without mention of hepatic coma@, @Nausea with vomiting@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Diverticulosis of colon (without mention of hemorrhage)@, @Other diseases of lung, not elsewhere classified@, @Personal history of colonic polyps@]
+Procedures: [@Hemodialysis@]
+Medications: [J05A, D06A, V03A, C01D, A04A, C02D, C09A, N02A, C07A, A01A, N02B, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Hyperpotassemia@, @End stage renal disease@, @Human immunodeficiency virus [HIV] disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other fluid overload@, @Renal dialysis status@, @Chronic hepatitis C without mention of hepatic coma@, @Anemia in chronic kidney disease@, @Abdominal pain, unspecified site@]
+Procedures: [@Hemodialysis@]
+Medications: [J05A, D06A, V03A, C08C, A04A, C09A, N02A, C07A, A01A, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A07E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A07E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A07E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A07E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #21123:**
+During the first visit, this patient presents with a complex medical history including HIV, heart failure, and liver cirrhosis, alongside complications like hyponatremia and bacteremia. They undergo various diagnostic procedures, such as endoscopies and cardiac monitoring, and are treated with a broad range of medications, including antiretrovirals and antibiotics. In the second visit, the patient's condition evolves with the addition of mouth candidiasis and a Clostridium difficile intestinal infection, while liver and heart issues persist. The treatment regimen remains comprehensive, focusing on managing infections and supporting liver function.
+
+**Patient #7698:**
+Initially, this patient deals with complications from surgical wounds, liver cirrhosis, and cardiovascular issues, including hypertension and coronary artery disease. Procedures focus on repairing bone and managing blood components, while medications address respiratory, cardiovascular, and metabolic conditions. In the second visit, the focus shifts to acute coronary syndromes and atrial fibrillation, with ongoing management of diabetes and hypertension. The treatment plan includes cardiac procedures and a wide array of medications to stabilize heart and metabolic health.
+
+**Patient #20071:**
+This patient struggles with severe renal and liver conditions, including end-stage renal disease and chronic hepatitis, alongside HIV. Initial treatments involve dialysis and managing infections like bacterial endocarditis. Subsequent visits show a consistent need for dialysis, with additional concerns like gallbladder issues and lung diseases emerging. The medication regimen is tailored to support kidney function and manage chronic infections. The third visit highlights complications like hyperpotassemia and fluid overload, necessitating continued dialysis and careful medication management.
+
+2. Selection of the Most Suitable Patient:
+Patient #20071 is the most plausible candidate for receiving A07E. This patient has a history of chronic gastrointestinal issues, including esophagitis and potential intestinal complications, which could benefit from the gastrointestinal protective effects of A07E. Additionally, the presence of chronic infections and the need for supportive therapies align with the potential benefits of A07E in managing intestinal health.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #20071:
+
+First visit:
+Original diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Septicemia due to pseudomonas@, @Acute and subacute bacterial endocarditis@, @End stage renal disease@, @Chronic hepatitis C without mention of hepatic coma@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Other esophagitis@, @Anemia in chronic kidney disease@, @Leukocytopenia, unspecified@]
+New diagnoses: [@Viral pneumonia, unspecified@]
+Original procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Hemodialysis@, @Venous catheterization for renal dialysis@]
+New procedures: [@Diagnostic ultrasound of abdomen and retroperitoneum@]
+Original medications: [D06A, C01E, V03A, A02A, J01C, C09A, A07A, N02A, A12B, N02B, A12C, B01A, A06A, A02B]
+New medications: [A07E, L04A]
+
+Second visit:
+Original diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Human immunodeficiency virus [HIV] disease@, @Renal dialysis status@, @Chronic hepatitis C without mention of hepatic coma@, @Nausea with vomiting@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Diverticulosis of colon (without mention of hemorrhage)@, @Other diseases of lung, not elsewhere classified@, @Personal history of colonic polyps@]
+New diagnoses: [@Cellulitis and abscess of buttock@]
+Original procedures: [@Hemodialysis@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [J05A, D06A, V03A, C01D, A04A, C02D, C09A, N02A, C07A, A01A, N02B, A12C, B01A, A06A]
+New medications: [A07E, J01E]
+
+Third visit:
+Original diagnoses: [@Hyperpotassemia@, @End stage renal disease@, @Human immunodeficiency virus [HIV] disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other fluid overload@, @Renal dialysis status@, @Chronic hepatitis C without mention of hepatic coma@, @Anemia in chronic kidney disease@, @Abdominal pain, unspecified site@]
+New diagnoses: [@Late effects of cerebrovascular disease, dysarthria@]
+Original procedures: [@Hemodialysis@]
+New procedures: [@Biopsy of blood vessel@]
+Original medications: [J05A, D06A, V03A, C08C, A04A, C09A, N02A, C07A, A01A, A12C, B01A, A06A]
+New medications: [A07E, H03B]
+---

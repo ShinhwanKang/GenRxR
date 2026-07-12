@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (P01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed P01B.
+- We also have a list of medical variables possibly associated with P01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Congenital pigmentary anomalies of skin@, @Sicca syndrome@, @Other specified anomalies of kidney@, @Pneumocystosis@, @Retinal hemorrhage@, @Regional enteritis of small intestine@, @Chronic glomerulonephritis in diseases classified elsewhere@, @Chronic pain syndrome@, @Acquired spondylolisthesis@, @Raynaud's syndrome@].
+Procedures: [@Dilation and curettage following delivery or abortion@, @Other local excision or destruction of lesion or tissue of anus@, @Unilateral vulvectomy@, @Other cardiovascular stress test@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Subtalar fusion@, @Other fusion of foot@, @Bilateral nephrectomy@, @Ureteroscopy@].
+Medications: [P01A, G03C, J04A, L01X, L01A, B02A, R06A, L01B, D10A, J01F, G02C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #21853:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Secondary malignant neoplasm of bone and bone marrow@, @Other convulsions@, @Drug-induced delirium@, @Urinary tract infection, site not specified@, @Other vascular complications of medical care, not elsewhere classified@, @Phlebitis and thrombophlebitis of upper extremities, unspecified@, @Dehydration@, @Personal history of malignant neoplasm of breast@, @Anemia, unspecified@, @Allergic urticaria@, @Asthma, unspecified type, unspecified@, @Tachycardia, unspecified@, @Other and unspecified special symptoms or syndromes, not elsewhere classified@, @Unspecified psychosis@, @Other and unspecified hyperlipidemia@, @Other and unspecified anticonvulsants causing adverse effects in therapeutic use@, @Hydantoin derivatives causing adverse effects in therapeutic use@]
+Procedures: [@Spinal tap@]
+Medications: [G02C, R03D, R06A, G04B, R05C, D07A, D04A, J01D, N05A, N03A, N05B, N06A, R03A, C10A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Cerebral artery occlusion, unspecified without mention of cerebral infarction@, @Other convulsions@, @Radiological procedure and radiotherapy as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Personal history of malignant neoplasm of breast@, @Asthma, unspecified type, unspecified@, @Polyneuropathy due to drugs@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Other repair of cerebral meninges@]
+Medications: [R03D, R06A, D07A, N03A, N05B, N06A, C10A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #29343:
+First visit
+Diagnoses: [@Acute on chronic combined systolic and diastolic heart failure@, @Acute pancreatitis@, @Calculus of bile duct without mention of cholecystitis, with obstruction@, @Cardiac arrest@, @Unspecified pleural effusion@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Atrial fibrillation@, @Anemia, unspecified@, @Retention of urine, unspecified@]
+Procedures: [@Open heart valvuloplasty of mitral valve without replacement@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Endoscopic insertion of stent (tube) into bile duct@, @Endoscopic removal of stone(s) from biliary tract@, @Venous catheterization, not elsewhere classified@, @Insertion of intercostal catheter for drainage@, @Cardiopulmonary resuscitation, not otherwise specified@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [C03B, C03A, C09C, S01E, N07A, C05A, R05C, A03F, C08C, C01D, B02B, A04A, C01B, A02A, C02D, C01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hypotension, unspecified@, @Cardiac arrest@, @Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure, unspecified@, @Other ascites@, @Chronic diastolic heart failure@, @Constipation, unspecified@, @Atrial fibrillation@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Congestive heart failure, unspecified@, @Long-term (current) use of anticoagulants@, @Unspecified essential hypertension@, @Heart valve replaced by other means@, @Other and unspecified hyperlipidemia@, @Hypoxemia@]
+Procedures: [@Insertion of temporary transvenous pacemaker system@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [R05D, C01E, C05A, C01B, J01C, J01D, J01M, N05C, C10A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #20356:
+First visit
+Diagnoses: [@Streptococcal septicemia@, @Severe sepsis@, @Acute kidney failure, unspecified@, @Sinoatrial node dysfunction@, @Right bundle branch block@, @Urinary tract infection, site not specified@, @Hypovolemia@, @Hyperosmolality and/or hypernatremia@, @Intestinal infection due to Clostridium difficile@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Late effects of cerebrovascular disease, aphasia@, @Acquired coagulation factor deficiency@, @Hyperpotassemia@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Other complications due to other vascular device, implant, and graft@, @Hemorrhage of gastrointestinal tract, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Gastrostomy status@, @Procedure not carried out for other reasons@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Other and unspecified hyperlipidemia@, @Family history of diabetes mellitus@]
+Procedures: [@Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@, @Injection of antibiotic@, @Insertion of temporary transvenous pacemaker system@, @Transfusion of other serum@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C02A, J01X, V03A, A03F, C08C, B02B, J01C, C02D, N03A, C09A, R01A, A10A, N05C, R03A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Severe sepsis@, @Acute kidney failure with lesion of tubular necrosis@, @Chronic kidney disease, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Acidosis@, @Pressure ulcer, hip@, @Septicemia due to pseudomonas@, @Candidiasis of other urogenital sites@, @Hypotension, unspecified@, @Diseases of tricuspid valve@, @Mitral valve disorders@, @Asthma, unspecified type, unspecified@, @Long-term (current) use of insulin@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Late effects of cerebrovascular disease, aphasia@, @Eosinophilia@, @Attention to gastrostomy@, @Right bundle branch block@, @Other specified erythematous conditions@, @Anemia of other chronic disease@, @Chronic pancreatitis@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Family history of diabetes mellitus@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other oxygen enrichment@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Injection of antibiotic@]
+Medications: [C03A, D01A, B02B, D04A, J01C, J01D, N05A, N03A, C01C, N05B, R01A, A10A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute respiratory failure@, @Cerebral embolism with cerebral infarction@, @Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Grand mal status@, @Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure with lesion of tubular necrosis@, @Acquired coagulation factor deficiency@, @Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Systolic heart failure, unspecified@, @Chronic kidney disease, Stage II (mild)@, @Subendocardial infarction, initial episode of care@, @Cardiac arrest@, @Thrombocytopenia, unspecified@, @Other late effects of cerebrovascular disease, dysphagia@, @Other specified forms of chronic ischemic heart disease@, @Anemia in chronic kidney disease@, @Osteoporosis, unspecified@, @Asthma, unspecified type, unspecified@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Long-term (current) use of anticoagulants@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Late effects of cerebrovascular disease, aphasia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Percutaneous (endoscopic) jejunostomy [PEJ]@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Other endoscopy of small intestine@, @Spinal tap@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [A07D, C09C, C08C, C01D, B02B, A02A, J01C, C02D, J01D, N03A, C09A, R01A, N01A, A10A, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing P01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving P01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received P01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [P01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #21853:**
+  - **First Visit:** This patient presents with secondary brain and bone malignancies, convulsions, and drug-induced delirium. They also have a history of breast cancer and suffer from asthma and anemia. Procedures include a spinal tap, indicating neurological concerns. The medication regimen includes treatments for asthma, allergies, and mental health issues.
+  - **Second Visit:** The patient experiences cerebral artery occlusion without infarction and continues to have convulsions. There is a history of breast cancer and adverse effects from antineoplastic drugs. Procedures focus on brain lesion management. Medications remain focused on neurological and respiratory support.
+
+- **Patient #29343:**
+  - **First Visit:** This patient suffers from acute heart failure, pancreatitis, and bile duct obstruction, with a history of cardiac arrest and hypertension. They undergo significant cardiac procedures, including heart valve repair and coronary bypass. Medications include diuretics, cardiac drugs, and antihypertensives.
+  - **Second Visit:** The patient experiences hypotension, kidney failure, and heart failure, with ongoing atrial fibrillation and coronary issues. Procedures involve pacemaker insertion and mechanical ventilation, indicating severe cardiac and respiratory distress. Medications continue to focus on heart and blood pressure management.
+
+- **Patient #20356:**
+  - **First Visit:** This patient is battling severe sepsis, acute kidney failure, and heart conduction issues. They have a history of diabetes with renal complications and cerebrovascular disease. Procedures include antibiotic infusions and nutritional support, reflecting severe infection and nutritional needs. Medications address hypertension, diabetes, and respiratory issues.
+  - **Second Visit:** The patient faces septicemia, respiratory failure, and chronic kidney disease, with ongoing diabetes and cardiovascular issues. Procedures focus on respiratory support and nutritional infusions. Medications continue to manage infections, diabetes, and heart conditions.
+  - **Third Visit:** The patient experiences acute respiratory failure and cerebral embolism, with ongoing diabetes and heart failure. Procedures include mechanical ventilation and nutritional support. Medications remain consistent with managing diabetes, heart conditions, and respiratory support.
+
+2. Selection of the Most Suitable Patient:
+   - **Patient #20356** is the most plausible candidate for receiving P01B. This patient has a complex medical history involving severe infections, kidney issues, and diabetes, which could potentially benefit from the antiparasitic and immune-modulating effects of P01B. The patient's recurrent septicemia and chronic conditions suggest a need for additional therapeutic strategies.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+   ---
+   Counterfactual Data for Patient #20356:
+   First visit:
+   Original diagnoses: [@Streptococcal septicemia@, @Severe sepsis@, @Acute kidney failure, unspecified@, @Sinoatrial node dysfunction@, @Right bundle branch block@, @Urinary tract infection, site not specified@, @Hypovolemia@, @Hyperosmolality and/or hypernatremia@, @Intestinal infection due to Clostridium difficile@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Late effects of cerebrovascular disease, aphasia@, @Acquired coagulation factor deficiency@, @Hyperpotassemia@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Other complications due to other vascular device, implant, and graft@, @Hemorrhage of gastrointestinal tract, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Gastrostomy status@, @Procedure not carried out for other reasons@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Other and unspecified hyperlipidemia@, @Family history of diabetes mellitus@]
+   New diagnoses: [@Pneumocystosis@, @Chronic pain syndrome@]
+   Original procedures: [@Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@, @Injection of antibiotic@, @Insertion of temporary transvenous pacemaker system@, @Transfusion of other serum@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+   New procedures: [@Other cardiovascular stress test@]
+   Original medications: [C02A, J01X, V03A, A03F, C08C, B02B, J01C, C02D, N03A, C09A, R01A, A10A, N05C, R03A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+   New medications: [P01B, J04A]
+
+   Second visit:
+   Original diagnoses: [@Unspecified septicemia@, @Severe sepsis@, @Acute kidney failure with lesion of tubular necrosis@, @Chronic kidney disease, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Acidosis@, @Pressure ulcer, hip@, @Septicemia due to pseudomonas@, @Candidiasis of other urogenital sites@, @Hypotension, unspecified@, @Diseases of tricuspid valve@, @Mitral valve disorders@, @Asthma, unspecified type, unspecified@, @Long-term (current) use of insulin@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Late effects of cerebrovascular disease, aphasia@, @Eosinophilia@, @Attention to gastrostomy@, @Right bundle branch block@, @Other specified erythematous conditions@, @Anemia of other chronic disease@, @Chronic pancreatitis@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Family history of diabetes mellitus@]
+   New diagnoses: [@Raynaud's syndrome@]
+   Original procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other oxygen enrichment@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Injection of antibiotic@]
+   New procedures: [@Ureteroscopy@]
+   Original medications: [C03A, D01A, B02B, D04A, J01C, J01D, N05A, N03A, C01C, N05B, R01A, A10A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+   New medications: [P01B, L01X]
+
+   Third visit:
+   Original diagnoses: [@Acute respiratory failure@, @Cerebral embolism with cerebral infarction@, @Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Grand mal status@, @Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure with lesion of tubular necrosis@, @Acquired coagulation factor deficiency@, @Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Systolic heart failure, unspecified@, @Chronic kidney disease, Stage II (mild)@, @Subendocardial infarction, initial episode of care@, @Cardiac arrest@, @Thrombocytopenia, unspecified@, @Other late effects of cerebrovascular disease, dysphagia@, @Other specified forms of chronic ischemic heart disease@, @Anemia in chronic kidney disease@, @Osteoporosis, unspecified@, @Asthma, unspecified type, unspecified@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Long-term (current) use of anticoagulants@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Late effects of cerebrovascular disease, aphasia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@]
+   New diagnoses: [@Retinal hemorrhage@]
+   Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Percutaneous (endoscopic) jejunostomy [PEJ]@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Other endoscopy of small intestine@, @Spinal tap@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+   New procedures: [@Phacoemulsification and aspiration of cataract@]
+   Original medications: [A07D, C09C, C08C, C01D, B02B, A02A, J01C, C02D, J01D, N03A, C09A, R01A, N01A, A10A, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+   New medications: [P01B, L01A]
+   ---

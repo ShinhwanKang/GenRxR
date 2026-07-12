@@ -1,0 +1,136 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N02A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N02A.
+- We also have a list of medical variables possibly associated with N02A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other acute postoperative pain@, @Other retroperitoneal abscess@, @Dental caries, unspecified@, @Cervicalgia@, @Other paraproteinemias@, @Closed fracture of unspecified part of neck of femur@, @Septic pulmonary embolism@, @Nontraumatic compartment syndrome of abdomen@, @Acquired spondylolisthesis@, @Disorders of bursae and tendons in shoulder region, unspecified@].
+Procedures: [@Insertion of recombinant bone morphogenetic protein@, @Partial hip replacement@, @Nephroureterectomy@, @Lumbar and lumbosacral fusion of the anterior column, posterior technique@, @Closure of stoma of large intestine@, @Dorsal and dorsolumbar fusion of the anterior column, anterior technique@, @Other operations on vessels of heart@, @Other excision of joint, other specified sites@, @Lumbar and lumbosacral fusion of the anterior column, anterior technique@, @Cardioplegia@].
+Medications: [C03X, P02B, M01C, V04C, N01B, A06A, M01A, C09X, N07A, L01D, A12C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #18739:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Paroxysmal supraventricular tachycardia@, @Congestive heart failure, unspecified@, @Unspecified pleural effusion@, @Iatrogenic pneumothorax@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Primary hypercoagulable state@, @Hypopotassemia@, @Conjunctival hemorrhage@, @Other specified forms of chronic ischemic heart disease@, @Unspecified acquired hypothyroidism@, @Other and unspecified hyperlipidemia@, @Anemia of other chronic disease@, @Depressive disorder, not elsewhere classified@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Left heart cardiac catheterization@, @Automatic implantable cardioverter/defibrillator (AICD) check@, @Thoracentesis@, @Hemodialysis@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@]
+Medications: [C03A, A03B, V03A, H03A, B02B, C01B, C09A, N06A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other iatrogenic hypotension@, @Congestive heart failure, unspecified@, @Systolic heart failure, unspecified@, @Other antihypertensive agents causing adverse effects in therapeutic use@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Hemodialysis@, @Venous catheterization, not elsewhere classified@, @Transfusion of platelets@]
+Medications: [L02B, M04A, V03A, H03A, J01C, C09A, N06A, C10A, C07A, A01A, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Paroxysmal ventricular tachycardia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congenital deficiency of other clotting factors@, @Urinary tract infection, site not specified@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Subendocardial infarction, subsequent episode of care@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@, @Catheter based invasive electrophysiologic testing@, @Hemodialysis@]
+Medications: [L02B, M04A, V03A, H03A, A02A, C09A, N05B, J01M, C10A, C07A, A01A, N02B, B01A, A06A]
+
+Patient #8464:
+First visit
+Diagnoses: [@Other general symptoms@, @Acute idiopathic pericarditis@, @Congestive heart failure, unspecified@, @Diseases of tricuspid valve@, @Atrial fibrillation@, @Hyposmolality and/or hyponatremia@, @Iron deficiency anemia, unspecified@, @Atrophic gastritis, without mention of hemorrhage@, @Chronic passive congestion of liver@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@, @Eosinophilia@, @Unspecified pruritic disorder@, @Benign neoplasm of colon@]
+Procedures: [@Pericardiotomy@, @Other endoscopy of small intestine@, @Endoscopic polypectomy of large intestine@, @Right heart cardiac catheterization@, @Transfusion of packed cells@]
+Medications: [N06D, H03A, A02A, N05A, R03A, C10A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified disease of pericardium@, @Atrial fibrillation@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Hyposmolality and/or hyponatremia@, @Asthma, unspecified type, unspecified@, @Other persistent mental disorders due to conditions classified elsewhere@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Hypopotassemia@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Pericardiocentesis@, @Transfusion of packed cells@]
+Medications: [N06D, G04B, D11A, B03B, A02A, N05A, C09A, R01A, R03A, C10A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #20742:
+First visit
+Diagnoses: [@Acute myocardial infarction of other lateral wall, initial episode of care@, @Cardiac arrest@, @Ventricular fibrillation@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Chronic obstructive asthma, unspecified@, @Chronic hepatitis C without mention of hepatic coma@, @Rheumatic mitral insufficiency@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Other electric countershock of heart@, @Diagnostic ultrasound of heart@]
+Medications: [D07A, C09A, R01A, R03A, C10A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute respiratory failure@, @Septic shock@, @Pneumonia, organism unspecified@, @Chronic obstructive asthma, unspecified@, @Secondary malignant neoplasm of bone and bone marrow@, @Rheumatic heart failure (congestive)@, @Intracerebral hemorrhage@, @Chronic hepatitis C without mention of hepatic coma@, @Mitral stenosis with insufficiency@, @Severe sepsis@, @Old myocardial infarction@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of bronchus and lung@, @Automatic implantable cardiac defibrillator in situ@, @Heart valve replaced by other means@, @Malignant neoplasm of prostate@, @Anemia, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of platelets@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01F, B02B, N05A, C01C, R01A, N01A, N06A, R03A, A07A, A12A, C03C, C07A, B05C, A01A, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N02A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N02A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N02A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N02A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #18739:**
+This patient has a complex cardiovascular history, including coronary artery disease, heart failure, and arrhythmias. They have undergone procedures like cardiac catheterization and hemodialysis, indicating significant cardiac and renal issues. Medications include anticoagulants and antihypertensives, reflecting the management of their cardiovascular conditions. Across visits, the patient experiences recurrent heart failure and arrhythmias, with additional complications like hypothyroidism and anemia. The presence of chronic ischemic heart disease and a history of prostate cancer further complicates their profile.
+
+**Patient #8464:**
+This patient presents with heart failure, atrial fibrillation, and valve disorders, suggesting significant cardiac dysfunction. They have undergone procedures such as pericardiotomy and cardiac catheterization, indicating severe cardiac issues. The medication regimen includes antihypertensives and antianemics, reflecting the management of heart failure and anemia. Across visits, the patient continues to struggle with heart failure and electrolyte imbalances, alongside a history of benign colon neoplasm and mental health disorders.
+
+**Patient #20742:**
+This patient has a history of severe cardiac events, including myocardial infarction and cardiac arrest, alongside atrial fibrillation and heart failure. Procedures like cardiac catheterization and electric countershock highlight the acute management of cardiac emergencies. The medication list includes antihypertensives and anticoagulants, indicating ongoing cardiovascular management. Subsequent visits reveal complications like septicemia and respiratory failure, with a history of hepatitis C and malignancies adding to the complexity.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #20742** is the most suitable candidate for receiving N02A. This patient has experienced severe cardiac events and ongoing heart failure, conditions often associated with significant pain management needs. The presence of acute myocardial infarction and cardiac arrest suggests potential benefits from N02A, a medication class often used for managing acute pain, particularly post-surgical or severe pain scenarios.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #20742:
+
+First visit:
+Original diagnoses: [@Acute myocardial infarction of other lateral wall, initial episode of care@, @Cardiac arrest@, @Ventricular fibrillation@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Chronic obstructive asthma, unspecified@, @Chronic hepatitis C without mention of hepatic coma@, @Rheumatic mitral insufficiency@, @Coronary atherosclerosis of native coronary artery@]
+New diagnoses: [@Other acute postoperative pain@, @Cervicalgia@]
+Original procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Other electric countershock of heart@, @Diagnostic ultrasound of heart@]
+New procedures: [@Partial hip replacement@]
+Original medications: [D07A, C09A, R01A, R03A, C10A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [N02A, C03X]
+
+Second visit:
+Original diagnoses: [@Unspecified septicemia@, @Acute respiratory failure@, @Septic shock@, @Pneumonia, organism unspecified@, @Chronic obstructive asthma, unspecified@, @Secondary malignant neoplasm of bone and bone marrow@, @Rheumatic heart failure (congestive)@, @Intracerebral hemorrhage@, @Chronic hepatitis C without mention of hepatic coma@, @Mitral stenosis with insufficiency@, @Severe sepsis@, @Old myocardial infarction@, @Long-term (current) use of anticoagulants@, @Personal history of malignant neoplasm of bronchus and lung@, @Automatic implantable cardiac defibrillator in situ@, @Heart valve replaced by other means@, @Malignant neoplasm of prostate@, @Anemia, unspecified@]
+New diagnoses: [@Nontraumatic compartment syndrome of abdomen@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Transfusion of platelets@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Lumbar and lumbosacral fusion of the anterior column, anterior technique@]
+Original medications: [J01F, B02B, N05A, C01C, R01A, N01A, N06A, R03A, A07A, A12A, C03C, C07A, B05C, A01A, A12C, B01A, A06A]
+New medications: [N02A, M01C]
+
+---

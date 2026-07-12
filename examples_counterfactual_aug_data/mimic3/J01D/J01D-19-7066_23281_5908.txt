@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01D.
+- We also have a list of medical variables possibly associated with J01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Macroglobulinemia@, @Cystitis, unspecified@, @Meningitis due to unspecified bacterium@, @Antineoplastic chemotherapy induced anemia@, @Closed fracture of fifth cervical vertebra@, @Traumatic compartment syndrome of lower extremity@, @Personal history of malignant neoplasm of other female genital organs@, @Fracture of calcaneus, closed@, @Lyme Disease@, @Acute pain due to trauma@].
+Procedures: [@Transplant from live related donor@, @Intracranial pressure monitoring@, @Sinogram of abdominal wall@, @Refusion of dorsal and dorsolumbar spine, posterior column, posterior technique@, @Refusion of other cervical spine, anterior column, anterior technique@, @Other diagnostic procedures on lung or bronchus@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Reconstruction of trachea and construction of artificial larynx@, @Endoscopic retrograde pancreatography [ERP]@, @Biopsy of joint structure, other specified sites@].
+Medications: [M01C, V04C, A12C, J01A, A06A, C03X, J01G, J02A, A07A, H04A, J01X].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7066:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Diabetes with hyperosmolarity, type II or unspecified type, not stated as uncontrolled@, @Other primary cardiomyopathies@, @Unspecified pleural effusion@, @Mitral valve disorders@, @Personal history of malignant neoplasm of breast@, @Other chronic pulmonary heart diseases@, @Hypotension, unspecified@, @Dysthymic disorder@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Pulmonary artery wedge monitoring@, @Thoracentesis@]
+Medications: [L02B, R05D, C03D, C01A, R05C, C09A, N05B, A10A, N06A, N05C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Mitral valve disorders@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Depressive disorder, not elsewhere classified@, @Personal history of malignant neoplasm of breast@, @Atrial fibrillation@]
+Procedures: [@Annuloplasty@, @Extracorporeal circulation auxiliary to open heart surgery@, @Injection or infusion of nesiritide@]
+Medications: [L02B, C03D, S01E, C01A, N07A, A03F, C01D, A02A, C02D, C09A, C01C, N01A, A10A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #23281:
+First visit
+Diagnoses: [@Abdominal aneurysm without mention of rupture@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified essential hypertension@, @Morbid obesity@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+Procedures: [@Endovascular implantation of other graft in abdominal aorta@]
+Medications: [J01E, B03B, B02B, N03A, C10A, A12A, A12B, C07A, B05C, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Septicemia due to pseudomonas@, @Septic shock@, @Chronic airway obstruction, not elsewhere classified@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Primary hypercoagulable state@, @Pressure ulcer, lower back@, @Acute kidney failure with lesion of tubular necrosis@, @Candidiasis of other urogenital sites@, @Severe sepsis@, @Unspecified essential hypertension@, @Other persistent mental disorders due to conditions classified elsewhere@, @Pure hypercholesterolemia@, @Venous (peripheral) insufficiency, unspecified@, @Gout, unspecified@, @Dermatitis due to drugs and medicines taken internally@, @Anemia, unspecified@, @Cephalosporin group causing adverse effects in therapeutic use@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [M04A, D06A, D01A, D07A, B03B, B02B, N03A, C01C, R01A, J01M, R03A, C10A, A07A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A]
+
+Patient #5908:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Thoracic aneurysm without mention of rupture@, @Coronary atherosclerosis of native coronary artery@, @Hemorrhage complicating a procedure@, @Hematoma complicating a procedure@, @Unspecified essential hypertension@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Unspecified pleural effusion@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Resection of vessel with replacement, thoracic vessels@, @Single internal mammary-coronary artery bypass@, @Incision of mediastinum@, @Extracorporeal circulation auxiliary to open heart surgery@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Thoracentesis@, @Diagnostic ultrasound of heart@]
+Medications: [A02A, C02D, N05A, C09A, N05B, J01M, N06A, R03A, C03C, N02A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other internal orthopedic device, implant, and graft@, @Pulmonary collapse@, @Urinary tract infection, site not specified@, @Heart valve replaced by other means@, @Unspecified essential hypertension@]
+Procedures: [@Local excision of lesion or tissue of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Other repair of chest wall@, @Graft of muscle or fascia@, @Venous catheterization, not elsewhere classified@]
+Medications: [B03B, C02D, N05B, J01M, N06A, C07A, B05C, A01A, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #7066:**
+During the first visit, this patient presented with significant cardiovascular issues, including heart failure and cardiomyopathy, alongside diabetes and a history of breast cancer. They underwent cardiac catheterization and thoracentesis, among other procedures, and were on a complex regimen of medications addressing heart, lung, and mental health conditions. In the second visit, the focus remained on heart issues, with procedures like annuloplasty and nesiritide infusion indicating ongoing cardiac management. The medication list was extensive, targeting heart conditions, diabetes, and mental health.
+
+**Patient #23281:**
+Initially, this patient had cardiovascular and obesity-related conditions, including an abdominal aneurysm and coronary atherosclerosis, with a history of urinary tract infections. They underwent a graft implantation in the abdominal aorta and were on medications for heart health, cholesterol, and gout. The second visit was marked by severe infections, including septicemia and candidiasis, alongside heart failure and acute kidney failure. Procedures included debridement and transfusions, reflecting a critical health state. The medication regimen was adjusted to address infections and cardiovascular issues.
+
+**Patient #5908:**
+In the first visit, this patient dealt with complex cardiovascular issues, including aortic valve disorders and coronary artery disease, complicated by procedural hemorrhages and hypertension. They underwent major heart surgeries and were on medications for heart health and mental health. The second visit highlighted complications from infections related to orthopedic devices and pulmonary issues, with procedures focusing on chest wall repair and catheterization. The medication regimen was adjusted to manage infections and cardiovascular conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #23281** is the most suitable candidate for receiving J01D. This patient has a history of severe infections, including septicemia and urinary tract infections, which are relevant to the use of J01D, a class of antibiotics. The presence of severe infections and the need for broad-spectrum antibiotic coverage make this patient a plausible candidate for J01D.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #23281:
+First visit:
+Original diagnoses: [@Abdominal aneurysm without mention of rupture@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified essential hypertension@, @Morbid obesity@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+New diagnoses: [@Cystitis, unspecified@]
+Original procedures: [@Endovascular implantation of other graft in abdominal aorta@]
+New procedures: []
+Original medications: [J01E, B03B, B02B, N03A, C10A, A12A, A12B, C07A, B05C, N02B, A12C, B01A, A06A]
+New medications: [J01D]
+
+Second visit:
+Original diagnoses: [@Septicemia due to pseudomonas@, @Septic shock@, @Chronic airway obstruction, not elsewhere classified@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Primary hypercoagulable state@, @Pressure ulcer, lower back@, @Acute kidney failure with lesion of tubular necrosis@, @Candidiasis of other urogenital sites@, @Severe sepsis@, @Unspecified essential hypertension@, @Other persistent mental disorders due to conditions classified elsewhere@, @Pure hypercholesterolemia@, @Venous (peripheral) insufficiency, unspecified@, @Gout, unspecified@, @Dermatitis due to drugs and medicines taken internally@, @Anemia, unspecified@, @Cephalosporin group causing adverse effects in therapeutic use@]
+New diagnoses: [@Meningitis due to unspecified bacterium@]
+Original procedures: [@Excisional debridement of wound, infection, or burn@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Intracranial pressure monitoring@]
+Original medications: [M04A, D06A, D01A, D07A, B03B, B02B, N03A, C01C, R01A, J01M, R03A, C10A, A07A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A]
+New medications: [J01D]
+---

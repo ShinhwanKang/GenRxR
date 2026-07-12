@@ -1,0 +1,129 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (P01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed P01B.
+- We also have a list of medical variables possibly associated with P01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Congenital pigmentary anomalies of skin@, @Sicca syndrome@, @Other specified anomalies of kidney@, @Pneumocystosis@, @Retinal hemorrhage@, @Regional enteritis of small intestine@, @Chronic glomerulonephritis in diseases classified elsewhere@, @Chronic pain syndrome@, @Acquired spondylolisthesis@, @Raynaud's syndrome@].
+Procedures: [@Dilation and curettage following delivery or abortion@, @Other local excision or destruction of lesion or tissue of anus@, @Unilateral vulvectomy@, @Other cardiovascular stress test@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Subtalar fusion@, @Other fusion of foot@, @Bilateral nephrectomy@, @Ureteroscopy@].
+Medications: [P01A, G03C, J04A, L01X, L01A, B02A, R06A, L01B, D10A, J01F, G02C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #5666:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute respiratory failure@, @Cardiac arrest@, @Defibrination syndrome@, @Acidosis@, @Acute and subacute necrosis of liver@, @Cirrhosis of liver without mention of alcohol@, @Acute kidney failure, unspecified@, @Hemorrhage of gastrointestinal tract, unspecified@, @Severe sepsis@, @Metabolic encephalopathy@, @Portal hypertension@, @Unspecified osteomyelitis, other specified sites@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other endoscopy of small intestine@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of other serum@, @Infusion of vasopressor agent@]
+Medications: [J01C, C01C, N05C, A07A, A12A, B05C, A01A, A06A, A02B]
+Second visit
+Diagnoses: [@Angiodysplasia of stomach and duodenum with hemorrhage@, @Cirrhosis of liver without mention of alcohol@, @Hepatitis, unspecified@, @Acute vascular insufficiency of intestine@, @Acute posthemorrhagic anemia@, @Hepatic encephalopathy@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@]
+Medications: [C03D, N05B, C03C, A12B, C07A, B05C, A12C, A06A, A02B]
+
+Patient #18954:
+First visit
+Diagnoses: [@Diverticulitis of colon (without mention of hemorrhage)@, @Abscess of intestine@, @Atrial fibrillation@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Surgical or other procedure not carried out because of contraindication@, @Asthma, unspecified type, unspecified@, @Unspecified glaucoma@, @Rheumatoid arthritis@, @Coronary atherosclerosis of native coronary artery@, @Subendocardial infarction, subsequent episode of care@, @Stricture of artery@]
+Procedures: [@Open and other sigmoidectomy@, @Temporary colostomy@, @Percutaneous abdominal drainage@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Coronary arteriography using two catheters@]
+Medications: [N01B, M03B, M01A, S01E, C01E, C01D, B02B, A07E, D04A, C01B, A02A, C02D, J01D, N05B, R01A, J01M, N01A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Abscess of intestine@, @Atrial fibrillation@, @Unspecified pleural effusion@, @Pulmonary collapse@, @Diverticulitis of colon (without mention of hemorrhage)@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Stricture of artery@, @Asthma, unspecified type, unspecified@, @Unspecified glaucoma@, @Unspecified sleep apnea@, @Rheumatoid arthritis@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Atherosclerosis of renal artery@, @Chronic vascular insufficiency of intestine@, @Other specified disorders of peritoneum@, @Cyst of kidney, acquired@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Coronary arteriography using two catheters@, @Procedure on single vessel@, @Arteriography of other intra-abdominal arteries@, @Insertion of intercostal catheter for drainage@, @Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [S01E, A03B, A07E, D04A, C01B, J01C, R01A, N01A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #24901:
+First visit
+Diagnoses: [@Chronic vascular insufficiency of intestine@, @Acute pancreatitis@, @Other impaction of intestine@, @Acute posthemorrhagic anemia@, @Peritoneal adhesions (postoperative) (postinfection)@, @Diverticulosis of colon (without mention of hemorrhage)@, @Other iatrogenic hypotension@]
+Procedures: [@Open and other left hemicolectomy@, @Cholecystectomy@, @Other lysis of peritoneal adhesions@, @Exteriorization of small intestine@, @Injection or infusion of oxazolidinone class of antibiotics@, @Transfusion of packed cells@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [G04B, J01X, C01C, N05B, J01M, N01A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Acute pancreatitis@, @Acute respiratory failure@, @Paralytic ileus@, @Urinary tract infection, site not specified@, @Pneumonitis due to inhalation of food or vomitus@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@]
+Procedures: [@Other excision or destruction of lesion or tissue of pancreas or pancreatic duct@, @Injection or infusion of oxazolidinone class of antibiotics@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization for renal dialysis@, @Insertion of intercostal catheter for drainage@, @Percutaneous abdominal drainage@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Pulmonary artery wedge monitoring@, @Insertion of Sengstaken tube@]
+Medications: [A07D, M03A, J01X, D06A, C05A, J01E, B02B, D04A, C01B, J01C, C02D, J01D, N05A, C01C, N05B, R01A, J01M, N01A, A10A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing P01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving P01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received P01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [P01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #5666:**
+During the first visit, this patient experienced severe systemic issues, including septicemia leading to septic shock, acute respiratory failure, and cardiac arrest. The liver and kidneys were also affected, with diagnoses such as acute liver necrosis and acute kidney failure. The treatment included mechanical ventilation, endotracheal intubation, and various transfusions, indicating a critical care scenario. In the second visit, the focus shifted to gastrointestinal and liver complications, such as angiodysplasia with hemorrhage and hepatic encephalopathy, with endoscopic procedures to control bleeding. The patient's liver cirrhosis persisted, suggesting chronic liver disease management.
+
+**Patient #18954:**
+This patient presented with cardiovascular and renal issues, including atrial fibrillation, heart failure, and end-stage renal disease. The first visit involved surgical interventions for intestinal complications and diagnostic procedures for coronary artery disease. The second visit continued to address cardiovascular concerns, with procedures like coronary angioplasty. The presence of rheumatoid arthritis and asthma adds complexity, but the cardiovascular focus remains central. The patient's chronic conditions and the need for cardiovascular and renal management are prominent.
+
+**Patient #24901:**
+Initially, this patient dealt with gastrointestinal and abdominal issues, including chronic vascular insufficiency and pancreatitis, requiring surgical interventions like hemicolectomy and cholecystectomy. The second visit involved acute respiratory failure and kidney issues, with procedures such as mechanical ventilation and renal dialysis. The presence of anemia and pleural effusion indicates ongoing systemic challenges. The patient's condition involves significant gastrointestinal and respiratory management, with acute interventions required for stabilization.
+
+2. Selection of the Most Suitable Patient:
+Patient #18954 is the most plausible candidate for receiving P01B. This decision is based on the presence of rheumatoid arthritis, a condition that may benefit from medications like P01B, which could potentially address autoimmune or inflammatory components. Additionally, the patient's cardiovascular and renal conditions suggest a complex medical profile that might intersect with the potential benefits of P01B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #18954:
+First visit:
+Original diagnoses: [@Diverticulitis of colon (without mention of hemorrhage)@, @Abscess of intestine@, @Atrial fibrillation@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Surgical or other procedure not carried out because of contraindication@, @Asthma, unspecified type, unspecified@, @Unspecified glaucoma@, @Rheumatoid arthritis@, @Coronary atherosclerosis of native coronary artery@, @Subendocardial infarction, subsequent episode of care@, @Stricture of artery@]
+New diagnoses: [@Chronic pain syndrome@, @Raynaud's syndrome@]
+Original procedures: [@Open and other sigmoidectomy@, @Temporary colostomy@, @Percutaneous abdominal drainage@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Coronary arteriography using two catheters@]
+New procedures: [@Other cardiovascular stress test@]
+Original medications: [N01B, M03B, M01A, S01E, C01E, C01D, B02B, A07E, D04A, C01B, A02A, C02D, J01D, N05B, R01A, J01M, N01A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [P01B, R06A]
+
+Second visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Abscess of intestine@, @Atrial fibrillation@, @Unspecified pleural effusion@, @Pulmonary collapse@, @Diverticulitis of colon (without mention of hemorrhage)@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Stricture of artery@, @Asthma, unspecified type, unspecified@, @Unspecified glaucoma@, @Unspecified sleep apnea@, @Rheumatoid arthritis@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Atherosclerosis of renal artery@, @Chronic vascular insufficiency of intestine@, @Other specified disorders of peritoneum@, @Cyst of kidney, acquired@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@]
+New diagnoses: [@Sicca syndrome@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Coronary arteriography using two catheters@, @Procedure on single vessel@, @Arteriography of other intra-abdominal arteries@, @Insertion of intercostal catheter for drainage@, @Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Parenteral infusion of concentrated nutritional substances@]
+New procedures: [@Ureteroscopy@]
+Original medications: [S01E, A03B, A07E, D04A, C01B, J01C, R01A, N01A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [P01B, L01X]
+---

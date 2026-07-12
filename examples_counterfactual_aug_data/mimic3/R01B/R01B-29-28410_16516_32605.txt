@@ -1,0 +1,152 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R01B.
+- We also have a list of medical variables possibly associated with R01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Accidental fall from ladder@, @Stomatitis and mucositis, unspecified@, @Hallucinations@, @Other specified disorders of kidney and ureter@, @Elevated prostate specific antigen [PSA]@, @Swelling, mass, or lump in head and neck@, @Abrasion or friction burn of face, neck, and scalp except eye, without mention of infection@, @Stricture or kinking of ureter@, @Acute sinusitis, unspecified@, @Encounter for antineoplastic chemotherapy@].
+Procedures: [@Injection into anterior chamber@, @Cyclophotocoagulation@, @Other operations on retina, choroid, and posterior chamber@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Insertion of sternal fixation device with rigid plates@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Other mechanical vitrectomy@, @Removal of (cement) spacer@, @Contrast myelogram@].
+Medications: [J04A, N06B, A12C, L01B, R06A, R05D, D07A, C08D, J02A, A02B, N07B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #28410:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Pneumonitis due to inhalation of food or vomitus@, @Unspecified intestinal obstruction@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Pressure ulcer, other site@, @Ulcer of heel and midfoot@, @Severe sepsis@, @Multiple sclerosis@, @Neurogenic bladder NOS@, @Anemia, unspecified@, @Dysthymic disorder@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Edema@, @Myelodysplastic syndrome, unspecified@, @Other and unspecified hyperlipidemia@, @Hypoxemia@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Insertion of other (naso-)gastric tube@, @Transfusion of packed cells@, @Transfusion of other serum@]
+Medications: [C08D, B02B, N05A, C01C, N05C, R03A, C10A, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute kidney failure, unspecified@, @Hemorrhage of gastrointestinal tract, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Pressure ulcer, heel@, @Urinary tract infection, site not specified@, @Pressure ulcer, lower back@, @Acute posthemorrhagic anemia@, @Paraplegia@, @Chronic osteomyelitis, ankle and foot@, @Severe sepsis@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Multiple sclerosis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Myelodysplastic syndrome, unspecified@, @Neurogenic bladder NOS@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [J01C, N05A, N05B, R01A, N06A, R03A, A07A, C03C, N02A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #16516:
+First visit
+Diagnoses: [@Other complications due to other vascular device, implant, and graft@, @Chronic airway obstruction, not elsewhere classified@, @Acute kidney failure with lesion of tubular necrosis@, @Arterial embolism and thrombosis of lower extremity@, @Other postoperative infection@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@]
+Procedures: [@Aorta-iliac-femoral bypass@, @Other (peripheral) vascular shunt or bypass@, @Incision of vessel, lower limb arteries@, @Arterial catheterization@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Pulmonary artery wedge monitoring@, @Arteriography of femoral and other lower extremity arteries@, @Venous catheterization, not elsewhere classified@]
+Medications: [N07B, A10B, C08C, C01B, C02D, N05B, R01A, N01A, R03A, C10A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @End stage renal disease@, @Cellulitis and abscess of leg, except foot@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other specified cardiac dysrhythmias@, @Chronic airway obstruction, not elsewhere classified@, @Long-term (current) use of insulin@, @Hyperpotassemia@, @Eosinophilia@, @Renal dialysis status@, @Other persistent mental disorders due to conditions classified elsewhere@, @Anemia in chronic kidney disease@]
+Procedures: [@Interruption of the vena cava@, @Angiocardiography of venae cavae@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [C02A, H04A, V03A, C08C, D04A, A04A, C02D, N03A, N06A, R03A, C10A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with ulceration@, @Ulcer of other part of foot@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified disorder of kidney and ureter@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of insulin@, @Cataract extraction status@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Transfusion of packed cells@]
+Medications: [A10B, C02D, C09A, J01M, N06A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #32605:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Cellulitis and abscess of leg, except foot@, @Pressure ulcer, lower back@, @Pneumonia, organism unspecified@, @Acute on chronic diastolic heart failure@, @Candidiasis of skin and nails@, @Congestive heart failure, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Unspecified essential hypertension@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [G04C, R05D, D07A, C01B, C09A, J01M, N05C, R03A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Hyposmolality and/or hyponatremia@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Bacteremia@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [R05D, J05A, H04A, D07A, A07E, C01B, R01A, J01M, A10A, R03A, A07A, C03C, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute respiratory failure@, @Urinary tract infection, site not specified@, @Primary pulmonary hypertension@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Other and unspecified Escherichia coli [E. coli]@, @Chronic airway obstruction, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Hyperpotassemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Morbid obesity@, @Congestive heart failure, unspecified@, @Tracheostomy status@]
+Procedures: [@Non-invasive mechanical ventilation@]
+Medications: [G04C, J01X, H04A, D04A, R01A, J01M, R03A, A07A, C03C, C07A, B05C, N02B, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #28410:**
+- **First Visit:** This patient presents with severe systemic infections, including septicemia and septic shock, alongside respiratory and gastrointestinal complications. The presence of multiple sclerosis and neurogenic bladder suggests a complex neurological background. Treatments focus on managing infections, bleeding, and nutritional support.
+- **Second Visit:** The patient's condition worsens with acute kidney failure and persistent infections. There is a notable presence of paraplegia and chronic osteomyelitis, indicating significant mobility and bone health issues. Management continues with infection control and supportive care.
+
+**Patient #16516:**
+- **First Visit:** This patient has complex cardiovascular issues, including complications from vascular devices and arterial embolism. Chronic kidney disease and diabetes are significant comorbidities, with hypertension complicating the clinical picture. Treatments are heavily focused on vascular interventions and managing infections.
+- **Second Visit:** The patient's renal condition progresses to end-stage renal disease, requiring dialysis. There are additional concerns with acute kidney failure and cellulitis. Cardiovascular and metabolic management remains a priority.
+- **Third Visit:** The patient experiences further vascular complications, with atherosclerosis and foot ulcers. Diabetes and kidney disorders persist, alongside a history of venous thrombosis. The focus remains on vascular and metabolic health.
+
+**Patient #32605:**
+- **First Visit:** This patient struggles with respiratory failure and heart failure, compounded by infections such as pneumonia and cellulitis. Hypertension and sleep apnea are additional concerns. The treatment strategy includes respiratory support and infection management.
+- **Second Visit:** Respiratory issues persist with acute kidney failure and electrolyte imbalances. Diabetes, hypertension, and sleep apnea continue to be managed. The focus is on stabilizing respiratory and metabolic functions.
+- **Third Visit:** The patient faces ongoing respiratory challenges, with additional urinary tract infections and hypertension. Diabetes and obesity are significant factors, with heart failure and sleep apnea requiring continuous management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #32605** is the most suitable candidate for receiving R01B. This decision is based on their persistent respiratory issues, including acute respiratory failure and obstructive sleep apnea, which could potentially benefit from medications targeting nasal and sinus conditions like R01B. The presence of hypertension and diabetes also aligns with the need for comprehensive management of respiratory and metabolic health.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #32605:
+
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Cellulitis and abscess of leg, except foot@, @Pressure ulcer, lower back@, @Pneumonia, organism unspecified@, @Acute on chronic diastolic heart failure@, @Candidiasis of skin and nails@, @Congestive heart failure, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Unspecified essential hypertension@]
+New diagnoses: [@Acute sinusitis, unspecified@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [G04C, R05D, D07A, C01B, C09A, J01M, N05C, R03A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R01B]
+
+Second visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Hyposmolality and/or hyponatremia@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Bacteremia@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@]
+New diagnoses: [@Acute sinusitis, unspecified@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [R05D, J05A, H04A, D07A, A07E, C01B, R01A, J01M, A10A, R03A, A07A, C03C, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [R01B]
+
+Third visit:
+Original diagnoses: [@Acute respiratory failure@, @Urinary tract infection, site not specified@, @Primary pulmonary hypertension@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Other and unspecified Escherichia coli [E. coli]@, @Chronic airway obstruction, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Hyperpotassemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Morbid obesity@, @Congestive heart failure, unspecified@, @Tracheostomy status@]
+New diagnoses: [@Acute sinusitis, unspecified@]
+Original procedures: [@Non-invasive mechanical ventilation@]
+New procedures: []
+Original medications: [G04C, J01X, H04A, D04A, R01A, J01M, R03A, A07A, C03C, C07A, B05C, N02B, A12C, B01A, A06A]
+New medications: [R01B]
+---

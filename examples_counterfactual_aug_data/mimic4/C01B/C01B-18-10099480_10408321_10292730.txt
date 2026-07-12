@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01B.
+- We also have a list of medical variables possibly associated with C01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute respiratory failure following trauma and surgery@, @Cardiac arrest@, @Primary hyperparathyroidism@, @Pulmonary insufficiency following trauma and surgery@, @Mixed acid-base balance disorder@, @Acute vascular insufficiency of intestine@, @Anoxic brain damage@, @Unspecified transient cerebral ischemia@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Closed fracture of pubis@].
+Procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Injection of therapeutic substance into bursa@, @Removal of gastrostomy tube@, @Contrast myelogram@, @Other repair of vessel@, @Extirpation of Matter from Right Brachial Artery, Percutaneous Approach@, @Cranial implantation or replacement of neurostimulator pulse generator@, @Open heart valvuloplasty of aortic valve without replacement@, @Aorta-subclavian-carotid bypass@, @Dilation of Left Cephalic Vein with Intraluminal Device, Percutaneous Approach@].
+Medications: [L01D, M03A, C01C, J01A, N07A, H05B, V03A, J02A, B01A, H02A, R01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10099480:
+First visit
+Diagnoses: [@Sinoatrial node dysfunction@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Long-term (current) use of anticoagulants@, @Orthostatic hypotension@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@]
+Medications: [A07E, H04A, J01D, A10A, B05C, N02B, B01A]
+Second visit
+Diagnoses: [@Hypotension due to drugs@, @Acute systolic (congestive) heart failure@, @Cardiogenic shock@, @Acute kidney failure, unspecified@, @Paroxysmal atrial fibrillation@, @Hyperlipidemia, unspecified@, @Long term (current) use of antithrombotics/antiplatelets@, @Nonrheumatic aortic (valve) stenosis@, @Essential (primary) hypertension@, @Sick sinus syndrome@, @Presence of cardiac pacemaker@, @Chronic passive congestion of liver@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Type 2 diabetes mellitus with diabetic autonomic (poly)neuropathy@, @Long term (current) use of insulin@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Personal history of nicotine dependence@, @Other fatigue@, @Left bundle-branch block, unspecified@]
+Procedures: [@Measurement of Cardiac Sampling and Pressure, Right Heart, Percutaneous Approach@]
+Medications: [C09A, C03C, A10A, B01A]
+Third visit
+Diagnoses: [@Myocardial infarction type 2@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic systolic (congestive) heart failure@, @Pleural effusion, not elsewhere classified@, @Acidosis@, @Gastritis, unspecified, without bleeding@, @Anemia, unspecified@, @Abnormal weight loss@, @Body mass index [BMI] 23.0-23.9, adult@, @Nonspecific elevation of levels of transaminase and lactic acid dehydrogenase [LDH]@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Chronic kidney disease, unspecified@, @Personal history of nicotine dependence@, @Long term (current) use of insulin@, @Paroxysmal atrial fibrillation@, @Sick sinus syndrome@, @Presence of cardiac pacemaker@, @Hyperlipidemia, unspecified@, @Syncope and collapse@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@]
+Procedures: [@Inspection of Pancreatic Duct, Via Natural or Artificial Opening Endoscopic@]
+Medications: [A10A, A02B, A12C, B01A]
+
+Patient #10408321:
+First visit
+Diagnoses: [@Spinal stenosis, lumbar region with neurogenic claudication@, @Personal history of nicotine dependence@]
+Procedures: [@Fusion of Lumbar Vertebral Joint with Interbody Fusion Device, Posterior Approach, Anterior Column, Open Approach@]
+Medications: [J01E, A07A, N02A, A12C]
+Second visit
+Diagnoses: [@Gastro-esophageal reflux disease without esophagitis@, @Arthrodesis status@, @Major depressive disorder, single episode, unspecified@, @Personal history of nicotine dependence@]
+Procedures: [@Release Thoracic Spinal Cord, Open Approach@]
+Medications: [J01E, N05A, A07A, A02B, N02A, A12C]
+
+Patient #10292730:
+First visit
+Diagnoses: [@Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Other acute and subacute forms of ischemic heart disease, other@, @Other primary cardiomyopathies@, @Acute kidney failure, unspecified@, @Barrett's esophagus@, @Gout, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Other and unspecified hyperlipidemia@, @Chronic kidney disease, unspecified@, @Anemia in chronic kidney disease@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [C02A, C03A, C09A, N05A, N05B, C10A, A04A, A02A, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Acute on chronic diastolic (congestive) heart failure@, @Myocardial infarction type 2@, @Pneumonitis due to inhalation of food and vomit@, @Acute kidney failure, unspecified@, @Hyperosmolality and hypernatremia@, @Acute posthemorrhagic anemia@, @Gastrointestinal hemorrhage, unspecified@, @Hyperlipidemia, unspecified@, @Combined rheumatic disorders of mitral, aortic and tricuspid valves@, @Gout, unspecified@, @Unspecified asthma, uncomplicated@, @Hypertensive urgency@, @Long term (current) use of oral hypoglycemic drugs@, @Gastro-esophageal reflux disease without esophagitis@, @Other chronic pain@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Pulmonary hypertension due to left heart disease@, @Bradycardia, unspecified@, @Unspecified atrial fibrillation@, @Chronic kidney disease, stage 3 (moderate)@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Long term (current) use of antithrombotics/antiplatelets@, @Nausea with vomiting, unspecified@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Other specified soft tissue disorders@, @Constipation, unspecified@, @Diarrhea, unspecified@, @Infarction of spleen@, @Long term (current) use of anticoagulants@, @Obstructive sleep apnea (adult) (pediatric)@, @Do not resuscitate@, @Old myocardial infarction@]
+Procedures: [@Dilation of Coronary Artery, One Artery with Drug-eluting Intraluminal Device, Percutaneous Approach@, @Measurement of Cardiac Sampling and Pressure, Right Heart, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@, @Measurement of Cardiac Sampling and Pressure, Left Heart, Percutaneous Approach@, @Restoration of Cardiac Rhythm, Single@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@, @Excision of Stomach, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Stomach, Pylorus, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+Medications: [C02C, C05A, C01D, D07A, C02D, R03A, C03C, C10A, A10A, A07A, A02A, C07A, A12A, A02B, B05C, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10099480:**
+  - **First Visit:** This patient presents with a complex cardiac profile, including sinoatrial node dysfunction and atrial fibrillation, alongside hypertension and diabetes with neurological complications. They are on anticoagulants and have undergone procedures for pacemaker insertion, indicating significant cardiac management.
+  - **Second Visit:** The patient's condition has escalated to acute heart failure and cardiogenic shock, with additional complications like acute kidney failure and aortic stenosis. They continue to manage diabetes and hypertension, with a history of nicotine dependence.
+  - **Third Visit:** The patient experiences a myocardial infarction and chronic heart failure, with further complications such as pleural effusion and acidosis. Diabetes and kidney disease remain persistent issues, and they continue to use insulin and anticoagulants.
+
+- **Patient #10408321:**
+  - **First Visit:** This patient has lumbar spinal stenosis with neurogenic claudication and a history of nicotine dependence. They have undergone spinal fusion surgery, indicating significant back issues.
+  - **Second Visit:** The patient now deals with gastro-esophageal reflux and major depressive disorder, alongside their history of spinal issues. They have undergone a procedure to release the thoracic spinal cord, suggesting ongoing spinal concerns.
+
+- **Patient #10292730:**
+  - **First Visit:** The patient presents with gastrointestinal issues like gastritis and Barrett's esophagus, alongside cardiovascular concerns such as ischemic heart disease and cardiomyopathy. They also have kidney disease and gout, indicating a complex medical profile.
+  - **Second Visit:** The patient's condition includes heart failure, myocardial infarction, and pulmonary hypertension, with additional issues like anemia and hyperlipidemia. They continue to manage diabetes and kidney disease, with a history of anticoagulant use.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #10099480** is the most suitable candidate for receiving C01B. This patient has a significant cardiac history, including atrial fibrillation, heart failure, and myocardial infarction, which aligns with the potential benefits of C01B in managing cardiac conditions. The presence of a pacemaker and ongoing heart issues further supports the appropriateness of prescribing C01B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10099480:
+
+First visit:
+Original diagnoses: [@Sinoatrial node dysfunction@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Long-term (current) use of anticoagulants@, @Orthostatic hypotension@, @Other and unspecified hyperlipidemia@]
+New diagnoses: [@Primary hyperparathyroidism@]
+Original procedures: [@Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@]
+New procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@]
+Original medications: [A07E, H04A, J01D, A10A, B05C, N02B, B01A]
+New medications: [C01B, L01D]
+
+Second visit:
+Original diagnoses: [@Hypotension due to drugs@, @Acute systolic (congestive) heart failure@, @Cardiogenic shock@, @Acute kidney failure, unspecified@, @Paroxysmal atrial fibrillation@, @Hyperlipidemia, unspecified@, @Long term (current) use of antithrombotics/antiplatelets@, @Nonrheumatic aortic (valve) stenosis@, @Essential (primary) hypertension@, @Sick sinus syndrome@, @Presence of cardiac pacemaker@, @Chronic passive congestion of liver@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Type 2 diabetes mellitus with diabetic autonomic (poly)neuropathy@, @Long term (current) use of insulin@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, unspecified@, @Personal history of nicotine dependence@, @Other fatigue@, @Left bundle-branch block, unspecified@]
+New diagnoses: [@Unspecified transient cerebral ischemia@]
+Original procedures: [@Measurement of Cardiac Sampling and Pressure, Right Heart, Percutaneous Approach@]
+New procedures: [@Open heart valvuloplasty of aortic valve without replacement@]
+Original medications: [C09A, C03C, A10A, B01A]
+New medications: [C01B, M03A]
+
+Third visit:
+Original diagnoses: [@Myocardial infarction type 2@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic systolic (congestive) heart failure@, @Pleural effusion, not elsewhere classified@, @Acidosis@, @Gastritis, unspecified, without bleeding@, @Anemia, unspecified@, @Abnormal weight loss@, @Body mass index [BMI] 23.0-23.9, adult@, @Nonspecific elevation of levels of transaminase and lactic acid dehydrogenase [LDH]@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Chronic kidney disease, unspecified@, @Personal history of nicotine dependence@, @Long term (current) use of insulin@, @Paroxysmal atrial fibrillation@, @Sick sinus syndrome@, @Presence of cardiac pacemaker@, @Hyperlipidemia, unspecified@, @Syncope and collapse@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@]
+New diagnoses: [@Anoxic brain damage@]
+Original procedures: [@Inspection of Pancreatic Duct, Via Natural or Artificial Opening Endoscopic@]
+New procedures: [@Cranial implantation or replacement of neurostimulator pulse generator@]
+Original medications: [A10A, A02B, A12C, B01A]
+New medications: [C01B, J01A]
+---

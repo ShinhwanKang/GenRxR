@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01D.
+- We also have a list of medical variables possibly associated with C01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Malignant neoplasm of bladder, part unspecified@, @Encounter for antineoplastic immunotherapy@, @Body Mass Index 45.0-49.9, adult@, @Rheumatic aortic stenosis@, @Accidents occurring in public building@, @Accidental fall from commode@, @Elevated blood pressure reading without diagnosis of hypertension@, @Open fracture of unspecified part of fibula with tibia@, @Glaucoma stage, unspecified@, @Unspecified congenital anomaly of heart@].
+Procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Revision of lead [electrode]@, @Repair of atrial septal defect with tissue graft@, @Replacement of automatic cardioverter/defibrillator lead(s) only@, @Percutaneous nephrostomy with fragmentation@, @Allogeneic bone marrow transplant without purging@, @Insertion of sternal fixation device with rigid plates@, @Aspiration of bursa@, @Heart revascularization by arterial implant@, @Phacoemulsification and aspiration of cataract@].
+Medications: [C07A, N07A, C10A, A01A, A03F, C03C, C02D, A10A, C03B, C03A, C08C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9206:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Panhypopituitarism@, @Glucocorticoid deficiency@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Pure hypercholesterolemia@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [J02A, J01F, H03A, A07E, C01B, J01D, N03A, R01A, J01M, R03A, C10A, A07A, A12A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute kidney failure with lesion of tubular necrosis@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Other convulsions@, @Panhypopituitarism@, @Acute vascular insufficiency of intestine@, @Acidosis@, @Severe sepsis@, @Other disorders of neurohypophysis@, @Legal blindness, as defined in U.S.A.@, @Tobacco use disorder@, @Metabolic encephalopathy@]
+Procedures: [@Exploratory laparotomy@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Infusion of vasopressor agent@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [H03A, A07E, N03A, C01C, R01A, N01A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #16553:
+First visit
+Diagnoses: [@Malignant neoplasm of other specified sites of pancreas@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Chronic pancreatitis@, @Other specified disorders of gallbladder@, @Accidental cut, puncture, perforation or hemorrhage during surgical operation@, @Accidents occurring in residential institution@]
+Procedures: [@Radical pancreaticoduodenectomy@, @Open biopsy of liver@, @Cholecystectomy@, @Resection of vessel with replacement, abdominal veins@]
+Medications: [N01B, A03F, D04A, N03A, R01A, J01M, N01A, N06A, R03A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with ketoacidosis, type II or unspecified type, uncontrolled@, @Acute kidney failure, unspecified@, @Unspecified protein-calorie malnutrition@, @Cachexia@, @Nausea with vomiting@, @Personal history of malignant neoplasm of other gastrointestinal tract@, @Depressive disorder, not elsewhere classified@, @Irritable bowel syndrome@]
+Procedures: [@Closed (percutaneous) [needle] biopsy of liver@, @Replacement of stent (tube) in biliary or pancreatic duct@, @Other cholangiogram@, @Percutaneous biopsy of gallbladder or bile ducts@]
+Medications: [H04A, A03F, B02B, D04A, A04A, N03A, A10A, N06A, A12A, N02A, B05C, A12C, B01A, A06A, A02B]
+
+Patient #13373:
+First visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Chronic pancreatitis@, @Complications of transplanted liver@, @Immune thrombocytopenic purpura@, @Secondary hyperparathyroidism (of renal origin)@, @Benign neoplasm of stomach@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Other specified disorders of stomach and duodenum@, @Other sequelae of chronic liver disease@, @Other specified disorders of intestine@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Cirrhosis of liver without mention of alcohol@, @Unspecified viral hepatitis C without hepatic coma@, @Dysthymic disorder@, @Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Osteoporosis, unspecified@, @Other specified cardiac dysrhythmias@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Benign neoplasm of duodenum, jejunum, and ileum@, @Other iatrogenic hypotension@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in residential institution@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Colonoscopy@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@]
+Medications: [A11C, J05A, D11A, S01E, J01E, J01D, N06A, N05C, A07A, B05C, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Complications of transplanted liver@, @Pneumonia, organism unspecified@, @Portal vein thrombosis@, @Peritoneal abscess@, @Unspecified viral hepatitis C with hepatic coma@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Nutritional marasmus@, @Cellulitis and abscess of trunk@, @Other postoperative infection@, @Secondary hyperparathyroidism (of renal origin)@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Calculus of bile duct without mention of cholecystitis, without mention of obstruction@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Hypercalcemia@, @Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Anemia of other chronic disease@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Other diseases of spleen@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage II (mild)@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Endoscopic insertion of stent (tube) into pancreatic duct@, @Insertion of endotracheal tube@, @Percutaneous abdominal drainage@, @Spinal tap@, @Insertion of other (naso-)gastric tube@, @Other digestive tract x-ray@, @Venous catheterization, not elsewhere classified@]
+Medications: [A11C, A07D, J05A, D11A, N07B, D10A, S01E, C05A, J01E, R05C, A04A, C01B, J01D, N05A, N03A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Blood in stool@, @Acute kidney failure, unspecified@, @Encephalopathy, unspecified@, @Acute respiratory failure@, @Other severe protein-calorie malnutrition@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Complications of transplanted liver@, @Chronic pancreatitis@, @Secondary hyperparathyroidism (of renal origin)@, @Ulceration of intestine@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Benign neoplasm of stomach@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Osteoporosis, unspecified@, @Esophageal varices without mention of bleeding@, @Unspecified viral hepatitis C without hepatic coma@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Varices of other sites@, @First degree atrioventricular block@, @Dysthymic disorder@, @Other specified disorders of stomach and duodenum@, @Congestive heart failure, unspecified@]
+Procedures: [@Transabdominal endoscopy of large intestine@, @Exploratory laparotomy@, @Flexible sigmoidoscopy@, @Colonoscopy@, @Other endoscopy of small intestine@, @Arteriography of other intra-abdominal arteries@, @Parenteral infusion of concentrated nutritional substances@, @Other immobilization, pressure, and attention to wound@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of (naso-)intestinal tube@, @Venous catheterization, not elsewhere classified@, @Spinal tap@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [D06B, G04B, M03A, J05A, D11A, S01E, D01A, J01E, R05C, B03B, B02B, A04A, C01B, A02A, J01D, N05A, C01C, J01M, N01A, N06A, N05C, R03A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #9206:**
+During the first visit, this patient presented with pneumonia, acute kidney failure, and panhypopituitarism, among other conditions. They underwent venous catheterization and were treated with a variety of medications, including those for hypercholesterolemia and epilepsy. In the second visit, the patient's condition worsened, with septicemia and septic shock alongside acute respiratory failure and severe sepsis. Intensive procedures such as exploratory laparotomy and mechanical ventilation were performed. The medication regimen included treatments for hypertension and convulsions.
+
+**Patient #16553:**
+Initially, this patient was diagnosed with pancreatic cancer and chronic pancreatitis, experiencing complications from surgical procedures. They underwent a radical pancreaticoduodenectomy and liver biopsy. The medication list included treatments for pain and nausea. In the second visit, the patient faced diabetes with ketoacidosis and acute kidney failure, alongside malnutrition and depression. Procedures focused on the biliary system, and medications addressed diabetes and nutritional deficiencies.
+
+**Patient #13373:**
+This patient has a complex history involving liver transplant complications, chronic pancreatitis, and gastrointestinal bleeding. Initial treatments included endoscopic procedures and colonoscopy. Medications were aimed at managing infections and mental health. In the second visit, the patient experienced pneumonia and acute kidney failure, with interventions such as mechanical ventilation and abdominal drainage. The third visit saw further complications, including septic shock and severe malnutrition, requiring extensive endoscopic and nutritional support.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #13373** is the most plausible candidate for receiving C01D. This patient has a history of cardiac dysrhythmias and congestive heart failure, conditions that could benefit from the cardiovascular effects of C01D. Additionally, their complex medical history and the presence of hypertension-related kidney disease make them a suitable candidate for this medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #13373:
+
+First visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Acute posthemorrhagic anemia@, @Chronic pancreatitis@, @Complications of transplanted liver@, @Immune thrombocytopenic purpura@, @Secondary hyperparathyroidism (of renal origin)@, @Benign neoplasm of stomach@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Other specified disorders of stomach and duodenum@, @Other sequelae of chronic liver disease@, @Other specified disorders of intestine@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Cirrhosis of liver without mention of alcohol@, @Unspecified viral hepatitis C without hepatic coma@, @Dysthymic disorder@, @Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Osteoporosis, unspecified@, @Other specified cardiac dysrhythmias@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Benign neoplasm of duodenum, jejunum, and ileum@, @Other iatrogenic hypotension@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in residential institution@]
+New diagnoses: [@Elevated blood pressure reading without diagnosis of hypertension@]
+Original procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Colonoscopy@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@]
+New procedures: [@Heart revascularization by arterial implant@]
+Original medications: [A11C, J05A, D11A, S01E, J01E, J01D, N06A, N05C, A07A, B05C, A12C, A06A, A02B]
+New medications: [C01D, C03C]
+
+Second visit:
+Original diagnoses: [@Complications of transplanted liver@, @Pneumonia, organism unspecified@, @Portal vein thrombosis@, @Peritoneal abscess@, @Unspecified viral hepatitis C with hepatic coma@, @Acute kidney failure, unspecified@, @Acute respiratory failure@, @Pneumonitis due to inhalation of food or vomitus@, @Nutritional marasmus@, @Cellulitis and abscess of trunk@, @Other postoperative infection@, @Secondary hyperparathyroidism (of renal origin)@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Calculus of bile duct without mention of cholecystitis, without mention of obstruction@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Hypercalcemia@, @Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Anemia of other chronic disease@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Friedl?nder's bacillus infection in conditions classified elsewhere and of unspecified site@, @Other diseases of spleen@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage II (mild)@]
+New diagnoses: [@Rheumatic aortic stenosis@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Endoscopic insertion of stent (tube) into pancreatic duct@, @Insertion of endotracheal tube@, @Percutaneous abdominal drainage@, @Spinal tap@, @Insertion of other (naso-)gastric tube@, @Other digestive tract x-ray@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@]
+Original medications: [A11C, A07D, J05A, D11A, N07B, D10A, S01E, C05A, J01E, R05C, A04A, C01B, J01D, N05A, N03A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [C01D, C02D]
+
+Third visit:
+Original diagnoses: [@Blood in stool@, @Acute kidney failure, unspecified@, @Encephalopathy, unspecified@, @Acute respiratory failure@, @Other severe protein-calorie malnutrition@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Complications of transplanted liver@, @Chronic pancreatitis@, @Secondary hyperparathyroidism (of renal origin)@, @Ulceration of intestine@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Benign neoplasm of stomach@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Osteoporosis, unspecified@, @Esophageal varices without mention of bleeding@, @Unspecified viral hepatitis C without hepatic coma@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Varices of other sites@, @First degree atrioventricular block@, @Dysthymic disorder@, @Other specified disorders of stomach and duodenum@, @Congestive heart failure, unspecified@]
+New diagnoses: [@Glaucoma stage, unspecified@]
+Original procedures: [@Transabdominal endoscopy of large intestine@, @Exploratory laparotomy@, @Flexible sigmoidoscopy@, @Colonoscopy@, @Other endoscopy of small intestine@, @Arteriography of other intra-abdominal arteries@, @Parenteral infusion of concentrated nutritional substances@, @Other immobilization, pressure, and attention to wound@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of (naso-)intestinal tube@, @Venous catheterization, not elsewhere classified@, @Spinal tap@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+New procedures: [@Phacoemulsification and aspiration of cataract@]
+Original medications: [D06B, G04B, M03A, J05A, D11A, S01E, D01A, J01E, R05C, B03B, B02B, A04A, C01B, A02A, J01D, N05A, C01C, J01M, N01A, N06A, N05C, R03A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [C01D, C08C]
+---

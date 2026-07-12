@@ -1,0 +1,123 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01F).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01F.
+- We also have a list of medical variables possibly associated with J01F (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Helicobacter pylori [H. pylori]@, @Acute bronchitis@, @Influenza with other respiratory manifestations@, @Chronic obstructive asthma with (acute) exacerbation@, @Bacterial pneumonia, unspecified@, @Asthma, unspecified type, with (acute) exacerbation@, @Pneumonia, organism unspecified@, @Bronchiectasis without acute exacerbation@, @Human immunodeficiency virus [HIV] disease@, @Malignant neoplasm of other parts of bronchus or lung@].
+Procedures: [@Biopsy of anus@, @Drainage of Lumbar Vertebral Joint, Percutaneous Approach, Diagnostic@, @Change Pressure Dressing on Neck@, @Manual reduction of rectal prolapse@, @Drainage of Right Hip Joint, Percutaneous Approach@, @Fluoroscopy of Right Jugular Veins using High Osmolar Contrast, Guidance@, @Excision of Multiple Parathyroid Glands, Open Approach@, @Release Ileum, Percutaneous Endoscopic Approach@, @Extraction of Trachea, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Repair Chest Wall, External Approach@].
+Medications: [P01A, R01A, D06B, J05A, G03A, J02A, M03A, R03A, J01A, L01D, A12C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10377960:
+First visit
+Diagnoses: [@Traumatic subdural hemorrhage without loss of consciousness, initial encounter@, @Acute kidney failure with tubular necrosis@, @Acute systolic (congestive) heart failure@, @Encephalopathy, unspecified@, @Atrioventricular block, complete@, @Chronic kidney disease, stage 3 (moderate)@, @Type 2 diabetes mellitus with diabetic nephropathy@, @Atrioventricular block, second degree@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Unspecified fall, initial encounter@, @History of falling@, @Other specified places as the place of occurrence of the external cause@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Long term (current) use of insulin@, @Presence of aortocoronary bypass graft@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Weakness@, @Hyperlipidemia, unspecified@, @Cyst of kidney, acquired@, @Anxiety disorder, unspecified@, @Major depressive disorder, single episode, unspecified@, @Restless legs syndrome@, @Constipation, unspecified@, @Hypothyroidism, unspecified@, @Unspecified macular degeneration@]
+Procedures: [@Insertion of Pacemaker, Dual Chamber into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Atrium, Percutaneous Approach@, @Insertion of Pacemaker Lead into Right Ventricle, Percutaneous Approach@]
+Medications: [N06D, N04B, A03B, C01C, J01C, C01D, A07E, C02D, C01B, N05A, N03A, N05B, H04A, A12B, C03C, C10A, N06A, A10A, A07A, C07A, A12A, A01A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10494796:
+First visit
+Diagnoses: [@Streptococcus B carrier state complicating childbirth@, @Obstruction of bile duct@, @Single live birth@, @Endocrine, nutritional and metabolic diseases complicating childbirth@, @Hypothyroidism, unspecified@, @Other mental disorders complicating childbirth@, @Other specified anxiety disorders@, @36 weeks gestation of pregnancy@, @First degree perineal laceration during delivery@]
+Procedures: [@Introduction of Hormone into Female Reproductive, Via Natural or Artificial Opening@, @Delivery of Products of Conception, External Approach@, @Manual Extraction of Products of Conception, Retained, Via Natural or Artificial Opening@, @Repair Perineum Skin, External Approach@]
+Medications: [A02A, A12A]
+Second visit
+Diagnoses: [@Transient hypertension of pregnancy, delivered , with or without mention of antepartum condition@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Mental disorders of mother, delivered, with or without mention of antepartum condition@, @Depressive disorder, not elsewhere classified@, @Elderly multigravida, delivered with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@, @Premature rupture of membranes, delivered, with or without mention of antepartum condition@]
+Procedures: [@Dilation and curettage following delivery or abortion@, @Repair of other current obstetric laceration@, @Medical induction of labor@, @Other fetal monitoring@]
+Medications: [J07A, C01E, N06A, A02A, A12A, N02B, A06A]
+Third visit
+Diagnoses: [@Endocrine, nutritional and metabolic diseases complicating childbirth@, @Hypothyroidism, unspecified@, @First degree perineal laceration during delivery@, @Streptococcus B carrier state complicating childbirth@, @40 weeks gestation of pregnancy@, @Single live birth@]
+Procedures: [@Introduction of Hormone into Female Reproductive, Via Natural or Artificial Opening@, @Manual Extraction of Products of Conception, Retained, Via Natural or Artificial Opening@, @Delivery of Products of Conception, External Approach@, @Repair Perineum Skin, External Approach@]
+Medications: [H01B, C01E, B05C, N02B, A06A]
+
+Patient #10103224:
+First visit
+Diagnoses: [@Other specified forms of effusion, except tuberculous@, @Aortocoronary bypass status@]
+Procedures: [@Thoracoscopic decortication of lung@, @Other excision of pleura@]
+Medications: [M01A, A12B, C10A, A04A, C07A, A12A, N02A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Family history of ischemic heart disease@]
+Procedures: [@(Aorto)coronary bypass of four or more coronary arteries@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@]
+Medications: [N07A, C01C, A03F, M01A, N05C, C01D, N01A, H04A, A12B, C03C, C10A, A04A, A10A, A07A, A02A, C07A, A12A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01F, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01F.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01F.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01F, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10377960:**
+  This patient presents with a complex medical history, including significant cardiovascular issues such as heart failure and atrioventricular block, alongside chronic kidney disease and diabetes with nephropathy. The patient has undergone procedures to manage cardiac conditions, including pacemaker insertions. The presence of infections or respiratory issues is not explicitly noted, which are typically relevant for prescribing J01F, an antibiotic. The patient's medication regimen is extensive, focusing on cardiovascular, neurological, and metabolic management.
+
+- **Patient #10494796:**
+  This patient has experienced multiple childbirth-related visits, with complications such as perineal lacerations, transient hypertension, and mental health concerns during pregnancy. The medical history is primarily focused on obstetric and perinatal care. There is no indication of bacterial infections or respiratory conditions that would justify the use of J01F. The medications administered are largely supportive of childbirth and postpartum recovery.
+
+- **Patient #10103224:**
+  This patient has a history of coronary artery disease, having undergone significant cardiac procedures like coronary artery bypass grafting. The medical visits focus on managing cardiovascular health, with no direct mention of respiratory infections or conditions that would typically warrant the use of J01F. The medication list supports cardiovascular health and pain management.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #10377960** is the most plausible candidate for receiving J01F. Despite the absence of explicit respiratory infections, the patient's complex medical history, including chronic conditions and potential vulnerability to infections due to diabetes and kidney disease, might justify prophylactic or therapeutic antibiotic use, especially if there is a risk of bacterial complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10377960:
+First visit:
+Original diagnoses: [@Traumatic subdural hemorrhage without loss of consciousness, initial encounter@, @Acute kidney failure with tubular necrosis@, @Acute systolic (congestive) heart failure@, @Encephalopathy, unspecified@, @Atrioventricular block, complete@, @Chronic kidney disease, stage 3 (moderate)@, @Type 2 diabetes mellitus with diabetic nephropathy@, @Atrioventricular block, second degree@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Unspecified fall, initial encounter@, @History of falling@, @Other specified places as the place of occurrence of the external cause@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Long term (current) use of insulin@, @Presence of aortocoronary bypass graft@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Weakness@, @Hyperlipidemia, unspecified@, @Cyst of kidney, acquired@, @Anxiety disorder, unspecified@, @Major depressive disorder, single episode, unspecified@, @Restless legs syndrome@, @Constipation, unspecified@, @Hypothyroidism, unspecified@, @Unspecified macular degeneration@]
+New diagnoses: [@Bacterial pneumonia, unspecified@]
+Original procedures: [@Insertion of Pacemaker, Dual Chamber into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Pacemaker Lead into Right Atrium, Percutaneous Approach@, @Insertion of Pacemaker Lead into Right Ventricle, Percutaneous Approach@]
+New procedures: []
+Original medications: [N06D, N04B, A03B, C01C, J01C, C01D, A07E, C02D, C01B, N05A, N03A, N05B, H04A, A12B, C03C, C10A, N06A, A10A, A07A, C07A, A12A, A01A, B05C, A12C, N02B, B01A, A06A]
+New medications: [J01F]
+
+---

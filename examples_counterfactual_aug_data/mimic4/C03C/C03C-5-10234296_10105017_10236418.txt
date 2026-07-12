@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03C.
+- We also have a list of medical variables possibly associated with C03C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Dementia in conditions classified elsewhere with behavioral disturbance@, @Contusion of lung without mention of open wound into thorax@, @Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Antisocial personality disorder@, @Other diuretics causing adverse effects in therapeutic use@, @Acute on chronic diastolic heart failure@, @Fluid overload disorder@, @Obesity hypoventilation syndrome@, @Acute on chronic combined systolic and diastolic heart failure@, @Acute edema of lung, unspecified@].
+Procedures: [@Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of three coronary arteries@, @Open heart valvuloplasty of mitral valve without replacement@, @Resection of vessel with replacement, aorta, abdominal@, @Bypass Coronary Artery, One Artery from Left Internal Mammary with Autologous Venous Tissue, Open Approach@, @Cardioplegia@, @Bypass Coronary Artery, Four or More Arteries from Aorta with Autologous Venous Tissue, Open Approach@, @Other injection of therapeutic substance into liver@, @Bypass Coronary Artery, Three Arteries from Coronary Artery with Autologous Venous Tissue, Open Approach@, @Bypass Coronary Artery, Two Arteries from Aorta with Autologous Arterial Tissue, Open Approach@].
+Medications: [N07A, J01A, C03D, C01C, M03A, C07A, C01D, C01A, R01A, C03X, C03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10234296:
+First visit
+Diagnoses: [@Hypertensive heart and chronic kidney disease with heart failure and with stage 5 chronic kidney disease, or end stage renal disease@, @End stage renal disease@, @Chronic systolic (congestive) heart failure@, @Immunodeficiency due to drugs@, @Emphysema, unspecified@, @Dependence on renal dialysis@, @Obstructive sleep apnea (adult) (pediatric)@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of nicotine dependence@, @Personal history of COVID-19@, @Anemia in chronic kidney disease@, @Hyperkalemia@]
+Procedures: [@Transplantation of Right Kidney, Allogeneic, Open Approach@]
+Medications: [L04A, D04A, N02A, A12C]
+Second visit
+Diagnoses: [@Disease of pericardium, unspecified@, @End stage renal disease@, @Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease@, @Bacteremia@, @Hyperlipidemia, unspecified@, @Eosinophilia@, @Methicillin susceptible Staphylococcus aureus infection as the cause of diseases classified elsewhere@, @Adverse effect of other systemic antibiotics, initial encounter@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Nausea with vomiting, unspecified@, @Nutritional anemia, unspecified@, @Constipation, unspecified@, @Dependence on renal dialysis@, @Personal history of nicotine dependence@]
+Procedures: [@Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@, @Excision of Right Upper Arm Skin, External Approach, Diagnostic@, @Excision of Left Lower Leg Skin, External Approach, Diagnostic@]
+Medications: [A09A, C01E, A07A, A02B, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Pneumonia, unspecified organism@, @End stage renal disease@, @Acute respiratory failure with hypoxia@, @Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease@, @Pleural effusion in other conditions classified elsewhere@, @Dependence on renal dialysis@, @Anemia in chronic kidney disease@, @Cyst of kidney, acquired@, @Hyperlipidemia, unspecified@, @Personal history of nicotine dependence@, @Hypovolemia@, @Orthostatic hypotension@]
+Procedures: [@Release Left Lung, Percutaneous Endoscopic Approach@, @Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Approach@, @Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@, @Introduction of Other Therapeutic Substance into Pleural Cavity, Percutaneous Approach@]
+Medications: [C02A, C02D, J01M, A02A, A01A, A12C, N02B, B01A, A06A]
+
+Patient #10105017:
+First visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Malignant neoplasm of liver, secondary@, @Unspecified acquired hypothyroidism@, @Esophageal reflux@, @Pure hyperglyceridemia@, @Contact dermatitis and other eczema, unspecified cause@, @Unspecified essential hypertension@, @Macular degeneration (senile), unspecified@, @Unspecified cataract@, @Family history of malignant neoplasm of gastrointestinal tract@, @Family history of malignant neoplasm of prostate@, @Solitary pulmonary nodule@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Medications: [L01X, R06A, D04A, N05B, A04A, C07A, A02B, B05C, N02B]
+Second visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Malignant neoplasm of liver, secondary@, @Lumbago@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Esophageal reflux@, @Other nonspecific abnormal finding of lung field@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Medications: [L01X, R06A, D04A, N05B, C07A, A02B, B05C, A12C, N02B]
+Third visit
+Diagnoses: [@Malignant neoplasm of liver, secondary@, @Solitary pulmonary nodule@, @Unspecified essential hypertension@, @Pure hyperglyceridemia@, @Unspecified acquired hypothyroidism@, @Esophageal reflux@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Medications: [L01X, R06A, D04A, N05A, N05B, C07A, A02B, B05C, B01A]
+
+Patient #10236418:
+First visit
+Diagnoses: [@Tachycardia, unspecified@, @Diarrhea, unspecified@, @Unspecified intellectual disabilities@]
+Procedures: [@Excision of Ascending Colon, Percutaneous Endoscopic Approach@, @Excision of Ileum, Percutaneous Endoscopic Approach@]
+Medications: [A12A, B05C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10234296:**
+- **First Visit:** This patient is dealing with severe cardiovascular and renal issues, including heart failure and end-stage renal disease, requiring dialysis. They also have a history of respiratory issues like emphysema and obstructive sleep apnea. Their treatment includes a kidney transplant and medications for immunosuppression and pain management.
+- **Second Visit:** The patient continues to struggle with end-stage renal disease and hypertension. They have developed a bacterial infection and are experiencing adverse effects from antibiotics. Their treatment involves dialysis and managing anemia and hyperlipidemia.
+- **Third Visit:** The patient's condition remains critical with respiratory failure and pleural effusion. They continue to depend on dialysis and have issues like hypovolemia and orthostatic hypotension. Their care includes respiratory support and fluid management.
+
+**Patient #10105017:**
+- **First Visit:** This patient is undergoing chemotherapy for secondary liver cancer. They have multiple chronic conditions, including hypertension, hypothyroidism, and esophageal reflux, and a family history of cancer. Their treatment focuses on cancer management and symptom relief.
+- **Second Visit:** The patient continues chemotherapy and deals with back pain and hypertension. They have hyperlipidemia and hypothyroidism, requiring ongoing management of these conditions alongside cancer treatment.
+- **Third Visit:** The focus remains on managing liver cancer and associated symptoms. The patient continues to manage hypertension and metabolic issues like hyperglyceridemia and hypothyroidism.
+
+**Patient #10236418:**
+- **First Visit:** This patient presents with tachycardia and diarrhea, alongside unspecified intellectual disabilities. Their treatment includes surgical interventions on the colon and ileum, likely addressing gastrointestinal issues.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10234296** is the most suitable candidate for receiving C03C. This patient has complex cardiovascular and renal conditions, including heart failure and hypertension, which are relevant to the use of diuretics like C03C. The potential benefits of C03C in managing fluid overload and heart failure symptoms make this patient a plausible candidate.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10234296:
+
+First visit:
+Original diagnoses: [@Hypertensive heart and chronic kidney disease with heart failure and with stage 5 chronic kidney disease, or end stage renal disease@, @End stage renal disease@, @Chronic systolic (congestive) heart failure@, @Immunodeficiency due to drugs@, @Emphysema, unspecified@, @Dependence on renal dialysis@, @Obstructive sleep apnea (adult) (pediatric)@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of nicotine dependence@, @Personal history of COVID-19@, @Anemia in chronic kidney disease@, @Hyperkalemia@]
+New diagnoses: [@Fluid overload disorder@]
+Original procedures: [@Transplantation of Right Kidney, Allogeneic, Open Approach@]
+New procedures: []
+Original medications: [L04A, D04A, N02A, A12C]
+New medications: [C03C, N02A, A12C]
+
+Second visit:
+Original diagnoses: [@Disease of pericardium, unspecified@, @End stage renal disease@, @Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease@, @Bacteremia@, @Hyperlipidemia, unspecified@, @Eosinophilia@, @Methicillin susceptible Staphylococcus aureus infection as the cause of diseases classified elsewhere@, @Adverse effect of other systemic antibiotics, initial encounter@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Nausea with vomiting, unspecified@, @Nutritional anemia, unspecified@, @Constipation, unspecified@, @Dependence on renal dialysis@, @Personal history of nicotine dependence@]
+New diagnoses: [@Acute on chronic diastolic heart failure@]
+Original procedures: [@Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@, @Excision of Right Upper Arm Skin, External Approach, Diagnostic@, @Excision of Left Lower Leg Skin, External Approach, Diagnostic@]
+New procedures: []
+Original medications: [A09A, C01E, A07A, A02B, A12C, B01A, A06A]
+New medications: [C03C, A02B, B01A]
+
+Third visit:
+Original diagnoses: [@Pneumonia, unspecified organism@, @End stage renal disease@, @Acute respiratory failure with hypoxia@, @Hypertensive chronic kidney disease with stage 5 chronic kidney disease or end stage renal disease@, @Pleural effusion in other conditions classified elsewhere@, @Dependence on renal dialysis@, @Anemia in chronic kidney disease@, @Cyst of kidney, acquired@, @Hyperlipidemia, unspecified@, @Personal history of nicotine dependence@, @Hypovolemia@, @Orthostatic hypotension@]
+New diagnoses: [@Acute edema of lung, unspecified@]
+Original procedures: [@Release Left Lung, Percutaneous Endoscopic Approach@, @Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Approach@, @Performance of Urinary Filtration, Intermittent, Less than 6 Hours Per Day@, @Introduction of Other Therapeutic Substance into Pleural Cavity, Percutaneous Approach@]
+New procedures: []
+Original medications: [C02A, C02D, J01M, A02A, A01A, A12C, N02B, B01A, A06A]
+New medications: [C03C, A02A, B01A]
+---

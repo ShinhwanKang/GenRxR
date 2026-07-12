@@ -1,0 +1,125 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01F).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01F.
+- We also have a list of medical variables possibly associated with J01F (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Intravenous anesthetics causing adverse effects in therapeutic use@, @Open wound of other and multiple sites of face, without mention of complication@, @Alcohol-induced persisting amnestic disorder@, @Influenza with other respiratory manifestations@, @Closed fracture of metacarpal bone(s), site unspecified@, @Alcohol abuse, episodic@, @Pneumonia due to Legionnaires' disease@, @Fracture of calcaneus, closed@, @Stomatitis and mucositis, unspecified@, @Bronchitis, not specified as acute or chronic@].
+Procedures: [@Injection of hemorrhoids@, @Other enucleation of eyeball@, @Removal of ocular contents with synchronous implant into scleral shell@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Small bowel series@, @Open biopsy of rectum@, @Other diagnostic procedures on liver@].
+Medications: [M01C, P01A, R01A, L01A, P03A, P01B, A07E, L01B, J04A, R03A, J02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #14334:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Diastolic heart failure, unspecified@, @Other complications due to other vascular device, implant, and graft@, @Hemorrhage complicating a procedure@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Acute posthemorrhagic anemia@, @Hyposmolality and/or hyponatremia@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of kidney@, @Acquired absence of kidney@, @Family history of diabetes mellitus@, @Knee joint replacement@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Transfusion of packed cells@, @Transfusion of platelets@, @Venous catheterization, not elsewhere classified@]
+Medications: [C03B, C03A, C02A, A10B, A03B, V03A, C08C, C01D, A02A, C02D, N05B, R01A, N06A, N05C, R03A, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #19891:
+First visit
+Diagnoses: [@Thrombotic microangiopathy@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Pneumonia, organism unspecified@]
+Procedures: [@Interruption of the vena cava@, @Therapeutic plasmapheresis@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Colonoscopy@, @Closed [endoscopic] biopsy of large intestine@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J02A, A11C, M03A, D10A, D01A, J01E, V03A, D07A, B03B, C01D, B02B, A07E, D04A, C01B, A02A, C02D, N05A, N03A, C09A, C01C, N05B, J01M, N01A, A10A, N06A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Iron deficiency anemia secondary to blood loss (chronic)@, @Ulcer of heel and midfoot@, @Acute kidney failure, unspecified@, @Thrombotic microangiopathy@, @Bipolar I disorder, most recent episode (or current) unspecified@, @Long-term (current) use of anticoagulants@, @Other specified disorders of pancreatic internal secretion@]
+Procedures: [@Arteriography of femoral and other lower extremity arteries@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@, @Injection or infusion of thrombolytic agent@, @Phlebography of femoral and other lower extremity veins using contrast material@]
+Medications: [D06A, B03B, A07E, D04A, A02A, N05A, N03A, C09A, N05B, A10A, N06A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #28175:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Urinary tract infection, site not specified@, @Other and unspecified infection due to central venous catheter@, @Cellulitis and abscess of upper arm and forearm@, @Hyperosmolality and/or hypernatremia@, @Poisoning by aromatic analgesics, not elsewhere classified@, @Suicide and self-inflicted poisoning by other and unspecified solid and liquid substances@, @Suicide and self-inflicted poisoning by analgesics, antipyretics, and antirheumatics@, @Major depressive affective disorder, recurrent episode, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Other incision with drainage of skin and subcutaneous tissue@]
+Medications: [R05C, N05A, J01M, N05C, A07A, A12A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01F, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01F.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01F.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01F, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #14334:**
+This patient presents with a complex medical history, including heart failure and diabetes, alongside complications from vascular devices and procedures. They have experienced acute kidney failure and urinary tract infections, likely related to their history of kidney issues, including a previous nephrectomy. Their treatment includes various cardiovascular medications, diabetes management, and supplements. Given their susceptibility to infections and complications from procedures, they might benefit from a medication like J01F, which is an antibiotic class, especially if they develop a bacterial infection.
+
+**Patient #19891:**
+Initially, this patient suffered from severe systemic infections, including septicemia and pneumonia, leading to acute respiratory and kidney failure. They required intensive interventions, such as mechanical ventilation and plasmapheresis. During a subsequent visit, the focus shifted to managing chronic conditions like anemia and a foot ulcer, alongside mental health concerns. This patient has a history of severe infections and might benefit from J01F if they face another bacterial infection, particularly given their history of pneumonia.
+
+**Patient #28175:**
+This patient has a history of acute respiratory failure and infections related to medical devices. They also have a complex psychiatric history, including depression and suicide attempts involving poisoning. Their treatment has included mechanical ventilation and drainage procedures, with a focus on managing infections and psychiatric symptoms. Given their history of infections, especially those related to medical devices, J01F could be considered if they develop a bacterial infection.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #19891** is the most plausible candidate for receiving J01F. This decision is based on their history of severe infections, including pneumonia and septicemia, which are conditions where antibiotics like J01F could be beneficial. Their recurrent infections and the need for intensive interventions suggest that an antibiotic could play a crucial role in their treatment plan.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+
+Counterfactual Data for Patient #19891:
+
+First visit:
+Original diagnoses: [@Thrombotic microangiopathy@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Pneumonia, organism unspecified@]
+New diagnoses: [@Pneumonia due to Legionnaires' disease@]
+Original procedures: [@Interruption of the vena cava@, @Therapeutic plasmapheresis@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Colonoscopy@, @Closed [endoscopic] biopsy of large intestine@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Other diagnostic procedures on liver@]
+Original medications: [J02A, A11C, M03A, D10A, D01A, J01E, V03A, D07A, B03B, C01D, B02B, A07E, D04A, C01B, A02A, C02D, N05A, N03A, C09A, C01C, N05B, J01M, N01A, A10A, N06A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01F, P01A]
+
+Second visit:
+Original diagnoses: [@Iron deficiency anemia secondary to blood loss (chronic)@, @Ulcer of heel and midfoot@, @Acute kidney failure, unspecified@, @Thrombotic microangiopathy@, @Bipolar I disorder, most recent episode (or current) unspecified@, @Long-term (current) use of anticoagulants@, @Other specified disorders of pancreatic internal secretion@]
+New diagnoses: [@Bronchitis, not specified as acute or chronic@]
+Original procedures: [@Arteriography of femoral and other lower extremity arteries@, @Venous catheterization, not elsewhere classified@, @Transfusion of other serum@, @Injection or infusion of thrombolytic agent@, @Phlebography of femoral and other lower extremity veins using contrast material@]
+New procedures: [@Small bowel series@]
+Original medications: [D06A, B03B, A07E, D04A, A02A, N05A, N03A, C09A, N05B, A10A, N06A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01F, R01A]
+
+---

@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D06B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D06B.
+- We also have a list of medical variables possibly associated with D06B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute lymphoid leukemia, without mention of having achieved remission@, @Tumor lysis syndrome@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Open wound of chest (wall), without mention of complication@, @Rheumatic aortic stenosis@, @Herpetic gingivostomatitis@, @Complications of transplanted bone marrow@, @Chronic graft-versus-host disease@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Therapeutic photopheresis@, @Allogeneic bone marrow transplant without purging@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Ventricular shunt to thoracic cavity@, @Insertion of vessel-to-vessel cannula@, @Lysis of adhesions of trachea or larynx@, @Perineal prostatectomy@, @Other repair and reconstruction of skin and subcutaneous tissue@, @Biopsy of uvula and soft palate@].
+Medications: [L01D, L01A, L01B, J02A, P01A, L01C, B02A, L01X, J01E, J01G, J05A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #11842:
+First visit
+Diagnoses: [@Malignant neoplasm of other parts of bronchus or lung@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Polymyalgia rheumatica@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Stricture and stenosis of esophagus@]
+Procedures: [@Other operations on trachea@, @Bronchial dilation@, @Other intubation of respiratory tract@, @Insertion of endotracheal tube@, @Fiber-optic bronchoscopy@]
+Medications: [D07A, A02A, N03A, C09A, N05B, R01A, A10A, N06A, R03A, C10A, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Malignant neoplasm of other parts of bronchus or lung@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Mechanical complication due to other implant and internal device, not elsewhere classified@, @Pneumonitis due to inhalation of food or vomitus@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Myalgia and myositis, unspecified@, @Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Osteoarthrosis, unspecified whether generalized or localized, pelvic region and thigh@, @Infection with microorganisms resistant to penicillins@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Removal of intraluminal foreign body from trachea and bronchus without incision@, @Other intubation of respiratory tract@, @Venous catheterization, not elsewhere classified@, @Fiber-optic bronchoscopy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A07E, A04A, C09A, R01A, A10A, N06A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #156:
+First visit
+Diagnoses: [@Dissection of aorta, thoracoabdominal@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Unspecified essential hypertension@, @Constipation, unspecified@, @Infection with microorganisms resistant to penicillins@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [C02A, C03D, R05C, A03F, C08C, B03B, C01D, A02A, C02D, N05A, C09A, N05B, R01A, J01M, N01A, N06A, R03A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Dissection of aorta, thoracoabdominal@, @Empyema without mention of fistula@, @Hemorrhage complicating a procedure@, @Atrial fibrillation@, @Other and unspecified coagulation defects@, @Congestive heart failure, unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Pulmonary collapse@, @Pneumonia, organism unspecified@, @Delirium due to conditions classified elsewhere@, @Unspecified sleep apnea@, @Other diseases of pharynx, not elsewhere classified@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Temporary tracheostomy@, @Resection of vessel with replacement, aorta, abdominal@, @Injection or infusion of nesiritide@, @Injection or infusion of oxazolidinone class of antibiotics@, @Extracorporeal circulation auxiliary to open heart surgery@, @Other repair of vessel@, @Other intubation of respiratory tract@, @Closed [endoscopic] biopsy of bronchus@, @Decortication of lung@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Reopening of recent thoracotomy site@, @Diagnostic ultrasound of heart@, @Perioperative autologous transfusion of whole blood or blood components@]
+Medications: [M01A, J01X, S01E, D01A, N07A, D07A, C01D, J01C, C02D, C01C, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #27049:
+First visit
+Diagnoses: [@Abscess of lung@, @Acute respiratory failure@, @Bacteremia@, @Influenza with pneumonia@, @Acute kidney failure, unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Other specified hypersensitivity angiitis@, @Chronic systolic heart failure@, @Pressure ulcer, buttock@, @Chronic pancreatitis@, @Other and unspecified infection due to central venous catheter@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Congestive heart failure, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Anemia, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Phlebitis and thrombophlebitis of upper extremities, unspecified@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Closed biopsy of skin and subcutaneous tissue@, @Closed [endoscopic] biopsy of bronchus@, @Diagnostic ultrasound of heart@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R06A, R05D, J05A, D10A, R05C, D07A, C01D, A04A, C01B, J01D, N03A, C09A, N05B, R01A, A10A, N06A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Other pulmonary insufficiency, not elsewhere classified@, @Diabetes with ketoacidosis, type II or unspecified type, uncontrolled@, @Chronic pancreatitis@, @Ulcer of calf@, @Primary hypercoagulable state@, @Long-term (current) use of insulin@, @Postinflammatory pulmonary fibrosis@, @Alcoholic cirrhosis of liver@, @Esophageal reflux@, @Chronic obstructive asthma, unspecified@, @Above knee amputation status@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Dehydration@, @Long-term (current) use of anticoagulants@, @Stricture and stenosis of esophagus@, @Personal history of malignant neoplasm of cervix uteri@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [R06A, R05D, C05A, B03B, A04A, J01D, N03A, C09A, R01A, J01M, N06A, R03A, C10A, A07A, N02A, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Acute vascular insufficiency of intestine@, @Portal vein thrombosis@, @Other specified alveolar and parietoalveolar pneumonopathies@, @Acute kidney failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Hyperosmolality and/or hypernatremia@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Ulcer of other part of foot@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Alcoholic cirrhosis of liver@, @Urinary complications, not elsewhere classified@, @Anemia, unspecified@]
+Procedures: [@Amputation above knee@, @Other local excision or destruction of lesion or tissue of lung@, @Transpleural thoracoscopy@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N01B, R06A, A07D, N07B, C03D, S01E, D06A, C01E, V03A, B03B, D04A, C01B, A02A, C02D, N03A, C09A, N05B, R01A, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D06B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D06B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D06B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D06B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #11842:**
+- **First Visit:** This patient is dealing with a significant respiratory condition, including lung cancer and chronic bronchitis, which has led to procedures like bronchial dilation and fiber-optic bronchoscopy. They also have a history of diabetes and hypertension. The medication regimen includes treatments for respiratory issues, hypertension, and diabetes.
+- **Second Visit:** The patient's condition has escalated to acute respiratory failure and pneumonia, necessitating invasive mechanical ventilation and nutritional support. They continue to manage chronic conditions like hypertension and diabetes, with additional complications from a mechanical implant.
+
+**Patient #156:**
+- **First Visit:** This patient presents with severe cardiovascular issues, including aortic dissection and heart failure, alongside respiratory failure and kidney problems. They have undergone procedures such as endotracheal intubation and mechanical ventilation. Medications address cardiovascular health, hypertension, and respiratory support.
+- **Second Visit:** The patient's condition remains critical with complications like empyema and hemorrhage. They have undergone significant surgical interventions, including vessel resection and tracheostomy. The medication regimen continues to focus on cardiovascular and respiratory management.
+
+**Patient #27049:**
+- **First Visit:** This patient has a complex medical history with lung abscess, respiratory failure, and chronic heart failure. They are also managing diabetes and liver cirrhosis. Procedures include mechanical ventilation and biopsies. Medications cover a wide range of conditions, including heart failure and diabetes.
+- **Second Visit:** The patient experiences severe infections and complications from diabetes, requiring ongoing management of pancreatitis and liver cirrhosis. The medication list remains extensive, addressing infections, diabetes, and liver conditions.
+- **Third Visit:** The patient's condition includes vascular and intestinal complications, alongside ongoing diabetes management. Procedures involve significant interventions like amputation and thoracoscopy. Medications continue to address a broad spectrum of health issues.
+
+2. Selection of the Most Suitable Patient:
+- **Selected Patient:** Patient #27049
+- **Reasoning:** This patient has a complex medical history with multiple severe conditions, including chronic infections and complications from diabetes, which align with the potential benefits of D06B. The presence of infections and chronic conditions makes them a plausible candidate for receiving D06B, as it may help manage or mitigate some of these issues.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #27049:
+
+First visit:
+Original diagnoses: [@Abscess of lung@, @Acute respiratory failure@, @Bacteremia@, @Influenza with pneumonia@, @Acute kidney failure, unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Other specified hypersensitivity angiitis@, @Chronic systolic heart failure@, @Pressure ulcer, buttock@, @Chronic pancreatitis@, @Other and unspecified infection due to central venous catheter@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Congestive heart failure, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Anemia, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Phlebitis and thrombophlebitis of upper extremities, unspecified@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Chronic graft-versus-host disease@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Closed biopsy of skin and subcutaneous tissue@, @Closed [endoscopic] biopsy of bronchus@, @Diagnostic ultrasound of heart@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Autologous hematopoietic stem cell transplant without purging@]
+Original medications: [R06A, R05D, J05A, D10A, R05C, D07A, C01D, A04A, C01B, J01D, N03A, C09A, N05B, R01A, A10A, N06A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [D06B, L01A]
+
+Second visit:
+Original diagnoses: [@Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Other pulmonary insufficiency, not elsewhere classified@, @Diabetes with ketoacidosis, type II or unspecified type, uncontrolled@, @Chronic pancreatitis@, @Ulcer of calf@, @Primary hypercoagulable state@, @Long-term (current) use of insulin@, @Postinflammatory pulmonary fibrosis@, @Alcoholic cirrhosis of liver@, @Esophageal reflux@, @Chronic obstructive asthma, unspecified@, @Above knee amputation status@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Dehydration@, @Long-term (current) use of anticoagulants@, @Stricture and stenosis of esophagus@, @Personal history of malignant neoplasm of cervix uteri@]
+New diagnoses: [@Complications of transplanted bone marrow@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [R06A, R05D, C05A, B03B, A04A, J01D, N03A, C09A, R01A, J01M, N06A, R03A, C10A, A07A, N02A, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+New medications: [D06B, L01B]
+
+Third visit:
+Original diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Acute vascular insufficiency of intestine@, @Portal vein thrombosis@, @Other specified alveolar and parietoalveolar pneumonopathies@, @Acute kidney failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Hyperosmolality and/or hypernatremia@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Ulcer of other part of foot@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Alcoholic cirrhosis of liver@, @Urinary complications, not elsewhere classified@, @Anemia, unspecified@]
+New diagnoses: [@Herpetic gingivostomatitis@]
+Original procedures: [@Amputation above knee@, @Other local excision or destruction of lesion or tissue of lung@, @Transpleural thoracoscopy@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Perineal prostatectomy@]
+Original medications: [N01B, R06A, A07D, N07B, C03D, S01E, D06A, C01E, V03A, B03B, D04A, C01B, A02A, C02D, N03A, C09A, N05B, R01A, N01A, A10A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D06B, L01D]
+---

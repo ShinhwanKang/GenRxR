@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C08D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C08D.
+- We also have a list of medical variables possibly associated with C08D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Unspecified circulatory system disorder@, @Bimalleolar fracture, closed@, @Accidental poisoning by agents primarily affecting cardiovascular system@, @Other cataract@, @Other hemoptysis@, @Malignant neoplasm of ampulla of vater@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Cocaine dependence, unspecified@, @Lichenification and lichen simplex chronicus@, @Other specified hemiplegia and hemiparesis affecting unspecified side@].
+Procedures: [@Closed [endoscopic] [needle] biopsy of nasal sinus@, @Other diagnostic procedures on rectum, rectosigmoid and perirectal tissue@, @Suture of laceration of chest wall@, @Implantation of automatic cardioverter/defibrillator pulse generator only@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Insertion of sternal fixation device with rigid plates@, @Intracardiac echocardiography@, @Application of other cast@, @Replacement of automatic cardioverter/defibrillator pulse generator only@, @Closed [percutaneous] [needle] biopsy of thyroid gland@].
+Medications: [R01B, L01C, A02B, R03D, A06A, P01A, D06B, C01B, J04A, S01E, C03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #29633:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Hemorrhage complicating a procedure@, @Urinary tract infection, site not specified@, @Aortic valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Thrombocytopenia, unspecified@, @Complications affecting other specified body systems, not elsewhere classified, hypertension@, @Atrial fibrillation@, @Esophageal reflux@, @Cardiac pacemaker in situ@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+Medications: [C01A, C01E, N07A, A03F, C01D, J01C, C01C, N01A, A10A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11722:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Acute on chronic systolic heart failure@, @Other bilateral bundle branch block@, @Acute posthemorrhagic anemia@, @Helicobacter pylori [H. pylori]@, @Coronary atherosclerosis of native coronary artery@, @Chronic total occlusion of coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Diverticulosis of colon (without mention of hemorrhage)@, @Other chronic pulmonary heart diseases@, @Gout, unspecified@, @Other and unspecified hyperlipidemia@, @Mitral valve disorders@, @Right bundle branch block@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of one vascular stent@, @Procedure on two vessels@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [A03B, R05C, C09A, R01A, N05C, R03A, C10A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute kidney failure with lesion of tubular necrosis@, @Chronic systolic heart failure@, @Hyposmolality and/or hyponatremia@, @Atrial fibrillation@, @Chronic kidney disease, Stage III (moderate)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Hypotension, unspecified@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@, @Other specified cardiac dysrhythmias@, @Hyperpotassemia@, @Disorders of phosphorus metabolism@, @Anemia, unspecified@, @Other and unspecified hyperlipidemia@, @Peripheral vascular disease, unspecified@, @Peptic ulcer of unspecified site, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@, @Cyst of kidney, acquired@, @Esophageal reflux@, @Gout, unspecified@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of three vascular stents@, @Procedure on two vessels@]
+Medications: [M04A, A03B, C01B, A02A, C09A, C10A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute respiratory failure@, @Acute kidney failure, unspecified@, @Acute myocardial infarction of other specified sites, initial episode of care@, @Pneumonia, organism unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acidosis@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A11D, B03B, J01C, C02D, N05A, C09A, N05B, J01M, N01A, R03A, C10A, A12B, C07A, A01A, N02B, B01A, A02B]
+
+Patient #10679:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Hyperpotassemia@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Complications of transplanted liver@, @Obstruction of bile duct@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Other oxygen enrichment@, @Venous catheterization, not elsewhere classified@, @Endoscopic sphincterotomy and papillotomy@, @Endoscopic insertion of stent (tube) into bile duct@, @Closed (percutaneous) [needle] biopsy of liver@, @Arterial catheterization@, @Transfusion of packed cells@]
+Medications: [L04A, J05A, D01A, J01E, A07E, C02D, N01A, A10A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Hepatorenal syndrome@, @Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Acute kidney failure, unspecified@, @Hepatic encephalopathy@, @Hyposmolality and/or hyponatremia@, @Unspecified protein-calorie malnutrition@, @Other septicemia due to gram-negative organisms@]
+Procedures: [@Other transplant of liver@, @Cholecystectomy@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Transfusion of platelets@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Transfusion of other serum@, @Hemodialysis@, @Percutaneous abdominal drainage@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Pulmonary artery wedge monitoring@, @Closed (percutaneous) [needle] biopsy of liver@]
+Medications: [L04A, J05A, C03D, D01A, J01E, D07A, A07E, C01B, C02D, C01C, N05B, N01A, A10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Complications of transplanted liver@, @Acute kidney failure with lesion of tubular necrosis@, @Chronic hepatitis C without mention of hepatic coma@, @Congestive heart failure, unspecified@, @Unspecified pleural effusion@, @Thrombocytopenia, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Pneumonia, organism unspecified@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Closed (percutaneous) [needle] biopsy of liver@, @Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@, @Thoracentesis@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of intercostal catheter for drainage@, @Transfusion of other serum@, @Transfusion of platelets@, @Pulmonary artery wedge monitoring@, @Insertion of endotracheal tube@]
+Medications: [L04A, J05A, J01X, D01A, J01E, A03F, H03A, C01D, A07E, C01B, J01C, C02D, R01A, J01M, N01A, A10A, A12A, C03C, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C08D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C08D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C08D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C08D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #29633:**
+This patient has a complex cardiac history, including congestive heart failure, atrial fibrillation, and coronary artery disease, which have necessitated significant surgical interventions such as aortic valve replacement and coronary artery bypass. The presence of a cardiac pacemaker indicates ongoing management of cardiac rhythm issues. The patient also deals with complications like thrombocytopenia and esophageal reflux. Medications include various cardiovascular agents, antibiotics, and drugs for managing reflux and hypertension. Given the cardiac conditions, particularly heart failure and atrial fibrillation, a medication like C08D, which is typically a calcium channel blocker, could be considered for managing hypertension or angina.
+
+**Patient #11722:**
+This patient presents with a history of coronary artery disease, heart failure, and chronic kidney disease, alongside complications such as anemia and electrolyte imbalances. The patient has undergone multiple coronary interventions, including angioplasty and stenting. The presence of chronic pulmonary and renal conditions complicates the management. Medications reflect the need for cardiovascular, renal, and metabolic management. The patient's recurrent episodes of heart failure and hypertension suggest that C08D could potentially be beneficial, especially if there is a need to manage blood pressure or angina more effectively.
+
+**Patient #10679:**
+This patient has a history of liver transplantation with complications, including hepatorenal syndrome and recurrent acute kidney failure. The patient also experiences heart failure and respiratory issues, requiring intensive interventions such as mechanical ventilation and dialysis. The medication regimen includes immunosuppressants, antibiotics, and cardiovascular drugs. Given the complex interplay of liver and kidney issues, alongside heart failure, the introduction of C08D would need careful consideration, particularly due to potential renal effects.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #11722** is the most suitable candidate for receiving C08D. The patient has a history of coronary artery disease, heart failure, and hypertension, conditions where calcium channel blockers like C08D can be beneficial. The presence of chronic kidney disease and recurrent heart failure episodes suggests a potential need for additional blood pressure management, which C08D could provide.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #11722:
+
+First visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Acute on chronic systolic heart failure@, @Other bilateral bundle branch block@, @Acute posthemorrhagic anemia@, @Helicobacter pylori [H. pylori]@, @Coronary atherosclerosis of native coronary artery@, @Chronic total occlusion of coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Diverticulosis of colon (without mention of hemorrhage)@, @Other chronic pulmonary heart diseases@, @Gout, unspecified@, @Other and unspecified hyperlipidemia@, @Mitral valve disorders@, @Right bundle branch block@]
+New diagnoses: [@Unspecified circulatory system disorder@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of one vascular stent@, @Procedure on two vessels@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+New procedures: []
+Original medications: [A03B, R05C, C09A, R01A, N05C, R03A, C10A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [C08D]
+
+Second visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute kidney failure with lesion of tubular necrosis@, @Chronic systolic heart failure@, @Hyposmolality and/or hyponatremia@, @Atrial fibrillation@, @Chronic kidney disease, Stage III (moderate)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Hypotension, unspecified@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@, @Other specified cardiac dysrhythmias@, @Hyperpotassemia@, @Disorders of phosphorus metabolism@, @Anemia, unspecified@, @Other and unspecified hyperlipidemia@, @Peripheral vascular disease, unspecified@, @Peptic ulcer of unspecified site, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@, @Cyst of kidney, acquired@, @Esophageal reflux@, @Gout, unspecified@]
+New diagnoses: [@Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@]
+Original procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of three vascular stents@, @Procedure on two vessels@]
+New procedures: []
+Original medications: [M04A, A03B, C01B, A02A, C09A, C10A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [C08D]
+
+Third visit:
+Original diagnoses: [@Acute respiratory failure@, @Acute kidney failure, unspecified@, @Acute myocardial infarction of other specified sites, initial episode of care@, @Pneumonia, organism unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acidosis@]
+New diagnoses: []
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [A11D, B03B, J01C, C02D, N05A, C09A, N05B, J01M, N01A, R03A, C10A, A12B, C07A, A01A, N02B, B01A, A02B]
+New medications: [C08D]
+---

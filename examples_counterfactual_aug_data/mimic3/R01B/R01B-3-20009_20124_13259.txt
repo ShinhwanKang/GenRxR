@@ -1,0 +1,151 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R01B.
+- We also have a list of medical variables possibly associated with R01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Accidental fall from ladder@, @Stomatitis and mucositis, unspecified@, @Hallucinations@, @Other specified disorders of kidney and ureter@, @Elevated prostate specific antigen [PSA]@, @Swelling, mass, or lump in head and neck@, @Abrasion or friction burn of face, neck, and scalp except eye, without mention of infection@, @Stricture or kinking of ureter@, @Acute sinusitis, unspecified@, @Encounter for antineoplastic chemotherapy@].
+Procedures: [@Injection into anterior chamber@, @Cyclophotocoagulation@, @Other operations on retina, choroid, and posterior chamber@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Insertion of sternal fixation device with rigid plates@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Other mechanical vitrectomy@, @Removal of (cement) spacer@, @Contrast myelogram@].
+Medications: [J04A, N06B, A12C, L01B, R06A, R05D, D07A, C08D, J02A, A02B, N07B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20009:
+First visit
+Diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @Hyperpotassemia@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other persistent mental disorders due to conditions classified elsewhere@, @Anemia in chronic kidney disease@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@]
+Procedures: [@Arteriovenostomy for renal dialysis@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [H05B, C08C, D04A, C02D, N06A, C07A, N02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Urinary tract infection, site not specified@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute respiratory failure@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Vascular dementia, with delirium@, @Encounter for palliative care@, @Severe sepsis@, @Cerebral atherosclerosis@]
+Procedures: [@Hemodialysis@, @Non-invasive mechanical ventilation@]
+Medications: [H05B, D06A, V03A, C08C, J01C, J01D, J01M, A07A, N02A, C07A, B05C, A01A, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Bacteremia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Vascular dementia, uncomplicated@, @Hypotension, unspecified@, @Unspecified deficiency anemia@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Hemodialysis@]
+Medications: [H05B, V03A, C08C, H03A, A02A, C02D, N05A, C07A, B05C, A01A, A06A]
+
+Patient #20124:
+First visit
+Diagnoses: [@Spontaneous bacterial peritonitis@, @End stage renal disease@, @Streptococcal septicemia@, @Sepsis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acidosis@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Hypoxemia@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Anemia in chronic kidney disease@, @Chronic airway obstruction, not elsewhere classified@, @Spasm of muscle@, @Other specified cardiac dysrhythmias@, @Backache, unspecified@, @Other and unspecified hyperlipidemia@, @Nontoxic uninodular goiter@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Percutaneous abdominal drainage@, @Peritoneal dialysis@, @Venous catheterization, not elsewhere classified@]
+Medications: [H05B, A11C, N07B, V03A, J01D, R01A, N06A, R03A, C10A, A07A, A12A, N02A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @Congestive heart failure, unspecified@, @Arterial embolism and thrombosis of upper extremity@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Depressive disorder, not elsewhere classified@, @Anemia in chronic kidney disease@]
+Procedures: [@Other revision of vascular procedure@, @Angioplasty of other non-coronary vessel(s)@, @Procedure on single vessel@, @Phlebography of other specified sites using contrast material@, @Hemodialysis@]
+Medications: [N02A, B01A]
+Third visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Septicemia due to escherichia coli [E. coli]@, @Severe sepsis@, @Pneumonia due to escherichia coli [E. coli]@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Abscess of lung@, @Septic shock@, @Thrombocytopenia, unspecified@, @Anemia in chronic kidney disease@, @Nephritis and nephropathy, not specified as acute or chronic, with unspecified pathological lesion in kidney@, @Jaundice, unspecified, not of newborn@, @Displacement of lumbar intervertebral disc without myelopathy@, @Diarrhea@]
+Procedures: [@Temporary tracheostomy@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Hemodialysis@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Fiber-optic bronchoscopy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N07B, R05C, A03F, C08C, B03B, B02B, J01C, C02D, N05A, C09A, C01C, N01A, A10A, N06A, N05C, R03A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #13259:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other postoperative infection@, @Congestive heart failure, unspecified@, @Bacteremia@, @Intestinal infection due to Clostridium difficile@, @Aortic valve disorders@, @Candidiasis of mouth@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Candidiasis of skin and nails@, @Other specified noninflammatory disorders of vagina@, @Peripheral vascular disease, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Unspecified acquired hypothyroidism@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Below knee amputation status@, @Aortocoronary bypass status@]
+Procedures: [@Other revision of vascular procedure@, @Excisional debridement of wound, infection, or burn@, @Diagnostic ultrasound of heart@, @Other immobilization, pressure, and attention to wound@, @Injection or infusion of oxazolidinone class of antibiotics@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01G, A10B, J01X, C01E, D01A, D07A, C01D, B02B, D04A, A04A, J01D, C09A, N05B, R01A, J01M, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other complications due to other vascular device, implant, and graft@, @Congestive heart failure, unspecified@, @Arterial embolism and thrombosis of lower extremity@, @Subendocardial infarction, initial episode of care@, @Unspecified pleural effusion@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@, @Old myocardial infarction@, @Aortocoronary bypass status@, @Below knee amputation status@, @Atherosclerosis of native arteries of the extremities with rest pain@]
+Procedures: [@Other revision of vascular procedure@, @Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on two vessels@, @Insertion of one vascular stent@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [C03B, D10A, C08C, C01D, A04A, C02D, N05A, C09A, N05B, R01A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities, unspecified@, @Acute posthemorrhagic anemia@, @Aortic valve disorders@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Below knee amputation status@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Transfusion of packed cells@]
+Medications: [D10A, A10B, C01D, A04A, C02D, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #20009:**
+This patient has a history of severe renal issues, including end-stage renal disease and complications from dialysis. They have experienced cardiovascular complications such as hypertensive chronic kidney disease and acute myocardial infarction. Mental health concerns are also present, including vascular dementia. Across visits, the patient has faced infections like septicemia and bacteremia, requiring treatments such as hemodialysis and mechanical ventilation. The medications primarily address cardiovascular, renal, and mental health conditions.
+
+**Patient #20124:**
+The clinical picture is dominated by end-stage renal disease and associated complications like anemia and acidosis. The patient also suffers from chronic heart failure and diabetes with neurological manifestations. Infections are recurrent, with episodes of septicemia and pneumonia. Procedures include dialysis and vascular interventions. Medications cover a wide range of conditions, including heart failure, diabetes, and infections.
+
+**Patient #13259:**
+This patient has a complex cardiovascular history, including congestive heart failure, aortic valve disorders, and a history of myocardial infarction. Diabetes and its complications, such as polyneuropathy, are also significant. They have faced infections related to vascular devices and have undergone multiple vascular procedures. Medications target cardiovascular health, diabetes, and infection management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #13259** is the most plausible candidate for receiving R01B. This patient has a history of respiratory issues, such as asthma, and frequent infections, which could potentially benefit from R01B, a medication often used for respiratory conditions. The presence of cardiovascular and diabetic complications further supports the potential utility of R01B in managing their complex health profile.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #13259:
+
+First visit:
+Original diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other postoperative infection@, @Congestive heart failure, unspecified@, @Bacteremia@, @Intestinal infection due to Clostridium difficile@, @Aortic valve disorders@, @Candidiasis of mouth@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Candidiasis of skin and nails@, @Other specified noninflammatory disorders of vagina@, @Peripheral vascular disease, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Unspecified acquired hypothyroidism@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Below knee amputation status@, @Aortocoronary bypass status@]
+New diagnoses: [@Acute sinusitis, unspecified@]
+Original procedures: [@Other revision of vascular procedure@, @Excisional debridement of wound, infection, or burn@, @Diagnostic ultrasound of heart@, @Other immobilization, pressure, and attention to wound@, @Injection or infusion of oxazolidinone class of antibiotics@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [J01G, A10B, J01X, C01E, D01A, D07A, C01D, B02B, D04A, A04A, J01D, C09A, N05B, R01A, J01M, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R01B]
+
+Second visit:
+Original diagnoses: [@Other complications due to other vascular device, implant, and graft@, @Congestive heart failure, unspecified@, @Arterial embolism and thrombosis of lower extremity@, @Subendocardial infarction, initial episode of care@, @Unspecified pleural effusion@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@, @Old myocardial infarction@, @Aortocoronary bypass status@, @Below knee amputation status@, @Atherosclerosis of native arteries of the extremities with rest pain@]
+New diagnoses: [@Acute sinusitis, unspecified@]
+Original procedures: [@Other revision of vascular procedure@, @Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on two vessels@, @Insertion of one vascular stent@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [C03B, D10A, C08C, C01D, A04A, C02D, N05A, C09A, N05B, R01A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+New medications: [R01B]
+
+Third visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities, unspecified@, @Acute posthemorrhagic anemia@, @Aortic valve disorders@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Below knee amputation status@]
+New diagnoses: [@Acute sinusitis, unspecified@]
+Original procedures: [@Other (peripheral) vascular shunt or bypass@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [D10A, A10B, C01D, A04A, C02D, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A]
+New medications: [R01B]
+---

@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (P01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed P01B.
+- We also have a list of medical variables possibly associated with P01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Congenital pigmentary anomalies of skin@, @Sicca syndrome@, @Other specified anomalies of kidney@, @Pneumocystosis@, @Retinal hemorrhage@, @Regional enteritis of small intestine@, @Chronic glomerulonephritis in diseases classified elsewhere@, @Chronic pain syndrome@, @Acquired spondylolisthesis@, @Raynaud's syndrome@].
+Procedures: [@Dilation and curettage following delivery or abortion@, @Other local excision or destruction of lesion or tissue of anus@, @Unilateral vulvectomy@, @Other cardiovascular stress test@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Subtalar fusion@, @Other fusion of foot@, @Bilateral nephrectomy@, @Ureteroscopy@].
+Medications: [P01A, G03C, J04A, L01X, L01A, B02A, R06A, L01B, D10A, J01F, G02C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #32707:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Acute posthemorrhagic anemia@, @Aortic valve disorders@, @Chronic diastolic heart failure@, @Hematuria, unspecified@, @Osteitis deformans without mention of bone tumor@, @Iron deficiency anemia, unspecified@, @Hypopotassemia@, @Other abnormal glucose@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @External hemorrhoids without mention of complication@, @Other left bundle branch block@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Transfusion of packed cells@]
+Medications: [M04A, H04A, C03C, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Aortic valve disorders@, @Chronic systolic heart failure@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Malignant neoplasm of bladder, part unspecified@, @Unspecified essential hypertension@, @Mitral valve disorders@, @Anemia, unspecified@, @Angiodysplasia of stomach and duodenum without mention of hemorrhage@, @Other left bundle branch block@, @Nonspecific abnormal electrocardiogram [ECG] [EKG]@, @Cardiac rhythm regulators causing adverse effects in therapeutic use@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@, @Other postprocedural status@, @Cataract extraction status@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M04A, S01E, H04A, N07A, A03F, C01D, C01B, A02A, C02D, J01D, C01C, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Aortic valve disorders@, @Hyperosmolality and/or hypernatremia@, @Acute posthemorrhagic anemia@, @Pulmonary congestion and hypostasis@, @Heart disease, unspecified@, @Benign neoplasm of colon@, @Diverticulosis of colon (without mention of hemorrhage)@, @Unspecified essential hypertension@, @Other left bundle branch block@, @Gout, unspecified@, @Pure hypercholesterolemia@]
+Procedures: [@Endoscopic polypectomy of large intestine@, @Closed [endoscopic] biopsy of large intestine@, @Non-invasive mechanical ventilation@]
+Medications: [C09C, M04A, D04A, C03C, A12B, C07A, B05C, N02B, B01A, A02B]
+
+Patient #138:
+First visit
+Diagnoses: [@Malignant neoplasm of kidney, except pelvis@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Automatic implantable cardiac defibrillator in situ@, @Long-term (current) use of anticoagulants@, @Heart valve replaced by other means@, @Old myocardial infarction@]
+Procedures: [@Nephroureterectomy@, @Regional lymph node excision@, @Unilateral adrenalectomy@, @Venous catheterization, not elsewhere classified@]
+Medications: [M01A, D06A, J01C, N05B, N01A, C10A, C03C, N02A, C07A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Aortic valve disorders@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Coronary atherosclerosis of native coronary artery@, @Other chronic pulmonary heart diseases@, @Unspecified sleep apnea@, @Old myocardial infarction@]
+Procedures: [@Open and other replacement of aortic valve@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M01A, C01E, N07A, C02D, N05B, N01A, A10A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Malignant neoplasm of kidney, except pelvis@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Cellulitis and abscess of upper arm and forearm@, @Other specified forms of chronic ischemic heart disease@, @Heart valve replaced by other means@, @Automatic implantable cardiac defibrillator in situ@, @Coronary atherosclerosis of native coronary artery@, @Unspecified sleep apnea@, @Anticoagulants causing adverse effects in therapeutic use@, @Abnormal coagulation profile@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+Procedures: [@Partial nephrectomy@, @Pulmonary artery wedge monitoring@, @Diagnostic ultrasound of heart@, @Artificial pacemaker rate check@, @Transfusion of packed cells@]
+Medications: [D06A, J01C, J01D, C09A, R01A, N01A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #6692:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Chronic systolic heart failure@, @Paroxysmal ventricular tachycardia@, @Congestive heart failure, unspecified@, @Percutaneous transluminal coronary angioplasty status@, @Other and unspecified angina pectoris@, @Other iatrogenic hypotension@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Automatic implantable cardiac defibrillator in situ@, @Esophageal reflux@, @Other chronic pulmonary heart diseases@, @Disorders of magnesium metabolism@, @Old myocardial infarction@, @Other specified forms of chronic ischemic heart disease@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Angiocardiography of left heart structures@]
+Medications: [A03B, H04A, A02A, C09A, N05B, A10A, N06A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Other iatrogenic hypotension@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Old myocardial infarction@, @Morbid obesity@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Combined right and left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+Medications: [A10B, A03B, C01D, C09A, N05B, N06A, N05C, C10A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing P01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving P01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received P01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [P01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #32707:
+This patient has a history of heart-related conditions, including congestive heart failure and aortic valve disorders, which have been managed through surgical interventions like valve replacement and bypass surgery. The patient also suffers from chronic conditions such as hypertension, hyperlipidemia, and gout. Across visits, the patient has experienced gastrointestinal issues, including angiodysplasia and diverticulosis, and has undergone procedures like endoscopic control of bleeding and polypectomy. The medication regimen includes treatments for heart failure, hypertension, and gout, with a focus on managing cardiovascular health.
+
+Patient #138:
+The primary concerns for this patient are heart conditions, including congestive heart failure and cardiomyopathy, alongside a history of kidney cancer. Surgical interventions have included nephrectomy and valve replacement. The patient is on long-term anticoagulants and has a defibrillator implanted. The medication regimen addresses heart failure, cholesterol, and anticoagulation. Across visits, the patient has experienced complications related to anticoagulant use and has undergone various cardiac and kidney-related procedures.
+
+Patient #6692:
+This patient presents with coronary artery disease and heart failure, having undergone multiple coronary interventions, including angioplasty and stent placements. The patient also deals with hypertension, diabetes, and obesity, which complicate the cardiovascular profile. Sleep apnea and esophageal reflux are additional concerns. The medication regimen focuses on managing heart conditions, diabetes, and cholesterol. Across visits, the patient has experienced myocardial infarction and continues to undergo cardiac procedures to manage ongoing cardiovascular risks.
+
+2. Selection of the Most Suitable Patient:
+Patient #32707 appears to be the most suitable candidate for receiving P01B. The patient has a complex cardiovascular profile with recurrent gastrointestinal issues, which could potentially benefit from the anti-parasitic and immune-modulating effects of P01B, especially considering the presence of conditions like diverticulosis and anemia that might benefit from such treatment.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #32707:
+
+First visit:
+Original diagnoses: [@Congestive heart failure, unspecified@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Acute posthemorrhagic anemia@, @Aortic valve disorders@, @Chronic diastolic heart failure@, @Hematuria, unspecified@, @Osteitis deformans without mention of bone tumor@, @Iron deficiency anemia, unspecified@, @Hypopotassemia@, @Other abnormal glucose@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @External hemorrhoids without mention of complication@, @Other left bundle branch block@]
+New diagnoses: [@Chronic pain syndrome@]
+Original procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [M04A, H04A, C03C, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+New medications: [P01B]
+
+Second visit:
+Original diagnoses: [@Aortic valve disorders@, @Chronic systolic heart failure@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Malignant neoplasm of bladder, part unspecified@, @Unspecified essential hypertension@, @Mitral valve disorders@, @Anemia, unspecified@, @Angiodysplasia of stomach and duodenum without mention of hemorrhage@, @Other left bundle branch block@, @Nonspecific abnormal electrocardiogram [ECG] [EKG]@, @Cardiac rhythm regulators causing adverse effects in therapeutic use@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@, @Other postprocedural status@, @Cataract extraction status@]
+New diagnoses: [@Sicca syndrome@]
+Original procedures: [@Open and other replacement of aortic valve with tissue graft@, @(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+New procedures: []
+Original medications: [M04A, S01E, H04A, N07A, A03F, C01D, C01B, A02A, C02D, J01D, C01C, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [P01B]
+
+Third visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Aortic valve disorders@, @Hyperosmolality and/or hypernatremia@, @Acute posthemorrhagic anemia@, @Pulmonary congestion and hypostasis@, @Heart disease, unspecified@, @Benign neoplasm of colon@, @Diverticulosis of colon (without mention of hemorrhage)@, @Unspecified essential hypertension@, @Other left bundle branch block@, @Gout, unspecified@, @Pure hypercholesterolemia@]
+New diagnoses: [@Raynaud's syndrome@]
+Original procedures: [@Endoscopic polypectomy of large intestine@, @Closed [endoscopic] biopsy of large intestine@, @Non-invasive mechanical ventilation@]
+New procedures: []
+Original medications: [C09C, M04A, D04A, C03C, A12B, C07A, B05C, N02B, B01A, A02B]
+New medications: [P01B]
+---

@@ -1,0 +1,125 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D07A.
+- We also have a list of medical variables possibly associated with D07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Stomatitis and mucositis, unspecified@, @Takotsubo syndrome@, @Accidental fall from or out of building or other structure@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Other accident caused by striking against or being struck accidentally by objects or persons@, @Asthma, unspecified type, with status asthmaticus@, @Alcohol-induced persisting amnestic disorder@, @Open fracture of unspecified part of fibula with tibia@, @Glaucoma stage, unspecified@, @Unspecified congenital anomaly of heart@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Closure of laceration of lung@, @Therapeutic photopheresis@, @Other incision of perirenal or periureteral tissue@, @Debridement of open fracture site, tarsals and metatarsals@, @Biopsy of diaphragm@, @Allogeneic bone marrow transplant without purging@, @Excision of semilunar cartilage of knee@, @Revision of total knee replacement, tibial insert (liner)@, @Reconstruction of eyelid with skin flap or graft@].
+Medications: [A07E, L01A, R03A, R01B, R03D, P02B, R01A, L01D, L01C, P01A, L01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #23719:
+First visit
+Diagnoses: [@Malignant neoplasm of rectum@, @Mechanical complication of colostomy and enterostomy@, @Atrial fibrillation@, @Paralysis agitans@, @Unspecified essential hypertension@, @Unspecified glaucoma@]
+Procedures: [@Exteriorization of large intestine@, @Other revision of stoma of large intestine@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of rectum@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [N04B, D10A, S01E, A07E, C02D, N01A, N05C, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Pneumonia, organism unspecified@, @Malignant neoplasm of rectum@, @Hyperosmolality and/or hypernatremia@, @Acute respiratory failure@, @Acidosis@, @Atrial fibrillation@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [D10A, S01E, A04A, N05B, R01A, A10A, R03A, N02A, A12B, N02B, A12C]
+
+Patient #10725:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute on chronic diastolic heart failure@, @Systemic sclerosis@, @Acute kidney failure with lesion of tubular necrosis@, @Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Other and unspecified coagulation defects@, @Rash and other nonspecific skin eruption@]
+Procedures: [@Control of epistaxis by anterior nasal packing@, @Non-invasive mechanical ventilation@, @Spinal tap@]
+Medications: [C09C, A03F, C08C, H03A, D04A, J01C, J01D, N03A, R01A, J01M, A10A, N06A, N05C, R03A, C10A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #28082:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Pneumonia, organism unspecified@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Malignant neoplasm of bronchus and lung, unspecified@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Candidiasis of mouth@, @Other specified intestinal malabsorption@, @Body Mass Index less than 19, adult@, @Other convulsions@, @Atrial fibrillation@]
+Procedures: [@Interruption of the vena cava@, @Other radiotherapeutic procedure@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [C05A, R05C, J01D, N03A, R01A, N05C, R03A, A07A, A12B, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Other specified intestinal malabsorption@, @Other ascites@, @Urinary tract infection, site not specified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Malignant neoplasm of bronchus and lung, unspecified@, @Bacteremia@, @Atrial fibrillation@, @Other iatrogenic hypotension@, @Congestive heart failure, unspecified@, @Family history of malignant neoplasm of breast@, @Family history of ischemic heart disease@, @Tobacco use disorder@]
+Procedures: [@Other small-to-large intestinal anastomosis@, @Open biopsy of small intestine@, @Other lysis of peritoneal adhesions@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [D06A, C05A, J01E, D04A, C01C, R01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #23719:
+During the first visit, this patient was primarily dealing with a malignant neoplasm of the rectum, which led to complications requiring surgical interventions like stoma revision and mechanical ventilation. They also had atrial fibrillation and hypertension, which were managed alongside their cancer treatment. In the second visit, the patient's condition worsened, with septicemia and acute kidney failure complicating their cancer treatment. Respiratory failure and acidosis were also present, necessitating intensive care measures like endotracheal intubation and mechanical ventilation. The patient’s complex and severe conditions, particularly the cancer and its complications, were the focus of their treatment.
+
+Patient #10725:
+This patient presented with pneumonia and acute heart failure, complicated by systemic sclerosis and diabetes with multiple organ manifestations. The diabetes affected their kidneys, nerves, and eyes, requiring a comprehensive management approach. They also had coagulation issues and skin eruptions. The treatment involved managing respiratory issues and heart failure, along with addressing the systemic effects of diabetes and sclerosis. The patient's conditions were chronic and multifaceted, with a focus on stabilizing heart and kidney functions.
+
+Patient #28082:
+Initially, this patient was dealing with multiple secondary malignant neoplasms affecting the brain, spinal cord, and lymph nodes, alongside primary lung cancer. They also had a venous embolism and oral candidiasis, with a low body mass index indicating potential malnutrition. The treatment involved managing cancer and its complications, including respiratory support. In the second visit, the patient faced intestinal obstructions and infections related to medical devices, alongside ongoing cancer management. The presence of ascites and hypotension indicated a deteriorating condition, requiring nutritional support and infection control.
+
+2. Selection of the Most Suitable Patient:
+Patient #28082 is the most suitable candidate for receiving D07A. The patient has a complex oncological history with multiple malignancies and associated complications that could potentially benefit from the anti-inflammatory and immunosuppressive effects of D07A. Additionally, the presence of infections and inflammatory reactions suggests a potential therapeutic role for D07A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #28082:
+First visit:
+Original diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Pneumonia, organism unspecified@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Malignant neoplasm of bronchus and lung, unspecified@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Candidiasis of mouth@, @Other specified intestinal malabsorption@, @Body Mass Index less than 19, adult@, @Other convulsions@, @Atrial fibrillation@]
+New diagnoses: [@Stomatitis and mucositis, unspecified@]
+Original procedures: [@Interruption of the vena cava@, @Other radiotherapeutic procedure@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [C05A, R05C, J01D, N03A, R01A, N05C, R03A, A07A, A12B, A01A, A12C, B01A, A06A, A02B]
+New medications: [D07A, L01A]
+
+Second visit:
+Original diagnoses: [@Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Other specified intestinal malabsorption@, @Other ascites@, @Urinary tract infection, site not specified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Malignant neoplasm of bronchus and lung, unspecified@, @Bacteremia@, @Atrial fibrillation@, @Other iatrogenic hypotension@, @Congestive heart failure, unspecified@, @Family history of malignant neoplasm of breast@, @Family history of ischemic heart disease@, @Tobacco use disorder@]
+New diagnoses: [@Takotsubo syndrome@]
+Original procedures: [@Other small-to-large intestinal anastomosis@, @Open biopsy of small intestine@, @Other lysis of peritoneal adhesions@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Biopsy of diaphragm@]
+Original medications: [D06A, C05A, J01E, D04A, C01C, R01A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, B01A, A06A, A02B]
+New medications: [D07A, L01B]
+---

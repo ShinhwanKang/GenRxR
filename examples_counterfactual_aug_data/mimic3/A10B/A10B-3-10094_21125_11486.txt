@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A10B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A10B.
+- We also have a list of medical variables possibly associated with A10B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Allergic rhinitis, cause unspecified@, @Rheumatic aortic stenosis@, @Accidents occurring in public building@, @Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Secondary and unspecified malignant neoplasm of intrapelvic lymph nodes@, @Motor vehicle traffic accident of unspecified nature injuring driver of motor vehicle other than motorcycle@, @Secondary and unspecified malignant neoplasm of lymph nodes of inguinal region and lower limb@, @Flail chest@, @Malignant neoplasm of pancreas, part unspecified@, @Thoracic or lumbosacral neuritis or radiculitis, unspecified@].
+Procedures: [@Other excision of vessels, abdominal veins@, @Excision of cyst of epididymis@, @Other repair or plastic operations on bone, tarsals and metatarsals@, @Achillotenotomy@, @Stretching of foreskin@, @Monitoring of coronary blood flow@, @Other repair of rectum@, @Other partial excision of thymus@, @Pedicle or flap graft, not otherwise specified@, @Other operations on joint structures@].
+Medications: [P02B, N07A, C10A, C09A, L02B, C07A, A10A, C03C, C01D, N02B, M01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10094:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonitis due to inhalation of food or vomitus@, @Congestive heart failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Hyperosmolality and/or hypernatremia@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [J01E, H03A, A02A, J01C, N05A, C01C, R01A, A10A, R03A, A07A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Benign neoplasm of pituitary gland and craniopharyngeal duct@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Panhypopituitarism@, @Diseases of tricuspid valve@, @Congestive heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Pressure ulcer, ankle@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@]
+Medications: [J01F, H03A, A07E, A02A, J01C, N05A, C01C, R01A, J01M, A10A, R03A, A07A, C03C, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #21125:
+First visit
+Diagnoses: [@Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of kidney@, @Other convulsions@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@, @Acidosis@, @Personal history of malignant neoplasm of kidney@, @Dermatitis due to drugs and medicines taken internally@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Diarrhea@, @Other iatrogenic hypotension@, @Other specified cardiac dysrhythmias@, @Other hamartoses, not elsewhere classified@]
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Infusion of vasopressor agent@]
+Medications: [A03B, C01E, H03A, B02B, D04A, J01D, N05A, N03A, C01C, N05B, A07A, A12A, N02A, A12B, B05C, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Neoplasm of uncertain behavior of brain and spinal cord@, @Other convulsions@, @Secondary malignant neoplasm of other parts of nervous system@, @Malignant neoplasm of liver, secondary@, @Other hamartoses, not elsewhere classified@, @Personal history of malignant neoplasm of kidney@, @Presence of cerebrospinal fluid drainage device@, @Postsurgical hypothyroidism@]
+Procedures: [@Other craniotomy@, @Other radiotherapeutic procedure@]
+Medications: [D06A, H03A, C02D, N03A, N01A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11486:
+First visit
+Diagnoses: [@Tachycardia, unspecified@, @End stage renal disease@, @Secondary malignant neoplasm of bone and bone marrow@, @Malignant neoplasm of middle lobe, bronchus or lung@, @Chronic systolic heart failure@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Alkalosis@, @Pneumonia, organism unspecified@, @Tachypnea@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other emphysema@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@, @Chest pain, unspecified@, @Anemia in chronic kidney disease@, @Atrial fibrillation@]
+Procedures: [@Transfusion of packed cells@, @Hemodialysis@]
+Medications: [V03A, R05C, B02B, C01B, N05A, N05B, R01A, R03A, C10A, N02A, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Rheumatic heart failure (congestive)@, @Acute respiratory failure@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Mitral valve insufficiency and aortic valve insufficiency@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Procedure on two vessels@, @Insertion of three vascular stents@, @Combined right and left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Hemodialysis@]
+Medications: [A11C, N07B, A03B, V03A, C08C, C09A, N05B, N01A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Malignant neoplasm of other parts of bronchus or lung@, @Secondary malignant neoplasm of bone and bone marrow@, @Pathologic fracture of vertebrae@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Systolic heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Chronic hepatitis C without mention of hepatic coma@, @Congestive heart failure, unspecified@, @Other thalassemia@, @Coronary atherosclerosis of native coronary artery@, @Aortocoronary bypass status@]
+Procedures: [@Biopsy of bone, other bones@, @Percutaneous vertebroplasty@, @Injection or infusion of cancer chemotherapeutic substance@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Hemodialysis@]
+Medications: [L01C, V03A, R05C, C08C, C01D, B02B, C01B, N05A, N03A, C09A, N05B, R01A, J01M, N01A, R03A, C10A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A10B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A10B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A10B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A10B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10094:**
+During the first visit, this patient presented with severe infections, including septicemia and pneumonia, alongside chronic conditions like diabetes and hypothyroidism. The treatment involved venous catheterization and a range of medications addressing infections, heart failure, and diabetes. In the second visit, the patient continued to experience heart failure and diabetes, with additional complications such as acute kidney failure and benign pituitary neoplasm. The treatment was similar, with the addition of vasopressor agents to manage blood pressure.
+
+**Patient #21125:**
+This patient has a complex oncological history, with secondary liver and kidney malignancies and a history of kidney cancer. The first visit involved managing acute kidney failure and convulsions, with treatments including high-dose interleukin-2 and vasopressors. The second visit focused on neurological issues related to brain neoplasms, with continued cancer management and hypothyroidism treatment. The procedures included craniotomy and radiotherapy.
+
+**Patient #11486:**
+The first visit for this patient involved managing end-stage renal disease and heart failure, alongside lung cancer and hypertension-related kidney disease. Treatments included hemodialysis and transfusions. In the second visit, the focus shifted to acute respiratory failure and heart valve issues, with extensive cardiac procedures performed. The third visit continued to address cancer and heart failure, with additional complications like vertebral fractures and hepatitis C, requiring chemotherapy and vertebroplasty.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10094** is the most plausible candidate for receiving A10B. This patient has type II diabetes, a primary condition for which A10B, an antidiabetic medication, is typically prescribed. The presence of diabetes without complications suggests that introducing A10B could be beneficial in managing their glucose levels more effectively.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10094:
+First visit:
+Original diagnoses: [@Unspecified septicemia@, @Pneumonitis due to inhalation of food or vomitus@, @Congestive heart failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Hyperosmolality and/or hypernatremia@, @Severe sepsis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified acquired hypothyroidism@]
+New diagnoses: [@Unspecified septicemia@, @Pneumonitis due to inhalation of food or vomitus@, @Congestive heart failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Hyperosmolality and/or hypernatremia@, @Severe sepsis@, @Diabetes mellitus with improved control@, @Unspecified acquired hypothyroidism@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: [@Venous catheterization, not elsewhere classified@]
+Original medications: [J01E, H03A, A02A, J01C, N05A, C01C, R01A, A10A, R03A, A07A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A10B, J01E, H03A, A02A, J01C, N05A, C01C, R01A, R03A, A07A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Benign neoplasm of pituitary gland and craniopharyngeal duct@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Panhypopituitarism@, @Diseases of tricuspid valve@, @Congestive heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Pressure ulcer, ankle@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified acquired hypothyroidism@]
+New diagnoses: [@Benign neoplasm of pituitary gland and craniopharyngeal duct@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Panhypopituitarism@, @Diseases of tricuspid valve@, @Congestive heart failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Pressure ulcer, ankle@, @Diabetes mellitus with improved control@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified acquired hypothyroidism@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@]
+New procedures: [@Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@]
+Original medications: [J01F, H03A, A07E, A02A, J01C, N05A, C01C, R01A, J01M, A10A, R03A, A07A, C03C, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [A10B, J01F, H03A, A07E, A02A, J01C, N05A, C01C, R01A, J01M, R03A, A07A, C03C, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+---

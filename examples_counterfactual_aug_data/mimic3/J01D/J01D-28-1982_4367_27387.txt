@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01D.
+- We also have a list of medical variables possibly associated with J01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Macroglobulinemia@, @Cystitis, unspecified@, @Meningitis due to unspecified bacterium@, @Antineoplastic chemotherapy induced anemia@, @Closed fracture of fifth cervical vertebra@, @Traumatic compartment syndrome of lower extremity@, @Personal history of malignant neoplasm of other female genital organs@, @Fracture of calcaneus, closed@, @Lyme Disease@, @Acute pain due to trauma@].
+Procedures: [@Transplant from live related donor@, @Intracranial pressure monitoring@, @Sinogram of abdominal wall@, @Refusion of dorsal and dorsolumbar spine, posterior column, posterior technique@, @Refusion of other cervical spine, anterior column, anterior technique@, @Other diagnostic procedures on lung or bronchus@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Reconstruction of trachea and construction of artificial larynx@, @Endoscopic retrograde pancreatography [ERP]@, @Biopsy of joint structure, other specified sites@].
+Medications: [M01C, V04C, A12C, J01A, A06A, C03X, J01G, J02A, A07A, H04A, J01X].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #1982:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute kidney failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Acute posthemorrhagic anemia@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Acute respiratory failure@, @Severe sepsis@, @Unspecified essential hypertension@, @Gout, unspecified@, @Personal history of malignant melanoma of skin@, @Personal history of malignant neoplasm of esophagus@]
+Procedures: [@Other endoscopy of small intestine@, @Endoscopic control of gastric or duodenal bleeding@, @Transfusion of other serum@, @Transfusion of packed cells@, @Infusion of vasopressor agent@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [C05A, V03A, B02B, D04A, N05B, N01A, N06A, N05C, A12A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute and chronic respiratory failure@, @Septic shock@, @Defibrination syndrome@, @Acute kidney failure with lesion of tubular necrosis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Secondary malignant neoplasm of other specified sites@, @Cardiac arrest@, @Paralytic ileus@, @Other convulsions@, @Secondary malignant neoplasm of bone and bone marrow@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Subendocardial infarction, initial episode of care@, @Pneumonitis due to inhalation of food or vomitus@, @Secondary and unspecified malignant neoplasm of lymph nodes of inguinal region and lower limb@, @Personal history of malignant neoplasm of esophagus@, @Personal history of other malignant neoplasm of skin@, @Personal history of malignant melanoma of skin@, @Hypercalcemia@]
+Procedures: [@Closed [percutaneous] [needle] biopsy of intra-abdominal mass@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@, @Spinal tap@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Transfusion of coagulation factors@, @Transfusion of other serum@]
+Medications: [H05B, M04A, A03F, B03B, C02D, C09A, C01C, R01A, N01A, N06A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #4367:
+First visit
+Diagnoses: [@Other complications due to heart valve prosthesis@, @Retention of urine, unspecified@, @Unspecified fall@, @Subdural hemorrhage@, @Abnormal coagulation profile@, @Long-term (current) use of anticoagulants@, @Heart valve replaced by other means@, @Mononeuritis of unspecified site@, @Unspecified essential hypertension@, @Thoracic aneurysm without mention of rupture@]
+Procedures: [@Other cranial puncture@, @Transfusion of other serum@]
+Medications: [M03B, R06A, R05D, M01A, B02B, D04A, A02A, C02D, N05A, N03A, N06A, N05C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Thoracic aneurysm without mention of rupture@, @Unspecified pleural effusion@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anemia, unspecified@, @Heart valve replaced by other means@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous intra-arterial blood gas monitoring@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Transfusion of packed cells@, @Thoracentesis@, @Venous catheterization, not elsewhere classified@]
+Medications: [M01A, A03B, C01E, N07A, A03F, C01D, A04A, C01B, A02A, N05A, C09A, C01C, N05B, J01M, N01A, A10A, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #27387:
+First visit
+Diagnoses: [@Malignant neoplasm of other parts of brain@, @Encephalopathy, unspecified@, @Hemiplegia, unspecified, affecting unspecified side@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Personal history of irradiation, presenting hazards to health@, @Long-term (current) use of anticoagulants@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@]
+Medications: [J01E, R05C, B03B, A04A, C02D, N03A, N06A, A07A, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of temporal lobe@, @Epilepsy, unspecified, without mention of intractable epilepsy@]
+Procedures: [@Closed [percutaneous] [needle] biopsy of brain@, @Other immobilization, pressure, and attention to wound@]
+Medications: [N03A, N01A, A07A, N02A, A12B, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. **Summaries of Each Patient:**
+
+   - **Patient #1982:**
+     During the first visit, this patient experienced severe infections and complications, including septicemia and septic shock, leading to acute kidney failure and respiratory distress. Treatments involved intensive procedures like mechanical ventilation and vasopressor infusions. The second visit saw a continuation of severe conditions, with added complications like defibrination syndrome and cardiac arrest. The patient also had a history of various malignancies. The focus on managing infections and severe systemic responses suggests a potential benefit from antibiotics like J01D, especially given the recurrent septicemia.
+
+   - **Patient #4367:**
+     Initially, this patient dealt with complications from heart valve prosthesis, including subdural hemorrhage and coagulation issues, likely due to anticoagulant use. The second visit focused on cardiovascular issues, including thoracic aneurysm and atrial fibrillation, with procedures like heart catheterization and transfusions. The primary concern here is cardiovascular management rather than infection, making J01D less immediately relevant unless an infection risk arises.
+
+   - **Patient #27387:**
+     This patient had a history of brain malignancies and neurological issues, including epilepsy and hemiplegia. The first visit involved brain lesion treatments, while the second focused on managing epilepsy and monitoring brain conditions. The primary concerns are neurological and oncological, with no direct indication for antibiotic use like J01D unless an infection risk is identified.
+
+2. **Selection of the Most Suitable Patient:**
+
+   - **Patient #1982** is the most plausible candidate for receiving J01D. The patient's recurrent severe infections, including septicemia and septic shock, indicate a potential benefit from antibiotic treatment. The presence of acute systemic responses and a history of malignancies further supports the need for robust infection management, aligning with the use of J01D.
+
+3. **Generate Counterfactual Data for the Selected Patient:**
+
+   ---
+   Counterfactual Data for Patient #1982:
+   First visit:
+   Original diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute kidney failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Acute posthemorrhagic anemia@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Acute respiratory failure@, @Severe sepsis@, @Unspecified essential hypertension@, @Gout, unspecified@, @Personal history of malignant melanoma of skin@, @Personal history of malignant neoplasm of esophagus@]
+   New diagnoses: [@Cystitis, unspecified@]
+   Original procedures: [@Other endoscopy of small intestine@, @Endoscopic control of gastric or duodenal bleeding@, @Transfusion of other serum@, @Transfusion of packed cells@, @Infusion of vasopressor agent@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+   New procedures: [@Intracranial pressure monitoring@]
+   Original medications: [C05A, V03A, B02B, D04A, N05B, N01A, N06A, N05C, A12A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+   New medications: [J01D, J01A]
+   
+   Second visit:
+   Original diagnoses: [@Unspecified septicemia@, @Acute and chronic respiratory failure@, @Septic shock@, @Defibrination syndrome@, @Acute kidney failure with lesion of tubular necrosis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Secondary malignant neoplasm of other specified sites@, @Cardiac arrest@, @Paralytic ileus@, @Other convulsions@, @Secondary malignant neoplasm of bone and bone marrow@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Subendocardial infarction, initial episode of care@, @Pneumonitis due to inhalation of food or vomitus@, @Secondary and unspecified malignant neoplasm of lymph nodes of inguinal region and lower limb@, @Personal history of malignant neoplasm of esophagus@, @Personal history of other malignant neoplasm of skin@, @Personal history of malignant melanoma of skin@, @Hypercalcemia@]
+   New diagnoses: [@Meningitis due to unspecified bacterium@]
+   Original procedures: [@Closed [percutaneous] [needle] biopsy of intra-abdominal mass@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@, @Spinal tap@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Transfusion of coagulation factors@, @Transfusion of other serum@]
+   New procedures: [@Endoscopic retrograde pancreatography [ERP]@]
+   Original medications: [H05B, M04A, A03F, B03B, C02D, C09A, C01C, R01A, N01A, N06A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+   New medications: [J01D, J01G]
+   ---

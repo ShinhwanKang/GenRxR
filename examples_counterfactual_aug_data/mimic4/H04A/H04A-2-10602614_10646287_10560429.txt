@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (H04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed H04A.
+- We also have a list of medical variables possibly associated with H04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Peripheral autonomic neuropathy in disorders classified elsewhere@, @Contusion of lung without mention of open wound into thorax@, @Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Bipolar I disorder, most recent episode (or current) manic, unspecified@, @Long-term (current) use of insulin@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Subarachnoid hemorrhage@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Insulins and antidiabetic agents causing adverse effects in therapeutic use@, @Acute respiratory failure following trauma and surgery@].
+Procedures: [@Endovascular replacement of aortic valve@, @Bypass Coronary Artery, One Artery from Left Internal Mammary with Autologous Venous Tissue, Open Approach@, @Control Bleeding in Mediastinum, Open Approach@, @Other diagnostic procedures on lung or bronchus@, @Transcatheter embolization for gastric or duodenal bleeding@, @Other partial pancreatectomy@, @Other arthrotomy, shoulder@, @Total hepatectomy@, @Incision of vessel, lower limb veins@, @Other repair of heart and pericardium@].
+Medications: [B05C, A10A, C09X, J01A, A10B, B01A, N07A, M03A, A01A, C10A, C01D].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10602614:
+First visit
+Diagnoses: [@Collapsed vertebra, not elsewhere classified, thoracic region, initial encounter for fracture@, @Other seizures@, @Acidosis@, @Age-related osteoporosis without current pathological fracture@, @Anxiety disorder, unspecified@, @Physical restraint status@, @Contact with and (suspected) exposure to COVID-19@]
+Procedures: [@Respiratory Ventilation, Less than 24 Consecutive Hours@, @Drainage of Spinal Canal, Percutaneous Approach, Diagnostic@, @Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening Endoscopic@]
+Medications: [A11D, M01A, B03B, N01A, N05A, A12B, A07A, A12A, A01A, B05C, A12C, A06A]
+Second visit
+Diagnoses: [@Other seizures@, @Anxiety disorder, unspecified@, @Depression, unspecified@, @Nicotine dependence, unspecified, uncomplicated@, @Low back pain, unspecified@, @Post-traumatic stress disorder, unspecified@, @Contact with and (suspected) exposure to COVID-19@]
+Procedures: [@Drainage of Spinal Canal, Percutaneous Approach, Diagnostic@]
+Medications: [N05B, A12C, A06A]
+
+Patient #10646287:
+First visit
+Diagnoses: [@Hydronephrosis@, @Atrial fibrillation@, @Calculus of kidney@, @Knee joint replacement@, @Hip joint replacement@, @Personal history, urinary (tract) infection@, @Personal history of pathologic fracture@, @Other diseases of lung, not elsewhere classified@]
+Procedures: [@Biopsy of bone, other bones@, @Central venous catheter placement with guidance@]
+Medications: [C01B, A12B, J01D, A07A, N02A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Sepsis due to Escherichia coli [E. coli]@, @Pyonephrosis@, @Acquired coagulation factor deficiency@, @Hypo-osmolality and hyponatremia@, @Acute kidney failure, unspecified@, @Iron deficiency anemia, unspecified@, @Other specified abnormal findings of blood chemistry@, @Dysphagia, unspecified@, @Other specified soft tissue disorders@, @Scoliosis, unspecified@, @Hypoxemia@, @Presence of cardiac pacemaker@, @Presence of artificial knee joint, bilateral@, @Presence of left artificial hip joint@]
+Procedures: [@Drainage of Right Kidney Pelvis with Drainage Device, Percutaneous Approach@]
+Medications: [J01M, A12A, A12C, A06A]
+Third visit
+Diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, pelvic region and thigh@, @Aseptic necrosis of head and neck of femur@, @Anemia, unspecified@]
+Procedures: [@Total hip replacement@, @Hip bearing surface, metal-on-polyethylene@]
+Medications: [G02C, A04A, A07A, A02A, A12A, A02B, N02A, N02B, B01A, A06A]
+
+Patient #10560429:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Body mass index [BMI] 19.9 or less, adult@, @Contact with and (suspected) exposure to other viral communicable diseases@, @Dysphagia, oropharyngeal phase@, @Long term (current) use of antithrombotics/antiplatelets@, @Personal history of malignant neoplasm of prostate@, @Cerebral atherosclerosis@, @Anemia in neoplastic disease@, @Other nonspecific abnormal finding of lung field@]
+Procedures: [@Excision of Right Lobe Liver, Percutaneous Approach, Diagnostic@]
+Medications: [J01D, A01A, A12C]
+Second visit
+Diagnoses: [@Antineoplastic chemotherapy induced pancytopenia@, @Unspecified severe protein-calorie malnutrition@, @Acute posthemorrhagic anemia@, @Body mass index [BMI] 19.9 or less, adult@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Delirium due to known physiological condition@, @Cachexia@, @Hypothyroidism, unspecified@, @Constipation, unspecified@, @Contact with and (suspected) exposure to COVID-19@, @Personal history of nicotine dependence@, @Personal history of malignant neoplasm of prostate@, @Other artificial openings of urinary tract status@]
+Procedures: [@Extirpation of Matter from Bladder, Via Natural or Artificial Opening Endoscopic@, @Change Drainage Device in Kidney, External Approach@]
+Medications: [A12C]
+Third visit
+Diagnoses: [@Pyonephrosis@, @Unspecified severe protein-calorie malnutrition@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Other specified pleural conditions@, @Body mass index [BMI] 19.9 or less, adult@, @Pleural effusion, not elsewhere classified@, @Klebsiella pneumoniae [K. pneumoniae] as the cause of diseases classified elsewhere@, @Anemia in neoplastic disease@, @Neoplasm related pain (acute) (chronic)@, @Deficiency of other specified B group vitamins@, @Contact with and (suspected) exposure to COVID-19@, @Personal history of nicotine dependence@, @Personal history of malignant neoplasm of prostate@, @Peripheral vascular angioplasty status with implants and grafts@]
+Procedures: [@Drainage of Right Kidney with Drainage Device, Percutaneous Approach@]
+Medications: [A12A, N02A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing H04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving H04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received H04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [H04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10602614:**
+During the first visit, this patient experienced a collapsed vertebra and seizures, accompanied by anxiety and acidosis. They required respiratory support and spinal drainage. Medications included vitamins, pain management, and anxiety treatments. In the second visit, the focus shifted to mental health issues like depression and PTSD, with continued anxiety and seizure management. The treatments were less invasive, focusing on medication adjustments.
+
+**Patient #10646287:**
+Initially, this patient dealt with kidney and heart issues, including hydronephrosis and atrial fibrillation, necessitating joint replacements and bone biopsies. Medications addressed heart conditions and pain. The second visit was marked by severe infections and kidney failure, requiring drainage procedures and antibiotics. In the third visit, joint issues persisted, leading to hip replacement surgery, with ongoing anemia treatment.
+
+**Patient #10560429:**
+This patient faced complex cancer-related conditions, including liver metastases and anemia, with a history of prostate cancer. Initial treatments involved liver excision and nutritional support. The second visit highlighted chemotherapy complications and malnutrition, requiring bladder procedures and nutritional management. The third visit focused on infections and pleural conditions, with continued cancer and anemia management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10646287** is the most plausible candidate for receiving H04A. This patient has a history of heart and kidney issues, including atrial fibrillation and acute kidney failure, which could potentially benefit from the metabolic effects of H04A. The presence of anemia and joint replacements further supports the need for a medication that could improve systemic health.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10646287:
+
+First visit:
+Original diagnoses: [@Hydronephrosis@, @Atrial fibrillation@, @Calculus of kidney@, @Knee joint replacement@, @Hip joint replacement@, @Personal history, urinary (tract) infection@, @Personal history of pathologic fracture@, @Other diseases of lung, not elsewhere classified@]
+New diagnoses: [@Long-term (current) use of insulin@]
+Original procedures: [@Biopsy of bone, other bones@, @Central venous catheter placement with guidance@]
+New procedures: [@Other diagnostic procedures on lung or bronchus@]
+Original medications: [C01B, A12B, J01D, A07A, N02A, A12C, N02B, B01A, A06A]
+New medications: [H04A, A10A]
+
+Second visit:
+Original diagnoses: [@Sepsis due to Escherichia coli [E. coli]@, @Pyonephrosis@, @Acquired coagulation factor deficiency@, @Hypo-osmolality and hyponatremia@, @Acute kidney failure, unspecified@, @Iron deficiency anemia, unspecified@, @Other specified abnormal findings of blood chemistry@, @Dysphagia, unspecified@, @Other specified soft tissue disorders@, @Scoliosis, unspecified@, @Hypoxemia@, @Presence of cardiac pacemaker@, @Presence of artificial knee joint, bilateral@, @Presence of left artificial hip joint@]
+New diagnoses: [@Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@]
+Original procedures: [@Drainage of Right Kidney Pelvis with Drainage Device, Percutaneous Approach@]
+New procedures: [@Endovascular replacement of aortic valve@]
+Original medications: [J01M, A12A, A12C, A06A]
+New medications: [H04A, A10B]
+
+Third visit:
+Original diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, pelvic region and thigh@, @Aseptic necrosis of head and neck of femur@, @Anemia, unspecified@]
+New diagnoses: [@Peripheral autonomic neuropathy in disorders classified elsewhere@]
+Original procedures: [@Total hip replacement@, @Hip bearing surface, metal-on-polyethylene@]
+New procedures: [@Other repair of heart and pericardium@]
+Original medications: [G02C, A04A, A07A, A02A, A12A, A02B, N02A, N02B, B01A, A06A]
+New medications: [H04A, B05C]
+---

@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R05C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R05C.
+- We also have a list of medical variables possibly associated with R05C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@, @Tracheoesophageal fistula@, @Family history of stroke (cerebrovascular)@, @Head injury, unspecified@, @Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Asthma, unspecified type, with status asthmaticus@, @Other stomatitis and mucositis (ulcerative)@, @Poisoning by antiallergic and antiemetic drugs@, @Unspecified congenital anomaly of heart@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@].
+Procedures: [@Closure of gastrostomy@, @Upper GI series@, @Biopsy of joint structure, other specified sites@, @Allogeneic bone marrow transplant without purging@, @Closed reduction of fracture without internal fixation, femur@, @Subtalar fusion@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@].
+Medications: [M01C, L01A, R05D, L01C, R01A, R03A, P01A, C03X, C03B, A06A, C03C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #1571:
+First visit
+Diagnoses: [@Spontaneous bacterial peritonitis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic airway obstruction, not elsewhere classified@, @Alcoholic cirrhosis of liver@, @Other and unspecified alcohol dependence, continuous@, @End stage renal disease@, @Mixed acid-base balance disorder@, @Intestinal infection due to Clostridium difficile@, @Nephritis and nephropathy, not specified as acute or chronic, with unspecified pathological lesion in kidney@, @Gout, unspecified@, @Leukocytosis, unspecified@, @Portal hypertension@, @Acute alcoholic hepatitis@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@]
+Procedures: [@Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@, @Percutaneous abdominal drainage@, @Hemodialysis@]
+Medications: [C03D, V03A, B03B, B02B, A04A, C01B, J01C, J01D, C01C, N05B, R01A, N05C, R03A, A07A, C03C, N02A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Sepsis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic kidney disease, Stage V@, @Chronic airway obstruction, not elsewhere classified@, @Alcoholic cirrhosis of liver@, @Alcohol abuse, unspecified@, @Gout, unspecified@, @Anemia in chronic kidney disease@]
+Procedures: [@Other incision of skin and subcutaneous tissue@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [N07B, N05B, R01A, J01M, N06A, R03A, A07A, N02B, A12C, B01A, A06A]
+
+Patient #24129:
+First visit
+Diagnoses: [@Other convulsions@, @Mechanical complication of colostomy and enterostomy@, @Systemic lupus erythematosus@, @Unspecified protein-calorie malnutrition@, @Pulmonary collapse@, @Urinary tract infection, site not specified@, @Orthostatic hypotension@, @Unspecified acquired hypothyroidism@, @Asthma, unspecified type, unspecified@, @Osteoporosis, unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@]
+Procedures: [@Insertion of endotracheal tube@, @Electroencephalogram@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [P01B, N07B, H03A, A07E, N05A, N03A, N06A, A07A, A12A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage, unspecified@, @Hyposmolality and/or hyponatremia@, @Systemic lupus erythematosus@, @Unspecified protein-calorie malnutrition@, @Urinary tract infection, site not specified@, @Iatrogenic pneumothorax@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Abnormal coagulation profile@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@]
+Medications: [G04B, C01E, D07A, H03A, A07E, D04A, J01D, N03A, N05B, N06A, N05C, N02A, C07A, B05C, A01A, N02B, A06A]
+Third visit
+Diagnoses: [@Hyperpotassemia@, @Systemic lupus erythematosus@, @Acute and chronic respiratory failure@, @Chronic obstructive asthma, unspecified@, @Bacteremia@, @Unspecified protein-calorie malnutrition@, @Urinary tract infection, site not specified@, @Hyposmolality and/or hyponatremia@, @Long-term (current) use of steroids@, @Intestinal bypass or anastomosis status@, @Osteoporosis, unspecified@, @Unspecified acquired hypothyroidism@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@, @Hypovolemia@, @Benzodiazepine-based tranquilizers causing adverse effects in therapeutic use@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Infusion of vasopressor agent@]
+Medications: [P01B, M01A, N07B, J01X, C01E, C05A, B03B, H03A, A07E, C01B, A02A, N05A, N03A, R01A, A10A, N06A, R03A, A07A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #27117:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Morbid obesity@, @Constipation, unspecified@, @Cardiomegaly@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@(Aorto)coronary bypass of one coronary artery@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@]
+Medications: [M01A, A03B, N07A, A03F, C01D, C09A, C01C, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute myocardial infarction of other lateral wall, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Procedure on two vessels@, @Insertion of two vascular stents@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [A03B, A04A, C09A, N05C, C10A, C07A, A01A, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R05C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R05C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R05C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R05C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #1571:**
+During the first visit, this patient presented with severe liver and kidney issues, including alcoholic cirrhosis and end-stage renal disease, accompanied by complications like portal hypertension and bacterial infections. Treatments included hemodialysis and abdominal drainage, indicating significant organ dysfunction. In the second visit, the patient continued to struggle with kidney disease and liver issues, with added complications of sepsis and anemia, necessitating further dialysis and infection management. The presence of chronic airway obstruction could potentially justify the use of R05C, which is often used for respiratory conditions.
+
+**Patient #24129:**
+This patient has a complex medical history dominated by systemic lupus erythematosus and associated complications like malnutrition and respiratory issues. The first visit involved mechanical ventilation and treatment for infections and convulsions. In the second visit, the patient dealt with anemia and pneumothorax, requiring catheterization and continued infection management. The third visit highlighted respiratory failure and asthma, alongside ongoing steroid use. The persistent respiratory issues and asthma might make R05C a relevant consideration for this patient.
+
+**Patient #27117:**
+The primary concerns for this patient are cardiovascular, including coronary artery disease and hypertension, with a history of myocardial infarction and obesity. The first visit involved significant cardiac interventions like bypass surgery and angiography. The second visit focused on managing an acute myocardial infarction with stenting procedures. Given the cardiovascular focus, R05C, which is typically used for respiratory conditions, seems less applicable here.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #24129** is the most plausible candidate for receiving R05C. This patient has a history of asthma and respiratory failure, conditions for which R05C could be beneficial. The presence of chronic respiratory issues and asthma aligns well with the therapeutic use of R05C.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #24129:
+First visit:
+Original diagnoses: [@Other convulsions@, @Mechanical complication of colostomy and enterostomy@, @Systemic lupus erythematosus@, @Unspecified protein-calorie malnutrition@, @Pulmonary collapse@, @Urinary tract infection, site not specified@, @Orthostatic hypotension@, @Unspecified acquired hypothyroidism@, @Asthma, unspecified type, unspecified@, @Osteoporosis, unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Insertion of endotracheal tube@, @Electroencephalogram@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: []
+Original medications: [P01B, N07B, H03A, A07E, N05A, N03A, N06A, A07A, A12A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R05C]
+
+Second visit:
+Original diagnoses: [@Hemorrhage, unspecified@, @Hyposmolality and/or hyponatremia@, @Systemic lupus erythematosus@, @Unspecified protein-calorie malnutrition@, @Urinary tract infection, site not specified@, @Iatrogenic pneumothorax@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Abnormal coagulation profile@]
+New diagnoses: []
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@]
+New procedures: []
+Original medications: [G04B, C01E, D07A, H03A, A07E, D04A, J01D, N03A, N05B, N06A, N05C, N02A, C07A, B05C, A01A, N02B, A06A]
+New medications: [R05C]
+
+Third visit:
+Original diagnoses: [@Hyperpotassemia@, @Systemic lupus erythematosus@, @Acute and chronic respiratory failure@, @Chronic obstructive asthma, unspecified@, @Bacteremia@, @Unspecified protein-calorie malnutrition@, @Urinary tract infection, site not specified@, @Hyposmolality and/or hyponatremia@, @Long-term (current) use of steroids@, @Intestinal bypass or anastomosis status@, @Osteoporosis, unspecified@, @Unspecified acquired hypothyroidism@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@, @Hypovolemia@, @Benzodiazepine-based tranquilizers causing adverse effects in therapeutic use@]
+New diagnoses: []
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Infusion of vasopressor agent@]
+New procedures: []
+Original medications: [P01B, M01A, N07B, J01X, C01E, C05A, B03B, H03A, A07E, C01B, A02A, N05A, N03A, R01A, A10A, N06A, R03A, A07A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R05C]
+---

@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03D.
+- We also have a list of medical variables possibly associated with C03D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic hepatitis C with hepatic coma@, @Psoriatic arthropathy@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Portal hypertension@, @Alcoholic cirrhosis of liver@, @Spontaneous bacterial peritonitis@, @Pain in left leg@, @Cirrhosis of liver without mention of alcohol@, @Other ascites@, @Awaiting organ transplant status@].
+Procedures: [@Local excision of lesion or tissue of bone, tibia and fibula@, @Assistance with Cardiac Output using Other Pump, Continuous@, @Ultrasonography of Pericardium, Transesophageal@, @Revision of hip replacement, acetabular component@, @Destruction of Liver, Percutaneous Approach@, @Repair Atrial Septum, Open Approach@, @Drainage of Stomach, Percutaneous Approach, Diagnostic@, @Hip bearing surface, metal-on-metal@, @Performance of Cardiac Output, Continuous, Automated@, @Drainage of Bilateral Fallopian Tubes, Percutaneous Approach@].
+Medications: [C09X, C03X, C03C, H01C, C01A, C03B, B02B, G03C, B03A, B03B, A07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10078762:
+First visit
+Diagnoses: [@Other pancytopenia@, @Pleural effusion, not elsewhere classified@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Long term (current) use of aspirin@, @Disorder of kidney and ureter, unspecified@, @Do not resuscitate@, @Essential tremor@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic kidney disease, stage 3 (moderate)@]
+Procedures: [@Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Approach@]
+Medications: [C03C, A01A, A02B, B01A]
+
+Patient #10269361:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Compression of vein@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Thoracic aneurysm without mention of rupture@, @Depressive disorder, not elsewhere classified@, @Personal history of malignant neoplasm of large intestine@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Procedure on single vessel@, @Aortography@, @Arteriography of femoral and other lower extremity arteries@]
+Medications: [S01E, A03B, A10B, D11A, C09A, H04A, C10A, N06A, A02A, A01A, B05C, N02B, B01A]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Other complications due to other vascular device, implant, and graft@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Unspecified essential hypertension@, @Long-term (current) use of insulin@, @Personal history of malignant neoplasm of large intestine@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Intestinal bypass or anastomosis status@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Procedure on single vessel@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@, @Procedure on two vessels@]
+Medications: [D10A, A03B, R05C, J01E, R01A, J01C, C08C, J01M, C09A, R03A, H04A, A12B, C03C, C10A, N06A, A10A, A07A, C07A, A01A, N02A, B05C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with ulceration@, @Ulcer of heel and midfoot@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Amputation of ankle through malleoli of tibia and fibula@, @Other amputation below knee@, @Central venous catheter placement with guidance@]
+Medications: [C08C, J01M, C09A, D04A, N05A, H04A, A12B, C03C, C10A, A04A, N06A, A07A, A02A, C07A, A12A, A01A, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10043039:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Essential (primary) hypertension@, @Major depressive disorder, single episode, unspecified@, @Anxiety disorder, unspecified@, @Alcohol dependence, in remission@, @Personal history of nicotine dependence@, @Diplopia@, @Other staphylococcus as the cause of diseases classified elsewhere@]
+Procedures: [@Drainage of Spinal Canal, Percutaneous Approach, Diagnostic@]
+Medications: [N06A, A10A, A01A, B05C, A12C, N02B]
+Second visit
+Diagnoses: [@Essential (primary) hypertension@, @Anxiety disorder, unspecified@, @Syncope and collapse@, @Alcohol abuse, uncomplicated@, @Major depressive disorder, single episode, unspecified@, @Encounter for immunization@, @Personal history of nicotine dependence@, @Ventricular premature depolarization@, @Tachycardia, unspecified@]
+Procedures: [@Reposition Right Tibia with Internal Fixation Device, Open Approach@]
+Medications: [A12A, B05C, A12C, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #10078762:**
+This patient presents with a range of chronic conditions, including moderate chronic kidney disease and hypertensive chronic kidney disease. The patient also experiences essential tremor and hyperlipidemia. A notable procedure was the drainage of a pleural effusion, indicating respiratory complications. The medication regimen includes treatments for hypertension and hyperlipidemia, as well as aspirin for cardiovascular protection. Given the presence of chronic kidney disease and hypertension, this patient may benefit from diuretics like C03D to manage fluid retention and blood pressure.
+
+**Patient #10269361:**
+This patient has a complex cardiovascular history, including atherosclerosis with complications such as gangrene and ulceration. Diabetes with neurological manifestations and hypertension are also present. The patient has undergone multiple vascular procedures, including angioplasty and arteriography, indicating significant vascular disease. Medications include antihypertensives, lipid-lowering agents, and antidiabetics. The use of diuretics like C03D could potentially aid in managing hypertension and fluid balance, especially given the history of cardiovascular and renal complications.
+
+**Patient #10043039:**
+This patient has a history of acute kidney failure and essential hypertension, alongside mental health conditions such as depression and anxiety. Alcohol dependence in remission and a history of nicotine dependence are noted, suggesting lifestyle-related health risks. The patient has experienced syncope and tachycardia, which may be related to cardiovascular instability. The current treatment includes medications for mental health and hypertension. C03D could be considered to manage hypertension, especially if fluid overload is a concern.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: #10269361**
+
+**Reasoning:**
+Patient #10269361 is the most suitable candidate for receiving C03D due to their extensive cardiovascular issues, including atherosclerosis with complications, hypertension, and diabetes. The use of C03D could help manage hypertension and fluid retention, potentially improving cardiovascular outcomes and reducing the risk of further complications.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #10269361:
+
+First visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Compression of vein@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Thoracic aneurysm without mention of rupture@, @Depressive disorder, not elsewhere classified@, @Personal history of malignant neoplasm of large intestine@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+New diagnoses: [@Portal hypertension@]
+Original procedures: [@Angioplasty of other non-coronary vessel(s)@, @Procedure on single vessel@, @Aortography@, @Arteriography of femoral and other lower extremity arteries@]
+New procedures: []
+Original medications: [S01E, A03B, A10B, D11A, C09A, H04A, C10A, N06A, A02A, A01A, B05C, N02B, B01A]
+New medications: [C03D]
+
+Second visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Other complications due to other vascular device, implant, and graft@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Unspecified essential hypertension@, @Long-term (current) use of insulin@, @Personal history of malignant neoplasm of large intestine@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Intestinal bypass or anastomosis status@]
+New diagnoses: [@Cirrhosis of liver without mention of alcohol@]
+Original procedures: [@Angioplasty of other non-coronary vessel(s)@, @Procedure on single vessel@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@, @Procedure on two vessels@]
+New procedures: []
+Original medications: [D10A, A03B, R05C, J01E, R01A, J01C, C08C, J01M, C09A, R03A, H04A, A12B, C03C, C10A, N06A, A10A, A07A, C07A, A01A, N02A, B05C, N02B, B01A, A06A]
+New medications: [C03D]
+
+Third visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with ulceration@, @Ulcer of heel and midfoot@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Personal history of malignant neoplasm of large intestine@]
+New diagnoses: [@Other ascites@]
+Original procedures: [@Amputation of ankle through malleoli of tibia and fibula@, @Other amputation below knee@, @Central venous catheter placement with guidance@]
+New procedures: []
+Original medications: [C08C, J01M, C09A, D04A, N05A, H04A, A12B, C03C, C10A, A04A, N06A, A07A, A02A, C07A, A12A, A01A, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [C03D]
+---

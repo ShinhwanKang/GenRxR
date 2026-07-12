@@ -1,0 +1,123 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N06A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N06A.
+- We also have a list of medical variables possibly associated with N06A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic pain syndrome@, @Other severe protein-calorie malnutrition@, @Anorexia nervosa@, @Spasm of muscle@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@, @Poisoning by other sedatives and hypnotics@, @Acute cystitis@, @Late effects of unspecified accident@, @Bimalleolar fracture, closed@, @Alcohol abuse, episodic@].
+Procedures: [@Removal of implanted devices from bone, tarsals and metatarsals@, @Other arthrotomy, knee@, @Refusion of lumbar and lumbosacral spine, anterior column, posterior technique@, @Arthrotomy for removal of prosthesis without replacement, knee@, @Other incision of bone without division, scapula, clavicle, and thorax [ribs and sternum]@, @Biopsy of bone, tarsals and metatarsals@, @Other local excision or destruction of lesion of joint, ankle@, @Biopsy of bone, tibia and fibula@, @Total ostectomy, other bones@, @Closure of laceration of lung@].
+Medications: [M01C, V04C, A03A, J01A, C09X, H03B, G03X, A16A, M03B, C03B, R01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9930:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Malignant neoplasm of kidney, except pelvis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Other repair of cerebral meninges@]
+Medications: [C03A, C08C, A02A, C02D, J01D, N03A, N05B, C10A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of kidney, except pelvis@, @Secondary malignant neoplasm of lung@, @Other postoperative infection@, @Cellulitis and abscess of trunk@, @Benign neoplasm of adrenal gland@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@]
+Procedures: [@Nephroureterectomy@, @Incision of vessel, abdominal veins@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [N01B, D04A, J01D, C09A, C01C, N01A, A12A, C03C, N02A, C07A, B05C, N02B, A12C, A06A]
+
+Patient #26533:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Cerebral edema@, @Malignant neoplasm of liver, secondary@, @Urinary tract infection, site not specified@, @Personal history of malignant neoplasm of breast@, @Retention of urine, unspecified@, @Unspecified essential hypertension@, @Insomnia, unspecified@, @Other alteration of consciousness@, @Myopathy, unspecified@, @Abnormality of gait@, @Constipation, unspecified@, @Anxiety state, unspecified@]
+Procedures: [@Other radiotherapeutic procedure@, @Injection of other agent into spinal canal@, @Injection or infusion of cancer chemotherapeutic substance@]
+Medications: [N06B, M03B, C03A, C08C, D04A, A04A, C02D, J01D, N05A, N05B, N02A, A12B, A01A, N02B, A06A, A02B]
+
+Patient #13837:
+First visit
+Diagnoses: [@Diverticulosis of colon with hemorrhage@, @Acute on chronic systolic heart failure@, @End stage renal disease@, @Acute posthemorrhagic anemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Congestive heart failure, unspecified@, @Sarcoidosis@, @Coronary atherosclerosis of native coronary artery@, @Benign neoplasm of rectum and anal canal@, @Internal hemorrhoids without mention of complication@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Renal dialysis status@, @Long-term (current) use of insulin@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+Procedures: [@Rigid proctosigmoidoscopy@, @Colonoscopy@, @Central venous catheter placement with guidance@, @Hemodialysis@]
+Medications: [R06A, C09C, M04A, H04A, V03A, D04A, C02D, R03A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute on chronic systolic heart failure@, @End stage renal disease@, @Other primary cardiomyopathies@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Sarcoidosis@, @Obstructive sleep apnea (adult)(pediatric)@, @Aortic valve disorders@, @Other and unspecified hyperlipidemia@, @Coronary atherosclerosis of native coronary artery@, @Gout, unspecified@, @Other persistent mental disorders due to conditions classified elsewhere@, @Congestive heart failure, unspecified@, @Constipation, unspecified@, @Encounter for palliative care@]
+Procedures: [@Hemodialysis@]
+Medications: [C09C, M04A, S01E, H04A, V03A, A04A, A02A, R03A, C10A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Hypertensive heart and chronic kidney disease, unspecified, with heart failure and chronic kidney disease stage V or end stage renal disease@, @Acute on chronic diastolic heart failure@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Sarcoidosis@, @Obstructive sleep apnea (adult)(pediatric)@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Eosinophilia@, @Other left bundle branch block@, @Anemia in chronic kidney disease@, @Renal dialysis status@, @Long-term (current) use of insulin@]
+Procedures: [@Hemodialysis@, @Non-invasive mechanical ventilation@]
+Medications: [C09C, M04A, H04A, C01D, C10A, C07A, B05C, A01A, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N06A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N06A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N06A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N06A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #9930:**
+This patient has a complex medical history primarily involving malignant neoplasms, including cancers of the kidney and secondary sites such as the brain and lung. They also manage chronic conditions like type II diabetes and hypertension. Their treatment history includes surgical interventions on the brain and kidney, alongside a variety of medications for cardiovascular, diabetic, and neurological management. The presence of severe cancer-related conditions and the absence of major depressive disorders suggest that prescribing N06A, typically used for depression, may not be immediately relevant.
+
+**Patient #26533:**
+This patient deals with multiple secondary malignant neoplasms affecting the brain and liver, alongside a history of breast cancer. They experience cerebral edema, urinary issues, hypertension, and mental health challenges such as insomnia and anxiety. Their treatment includes radiotherapy and chemotherapy, indicating active cancer management. The presence of anxiety and insomnia, alongside a history of cancer, could make N06A a consideration if depressive symptoms were present, although these are not explicitly noted.
+
+**Patient #13837:**
+The patient has significant cardiovascular and renal issues, including end-stage renal disease and heart failure, compounded by diabetes and hypertension. They undergo regular hemodialysis and have a history of sarcoidosis and coronary artery disease. Mental health conditions are less prominent, but the presence of persistent mental disorders and palliative care suggests a complex, multifaceted treatment approach. The chronic nature of their conditions and the presence of mental health issues could make them a candidate for N06A if depressive symptoms were present.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #26533** is the most suitable candidate for receiving N06A. This decision is based on their mental health challenges, including insomnia and anxiety, which could potentially benefit from the antidepressant effects of N06A. Although depressive symptoms are not explicitly mentioned, the presence of anxiety and insomnia in the context of cancer treatment suggests a possible underlying depressive disorder that N06A could address.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #26533:
+First visit:
+Original diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Cerebral edema@, @Malignant neoplasm of liver, secondary@, @Urinary tract infection, site not specified@, @Personal history of malignant neoplasm of breast@, @Retention of urine, unspecified@, @Unspecified essential hypertension@, @Insomnia, unspecified@, @Other alteration of consciousness@, @Myopathy, unspecified@, @Abnormality of gait@, @Constipation, unspecified@, @Anxiety state, unspecified@]
+New diagnoses: [@Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@]
+Original procedures: [@Other radiotherapeutic procedure@, @Injection of other agent into spinal canal@, @Injection or infusion of cancer chemotherapeutic substance@]
+New procedures: []
+Original medications: [N06B, M03B, C03A, C08C, D04A, A04A, C02D, J01D, N05A, N05B, N02A, A12B, A01A, N02B, A06A, A02B]
+New medications: [N06A, M01C]
+
+---

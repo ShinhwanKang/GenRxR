@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (S01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed S01E.
+- We also have a list of medical variables possibly associated with S01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Contusion of lung without mention of open wound into thorax@, @Dementia in conditions classified elsewhere with behavioral disturbance@, @Unspecified glaucoma@, @Acute and chronic respiratory failure@, @Obesity hypoventilation syndrome@, @Closed fracture of lumbar vertebra without mention of spinal cord injury@, @Pulmonary insufficiency following trauma and surgery@, @Mild cognitive impairment, so stated@, @Fitting and adjustment of cardiac pacemaker@, @Foreign body accidentally entering other orifice@].
+Procedures: [@Other repair of mesentery@, @Closed reduction of fracture without internal fixation, phalanges of hand@, @Extraction of Endometrium, Via Natural or Artificial Opening Endoscopic@, @Excision of Uterus, Via Natural or Artificial Opening Endoscopic@, @Noninvasive programmed electrical stimulation [NIPS]@, @Supplement Right External Iliac Artery with Autologous Tissue Substitute, Open Approach@, @X-ray, other and unspecified@, @Excision of Aortic Valve, Open Approach@, @Excision of Aortic Valve, Open Approach, Diagnostic@, @Other permanent tracheostomy@].
+Medications: [J01G, M03A, C01A, C03X, N06D, D11A, G03C, G03A, R01B, C01C, R01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10184896:
+First visit
+Diagnoses: [@Digestive system complications, not elsewhere classified@, @Other specified intestinal obstruction@, @Cirrhosis of liver without mention of alcohol@, @Volume depletion, unspecified@, @Other chronic nonalcoholic liver disease@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Obesity, unspecified@, @Family history of malignant neoplasm of gastrointestinal tract@, @Family history of other specified malignant neoplasm@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [D10A, C03A, B03B, C02D, C09A, H04A, C10A, A04A, N06A, A02A, A12A, A02B, B05C, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Cirrhosis of liver without mention of alcohol@, @Peritoneal adhesions (postoperative) (postinfection)@, @Laparoscopic surgical procedure converted to open procedure@, @Unspecified essential hypertension@, @Other chronic nonalcoholic liver disease@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Body Mass Index 38.0-38.9, adult@, @Obesity, unspecified@]
+Procedures: [@Open and other right hemicolectomy@, @Other small-to-large intestinal anastomosis@, @Laparoscopic appendectomy@, @Other lysis of peritoneal adhesions@]
+Medications: [C03A, C09A, H04A, A04A, C07A, A12A, A02B, N02A, B05C, A12C, B01A, A06A]
+
+Patient #10497294:
+First visit
+Diagnoses: [@Complications of transplanted kidney@, @Hyposmolality and/or hyponatremia@, @Unspecified viral hepatitis C without hepatic coma@, @Unspecified essential hypertension@, @Gout, unspecified@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Depressive disorder, not elsewhere classified@, @Restless legs syndrome (RLS)@, @Chronic pain syndrome@, @Personal history of tobacco use@, @Cocaine abuse, in remission@, @Hyperpotassemia@, @Leukocytopenia, unspecified@, @Osteoporosis, unspecified@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Long-term (current) use of steroids@, @Long-term (current) use of other medications@, @Long-term (current) use of antibiotics@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [H05B, D11A, J01E, A07E, C01B, H04A, N06A, A10A, A02A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Renal dialysis status@, @Acquired absence of kidney@, @Depressive disorder, not elsewhere classified@, @Restless legs syndrome (RLS)@, @Hyperpotassemia@, @Unspecified viral hepatitis C without hepatic coma@, @Insomnia, unspecified@]
+Procedures: [@Arteriography of other specified sites@, @Phlebography of other specified sites using contrast material@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [N04B, V03A, B03B, C09A, D04A, N03A, N06A, C07A, N02A, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Other and unspecified infection due to central venous catheter@, @Septicemia due to escherichia coli [E. coli]@, @End stage renal disease@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Renal dialysis status@, @Gout, unspecified@, @Chronic hepatitis C without mention of hepatic coma@, @Acquired absence of kidney@, @Anemia in chronic kidney disease@, @Awaiting organ transplant status@, @Hyperpotassemia@, @Leukocytopenia, unspecified@]
+Procedures: [@Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [G03A, H05B, N04B, V03A, J01C, N05C, C09A, D04A, J01D, N06A, A07A, C07A, N02A, A12C, B01A, A06A]
+
+Patient #10229211:
+First visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Nausea@, @Other specified disorders of bladder@, @Essential (primary) hypertension@, @Sarcoidosis, unspecified@, @Generalized skin eruption due to drugs and medicaments taken internally@, @Enterococcus as the cause of diseases classified elsewhere@, @Adverse effect of cephalosporins and other beta-lactam antibiotics, initial encounter@, @Adverse effect of other opioids, initial encounter@, @Adverse effect of other systemic antibiotics, initial encounter@, @Patient room in hospital as the place of occurrence of the external cause@]
+Procedures: [@Replacement of Right Upper Leg Skin with Autologous Tissue Substitute, Partial Thickness, External Approach@, @Replacement of Right Upper Leg Muscle with Autologous Tissue Substitute, Open Approach@, @Excision of Right Trunk Muscle, Open Approach@, @Transfer Back Skin, External Approach@, @Transfer Right Trunk Muscle, Latissimus Dorsi Myocutaneous Flap, Open Approach@, @Excision of Right Upper Leg Subcutaneous Tissue and Fascia, Open Approach@, @Excision of Left Upper Leg Skin, External Approach@]
+Medications: [D04A, A12A, N02A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing S01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving S01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received S01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [S01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10184896:**
+This patient has a history of liver-related issues, including cirrhosis and other nonalcoholic liver diseases, alongside digestive system complications. They also have hypertension and type II diabetes, which are common chronic conditions. Obesity is noted, with a BMI in the range of 38.0-38.9, indicating a significant weight issue. The procedures performed include nutritional support via parenteral infusion and surgical interventions like hemicolectomy and appendectomy. The medications cover a range of categories, including antihypertensives, antidiabetics, and nutritional supplements. The presence of obesity and hypertension could potentially relate to the use of S01E, but liver conditions might contraindicate its use.
+
+**Patient #10497294:**
+This patient deals with complex renal issues, including end-stage renal disease and complications from a kidney transplant. They also have hypertension and a history of viral hepatitis C. The patient is on long-term medications, including steroids and antibiotics, and has undergone procedures related to dialysis. The presence of depressive disorder and restless legs syndrome adds to the complexity of their condition. Given the renal complications and dialysis status, this patient might benefit from S01E, especially if it addresses associated symptoms like cognitive impairment or respiratory issues.
+
+**Patient #10229211:**
+This patient presents with acute anemia and hypertension, alongside sarcoidosis and adverse reactions to medications. They have undergone extensive surgical procedures for skin and muscle replacement, indicating significant trauma or surgical recovery. The adverse effects of antibiotics and opioids suggest a complex medication history. While hypertension is present, the focus on surgical recovery and adverse drug reactions might not align with the typical use of S01E.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10497294** is the most plausible candidate for receiving S01E. The primary reasoning is the presence of end-stage renal disease and associated complications, which could benefit from the potential cognitive and respiratory support that S01E might offer. Additionally, the patient's depressive disorder and restless legs syndrome suggest neurological involvement, which aligns with some of the potential benefits of S01E.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10497294:
+
+First visit:
+Original diagnoses: [@Complications of transplanted kidney@, @Hyposmolality and/or hyponatremia@, @Unspecified viral hepatitis C without hepatic coma@, @Unspecified essential hypertension@, @Gout, unspecified@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Depressive disorder, not elsewhere classified@, @Restless legs syndrome (RLS)@, @Chronic pain syndrome@, @Personal history of tobacco use@, @Cocaine abuse, in remission@, @Hyperpotassemia@, @Leukocytopenia, unspecified@, @Osteoporosis, unspecified@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Long-term (current) use of steroids@, @Long-term (current) use of other medications@, @Long-term (current) use of antibiotics@]
+New diagnoses: [@Mild cognitive impairment, so stated@]
+Original procedures: [@Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [H05B, D11A, J01E, A07E, C01B, H04A, N06A, A10A, A02A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [S01E, N06D]
+
+Second visit:
+Original diagnoses: [@Other complications due to renal dialysis device, implant, and graft@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Renal dialysis status@, @Acquired absence of kidney@, @Depressive disorder, not elsewhere classified@, @Restless legs syndrome (RLS)@, @Hyperpotassemia@, @Unspecified viral hepatitis C without hepatic coma@, @Insomnia, unspecified@]
+New diagnoses: [@Unspecified glaucoma@]
+Original procedures: [@Arteriography of other specified sites@, @Phlebography of other specified sites using contrast material@, @Venous catheterization for renal dialysis@, @Hemodialysis@]
+New procedures: []
+Original medications: [N04B, V03A, B03B, C09A, D04A, N03A, N06A, C07A, N02A, N02B, B01A, A06A]
+New medications: [S01E, C03X]
+
+Third visit:
+Original diagnoses: [@Other and unspecified infection due to central venous catheter@, @Septicemia due to escherichia coli [E. coli]@, @End stage renal disease@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Renal dialysis status@, @Gout, unspecified@, @Chronic hepatitis C without mention of hepatic coma@, @Acquired absence of kidney@, @Anemia in chronic kidney disease@, @Awaiting organ transplant status@, @Hyperpotassemia@, @Leukocytopenia, unspecified@]
+New diagnoses: [@Pulmonary insufficiency following trauma and surgery@]
+Original procedures: [@Venous catheterization for renal dialysis@, @Hemodialysis@]
+New procedures: [@Other permanent tracheostomy@]
+Original medications: [G03A, H05B, N04B, V03A, J01C, N05C, C09A, D04A, J01D, N06A, A07A, C07A, N02A, A12C, B01A, A06A]
+New medications: [S01E, R01B]
+---

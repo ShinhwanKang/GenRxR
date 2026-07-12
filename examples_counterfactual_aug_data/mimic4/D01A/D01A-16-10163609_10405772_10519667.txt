@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D01A.
+- We also have a list of medical variables possibly associated with D01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Candidiasis of other urogenital sites@, @Hallucinations@, @Major depressive disorder, recurrent, unspecified@, @Peripheral stem cells replaced by transplant@, @Candidiasis of mouth@, @Defibrination syndrome@, @Long-term (current) use of antibiotics@, @Candidiasis of vulva and vagina@, @Personal history of alcoholism@, @Acute myeloid leukemia, without mention of having achieved remission@].
+Procedures: [@Other transplant of liver@, @Allogeneic bone marrow transplant without purging@, @Total hepatectomy@, @Cord blood stem cell transplant@, @Inspection of Liver, Open Approach@, @Homotransplant of pancreas@, @Other operations on intestines@, @Replacement of Thoracic Aorta, Descending with Zooplastic Tissue, Open Approach@, @Change Drainage Device in Spleen, External Approach@, @Suture of laceration of esophagus@].
+Medications: [L01A, D06B, J01A, L01D, J02A, A05A, J05A, J01G, L01B, L04A, R01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10163609:
+First visit
+Diagnoses: [@Morbid obesity@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Body Mass Index 45.0-49.9, adult@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Backache, unspecified@, @Pain in joint, lower leg@]
+Procedures: [@Laparoscopic gastroenterostomy@, @Laparoscopic cholecystectomy@]
+Medications: [A04A, J01D, A12A, A02B, A12C, N02B, B01A, A06A]
+
+Patient #10405772:
+First visit
+Diagnoses: [@Lumbago@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Knee joint replacement@, @Macular degeneration (senile), unspecified@]
+Procedures: [@Other x-ray of lumbosacral spine@, @Other computerized axial tomography@, @Computerized axial tomography of abdomen@, @Other nonoperative respiratory measurements@, @Functional evaluation@, @Other puncture of vein@]
+Medications: [C03A, C08C, C10A, C07A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Nonrheumatic aortic (valve) insufficiency@, @Anemia, unspecified@, @Essential (primary) hypertension@, @Personal history of malignant neoplasm of breast@, @Hyperlipidemia, unspecified@, @Unspecified macular degeneration@]
+Procedures: [@Excision of Urethra, Via Natural or Artificial Opening@]
+Medications: [D06A, J01D, C07A, A12A, A06A]
+Third visit
+Diagnoses: [@Abdominal pain, unspecified site@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Other specified disorders of liver@, @Other specified disorders of biliary tract@, @Personal history of malignant neoplasm of breast@, @Acquired absence of breast and nipple@, @Unspecified essential hypertension@, @Knee joint replacement@, @Macular degeneration (senile), unspecified@, @Other and unspecified hyperlipidemia@, @Backache, unspecified@, @Other chronic pain@]
+Procedures: [@Endoscopic sphincterotomy and papillotomy@]
+Medications: [A07E, C08C, J01M, D04A, C01B, C07A, A12A, N02B]
+
+Patient #10519667:
+First visit
+Diagnoses: [@Acquired spondylolisthesis@, @Anxiety state, unspecified@, @Spinal stenosis, lumbar region, without neurogenic claudication@, @Polymyalgia rheumatica@, @Unspecified essential hypertension@, @Esophageal reflux@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Obstructive sleep apnea (adult)(pediatric)@, @Long-term (current) use of aspirin@]
+Procedures: [@Lumbar and lumbosacral fusion of the posterior column, posterior technique@, @Excision of bone for graft, other bones@, @Other exploration and decompression of spinal canal@, @Fusion or refusion of 2-3 vertebrae@]
+Medications: [G03B, M03B, A07E, N05B, A12B, A07A, A02B, N02B, A06A]
+Second visit
+Diagnoses: [@Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris@, @Essential (primary) hypertension@, @Personal history of nicotine dependence@, @Polymyalgia rheumatica@, @Hyperlipidemia, unspecified@, @Obstructive sleep apnea (adult) (pediatric)@, @Gastro-esophageal reflux disease without esophagitis@, @Diaphragmatic hernia without obstruction or gangrene@, @Benign prostatic hyperplasia without lower urinary tract symptoms@, @Arthrodesis status@, @Long term (current) use of aspirin@, @Long term (current) use of systemic steroids@]
+Procedures: [@Measurement of Cardiac Sampling and Pressure, Left Heart, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@, @Fluoroscopy of Left Heart using Other Contrast@]
+Medications: [A07E, C10A, C07A, A01A, A02B, B01A]
+Third visit
+Diagnoses: [@Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Benign prostatic hyperplasia with lower urinary tract symptoms@, @Other retention of urine@, @Personal history of nicotine dependence@, @Family history of ischemic heart disease and other diseases of the circulatory system@, @Gastro-esophageal reflux disease without esophagitis@, @Anxiety disorder, unspecified@, @Encounter for examination for normal comparison and control in clinical research program@, @Obstructive sleep apnea (adult) (pediatric)@, @Polymyalgia rheumatica@]
+Procedures: [@Bypass Coronary Artery, Two Arteries from Aorta with Autologous Venous Tissue, Open Approach@, @Bypass Coronary Artery, One Artery from Left Internal Mammary, Open Approach@, @Excision of Left Saphenous Vein, Percutaneous Endoscopic Approach@, @Performance of Cardiac Output, Continuous@]
+Medications: [R05C, C01D, A07E, N01A, H04A, C03C, C10A, A10A, A07A, A02A, C07A, A01A, A02B, N02A, B05C, A12C, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10163609:**
+This patient is dealing with significant obesity-related health issues, including morbid obesity and obstructive sleep apnea. They also experience esophageal reflux and joint pain. Their treatment has involved surgical interventions like a laparoscopic cholecystectomy and gastroenterostomy, likely to address gallbladder issues and aid in weight management. Medications include antibiotics, pain management, and supplements, indicating a focus on managing pain and nutritional deficiencies. Given the lack of conditions directly related to fungal infections or mental health issues, prescribing D01A might not be immediately relevant.
+
+**Patient #10405772:**
+Initially, this patient presented with hypertension, hyperlipidemia, and joint issues, managed with imaging and medications for cardiovascular health. In subsequent visits, they developed anemia and liver disorders, alongside a history of breast cancer. The presence of chronic pain and back issues persisted. The patient's evolving conditions, including liver and biliary tract disorders, might suggest a need for antifungal treatment if related to systemic infections, making D01A a potential consideration.
+
+**Patient #10519667:**
+This patient has a complex history of cardiovascular disease, hypertension, and musculoskeletal issues, including spinal problems and polymyalgia rheumatica. They also have a history of nicotine dependence and use of aspirin and steroids. Procedures have focused on cardiac and spinal interventions. The presence of gastro-esophageal reflux and anxiety suggests a multifaceted treatment approach. The long-term use of systemic steroids could predispose them to fungal infections, potentially justifying the use of D01A.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10519667** is the most plausible candidate for receiving D01A. The combination of long-term steroid use, which can increase the risk of fungal infections, and their complex medical history, including cardiovascular and musculoskeletal issues, makes them a suitable candidate for antifungal treatment.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10519667:
+
+First visit:
+Original diagnoses: [@Acquired spondylolisthesis@, @Anxiety state, unspecified@, @Spinal stenosis, lumbar region, without neurogenic claudication@, @Polymyalgia rheumatica@, @Unspecified essential hypertension@, @Esophageal reflux@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Obstructive sleep apnea (adult)(pediatric)@, @Long-term (current) use of aspirin@]
+New diagnoses: [@Candidiasis of mouth@]
+Original procedures: [@Lumbar and lumbosacral fusion of the posterior column, posterior technique@, @Excision of bone for graft, other bones@, @Other exploration and decompression of spinal canal@, @Fusion or refusion of 2-3 vertebrae@]
+New procedures: []
+Original medications: [G03B, M03B, A07E, N05B, A12B, A07A, A02B, N02B, A06A]
+New medications: [D01A]
+
+Second visit:
+Original diagnoses: [@Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris@, @Essential (primary) hypertension@, @Personal history of nicotine dependence@, @Polymyalgia rheumatica@, @Hyperlipidemia, unspecified@, @Obstructive sleep apnea (adult) (pediatric)@, @Gastro-esophageal reflux disease without esophagitis@, @Diaphragmatic hernia without obstruction or gangrene@, @Benign prostatic hyperplasia without lower urinary tract symptoms@, @Arthrodesis status@, @Long term (current) use of aspirin@, @Long term (current) use of systemic steroids@]
+New diagnoses: [@Candidiasis of other urogenital sites@]
+Original procedures: [@Measurement of Cardiac Sampling and Pressure, Left Heart, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@, @Fluoroscopy of Left Heart using Other Contrast@]
+New procedures: []
+Original medications: [A07E, C10A, C07A, A01A, A02B, B01A]
+New medications: [D01A]
+
+Third visit:
+Original diagnoses: [@Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Benign prostatic hyperplasia with lower urinary tract symptoms@, @Other retention of urine@, @Personal history of nicotine dependence@, @Family history of ischemic heart disease and other diseases of the circulatory system@, @Gastro-esophageal reflux disease without esophagitis@, @Anxiety disorder, unspecified@, @Encounter for examination for normal comparison and control in clinical research program@, @Obstructive sleep apnea (adult) (pediatric)@, @Polymyalgia rheumatica@]
+New diagnoses: []
+Original procedures: [@Bypass Coronary Artery, Two Arteries from Aorta with Autologous Venous Tissue, Open Approach@, @Bypass Coronary Artery, One Artery from Left Internal Mammary, Open Approach@, @Excision of Left Saphenous Vein, Percutaneous Endoscopic Approach@, @Performance of Cardiac Output, Continuous@]
+New procedures: []
+Original medications: [R05C, C01D, A07E, N01A, H04A, C03C, C10A, A10A, A07A, A02A, C07A, A01A, A02B, N02A, B05C, A12C, N02B, A06A]
+New medications: [D01A]
+---

@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A11C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A11C.
+- We also have a list of medical variables possibly associated with A11C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Extreme immaturity, 500-749 grams@, @Other preterm infants, 750-999 grams@, @Open fracture of unspecified part of fibula with tibia@, @Antirheumatics [antiphlogistics] causing adverse effects in therapeutic use@, @Extreme immaturity, 750-999 grams@, @Hypoparathyroidism@, @Interstitial emphysema and related conditions@, @24 completed weeks of gestation@, @25-26 completed weeks of gestation@, @Patent ductus arteriosus@].
+Procedures: [@Partial substernal thyroidectomy@, @Closed [endoscopic] biopsy of trachea@, @Open biopsy of rectum@, @Injection of other agent, except neurolytic@, @Other soft tissue x-ray of face, head, and neck@, @Other digestive tract x-ray@, @Local perfusion of large intestine@, @Relaxation of scar or web contracture of skin@, @Biopsy of bone, humerus@, @Excision of bone for graft, unspecified site@].
+Medications: [P03A, C09X, J01A, V03A, G03X, H05B, L04A, B02A, C03B, C08C, P01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #29665:
+First visit
+Diagnoses: [@Anemia of other chronic disease@, @Acute and subacute necrosis of liver@, @Urinary complications, not elsewhere classified@, @Urinary tract infection, site not specified@, @Blood in stool@, @Candidiasis of mouth@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Paralysis agitans@, @Depressive disorder, not elsewhere classified@, @Cardiac pacemaker in situ@, @Attention to other artificial opening of digestive tract@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@, @Gastroparesis@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Endoscopic sphincterotomy and papillotomy@, @Closed (percutaneous) [needle] biopsy of liver@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Transfusion of packed cells@]
+Medications: [N04B, M03B, N07B, A03F, D04A, A04A, C01B, A02A, J01D, C01C, N05B, N06A, A07A, N02A, C07A, B05C, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other degenerative diseases of the basal ganglia@, @Urinary tract infection, site not specified@, @Paralysis agitans@, @Unspecified disorder of autonomic nervous system@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Depressive disorder, not elsewhere classified@, @Dyspepsia and other specified disorders of function of stomach@, @Cardiac pacemaker in situ@, @Tachycardia, unspecified@, @Ileostomy status@, @Other gastrostomy complications@, @Surgical operation with formation of external stoma causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other artificial opening of urinary tract status@, @Other alteration of consciousness@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Replacement of gastrostomy tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [M03B, D04A, J01D, N05B, N01A, N06A, N05C, N02A, C07A, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other degenerative diseases of the basal ganglia@, @Attention to gastrostomy@, @Unspecified disorder of autonomic nervous system@, @Dyspepsia and other specified disorders of function of stomach@, @Gastroparesis@, @Ileostomy status@, @Iron deficiency anemia, unspecified@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Other specified diseases of hair and hair follicles@, @Dysthymic disorder@, @Other artificial opening of urinary tract status@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Percutaneous [endoscopic] gastrostomy [PEG]@]
+Medications: [M03B, D06A, D04A, N05B, N06A, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #10174:
+First visit
+Diagnoses: [@Other specified conduction disorders@, @Coronary vasodilators causing adverse effects in therapeutic use@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Aortocoronary bypass status@, @Esophageal reflux@]
+Procedures: [@Other incision of skin and subcutaneous tissue@]
+Medications: [H04A, A03F, B03B, A10A, C10A, B05C, A01A, N02B, B01A, A02B]
+Second visit
+Diagnoses: [@Cellulitis and abscess of upper arm and forearm@, @Acute kidney failure, unspecified@, @Toxic encephalopathy@, @Alkalosis@, @Acidosis@, @Chronic kidney disease, unspecified@, @Hypertensive chronic kidney disease, benign, with chronic kidney disease stage I through stage IV, or unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Aortocoronary bypass status@, @Lichenification and lichen simplex chronicus@, @Elevated prostate specific antigen [PSA]@, @Esophageal reflux@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Retention of urine, unspecified@, @Iron deficiency anemia, unspecified@, @Dehydration@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Spinal tap@]
+Medications: [A07D, C09C, D06A, B03B, B02B, J01C, C02D, J01D, N05A, N05B, J01M, A10A, C10A, A07A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Severe sepsis@, @Subendocardial infarction, initial episode of care@, @Other second degree atrioventricular block@, @Other shock without mention of trauma@, @Primary pulmonary hypertension@, @Mitral valve disorders@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Hyperpotassemia@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [R06A, R05D, C01E, C09A, C01C, N05B, J01M, A10A, N06A, N05C, C10A, A12A, A12B, C07A, B05C, A01A, A12C, B01A, A02B]
+
+Patient #11908:
+First visit
+Diagnoses: [@Cardiac complications, not elsewhere classified@, @Atrioventricular block, complete@, @Urinary complications, not elsewhere classified@, @Acute kidney failure, unspecified@, @Thrombocytopenia, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Other surgical occlusion of vessels, lower limb arteries@, @Initial insertion of dual-chamber device@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Insertion of temporary transvenous pacemaker system@, @Transfusion of packed cells@]
+Medications: [D10A, C03D, A03F, C08C, B02B, D04A, C09A, J01M, A10A, N06A, N05C, C10A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to cardiac device, implant, and graft@, @Mechanical complication due to cardiac pacemaker (electrode)@, @Acute and subacute bacterial endocarditis@, @Bacteremia@, @Paroxysmal ventricular tachycardia@, @Cirrhosis of liver without mention of alcohol@, @Acute on chronic diastolic heart failure@, @Acute kidney failure, unspecified@]
+Procedures: [@Removal of lead(s) [electrode] without replacement@, @Nonexcisional debridement of wound, infection or burn@, @Transfusion of packed cells@, @Diagnostic ultrasound of heart@, @Revision or removal of pacemaker device@]
+Medications: [B02B, C09A, A10A, N06A, N05C, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A11C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A11C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A11C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A11C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #29665:
+This patient presents with a complex medical history involving neurological and gastrointestinal issues. Initially, they experienced liver necrosis, urinary infections, and anemia, alongside chronic conditions like Parkinson's disease and depressive disorder. Their treatments included nutritional infusions and biopsies. Over subsequent visits, the focus shifted to managing Parkinson's and autonomic nervous system disorders, with complications from artificial openings and gastroparesis becoming more prominent. The patient's medication regimen is extensive, addressing both neurological symptoms and digestive issues.
+
+Patient #10174:
+This patient has a history of cardiovascular and renal issues, including chronic kidney disease and diabetes. Initially, they dealt with conduction disorders and hyperlipidemia, with a history of coronary bypass surgery. In later visits, the patient faced acute kidney failure, infections, and severe sepsis, alongside diabetes complications. Their treatment involved spinal taps and mechanical ventilation, reflecting the severity of their condition. Medications primarily target cardiovascular and metabolic disorders.
+
+Patient #11908:
+This patient has significant cardiac and renal complications, including complete heart block and acute kidney failure. Their history includes diabetes with neurological manifestations and a past breast cancer diagnosis. Initial treatments involved vascular procedures and pacemaker insertions. Subsequent visits revealed infections related to cardiac devices and bacterial endocarditis, necessitating device revisions and transfusions. The medication regimen is comprehensive, addressing cardiac, renal, and metabolic needs.
+
+2. Selection of the Most Suitable Patient:
+Patient #10174 is the most plausible candidate for receiving A11C. This decision is based on their history of severe cardiovascular issues, including conduction disorders and subendocardial infarction, which could potentially benefit from A11C's effects. Additionally, their complex metabolic profile with diabetes and hyperlipidemia aligns with the potential benefits of A11C.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10174:
+First visit:
+Original diagnoses: [@Other specified conduction disorders@, @Coronary vasodilators causing adverse effects in therapeutic use@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Aortocoronary bypass status@, @Esophageal reflux@]
+New diagnoses: [@Other specified conduction disorders@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Aortocoronary bypass status@, @Esophageal reflux@, @Hypoparathyroidism@]
+Original procedures: [@Other incision of skin and subcutaneous tissue@]
+New procedures: [@Other incision of skin and subcutaneous tissue@, @Partial substernal thyroidectomy@]
+Original medications: [H04A, A03F, B03B, A10A, C10A, B05C, A01A, N02B, B01A, A02B]
+New medications: [A11C, H04A, A03F, B03B, A10A, C10A, B05C, A01A, N02B, B01A, A02B]
+
+Second visit:
+Original diagnoses: [@Cellulitis and abscess of upper arm and forearm@, @Acute kidney failure, unspecified@, @Toxic encephalopathy@, @Alkalosis@, @Acidosis@, @Chronic kidney disease, unspecified@, @Hypertensive chronic kidney disease, benign, with chronic kidney disease stage I through stage IV, or unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Aortocoronary bypass status@, @Lichenification and lichen simplex chronicus@, @Elevated prostate specific antigen [PSA]@, @Esophageal reflux@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Retention of urine, unspecified@, @Iron deficiency anemia, unspecified@, @Dehydration@, @Other specified cardiac dysrhythmias@]
+New diagnoses: [@Cellulitis and abscess of upper arm and forearm@, @Acute kidney failure, unspecified@, @Toxic encephalopathy@, @Alkalosis@, @Acidosis@, @Chronic kidney disease, unspecified@, @Hypertensive chronic kidney disease, benign, with chronic kidney disease stage I through stage IV, or unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Aortocoronary bypass status@, @Lichenification and lichen simplex chronicus@, @Elevated prostate specific antigen [PSA]@, @Esophageal reflux@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Retention of urine, unspecified@, @Iron deficiency anemia, unspecified@, @Dehydration@, @Other specified cardiac dysrhythmias@, @Patent ductus arteriosus@]
+Original procedures: [@Spinal tap@]
+New procedures: [@Spinal tap@, @Closed [endoscopic] biopsy of trachea@]
+Original medications: [A07D, C09C, D06A, B03B, B02B, J01C, C02D, J01D, N05A, N05B, J01M, A10A, C10A, A07A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [A11C, A07D, C09C, D06A, B03B, B02B, J01C, C02D, J01D, N05A, N05B, J01M, A10A, C10A, A07A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Severe sepsis@, @Subendocardial infarction, initial episode of care@, @Other second degree atrioventricular block@, @Other shock without mention of trauma@, @Primary pulmonary hypertension@, @Mitral valve disorders@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Hyperpotassemia@]
+New diagnoses: [@Severe sepsis@, @Subendocardial infarction, initial episode of care@, @Other second degree atrioventricular block@, @Other shock without mention of trauma@, @Primary pulmonary hypertension@, @Mitral valve disorders@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Hyperpotassemia@, @Interstitial emphysema and related conditions@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+New procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Biopsy of bone, humerus@]
+Original medications: [R06A, R05D, C01E, C09A, C01C, N05B, J01M, A10A, N06A, N05C, C10A, A12A, A12B, C07A, B05C, A01A, A12C, B01A, A02B]
+New medications: [A11C, R06A, R05D, C01E, C09A, C01C, N05B, J01M, A10A, N06A, N05C, C10A, A12A, A12B, C07A, B05C, A01A, A12C, B01A, A02B]
+---

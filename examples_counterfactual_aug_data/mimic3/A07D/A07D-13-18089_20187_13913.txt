@@ -1,0 +1,129 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A07D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A07D.
+- We also have a list of medical variables possibly associated with A07D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Diaper or napkin rash@, @Other specified congenital anomalies of brain@, @Closed fracture of vault of skull with subarachnoid, subdural, and extradural hemorrhage, with loss of consciousness of unspecified duration@, @Other stomatitis and mucositis (ulcerative)@, @Other severe protein-calorie malnutrition@, @Viral pneumonia, unspecified@, @Retinal hemorrhage@, @Regional enteritis of small intestine@, @Injury to spleen without mention of open wound into cavity, unspecified injury@, @Amphetamine or related acting sympathomimetic abuse, unspecified@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Allogeneic bone marrow transplant without purging@, @Other destruction of lesion of liver@, @Partial shoulder replacement@, @Removal of ocular contents with synchronous implant into scleral shell@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Other incision of bone without division, other bones@].
+Medications: [V04C, M01C, L01A, A16A, C03X, L01D, A03A, P03A, L01B, B02A, J02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #18089:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Other primary cardiomyopathies@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of one coronary artery@, @Extracorporeal circulation auxiliary to open heart surgery@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@, @Implant of pulsation balloon@, @Atrial cardioversion@, @Transfusion of packed cells@]
+Medications: [G03C, C01A, N07A, A02A, C02D, C09A, C01C, N01A, A10A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Atrial flutter@, @Other primary cardiomyopathies@, @Atrial fibrillation@, @Unspecified pleural effusion@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Diseases of tricuspid valve@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Transfusion of other serum@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [B02B, A02A, R03A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #20187:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Unspecified protein-calorie malnutrition@, @Urinary incontinence, unspecified@, @Other alteration of consciousness@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R03D, J01F, D10A, D07A, B03B, A07E, C01B, A02A, N05A, N03A, R01A, J01M, N05C, R03A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Acidosis@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Infection with microorganisms resistant to penicillins@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@, @Esophageal reflux@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Spinal tap@, @Injection or infusion of oxazolidinone class of antibiotics@]
+Medications: [J01F, D10A, J01X, A07E, A04A, N05A, N03A, N05B, R01A, J01M, N06A, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #13913:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Aortic valve disorders@, @Unspecified disorder of kidney and ureter@, @Anemia, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Rheumatoid arthritis@, @Esophageal reflux@, @Personal history of malignant neoplasm of large intestine@, @Knee joint replacement@, @Personal history of tuberculosis@]
+Procedures: [@Non-invasive mechanical ventilation@, @Transfusion of packed cells@]
+Medications: [A07E, C09A, R01A, N06A, R03A, C10A, C03C, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of ascending colon@, @Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Acute myocardial infarction of other specified sites, initial episode of care@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Aortic valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Diverticulosis of colon (without mention of hemorrhage)@]
+Procedures: [@Open and other right hemicolectomy@, @Closed [endoscopic] biopsy of large intestine@, @Other endoscopy of small intestine@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Pulmonary artery wedge monitoring@, @Systemic arterial pressure monitoring@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Insertion of other (naso-)gastric tube@]
+Medications: [J01E, A07E, C09A, R01A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A07D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A07D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A07D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A07D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #18089:
+This patient has a history of significant cardiovascular issues, including heart attacks, cardiomyopathy, and atrial fibrillation. The patient underwent multiple cardiac procedures such as coronary artery bypass and catheterization. Medications primarily focus on managing heart conditions and related symptoms. During the second visit, the patient experienced complications like infections and heart valve disorders, requiring further interventions like debridement and transfusions. Given the focus on cardiovascular health, the introduction of A07D, typically used for gastrointestinal issues, may not be directly relevant unless gastrointestinal complications arise.
+
+Patient #20187:
+This patient presents with respiratory and cardiac challenges, including pneumonia, chronic bronchitis, and heart failure. The treatment involved mechanical ventilation and nutritional support, indicating severe respiratory distress. The second visit showed complications like kidney failure and electrolyte imbalances, alongside persistent respiratory and cardiac issues. The patient's existing gastrointestinal medications suggest a history of digestive problems, making them a potential candidate for A07D if gastrointestinal symptoms worsen.
+
+Patient #13913:
+The patient has a complex medical history with heart failure, diabetes, and past cancer. They underwent knee replacement and have a history of tuberculosis. The second visit involved cancer treatment and significant cardiovascular interventions. The presence of digestive issues, such as esophageal reflux and a history of colon cancer, could justify the use of A07D if gastrointestinal complications are present.
+
+2. Selection of the Most Suitable Patient:
+Patient #20187 is the most plausible candidate for receiving A07D. This patient has a history of respiratory and cardiac issues, with existing gastrointestinal treatments indicating potential digestive concerns. The use of A07D could be beneficial if gastrointestinal symptoms are exacerbated by their current conditions or treatments.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #20187:
+First visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Unspecified protein-calorie malnutrition@, @Urinary incontinence, unspecified@, @Other alteration of consciousness@]
+New diagnoses: [@Regional enteritis of small intestine@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [R03D, J01F, D10A, D07A, B03B, A07E, C01B, A02A, N05A, N03A, R01A, J01M, N05C, R03A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A07D]
+
+Second visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Acidosis@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Infection with microorganisms resistant to penicillins@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@, @Esophageal reflux@]
+New diagnoses: [@Other stomatitis and mucositis (ulcerative)@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Spinal tap@, @Injection or infusion of oxazolidinone class of antibiotics@]
+New procedures: []
+Original medications: [J01F, D10A, J01X, A07E, A04A, N05A, N03A, N05B, R01A, J01M, N06A, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A07D]
+---

@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R01B.
+- We also have a list of medical variables possibly associated with R01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Poisoning by benzodiazepine-based tranquilizers@, @Suicide and self-inflicted poisoning by analgesics, antipyretics, and antirheumatics@, @Suicide and self-inflicted poisoning by tranquilizers and other psychotropic agents@, @Acute bronchitis@, @Influenza with other respiratory manifestations@, @Other amyloidosis@, @Family history of other specified malignant neoplasm@, @Chronic sinusitis, unspecified@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@, @Pressure ulcer, other site@].
+Procedures: [@Reposition Right Femoral Shaft, Open Approach@, @Resection of Rectum, Open Approach@, @Reposition Right Femoral Shaft with Internal Fixation Device, Open Approach@, @Drainage of Right Knee Joint, Open Approach@, @Other diagnostic procedures on nasal sinuses@, @Cord blood stem cell transplant@, @Insertion of Spacer into Right Knee Joint, Open Approach@, @Excision of Right Upper Lung Lobe, Percutaneous Approach, Diagnostic@, @Respiratory medication administered by nebulizer@, @Resection of Right Upper Lung Lobe, Percutaneous Endoscopic Approach@].
+Medications: [N06B, A03A, P01A, J02A, D06B, A05A, D07A, D01A, H02A, R05C, H05B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10281052:
+First visit
+Diagnoses: [@Acute respiratory failure with hypoxia@, @Toxic encephalopathy@, @Acute kidney failure, unspecified@, @Unspecified hydronephrosis@, @Acute posthemorrhagic anemia@, @Delirium due to known physiological condition@, @Supraventricular tachycardia@, @Fall on same level from slipping, tripping and stumbling without subsequent striking against object, initial encounter@, @Chronic kidney disease, stage 3 (moderate)@, @Do not resuscitate@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Hyperlipidemia, unspecified@, @Hypothyroidism, unspecified@, @Abdominal aortic aneurysm, without rupture@, @Chronic obstructive pulmonary disease, unspecified@, @Personal history of nicotine dependence@, @Liver disease, unspecified@, @Other secondary thrombocytopenia@, @Unspecified right bundle-branch block@, @Hypovolemia@, @Hypertensive chronic kidney disease with stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@]
+Procedures: [@Replacement of Left Hip Joint, Femoral Surface with Synthetic Substitute, Uncemented, Open Approach@]
+Medications: [N05A, J01D, C07A, A12A, B05C, A12C, N02B, B01A]
+Second visit
+Diagnoses: [@Infection following a procedure, initial encounter@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place or not applicable@, @Methicillin susceptible Staphylococcus aureus infection as the cause of diseases classified elsewhere@, @Essential (primary) hypertension@, @Hyperlipidemia, unspecified@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Hypothyroidism, unspecified@, @Personal history of nicotine dependence@]
+Procedures: [@Extraction of Left Upper Leg Subcutaneous Tissue and Fascia, Open Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [J01D, A02A, B05C, A12C, A06A]
+
+Patient #10541097:
+First visit
+Diagnoses: [@Other intervertebral disc degeneration, lumbar region@, @Repeated falls@, @Major depressive disorder, single episode, unspecified@, @Anxiety disorder, unspecified@, @Hypotension, unspecified@, @Physical restraint status@]
+Procedures: [@Fusion of Lumbar Vertebral Joint with Interbody Fusion Device, Anterior Approach, Anterior Column, Open Approach@, @Excision of Lumbar Vertebral Disc, Open Approach@]
+Medications: [N03A, A12A, N02A, B05C, A12C, A06A]
+Second visit
+Diagnoses: [@Respiratory failure, unspecified with hypoxia@, @Acute posthemorrhagic anemia@, @Delirium due to known physiological condition@, @Fall from bed, initial encounter@, @Other reconstructive surgery as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Spinal stenosis, lumbar region without neurogenic claudication@, @Paresthesia of skin@, @Physical restraint status@, @Do not resuscitate@, @Bipolar disorder, unspecified@]
+Procedures: [@Fusion of Lumbar Vertebral Joint with Interbody Fusion Device, Anterior Approach, Anterior Column, Open Approach@, @Fusion of Thoracolumbar Vertebral Joint with Autologous Tissue Substitute, Posterior Approach, Posterior Column, Open Approach@, @Insertion of Internal Fixation Device into Lumbar Vertebral Joint, Open Approach@, @Removal of Internal Fixation Device from Lumbar Vertebral Joint, Open Approach@, @Fusion of 2 or more Lumbar Vertebral Joints with Autologous Tissue Substitute, Posterior Approach, Posterior Column, Open Approach@, @Excision of Back Skin, External Approach@, @Insertion of Infusion Device into Spinal Canal, Percutaneous Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [C02A, N01A, C02D, C01B, N03A, A12A, A01A, N02A, A12C, B01A, A06A]
+
+Patient #10421607:
+First visit
+Diagnoses: [@Atrioventricular block, complete@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Sinoatrial node dysfunction@, @Gout, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Impotence of organic origin@]
+Procedures: [@Implantation of cardiac resynchronization pacemaker without mention of defibrillation, total system [CRT-P]@, @Coronary arteriography using two catheters@]
+Medications: [D11A, C03A, M04A, C08C, C09A, H04A, A12B, C10A, J01D, C07A, B05C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Dilated cardiomyopathy@, @Chronic systolic (congestive) heart failure@, @Atrioventricular block, complete@, @Hypertensive heart disease with heart failure@, @Type 2 diabetes mellitus without complications@, @Encounter for adjustment and management of other part of cardiac pacemaker@, @Obesity, unspecified@, @Body mass index [BMI] 38.0-38.9, adult@, @Hyperlipidemia, unspecified@, @Gout, unspecified@, @Presence of right artificial hip joint@, @Bilateral primary osteoarthritis of knee@, @Sleep apnea, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@]
+Procedures: [@Insertion of Pacemaker Lead into Left Ventricle, Percutaneous Approach@, @Insertion of Cardiac Resynchronization Pacemaker Pulse Generator into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Removal of Cardiac Rhythm Related Device from Trunk Subcutaneous Tissue and Fascia, Open Approach@]
+Medications: [H04A, N06A, A10A, A02A, A01A, B05C]
+Third visit
+Diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, pelvic region and thigh@, @Thrombocytopenia, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Acute posthemorrhagic anemia@, @Examination of participant in clinical trial@, @Other iatrogenic hypotension@, @Coronary atherosclerosis of native coronary artery@, @Cardiac pacemaker in situ@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Gout, unspecified@, @Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@]
+Procedures: [@Total hip replacement@]
+Medications: [A10B, D11A, C01C, M04A, C08C, C09A, H04A, C10A, J01D, A10A, A02A, C07A, A12A, A01A, A02B, N02A, B05C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #10281052:
+During the first visit, this patient experienced acute respiratory failure, kidney issues, and anemia, along with a history of dementia and chronic kidney disease. They underwent a hip replacement and were treated with medications for mental health, infections, and cardiovascular conditions. In the second visit, the patient faced complications from a procedure, hypertension, and infections, while continuing to manage dementia and hyperlipidemia. The treatment included antibiotics and medications for gastrointestinal and cardiovascular issues. The patient's respiratory and cardiovascular conditions, along with their history of infections, might be relevant to the prescription of R01B, which is often used for respiratory issues.
+
+Patient #10541097:
+Initially, this patient dealt with lumbar disc degeneration, depression, and anxiety, alongside hypotension and fall risks. Surgical interventions included lumbar fusion and disc excision, with medications addressing neurological and pain management needs. In the second visit, the patient presented with respiratory failure, anemia, and delirium, along with spinal stenosis and bipolar disorder. The treatment involved extensive spinal procedures and medications for cardiovascular and neurological conditions. The presence of respiratory failure and mental health issues could make this patient a candidate for R01B, which may address respiratory symptoms.
+
+Patient #10421607:
+This patient had a history of heart block, coronary artery disease, hypertension, and diabetes, requiring cardiac pacemaker implantation and coronary arteriography. Medications targeted cardiovascular, metabolic, and prostate health. In the second visit, the patient experienced heart failure and diabetes complications, necessitating further cardiac interventions. By the third visit, the patient had osteoarthritis, anemia, and sleep apnea, with ongoing management of cardiovascular and metabolic conditions. The combination of heart and respiratory conditions, including sleep apnea, might justify the use of R01B for respiratory support.
+
+2. Selection of the Most Suitable Patient:
+Patient #10421607 is the most plausible candidate for receiving R01B. This patient has a combination of cardiovascular issues and sleep apnea, which R01B could potentially help by alleviating respiratory symptoms.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10421607:
+First visit:
+Original diagnoses: [@Atrioventricular block, complete@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Sinoatrial node dysfunction@, @Gout, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Impotence of organic origin@]
+New diagnoses: [@Chronic sinusitis, unspecified@, @Acute bronchitis@]
+Original procedures: [@Implantation of cardiac resynchronization pacemaker without mention of defibrillation, total system [CRT-P]@, @Coronary arteriography using two catheters@]
+New procedures: [@Respiratory medication administered by nebulizer@]
+Original medications: [D11A, C03A, M04A, C08C, C09A, H04A, A12B, C10A, J01D, C07A, B05C, N02B, B01A, A06A]
+New medications: [R01B]
+
+Second visit:
+Original diagnoses: [@Dilated cardiomyopathy@, @Chronic systolic (congestive) heart failure@, @Atrioventricular block, complete@, @Hypertensive heart disease with heart failure@, @Type 2 diabetes mellitus without complications@, @Encounter for adjustment and management of other part of cardiac pacemaker@, @Obesity, unspecified@, @Body mass index [BMI] 38.0-38.9, adult@, @Hyperlipidemia, unspecified@, @Gout, unspecified@, @Presence of right artificial hip joint@, @Bilateral primary osteoarthritis of knee@, @Sleep apnea, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@]
+New diagnoses: [@Influenza with other respiratory manifestations@]
+Original procedures: [@Insertion of Pacemaker Lead into Left Ventricle, Percutaneous Approach@, @Insertion of Cardiac Resynchronization Pacemaker Pulse Generator into Chest Subcutaneous Tissue and Fascia, Open Approach@, @Removal of Cardiac Rhythm Related Device from Trunk Subcutaneous Tissue and Fascia, Open Approach@]
+New procedures: []
+Original medications: [H04A, N06A, A10A, A02A, A01A, B05C]
+New medications: [R01B]
+
+Third visit:
+Original diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, pelvic region and thigh@, @Thrombocytopenia, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Acute posthemorrhagic anemia@, @Examination of participant in clinical trial@, @Other iatrogenic hypotension@, @Coronary atherosclerosis of native coronary artery@, @Cardiac pacemaker in situ@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Gout, unspecified@, @Osteoarthrosis, unspecified whether generalized or localized, lower leg@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@]
+New diagnoses: [@Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@]
+Original procedures: [@Total hip replacement@]
+New procedures: []
+Original medications: [A10B, D11A, C01C, M04A, C08C, C09A, H04A, C10A, J01D, A10A, A02A, C07A, A12A, A01A, A02B, N02A, B05C, N02B, B01A, A06A]
+New medications: [R01B]
+---

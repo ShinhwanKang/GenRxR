@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01D.
+- We also have a list of medical variables possibly associated with C01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Intermediate coronary syndrome@, @Other postprocedural cardiac functional disturbances following cardiac surgery@, @Coronary atherosclerosis of autologous vein bypass graft@, @Other and unspecified angina pectoris@, @Stenosis of coronary artery stent, initial encounter@, @Other complications due to other cardiac device, implant, and graft@, @Thoracic aneurysm without mention of rupture@, @Atherosclerotic heart disease of native coronary artery with unstable angina pectoris@, @Congenital insufficiency of aortic valve@].
+Procedures: [@Extracorporeal circulation auxiliary to open heart surgery@, @Performance of Cardiac Output, Continuous@, @Single internal mammary-coronary artery bypass@, @Bypass Coronary Artery, One Artery from Left Internal Mammary, Open Approach@, @Excision of Left Saphenous Vein, Percutaneous Endoscopic Approach@, @Open and other replacement of aortic valve with tissue graft@, @Bypass Coronary Artery, Two Arteries from Aorta with Autologous Venous Tissue, Open Approach@, @(Aorto)coronary bypass of two coronary arteries@, @(Aorto)coronary bypass of three coronary arteries@, @Excision of Right Saphenous Vein, Percutaneous Endoscopic Approach@].
+Medications: [N07A, C07A, C10A, C01C, A01A, C03C, N01A, A10A, C02D, A03B, H04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10023708:
+First visit
+Diagnoses: [@Malignant neoplasm of ovary@, @Secondary malignant neoplasm of other specified sites@, @Laparoscopic surgical procedure converted to open procedure@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anxiety state, unspecified@, @Depressive disorder, not elsewhere classified@, @Other and unspecified hyperlipidemia@, @Nausea alone@, @Removal of other organ (partial) (total) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Other and unspecified total abdominal hysterectomy@, @Other removal of both ovaries and tubes at same operative episode@, @Excision or destruction of peritoneal tissue@, @Biopsy of peritoneum@]
+Medications: [A03F, C08C, C01E, N05A, N05B, H04A, A04A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10436697:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of left lung@, @Secondary malignant neoplasm of other specified sites@, @Personal history of malignant neoplasm of other organs and systems@, @Bell's palsy@, @Deficiency of other specified B group vitamins@, @Type 2 diabetes mellitus without complications@, @Hyperlipidemia, unspecified@, @Essential (primary) hypertension@, @Unspecified osteoarthritis, unspecified site@, @Headache@]
+Procedures: [@Excision of Right Upper Lung Lobe, Percutaneous Endoscopic Approach@, @Drainage of Right Pleural Cavity with Drainage Device, Percutaneous Endoscopic Approach@]
+Medications: [C08D, A10B, R03A, H04A, C10A, A02A, A12A, A01A, N02A, B05C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Malignant neoplasm of upper lobe, left bronchus or lung@, @Essential (primary) hypertension@, @Personal history of malignant neoplasm of other organs and systems@, @Personal history of antineoplastic chemotherapy@, @Personal history of irradiation@, @Type 2 diabetes mellitus without complications@, @Hyperlipidemia, unspecified@, @Unspecified osteoarthritis, unspecified site@]
+Procedures: [@Excision of Left Upper Lung Lobe, Percutaneous Endoscopic Approach@, @Excision of Thorax Lymphatic, Percutaneous Endoscopic Approach@]
+Medications: [C08D, A10B, N05C, C09A, R03A, H04A, C10A, A10A, A02A, A12A, N02A, B05C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Palpitations@, @Other respiratory abnormalities@, @Nonspecific abnormal electrocardiogram [ECG] [EKG]@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Anemia, unspecified@, @Personal history of other lymphatic and hematopoietic neoplasms@]
+Procedures: [@Cardiovascular stress test using treadmill@, @Cardiovascular and hematopoietic scan and radioisotope function study@]
+Medications: [C08D, C09A, C10A, C07A, A01A, A02B, N02B, B01A, A06A]
+
+Patient #10334135:
+First visit
+Diagnoses: [@Other current conditions classifiable elsewhere of mother, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@, @Carrier or suspected carrier of group B streptococcus@]
+Procedures: [@Episiotomy@, @Fetal EKG (scalp)@, @Other artificial rupture of membranes@]
+Medications: [R05D, C05A, C01E, A02A, N02B, A06A]
+Second visit
+Diagnoses: [@Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Other and unspecified cord entanglement, without mention of compression, complicating labor and delivery, delivered, with or without mention of antepartum condition@, @Other current conditions classifiable elsewhere of mother, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@, @Carrier or suspected carrier of group B streptococcus@]
+Procedures: [@Repair of other current obstetric laceration@]
+Medications: [R05D, C05A, C01E, A02A, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10023708:**
+  This patient is dealing with a complex medical history primarily characterized by ovarian cancer, which has metastasized to other areas. The patient also has hypertension, diabetes, and mental health concerns such as anxiety and depression. The treatment history includes significant surgical interventions related to cancer, such as a hysterectomy and removal of ovaries. The patient's medication regimen reflects management of cardiovascular risk factors, mental health, and cancer-related symptoms. However, there is no direct indication of coronary artery disease or heart failure, which are primary considerations for C01D.
+
+- **Patient #10436697:**
+  This patient has a history of lung cancer with metastasis and has undergone surgeries for lung lobe excisions. The patient also has chronic conditions like hypertension, diabetes, and hyperlipidemia. Over multiple visits, the patient has experienced cardiovascular symptoms such as palpitations and abnormal ECG findings. The medication history includes drugs for managing cardiovascular risk and respiratory issues. The presence of cardiovascular symptoms and risk factors could make this patient a candidate for C01D, especially if there is underlying coronary artery disease.
+
+- **Patient #10334135:**
+  This patient has a history of childbirth-related conditions, including perineal lacerations and group B streptococcus carrier status. The treatments have focused on obstetric care, including episiotomy and repair of lacerations. The medication history is consistent with managing pain and gastrointestinal symptoms post-delivery. There is no indication of cardiovascular issues that would warrant the use of C01D, making this patient an unlikely candidate for the medication.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #10436697** is the most plausible candidate for receiving C01D. The patient's history of cardiovascular symptoms, such as palpitations and abnormal ECG findings, along with chronic conditions like hypertension and hyperlipidemia, suggest potential underlying coronary artery disease. C01D, which is used for heart conditions, could be beneficial in managing these symptoms and reducing cardiovascular risk.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10436697:
+
+First visit:
+Original diagnoses: [@Secondary malignant neoplasm of left lung@, @Secondary malignant neoplasm of other specified sites@, @Personal history of malignant neoplasm of other organs and systems@, @Bell's palsy@, @Deficiency of other specified B group vitamins@, @Type 2 diabetes mellitus without complications@, @Hyperlipidemia, unspecified@, @Essential (primary) hypertension@, @Unspecified osteoarthritis, unspecified site@, @Headache@]
+New diagnoses: [@Intermediate coronary syndrome@, @Other and unspecified angina pectoris@]
+Original procedures: [@Excision of Right Upper Lung Lobe, Percutaneous Endoscopic Approach@, @Drainage of Right Pleural Cavity with Drainage Device, Percutaneous Endoscopic Approach@]
+New procedures: [@Cardiovascular stress test using treadmill@]
+Original medications: [C08D, A10B, R03A, H04A, C10A, A02A, A12A, A01A, N02A, B05C, N02B, B01A, A06A]
+New medications: [C01D, C07A]
+
+Second visit:
+Original diagnoses: [@Malignant neoplasm of upper lobe, left bronchus or lung@, @Essential (primary) hypertension@, @Personal history of malignant neoplasm of other organs and systems@, @Personal history of antineoplastic chemotherapy@, @Personal history of irradiation@, @Type 2 diabetes mellitus without complications@, @Hyperlipidemia, unspecified@, @Unspecified osteoarthritis, unspecified site@]
+New diagnoses: [@Coronary atherosclerosis of autologous vein bypass graft@]
+Original procedures: [@Excision of Left Upper Lung Lobe, Percutaneous Endoscopic Approach@, @Excision of Thorax Lymphatic, Percutaneous Endoscopic Approach@]
+New procedures: [@Performance of Cardiac Output, Continuous@]
+Original medications: [C08D, A10B, N05C, C09A, R03A, H04A, C10A, A10A, A02A, A12A, N02A, B05C, N02B, B01A, A06A]
+New medications: [C01D, C07A]
+
+Third visit:
+Original diagnoses: [@Palpitations@, @Other respiratory abnormalities@, @Nonspecific abnormal electrocardiogram [ECG] [EKG]@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Anemia, unspecified@, @Personal history of other lymphatic and hematopoietic neoplasms@]
+New diagnoses: [@Atherosclerotic heart disease of native coronary artery with unstable angina pectoris@]
+Original procedures: [@Cardiovascular stress test using treadmill@, @Cardiovascular and hematopoietic scan and radioisotope function study@]
+New procedures: [@Bypass Coronary Artery, One Artery from Left Internal Mammary, Open Approach@]
+Original medications: [C08D, C09A, C10A, C07A, A01A, A02B, N02B, B01A, A06A]
+New medications: [C01D, C07A]
+---

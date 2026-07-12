@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G03C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G03C.
+- We also have a list of medical variables possibly associated with G03C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Supraventricular premature beats@, @Congenital pigmentary anomalies of skin@, @Excessive or frequent menstruation@, @Shortness of breath@, @Other lymphatic and hematopoietic tissues@, @Pedal cycle accident injuring pedal cyclist@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Psychophysical visual disturbances@, @Personal history of hodgkin's disease@, @Closed fracture of three ribs@].
+Procedures: [@Other surgical occlusion of vessels, other vessels of head and neck@, @Insertion of other vaginal pessary@, @Other destruction of lesion of large intestine@, @Pulmonary artery pressure monitoring@, @Exploratory thoracotomy@, @Bilateral nephrectomy@, @Endoscopic excision or destruction of lesion of duodenum@, @Other cystogram@, @Abdominal proctopexy@, @Endoscopic insertion of stent (tube) into pancreatic duct@].
+Medications: [L01D, L01A, P01B, G02C, R03D, H03B, R06A, N01B, H03A, L04A, C09C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #17807:
+First visit
+Diagnoses: [@Other specified septicemias@, @Septic shock@, @Hyperosmolality and/or hypernatremia@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Acute respiratory failure@, @Complications of transplanted kidney@, @Acute kidney failure with lesion of tubular necrosis@, @Acidosis@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Local excision of lesion or tissue of bone, other bones@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D11A, D06A, A07E, C01B, J01C, C01C, A10A, N06A, A12A, C03C, C07A, B05C, A01A, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Diverticulitis of colon (without mention of hemorrhage)@, @Hypotension, unspecified@, @Perforation of intestine@, @Congestive heart failure, unspecified@, @Systolic heart failure, unspecified@, @Complications of transplanted kidney@, @Acute kidney failure with lesion of tubular necrosis@]
+Procedures: [@Temporary tracheostomy@, @Permanent colostomy@, @Other myectomy@, @Open and other sigmoidectomy@, @Other immobilization, pressure, and attention to wound@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Injection or infusion of nesiritide@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Venous catheterization, not elsewhere classified@]
+Medications: [G04C, D11A, C01A, D06A, D01A, J01E, A03F, B02B, A07E, J01C, C02D, C09A, C01C, N05B, J01M, N01A, A10A, N06A, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #25997:
+First visit
+Diagnoses: [@Abdominal aneurysm without mention of rupture@, @Disruption of internal operation (surgical) wound@, @Acute myocardial infarction of inferolateral wall, initial episode of care@, @Aneurysm of iliac artery@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Resection of vessel with replacement, aorta, abdominal@, @Repair of blood vessel with synthetic patch graft@, @Aorta-iliac-femoral bypass@, @Reclosure of postoperative disruption of abdominal wall@, @Venous catheterization, not elsewhere classified@]
+Medications: [N01B, D04A, C02D, C09A, N05B, R01A, N01A, N05C, R03A, C10A, A12A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute myocardial infarction of inferoposterior wall, initial episode of care@, @Acute respiratory failure@, @Cardiogenic shock@, @Ventricular fibrillation@, @Embolism and thrombosis of iliac artery@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Abdominal aneurysm without mention of rupture@, @Examination of participant in clinical trial@]
+Procedures: [@Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [A03B, C09A, C01C, N05B, R01A, J01M, N01A, R03A, C10A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #16412:
+First visit
+Diagnoses: [@Abdominal aneurysm without mention of rupture@, @Acute posthemorrhagic anemia@, @Chronic airway obstruction, not elsewhere classified@, @Thrombocytopenia, unspecified@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Pneumonia, organism unspecified@, @Urinary tract infection, site not specified@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Resection of vessel with replacement, aorta, abdominal@, @Aorta-iliac-femoral bypass@, @Aorta-renal bypass@, @Venous catheterization, not elsewhere classified@]
+Medications: [N01B, C01A, D07A, D04A, C02D, N05A, C09A, R01A, J01M, N05C, R03A, C10A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Empyema without mention of fistula@, @Acute kidney failure, unspecified@, @Pneumonia, organism unspecified@, @Lung involvement in other diseases classified elsewhere@, @Chronic obstructive asthma, unspecified@, @Atrial flutter@, @Severe sepsis@, @Atherosclerosis of renal artery@, @Unspecified essential hypertension@, @Dehydration@, @Long-term (current) use of anticoagulants@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Abdominal aneurysm without mention of rupture@]
+Procedures: [@Decortication of lung@, @Open biopsy of lung@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of intercostal catheter for drainage@, @Transfusion of other serum@]
+Medications: [D07A, B02B, D04A, J01C, C02D, C09A, R01A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Intestinal infection due to Clostridium difficile@, @Acute kidney failure, unspecified@, @Cellulitis and abscess of leg, except foot@, @Chronic airway obstruction, not elsewhere classified@, @Lung involvement in other diseases classified elsewhere@, @Congestive heart failure, unspecified@, @Other shock without mention of trauma@, @Anemia, unspecified@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Pulmonary artery wedge monitoring@]
+Medications: [C01A, D07A, B02B, C01B, J01C, N05A, C01C, R01A, J01M, N05C, R03A, C10A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G03C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G03C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G03C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G03C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #17807:
+During the first visit, this patient experienced severe systemic infections, including septicemia and septic shock, alongside acute kidney failure and respiratory failure. The treatments involved extensive supportive care, such as mechanical ventilation and nutritional support, indicating critical care needs. In the second visit, the patient faced complications related to a transplanted kidney, heart failure, and intestinal issues. The care included surgical interventions and respiratory support. Given the focus on acute and critical conditions, prescribing G03C, typically used for hormonal or menstrual disorders, seems less relevant unless there's an underlying hormonal imbalance contributing to these conditions.
+
+Patient #25997:
+The first visit was marked by cardiovascular issues, including an abdominal aneurysm and a myocardial infarction, with surgical interventions to address vascular complications. The second visit continued with cardiac concerns, including another myocardial infarction and heart failure, requiring cardiac catheterization and stenting. The patient's profile is dominated by cardiovascular and metabolic issues, making G03C less pertinent unless there is a specific hormonal component affecting cardiovascular health.
+
+Patient #16412:
+This patient presented with a mix of respiratory and cardiovascular issues, including chronic airway obstruction and coronary artery disease, alongside infections such as pneumonia. The second visit involved severe sepsis and respiratory complications, with procedures targeting lung and kidney issues. The third visit continued with respiratory and cardiovascular challenges, including heart failure. While the patient has a complex medical history, the presence of chronic conditions like airway obstruction and cardiovascular disease might intersect with hormonal treatments if there's an underlying endocrine disorder.
+
+2. Selection of the Most Suitable Patient:
+Patient #16412 appears to be the most plausible candidate for receiving G03C. This decision is based on the presence of chronic conditions like airway obstruction and cardiovascular disease, which could potentially intersect with hormonal treatments if an underlying endocrine disorder is present. The patient’s complex medical history might benefit from hormonal regulation, especially if there are symptoms like shortness of breath or other conditions potentially influenced by hormonal imbalances.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #16412:
+First visit:
+Original diagnoses: [@Abdominal aneurysm without mention of rupture@, @Acute posthemorrhagic anemia@, @Chronic airway obstruction, not elsewhere classified@, @Thrombocytopenia, unspecified@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Pneumonia, organism unspecified@, @Urinary tract infection, site not specified@, @Coronary atherosclerosis of native coronary artery@]
+New diagnoses: [@Excessive or frequent menstruation@, @Shortness of breath@]
+Original procedures: [@Resection of vessel with replacement, aorta, abdominal@, @Aorta-iliac-femoral bypass@, @Aorta-renal bypass@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [N01B, C01A, D07A, D04A, C02D, N05A, C09A, R01A, J01M, N05C, R03A, C10A, A12A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [G03C, H03B]
+
+Second visit:
+Original diagnoses: [@Empyema without mention of fistula@, @Acute kidney failure, unspecified@, @Pneumonia, organism unspecified@, @Lung involvement in other diseases classified elsewhere@, @Chronic obstructive asthma, unspecified@, @Atrial flutter@, @Severe sepsis@, @Atherosclerosis of renal artery@, @Unspecified essential hypertension@, @Dehydration@, @Long-term (current) use of anticoagulants@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Abdominal aneurysm without mention of rupture@]
+New diagnoses: [@Psychophysical visual disturbances@]
+Original procedures: [@Decortication of lung@, @Open biopsy of lung@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of intercostal catheter for drainage@, @Transfusion of other serum@]
+New procedures: []
+Original medications: [D07A, B02B, D04A, J01C, C02D, C09A, R01A, N06A, R03A, C10A, A07A, A12A, C03C, N02A, C07A, N02B, A12C, B01A, A06A, A02B]
+New medications: [G03C]
+
+Third visit:
+Original diagnoses: [@Intestinal infection due to Clostridium difficile@, @Acute kidney failure, unspecified@, @Cellulitis and abscess of leg, except foot@, @Chronic airway obstruction, not elsewhere classified@, @Lung involvement in other diseases classified elsewhere@, @Congestive heart failure, unspecified@, @Other shock without mention of trauma@, @Anemia, unspecified@]
+New diagnoses: []
+Original procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Pulmonary artery wedge monitoring@]
+New procedures: []
+Original medications: [C01A, D07A, B02B, C01B, J01C, N05A, C01C, R01A, J01M, N05C, R03A, C10A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [G03C]
+---

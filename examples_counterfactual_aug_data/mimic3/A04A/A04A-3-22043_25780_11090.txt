@@ -1,0 +1,115 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A04A.
+- We also have a list of medical variables possibly associated with A04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other digestive system complications@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Tumor lysis syndrome@, @Acute pain due to trauma@, @Other and unspecified alcohol dependence, episodic@, @Assault by other and unspecified firearm@, @Malignant ascites@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Other specified congenital anomalies of brain@].
+Procedures: [@Injection of other agent into spinal canal@, @Endovascular embolization or occlusion of vessel(s) of head or neck using bare coils@, @Suture of laceration of diaphragm@, @Insertion of skull plate@, @Autologous hematopoietic stem cell transplant without purging@, @Biopsy of bone, tibia and fibula@, @Other computerized axial tomography@, @Blepharorrhaphy@, @Removal of (cement) spacer@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@].
+Medications: [L01D, C03X, V04C, L01C, C09X, J01A, L01B, L01A, H04A, A06A, P02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #22043:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Congestive heart failure, unspecified@, @Paroxysmal ventricular tachycardia@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Occlusion and stenosis of multiple and bilateral precerebral arteries without mention of cerebral infarction@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of bronchus and lung@, @Enlargement of lymph nodes@]
+Procedures: [@Endarterectomy, other vessels of head and neck@, @Endarterectomy, lower limb arteries@, @Excision of deep cervical lymph node@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Procedure on single vessel@, @Arteriography of renal arteries@, @Aortography@]
+Medications: [A10B, C08C, C01D, J01C, C01C, R01A, N01A, A10A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with ulceration@, @Acute respiratory failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Pneumonia due to Pseudomonas@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Unspecified pleural effusion@, @Cellulitis and abscess of toe, unspecified@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Diarrhea@, @Long-term (current) use of steroids@, @Long-term (current) use of insulin@, @Personal history of malignant neoplasm of bronchus and lung@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Diagnostic ultrasound of other sites of thorax@, @Closed [endoscopic] biopsy of bronchus@]
+Medications: [M03A, A10B, R05C, C08C, D07A, A07E, C01B, A02A, C02D, J01D, N05A, R01A, J01M, N01A, A10A, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #25780:
+First visit
+Diagnoses: [@Malignant neoplasm of rectum@, @Other postoperative infection@, @Unspecified septicemia@, @Unspecified intestinal obstruction@, @Radiological procedure and radiotherapy as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Pure hypercholesterolemia@]
+Procedures: [@Exteriorization of small intestine@, @Anastomosis to anus@, @Other pull-through resection of rectum@, @Percutaneous abdominal drainage@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Application or administration of an adhesion barrier substance@]
+Medications: [C02C, N01B, A07D, D04A, J01C, C10A, A12A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A02B]
+
+Patient #11090:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Other pulmonary embolism and infarction@, @Chronic obstructive asthma with (acute) exacerbation@, @Unspecified sleep apnea@, @Infantile cerebral palsy, unspecified@, @Unspecified intellectual disabilities@, @Scoliosis [and kyphoscoliosis], idiopathic@, @Diabetes with ketoacidosis, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01F, A10B, D07A, A07E, A02A, N05A, N03A, R01A, A10A, N05C, R03A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #22043:**
+During their first visit, this patient presented with severe cardiovascular issues, including atherosclerosis and heart failure, alongside diabetes and a history of lung cancer. They underwent various vascular procedures and mechanical ventilation. Medications included treatments for diabetes, heart conditions, and pain management. In the second visit, the patient's condition worsened with acute respiratory failure and exacerbated chronic bronchitis, requiring prolonged mechanical ventilation and nutritional support. The medication regimen expanded to include steroids and insulin, reflecting the management of chronic conditions and acute complications.
+
+**Patient #25780:**
+This patient has a history of rectal cancer and complications from surgery, including infections and intestinal obstruction. They underwent multiple gastrointestinal surgeries and required nutritional support through parenteral and enteral routes. The medication list suggests management of cholesterol, pain, and infections, aligning with their postoperative and cancer-related needs.
+
+**Patient #11090:**
+The patient experienced acute respiratory failure and pulmonary embolism, with underlying chronic respiratory conditions like asthma and sleep apnea. They also have neurological conditions, including cerebral palsy and intellectual disabilities. The treatment involved mechanical ventilation and catheterization, with medications addressing respiratory issues, diabetes, and neurological symptoms.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #25780** is the most plausible candidate for receiving A04A. This patient has a history of gastrointestinal issues, including cancer and postoperative complications, which could lead to nausea and vomiting. A04A, being an antiemetic, would be beneficial in managing these symptoms, especially given the patient's need for nutritional support and the potential for nausea related to their treatments.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #25780:
+First visit:
+Original diagnoses: [@Malignant neoplasm of rectum@, @Other postoperative infection@, @Unspecified septicemia@, @Unspecified intestinal obstruction@, @Radiological procedure and radiotherapy as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Pure hypercholesterolemia@]
+New diagnoses: [@Other digestive system complications@]
+Original procedures: [@Exteriorization of small intestine@, @Anastomosis to anus@, @Other pull-through resection of rectum@, @Percutaneous abdominal drainage@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Application or administration of an adhesion barrier substance@]
+New procedures: []
+Original medications: [C02C, N01B, A07D, D04A, J01C, C10A, A12A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A02B]
+New medications: [A04A, L01D]
+
+---

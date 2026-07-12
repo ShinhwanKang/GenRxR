@@ -1,0 +1,129 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C05A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C05A.
+- We also have a list of medical variables possibly associated with C05A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Takotsubo syndrome@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Fracture of medial malleolus, closed@, @Accidental fall from commode@, @Calculus of bile duct with acute cholecystitis, with obstruction@, @Unspecified circulatory system disorder@, @Unspecified adjustment reaction@, @Unspecified disease of pancreas@, @Other digestive system complications@, @Meningitis due to gram-negative bacteria, not elsewhere classified@].
+Procedures: [@Closed reduction of fracture without internal fixation, femur@, @Open biopsy of small intestine@, @Other fasciectomy@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Closure of fistula of diaphragm@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Incision of pilonidal sinus or cyst@].
+Medications: [L01D, L01A, C02C, P03A, P01A, C08D, L01C, C01A, R03A, B01A, A07E].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #15370:
+First visit
+Diagnoses: [@Other septicemia due to gram-negative organisms@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Calculus of ureter@, @Hydronephrosis@, @Septic shock@, @Acute on chronic diastolic heart failure@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Knee joint replacement@, @Hip joint replacement@, @Unspecified acquired hypothyroidism@, @Unspecified essential hypertension@]
+Procedures: [@Transurethral clearance of bladder@, @Ureteral catheterization@, @Retrograde pyelogram@, @Venous catheterization, not elsewhere classified@]
+Medications: [G04C, J01F, R05C, H03A, C01B, A02A, J01D, C01C, N05B, R01A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Urinary tract infection, site not specified@, @Other convulsions@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Unspecified acquired hypothyroidism@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Unspecified essential hypertension@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [H03A, C01B, A02A, J01C, R01A, J01M, N06A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, A01A, B01A, A06A]
+
+Patient #2298:
+First visit
+Diagnoses: [@Other pulmonary embolism and infarction@, @Acute kidney failure, unspecified@, @Acute venous embolism and thrombosis of deep vessels of proximal lower extremity@, @Other primary cardiomyopathies@, @Bacterial pneumonia, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Benign essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Anemia, unspecified@, @Lumbosacral spondylosis without myelopathy@, @Esophageal reflux@, @Other second degree atrioventricular block@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [N04B, G04B, J01F, D10A, A10B, R05C, C01B, J01D, N03A, C09A, R01A, A10A, R03A, A07A, C03C, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Displacement of lumbar intervertebral disc without myelopathy@, @Hyposmolality and/or hyponatremia@, @Congestive heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Acquired spondylolisthesis@]
+Procedures: [@Lumbar and lumbosacral fusion of the anterior column, posterior technique@, @Fusion or refusion of 2-3 vertebrae@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [G03X, N04B, N01B, M03B, G04B, C03D, A10B, D04A, C01B, A02A, N03A, C09A, R01A, A10A, N06A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #5096:
+First visit
+Diagnoses: [@Intestinal infection due to Clostridium difficile@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Unspecified pleural effusion@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Mitral valve stenosis and aortic valve stenosis@, @Unspecified protein-calorie malnutrition@, @Retention of urine, unspecified@, @Pneumonia, organism unspecified@, @Stricture and stenosis of esophagus@, @Unspecified acquired hypothyroidism@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Unspecified essential hypertension@, @Aortocoronary bypass status@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [A03B, D01A, J01E, H03A, B02B, A04A, J01C, R01A, N05C, R03A, A07A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute duodenal ulcer with hemorrhage, without mention of obstruction@, @Acute posthemorrhagic anemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Hyperosmolality and/or hypernatremia@, @Dyskinesia of esophagus@, @Diverticulosis of colon (without mention of hemorrhage)@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Cardiac pacemaker in situ@, @Coronary atherosclerosis of native coronary artery@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [C09A, N05C, A12B, B05C, A01A, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C05A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C05A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C05A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C05A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #15370:**
+During their first visit, this patient presented with significant cardiovascular and renal issues, including heart failure, coronary artery disease, and acute kidney failure. They also had a history of epilepsy and hypothyroidism. The patient underwent procedures related to urinary tract issues and received a broad range of medications addressing heart conditions, infections, and chronic conditions. In the second visit, the focus remained on managing heart failure and coronary artery disease, with additional attention to urinary tract infections and convulsions. The treatment plan continued to involve cardiovascular and infection-related medications.
+
+**Patient #2298:**
+Initially, this patient experienced severe cardiovascular and respiratory issues, including pulmonary embolism, cardiomyopathy, and pneumonia. They also had diabetes with neurological complications and essential hypertension. Procedures were primarily supportive, including venous catheterization. Medications targeted cardiovascular, respiratory, and diabetic conditions. In the second visit, the patient dealt with spinal issues and anemia, alongside ongoing heart failure and diabetes management. Treatment included spinal procedures and blood transfusions, with medications focusing on cardiovascular and diabetic care.
+
+**Patient #5096:**
+The first visit for this patient involved gastrointestinal and cardiovascular concerns, such as intestinal infection, heart failure, and esophageal issues. They also had a history of malnutrition and urinary retention. Procedures included nutritional support and venous catheterization, with medications addressing infections, cardiovascular issues, and nutritional deficiencies. In the second visit, the patient faced gastrointestinal bleeding, kidney disease, and esophageal dyskinesia. Treatment included endoscopic procedures and transfusions, with medications continuing to support cardiovascular and gastrointestinal health.
+
+2. Selection of the Most Suitable Patient:
+Patient #5096 is the most plausible candidate for receiving C05A. This decision is based on their complex cardiovascular profile, including heart failure and coronary artery disease, which could benefit from the vasoprotective effects of C05A. Additionally, their history of gastrointestinal issues aligns with potential benefits from C05A, which may help mitigate some vascular complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #5096:
+First visit:
+Original diagnoses: [@Intestinal infection due to Clostridium difficile@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Unspecified pleural effusion@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Mitral valve stenosis and aortic valve stenosis@, @Unspecified protein-calorie malnutrition@, @Retention of urine, unspecified@, @Pneumonia, organism unspecified@, @Stricture and stenosis of esophagus@, @Unspecified acquired hypothyroidism@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Unspecified essential hypertension@, @Aortocoronary bypass status@]
+New diagnoses: [@Unspecified circulatory system disorder@, @Unspecified disease of pancreas@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+New procedures: [@Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@]
+Original medications: [A03B, D01A, J01E, H03A, B02B, A04A, J01C, R01A, N05C, R03A, A07A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C05A, L01D]
+
+Second visit:
+Original diagnoses: [@Acute duodenal ulcer with hemorrhage, without mention of obstruction@, @Acute posthemorrhagic anemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Hyperosmolality and/or hypernatremia@, @Dyskinesia of esophagus@, @Diverticulosis of colon (without mention of hemorrhage)@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Cardiac pacemaker in situ@, @Coronary atherosclerosis of native coronary artery@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+New diagnoses: [@Other digestive system complications@]
+Original procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+New procedures: [@Excision of lesion of adrenal gland@]
+Original medications: [C09A, N05C, A12B, B05C, A01A, A12C, A06A, A02B]
+New medications: [C05A, C02C]
+---

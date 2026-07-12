@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (H03B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed H03B.
+- We also have a list of medical variables possibly associated with H03B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Thyrotoxicosis without mention of goiter or other cause, and without mention of thyrotoxic crisis or storm@, @Lump or mass in breast@, @Other acquired deformities of ankle and foot@, @Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Acute pharyngitis@, @Emphysematous bleb@, @Personal history of traumatic brain injury@, @Dysuria@].
+Procedures: [@Other diagnostic ultrasound@, @Other repair of bladder@, @Unilateral thyroid lobectomy@, @Other cranial puncture@, @Complete thyroidectomy@, @Other transfusion of whole blood@, @Homotransplant of pancreas@, @Excision or destruction of lesion of chest wall@, @Other permanent tracheostomy@, @Delayed closure of granulating abdominal wound@].
+Medications: [G02C, R03D, N02B, C09C, B01A, A03F, A07E, A10A, G03C, N03A, H04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20656:
+First visit
+Diagnoses: [@Other fluid overload@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic systolic heart failure@, @Other primary cardiomyopathies@, @Celiac artery compression syndrome@, @Secondary hyperparathyroidism (of renal origin)@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Congestive heart failure, unspecified@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Gastroparesis@, @Sickle-cell trait@, @Anemia in chronic kidney disease@, @Other specified peripheral vascular diseases@, @Depressive disorder, not elsewhere classified@, @Renal dialysis status@]
+Procedures: [@Hemodialysis@]
+Medications: [N04B, H05B, A07D, H04A, C08C, C01D, N03A, N06A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Dehydration@, @Unspecified viral hepatitis C without hepatic coma@, @Hematemesis@, @Mechanical complication of gastrostomy@, @Other postoperative infection@, @Other specified peritonitis@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Thrombocytopenia, unspecified@, @Gastroparesis@, @Secondary hyperparathyroidism (of renal origin)@, @Polyneuropathy in diabetes@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Background diabetic retinopathy@, @Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Anemia in chronic kidney disease@, @Sickle-cell trait@, @Long-term (current) use of insulin@, @Acquired absence of kidney@]
+Procedures: [@Other endoscopy of small intestine@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Hemodialysis@]
+Medications: [H05B, C09C, V03A, A03F, C08C, B02B, D04A, J01M, N06A, C10A, A07A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #28346:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Chronic airway obstruction, not elsewhere classified@, @Personal history of malignant neoplasm of kidney@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Below knee amputation status@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Other radiotherapeutic procedure@]
+Medications: [D11A, C09C, A10B, D04A, A04A, C02D, N05A, N03A, N06A, N05C, C10A, C03C, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Intracerebral hemorrhage@, @Secondary malignant neoplasm of brain and spinal cord@, @Asthma, unspecified type, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of kidney@, @Unspecified essential hypertension@, @Below knee amputation status@, @Pure hypercholesterolemia@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [C02D, N01A, A12B, B05C, N02B, A12C]
+
+Patient #31190:
+First visit
+Diagnoses: [@Subarachnoid hemorrhage@, @Obstructive hydrocephalus@, @Hyposmolality and/or hyponatremia@, @Urinary tract infection, site not specified@, @Acute posthemorrhagic anemia@, @Pneumonia due to other gram-negative bacteria@, @Other specified transient cerebral ischemias@, @Hematoma complicating a procedure@, @Peripheral vascular complications, not elsewhere classified@, @Candidiasis of vulva and vagina@, @Other and unspecified complications of medical care, not elsewhere classified@, @Dysphagia, unspecified@, @Aneurysm of artery of lower extremity@]
+Procedures: [@Temporary tracheostomy@, @Endovascular (total) embolization or occlusion of head and neck vessels@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Transfusion of packed cells@, @Arteriography of cerebral arteries@, @Injection or infusion of other therapeutic or prophylactic substance@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Arteriography of femoral and other lower extremity arteries@, @Injection or infusion of thrombolytic agent@, @Venous catheterization, not elsewhere classified@]
+Medications: [D01A, C08C, C02D, J01D, N03A, C01C, J01M, N01A, N05C, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Intracerebral hemorrhage@, @Urinary tract infection, site not specified@, @Obstructive hydrocephalus@, @Hemorrhage complicating a procedure@, @Cerebral aneurysm, nonruptured@, @Proteus (mirabilis) (morganii) infection in conditions classified elsewhere and of unspecified site@, @Tracheostomy status@, @Hip joint replacement@]
+Procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@, @Arteriography of cerebral arteries@, @Insertion of endotracheal tube@]
+Medications: [A04A, J01D, C01C, C10A, A12A, A12B, C07A, B05C, A01A, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing H03B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving H03B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received H03B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [H03B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #20656:**
+This patient presents with severe renal and cardiovascular conditions, including end-stage renal disease and chronic heart failure, requiring regular hemodialysis. Diabetes is a significant comorbidity, manifesting in renal, neurological, and ophthalmic complications. The patient also experiences secondary hyperparathyroidism due to renal issues and has a history of anemia related to kidney disease. During the second visit, the patient's condition includes dehydration, viral hepatitis C, and complications from a gastrostomy, alongside persistent heart failure and diabetes-related issues. The patient's treatment regimen includes a wide range of medications addressing these chronic conditions.
+
+**Patient #28346:**
+This patient has a complex medical history involving secondary brain malignancy and chronic respiratory issues. Hypertension and diabetes are present but appear controlled without complications. The patient has a history of coronary artery disease, having undergone angioplasty, and has had a below-knee amputation. During the second visit, the patient suffered an intracerebral hemorrhage and has asthma, with ongoing management of hypertension and diabetes. The treatment includes medications for cardiovascular and neurological conditions.
+
+**Patient #31190:**
+This patient has a history of significant neurological events, including subarachnoid hemorrhage and obstructive hydrocephalus, leading to complications such as hyponatremia and infections. The patient has undergone multiple procedures, including tracheostomy and embolization for cerebral aneurysms. During the second visit, the patient experienced an intracerebral hemorrhage and ongoing issues with hydrocephalus and infections, requiring invasive procedures and intensive care. The medication regimen addresses cardiovascular, neurological, and infection-related needs.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #20656** is the most suitable candidate for receiving H03B. The presence of secondary hyperparathyroidism due to renal issues and the complex interplay of diabetes-related complications suggest a potential benefit from H03B, which is often used in managing thyroid-related conditions that can overlap with metabolic and renal disorders.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #20656:
+First visit:
+Original diagnoses: [@Other fluid overload@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic systolic heart failure@, @Other primary cardiomyopathies@, @Celiac artery compression syndrome@, @Secondary hyperparathyroidism (of renal origin)@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Congestive heart failure, unspecified@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Gastroparesis@, @Sickle-cell trait@, @Anemia in chronic kidney disease@, @Other specified peripheral vascular diseases@, @Depressive disorder, not elsewhere classified@, @Renal dialysis status@]
+New diagnoses: [@Thyrotoxicosis without mention of goiter or other cause, and without mention of thyrotoxic crisis or storm@]
+Original procedures: [@Hemodialysis@]
+New procedures: [@Unilateral thyroid lobectomy@]
+Original medications: [N04B, H05B, A07D, H04A, C08C, C01D, N03A, N06A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [H03B]
+
+Second visit:
+Original diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Dehydration@, @Unspecified viral hepatitis C without hepatic coma@, @Hematemesis@, @Mechanical complication of gastrostomy@, @Other postoperative infection@, @Other specified peritonitis@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Thrombocytopenia, unspecified@, @Gastroparesis@, @Secondary hyperparathyroidism (of renal origin)@, @Polyneuropathy in diabetes@, @Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled@, @Background diabetic retinopathy@, @Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Anemia in chronic kidney disease@, @Sickle-cell trait@, @Long-term (current) use of insulin@, @Acquired absence of kidney@]
+New diagnoses: [@Toxic diffuse goiter without mention of thyrotoxic crisis or storm@]
+Original procedures: [@Other endoscopy of small intestine@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Hemodialysis@]
+New procedures: [@Complete thyroidectomy@]
+Original medications: [H05B, C09C, V03A, A03F, C08C, B02B, D04A, J01M, N06A, C10A, A07A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [H03B]
+---

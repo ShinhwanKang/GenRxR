@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01C.
+- We also have a list of medical variables possibly associated with L01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Drug induced neutropenia@, @Fever presenting with conditions classified elsewhere@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Ankylosing spondylitis@, @Other specified aplastic anemias@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Unspecified disorder of adrenal glands@, @Genital herpes, unspecified@, @Hodgkin's disease, unspecified type, unspecified site, extranodal and solid organ sites@].
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Biopsy of uvula and soft palate@, @Open biopsy of thyroid gland@, @Closed [needle] biopsy of tongue@, @Closed [percutaneous] [needle] biopsy of lung@, @Percutaneous vertebroplasty@, @Blepharorrhaphy@, @Injection of other agent into spinal canal@, @Teleradiotherapy using photons@, @Endoscopic excision or destruction of lesion or tissue of lung@].
+Medications: [L01X, L01D, L01B, P01A, M04A, A04A, D06B, B05C, A01A, J02A, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #31376:
+First visit
+Diagnoses: [@Calculus of gallbladder and bile duct with other cholecystitis, with obstruction@, @Perforation of gallbladder@, @Hemoperitoneum (nontraumatic)@, @Unspecified vascular insufficiency of intestine@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Hemorrhage complicating a procedure@, @Hematoma complicating a procedure@, @Bipolar disorder, unspecified@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidental cut, puncture, perforation or hemorrhage during surgical operation@, @Attention to ileostomy@]
+Procedures: [@Cholecystectomy@, @Common duct exploration for removal of calculus@, @Other partial resection of small intestine@, @Revision of stoma of small intestine@, @Other surgical occlusion of vessels, abdominal arteries@, @Other repair of mesentery@, @Closure of skin and subcutaneous tissue of other sites@, @Transfusion of other serum@, @Transfusion of packed cells@, @Transfusion of platelets@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [M03B, D04A, A04A, A02A, J01C, N05A, N03A, C01C, N01A, N05C, A12A, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Nausea with vomiting@, @Leukocytosis, unspecified@, @Anemia, unspecified@, @Bipolar disorder, unspecified@, @Anxiety state, unspecified@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Tobacco use disorder@, @Ileostomy status@, @Other postprocedural status@, @Personal history of Methicillin resistant Staphylococcus aureus@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [A04A, A02A, J01C, N05A, N03A, N05C, A12A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #31651:
+First visit
+Diagnoses: [@Mitral valve disorders@, @Acidosis@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Atrial fibrillation@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Open heart valvuloplasty of mitral valve without replacement@, @Left heart cardiac catheterization@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@]
+Medications: [H04A, N07A, A03F, C01D, A04A, C01B, A02A, C01C, N05B, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Acute and subacute bacterial endocarditis@, @Mitral valve disorders@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Severe sepsis@, @Rupture of chordae tendineae@, @Subarachnoid hemorrhage@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Thrombocytopenia, unspecified@, @Pulmonary collapse@, @Infection with microorganisms resistant to penicillins@, @Other iatrogenic hypotension@, @Anemia of other chronic disease@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Other disorders of neurohypophysis@]
+Procedures: [@Arteriography of cerebral arteries@, @Magnetic resonance imaging of brain and brain stem@, @Transfusion of platelets@, @Injection of antibiotic@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+Medications: [D06A, R05C, J01C, C02D, N03A, C01C, N05B, R01A, N01A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, A02B]
+
+Patient #1498:
+First visit
+Diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Other complications due to other cardiac device, implant, and graft@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Procedure on single vessel@, @Intravascular imaging of coronary vessels@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Endoscopic control of gastric or duodenal bleeding@, @Transfusion of packed cells@]
+Medications: [M04A, A03B, C01E, N05C, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Cerebral embolism with cerebral infarction@, @Intermediate coronary syndrome@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Urinary tract infection, site not specified@, @Cellulitis and abscess of upper arm and forearm@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Chronic kidney disease, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Gout, unspecified@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@]
+Procedures: [@Endovascular removal of obstruction from head and neck vessel(s)@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Arteriography of cerebral arteries@, @Injection or infusion of thrombolytic agent@, @Procedure on single vessel@]
+Medications: [A03B, J01E, R05C, C01D, A02A, N05B, C10A, A07A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #31376:**
+During the first visit, this patient experienced complications related to gallbladder and bile duct issues, including obstruction and perforation, which required surgical interventions like cholecystectomy and common duct exploration. The patient also dealt with psychiatric conditions such as bipolar disorder and migraines. The second visit was marked by gastrointestinal symptoms like nausea and vomiting, along with blood-related issues such as leukocytosis and anemia. The patient's psychiatric conditions persisted, and they had a history of MRSA. The treatments included transfusions and medications for nausea, anxiety, and bipolar disorder.
+
+**Patient #31651:**
+Initially, this patient had cardiovascular issues, including mitral valve disorders and atrial fibrillation, managed through procedures like open heart valvuloplasty and cardiac catheterization. The second visit revealed severe complications such as bacterial endocarditis, sepsis, and acute respiratory failure, necessitating intensive interventions like mechanical ventilation and antibiotic injections. The patient also had chronic conditions like hypertension and hypercholesterolemia, with treatments focusing on cardiac and respiratory support.
+
+**Patient #1498:**
+This patient presented with acute myocardial infarction and coronary artery disease, treated with procedures like coronary angioplasty and catheterization. Diabetes and hypercholesterolemia were also noted. The second visit involved complications such as cerebral embolism and urinary tract infection, alongside chronic kidney disease and a history of myocardial infarction. The patient received treatments for cardiovascular and infection-related issues, with medications addressing diabetes and cholesterol management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #31651** is the most suitable candidate for receiving L01C. This patient has a complex cardiovascular history, including mitral valve disorders and atrial fibrillation, and has experienced severe infections like bacterial endocarditis and sepsis. The use of L01C, an antineoplastic agent, could be justified if there is a suspicion of an underlying malignancy contributing to the patient's severe systemic symptoms, or if the patient is undergoing cancer-related treatments that align with the use of L01C.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #31651:
+First visit:
+Original diagnoses: [@Mitral valve disorders@, @Acidosis@, @Unspecified essential hypertension@, @Obstructive sleep apnea (adult)(pediatric)@, @Pure hypercholesterolemia@, @Atrial fibrillation@, @Other specified cardiac dysrhythmias@]
+New diagnoses: [@Hodgkin's disease, unspecified type, unspecified site, extranodal and solid organ sites@, @Drug induced neutropenia@]
+Original procedures: [@Open heart valvuloplasty of mitral valve without replacement@, @Left heart cardiac catheterization@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [H04A, N07A, A03F, C01D, A04A, C01B, A02A, C01C, N05B, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [L01C, L01X]
+
+Second visit:
+Original diagnoses: [@Acute and subacute bacterial endocarditis@, @Mitral valve disorders@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Severe sepsis@, @Rupture of chordae tendineae@, @Subarachnoid hemorrhage@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Thrombocytopenia, unspecified@, @Pulmonary collapse@, @Infection with microorganisms resistant to penicillins@, @Other iatrogenic hypotension@, @Anemia of other chronic disease@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Other disorders of neurohypophysis@]
+New diagnoses: [@Tumor lysis syndrome@, @Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Arteriography of cerebral arteries@, @Magnetic resonance imaging of brain and brain stem@, @Transfusion of platelets@, @Injection of antibiotic@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@]
+New procedures: [@Teleradiotherapy using photons@]
+Original medications: [D06A, R05C, J01C, C02D, N03A, C01C, N05B, R01A, N01A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, A02B]
+New medications: [L01C, L01D]
+---

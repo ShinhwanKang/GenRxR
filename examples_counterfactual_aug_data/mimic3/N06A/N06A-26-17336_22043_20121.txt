@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N06A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N06A.
+- We also have a list of medical variables possibly associated with N06A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic pain syndrome@, @Other severe protein-calorie malnutrition@, @Anorexia nervosa@, @Spasm of muscle@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@, @Poisoning by other sedatives and hypnotics@, @Acute cystitis@, @Late effects of unspecified accident@, @Bimalleolar fracture, closed@, @Alcohol abuse, episodic@].
+Procedures: [@Removal of implanted devices from bone, tarsals and metatarsals@, @Other arthrotomy, knee@, @Refusion of lumbar and lumbosacral spine, anterior column, posterior technique@, @Arthrotomy for removal of prosthesis without replacement, knee@, @Other incision of bone without division, scapula, clavicle, and thorax [ribs and sternum]@, @Biopsy of bone, tarsals and metatarsals@, @Other local excision or destruction of lesion of joint, ankle@, @Biopsy of bone, tibia and fibula@, @Total ostectomy, other bones@, @Closure of laceration of lung@].
+Medications: [M01C, V04C, A03A, J01A, C09X, H03B, G03X, A16A, M03B, C03B, R01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #17336:
+First visit
+Diagnoses: [@Pulmonary collapse@, @Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Late effect of fracture of lower extremities@, @Late effects of motor vehicle accident@]
+Procedures: [@Graft of muscle or fascia@, @Other skin graft to other sites@, @Other repair of abdominal wall@, @Removal of implanted devices from bone, other bones@, @Local excision of lesion or tissue of bone, femur@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Application of pressure dressing@]
+Medications: [A07E, D04A, J01C, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Closed fracture of shaft of femur@, @Closed fracture of lumbar vertebra without mention of spinal cord injury@, @Motor vehicle traffic accident due to loss of control, without collision on the highway, injuring driver of motor vehicle other than motorcycle@]
+Procedures: [@Open reduction of fracture with internal fixation, femur@, @Open reduction of fracture with internal fixation, radius and ulna@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Debridement of open fracture site, radius and ulna@, @Other myectomy@, @Bone graft, radius and ulna@, @Tendon transfer or transplantation@, @Colostomy, not otherwise specified@, @Other local excision or destruction of vulva and perineum@, @Application of external fixator device, radius and ulna@, @Other skin graft to other sites@, @Injection or infusion of other therapeutic or prophylactic substance@, @Rigid proctosigmoidoscopy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R05D, C02A, N07B, D10A, S01E, D06A, B02B, D04A, J01C, N05B, N01A, A10A, R03A, A07A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #22043:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Congestive heart failure, unspecified@, @Paroxysmal ventricular tachycardia@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Occlusion and stenosis of multiple and bilateral precerebral arteries without mention of cerebral infarction@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of malignant neoplasm of bronchus and lung@, @Enlargement of lymph nodes@]
+Procedures: [@Endarterectomy, other vessels of head and neck@, @Endarterectomy, lower limb arteries@, @Excision of deep cervical lymph node@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Procedure on single vessel@, @Arteriography of renal arteries@, @Aortography@]
+Medications: [A10B, C08C, C01D, J01C, C01C, R01A, N01A, A10A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with ulceration@, @Acute respiratory failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Pneumonia due to Pseudomonas@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Unspecified pleural effusion@, @Cellulitis and abscess of toe, unspecified@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Diarrhea@, @Long-term (current) use of steroids@, @Long-term (current) use of insulin@, @Personal history of malignant neoplasm of bronchus and lung@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Diagnostic ultrasound of other sites of thorax@, @Closed [endoscopic] biopsy of bronchus@]
+Medications: [M03A, A10B, R05C, C08C, D07A, A07E, C01B, A02A, C02D, J01D, N05A, R01A, J01M, N01A, A10A, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #20121:
+First visit
+Diagnoses: [@Other complications due to other vascular device, implant, and graft@, @Subendocardial infarction, initial episode of care@, @Atherosclerosis of native arteries of the extremities with gangrene@, @Hematoma complicating a procedure@, @Chronic obstructive asthma, unspecified@, @Chronic kidney disease, unspecified@, @Ulcer of heel and midfoot@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Long-term (current) use of insulin@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Surgical or other procedure not carried out because of contraindication@, @Aortocoronary bypass status@]
+Procedures: [@Other incision of skin and subcutaneous tissue@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Cardiopulmonary resuscitation, not otherwise specified@, @Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@]
+Medications: [C09C, S01E, D07A, C01D, C01C, N05B, R01A, N01A, A10A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Chronic obstructive asthma, unspecified@, @Hemorrhage complicating a procedure@, @Acute posthemorrhagic anemia@, @Ulcer of other part of foot@, @Cardiac complications, not elsewhere classified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Pure hypercholesterolemia@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Atherosclerosis of native arteries of the extremities with ulceration@, @Tachycardia, unspecified@, @Tobacco use disorder@, @Polyneuropathy in diabetes@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Repair of blood vessel with synthetic patch graft@, @Transfusion of packed cells@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@]
+Medications: [C09C, B03B, D04A, N05A, N05B, A10A, C10A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N06A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N06A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N06A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N06A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #17336:**
+During the first visit, this patient experienced complications following a motor vehicle accident, including pulmonary collapse and infections. They underwent several surgical procedures, such as muscle grafts and bone lesion excisions, and received a range of medications for infection control and pain management. In the second visit, the patient suffered fractures from another accident, requiring extensive orthopedic surgeries and mechanical ventilation. The treatment continued with pain relief and infection prevention medications. The patient's history of trauma and pain management could make them a candidate for N06A, particularly if chronic pain develops.
+
+**Patient #22043:**
+This patient has a complex cardiovascular profile, including atherosclerosis, heart failure, and arrhythmias, alongside diabetes and a history of lung cancer. They underwent vascular surgeries and received medications for heart disease, diabetes, and respiratory issues. In the second visit, the patient faced respiratory failure and infections, necessitating intensive respiratory support. The presence of chronic cardiovascular and respiratory conditions, combined with diabetes, suggests a multifaceted treatment approach, but the primary focus remains on managing these conditions rather than depression or chronic pain, making N06A less immediately relevant.
+
+**Patient #20121:**
+This patient presents with a history of cardiovascular disease, diabetes with complications, and chronic kidney disease. They have undergone procedures for vascular access and received medications for heart disease, diabetes, and hyperlipidemia. In the second visit, complications from diabetes and cardiovascular issues persisted, with additional concerns like anemia and foot ulcers. The patient's chronic conditions, particularly diabetes-related neuropathy, may benefit from N06A if associated with depression or chronic pain, but the primary focus remains on managing their complex metabolic and cardiovascular issues.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #17336** is the most plausible candidate for receiving N06A. The patient's history of multiple traumatic injuries and the need for pain management suggest a potential development of chronic pain syndrome, which is a condition associated with N06A. The presence of recurrent trauma and the need for extensive surgical interventions further support the potential benefit of addressing pain and possible depressive symptoms.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #17336:
+First visit:
+Original diagnoses: [@Pulmonary collapse@, @Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Late effect of fracture of lower extremities@, @Late effects of motor vehicle accident@]
+New diagnoses: [@Chronic pain syndrome@]
+Original procedures: [@Graft of muscle or fascia@, @Other skin graft to other sites@, @Other repair of abdominal wall@, @Removal of implanted devices from bone, other bones@, @Local excision of lesion or tissue of bone, femur@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Application of pressure dressing@]
+New procedures: []
+Original medications: [A07E, D04A, J01C, N02B, A12C, B01A, A06A]
+New medications: [N06A, M01C]
+
+Second visit:
+Original diagnoses: [@Closed fracture of shaft of femur@, @Closed fracture of lumbar vertebra without mention of spinal cord injury@, @Motor vehicle traffic accident due to loss of control, without collision on the highway, injuring driver of motor vehicle other than motorcycle@]
+New diagnoses: [@Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@]
+Original procedures: [@Open reduction of fracture with internal fixation, femur@, @Open reduction of fracture with internal fixation, radius and ulna@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Debridement of open fracture site, radius and ulna@, @Other myectomy@, @Bone graft, radius and ulna@, @Tendon transfer or transplantation@, @Colostomy, not otherwise specified@, @Other local excision or destruction of vulva and perineum@, @Application of external fixator device, radius and ulna@, @Other skin graft to other sites@, @Injection or infusion of other therapeutic or prophylactic substance@, @Rigid proctosigmoidoscopy@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [R05D, C02A, N07B, D10A, S01E, D06A, B02B, D04A, J01C, N05B, N01A, A10A, R03A, A07A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [N06A, M01C]
+---

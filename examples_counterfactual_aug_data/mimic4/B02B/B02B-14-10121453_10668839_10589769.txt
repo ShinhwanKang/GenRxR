@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (B02B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed B02B.
+- We also have a list of medical variables possibly associated with B02B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Hallucinations@, @Other and unspecified coagulation defects@, @Chronic hepatitis C with hepatic coma@, @Hepatorenal syndrome@, @Acute alcoholic intoxication in alcoholism, unspecified@, @Acute and subacute necrosis of liver@, @Acute kidney failure with lesion of tubular necrosis@, @Alcoholic hepatitis with ascites@, @Acute alcoholic hepatitis@, @Mixed acid-base balance disorder@].
+Procedures: [@Drainage of Stomach with Drainage Device, Via Natural or Artificial Opening Endoscopic@, @Biopsy of heart@, @Aspiration of ovary@, @Drainage of Pancreas, Percutaneous Endoscopic Approach@, @Excision of Back Skin, External Approach, Diagnostic@, @Hip bearing surface, metal-on-metal@, @Change Drainage Device in Spleen, External Approach@, @Bypass Esophagus to Jejunum, Percutaneous Endoscopic Approach@, @Resection of Omentum, Percutaneous Endoscopic Approach@, @Ultrasonography of Right Jugular Veins, Intravascular@].
+Medications: [L01D, J01A, J02A, H01C, M03A, B05C, A07A, C01A, A12C, A11D, C01C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10121453:
+First visit
+Diagnoses: [@Acute and subacute bacterial endocarditis@, @Other complications due to other vascular device, implant, and graft@, @Chronic systolic heart failure@, @Other primary cardiomyopathies@, @Diverticulitis of colon (without mention of hemorrhage)@, @Paroxysmal ventricular tachycardia@, @Atrial flutter@, @Unspecified pleural effusion@, @Other ascites@, @Other and unspecified infection due to central venous catheter@, @Other chronic pulmonary heart diseases@, @Congestive heart failure, unspecified@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Diseases of tricuspid valve@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Esophageal reflux@, @Anxiety state, unspecified@]
+Procedures: [@Interruption of the vena cava@, @Other endovascular procedures on other vessels@, @Right heart cardiac catheterization@, @Angiocardiography of venae cavae@, @Arteriography of pulmonary arteries@, @Phlebography of other intrathoracic veins using contrast material@, @Phlebography of other specified sites using contrast material@]
+Medications: [C01A, D01A, A07D, R05D, C01C, R01A, J01C, J01M, C09A, R03A, N05B, H04A, A12B, C10A, A04A, N06A, A07A, C07A, A01A, A02B, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Acute and subacute bacterial endocarditis@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Tricuspid valve disorders, specified as nonrheumatic@, @Automatic implantable cardiac defibrillator in situ@, @Unspecified essential hypertension@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of venous thrombosis and embolism@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Anxiety state, unspecified@, @Family history of diabetes mellitus@]
+Procedures: [@Removal of lead(s) [electrode] without replacement@, @Revision or relocation of cardiac device pocket@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@, @Injection of antibiotic@]
+Medications: [C01A, J01C, C09A, N05B, H04A, A12B, C03C, C10A, A02A, C07A, A02B, N02A, B05C, N02B, B01A, A06A]
+
+Patient #10668839:
+First visit
+Diagnoses: [@Atherosclerosis of renal artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Arteriography of femoral and other lower extremity arteries@, @Insertion of one vascular stent@, @Procedure on single vessel@]
+Medications: [C09X, A10B, C03D, H04A, C10A, A10A, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Duodenitis without bleeding@, @Unspecified severe protein-calorie malnutrition@, @Acute kidney failure, unspecified@, @Acidosis@, @Secondary malignant neoplasm of liver and intrahepatic bile duct@, @Toxic gastroenteritis and colitis@, @Adverse effect of antineoplastic and immunosuppressive drugs, initial encounter@, @Unspecified place or not applicable@, @Other cirrhosis of liver@, @Essential (primary) hypertension@, @Postprocedural hypothyroidism@, @Personal history of nicotine dependence@, @Other disorders of phosphorus metabolism@, @Hypocalcemia@, @Body mass index [BMI] 25.0-25.9, adult@, @Insomnia, unspecified@, @Dehydration@, @Hyperlipidemia, unspecified@, @Other secondary thrombocytopenia@, @Unspecified place in hospital as the place of occurrence of the external cause@, @Type 2 diabetes mellitus with hyperglycemia@, @Long term (current) use of insulin@]
+Procedures: [@Excision of Jejunum, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Introduction of Nutritional Substance into Central Vein, Percutaneous Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [P01A, L04A, C02A, A07D, D07A, A07E, J01M, A10A, A02A, A12A, A01A, B05C, A12C, B01A]
+Third visit
+Diagnoses: [@Unspecified viral hepatitis C without hepatic coma@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Personal history of tobacco use@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Procedure on single vessel@]
+Medications: [C02A, C09C, A10B, C03D, B03B, N03A, H04A, A10A, A02A, A12A, N02A, B05C, B01A]
+
+Patient #10589769:
+First visit
+Diagnoses: [@Acute diastolic heart failure@, @Unspecified pleural effusion@, @Chronic kidney disease, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Hypoxemia@, @Dysphagia, oropharyngeal phase@]
+Procedures: [@Wide excision or destruction of lesion or tissue of bony palate@, @Other plastic repair of palate@, @Other excision of mouth@, @Other excision or destruction of lesion or tissue of pharynx@, @Insertion of other (naso-)gastric tube@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [B03A, D10A, R05D, D06A, M04A, B03B, C08C, R03A, C03C, N02A, B05C, N02B, A06A]
+Second visit
+Diagnoses: [@Other septicemia due to gram-negative organisms@, @Acute kidney failure with lesion of tubular necrosis@, @Pneumonitis due to inhalation of food or vomitus@, @Other ascites@, @Acidosis@, @Oliguria and anuria@, @Calculus of gallbladder with acute cholecystitis, without mention of obstruction@, @Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Personal history of peptic ulcer disease@, @Severe sepsis@, @Hypoxemia@, @Encounter for palliative care@, @Hyperpotassemia@, @Backache, unspecified@, @Do not resuscitate status@, @Anorexia@, @Other and unspecified noninfectious gastroenteritis and colitis@, @Other disorders of plasma protein metabolism@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@]
+Procedures: [@Percutaneous cystostomy@, @Percutaneous abdominal drainage@]
+Medications: [G03C, A03B, J01C, B03B, C01B, J01D, A07A, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Other and unspecified noninfectious gastroenteritis and colitis@, @Other ascites@, @Other disorders of plasma protein metabolism@, @Urinary tract infection, site not specified@, @Portal hypertension@, @Chronic airway obstruction, not elsewhere classified@, @Constipation, unspecified@, @Gout, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@, @Other malaise and fatigue@, @Urinary frequency@, @Insomnia, unspecified@, @Body Mass Index between 19-24, adult@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@]
+Procedures: [@Percutaneous abdominal drainage@]
+Medications: [G03C, A07D, B03B, J01M, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing B02B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving B02B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received B02B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [B02B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10121453:**
+During the first visit, this patient presented with a complex cardiovascular profile, including bacterial endocarditis and heart failure, alongside issues like hypertension and diabetes. The treatment involved cardiac procedures and a range of medications targeting heart conditions, infections, and metabolic disorders. The second visit showed a continuation of heart-related issues, with additional management of anticoagulation and diabetes, indicating a chronic management plan for cardiovascular and metabolic health.
+
+**Patient #10668839:**
+Initially, this patient had renal artery atherosclerosis and diabetes, managed through vascular interventions and medications for blood pressure and glucose control. The second visit revealed acute kidney failure and liver complications, possibly due to medication side effects, requiring nutritional support and further medication adjustments. By the third visit, the focus shifted to managing hepatitis C and ongoing diabetes, with continued vascular procedures and supportive care.
+
+**Patient #10589769:**
+This patient initially suffered from heart failure and kidney disease, with additional respiratory and metabolic issues. The treatment included nutritional support and medications for heart and kidney function. The second visit highlighted severe infections and metabolic imbalances, requiring urgent interventions and palliative care. The third visit focused on managing chronic kidney disease and gastrointestinal issues, with ongoing support for metabolic and cardiovascular health.
+
+2. Selection of the Most Suitable Patient:
+Patient #10589769 is the most plausible candidate for receiving B02B. This choice is based on the presence of acute kidney failure with tubular necrosis and other metabolic disorders, which align with the potential benefits of B02B, a medication associated with coagulation and renal issues.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10589769:
+
+First visit:
+Original diagnoses: [@Acute diastolic heart failure@, @Unspecified pleural effusion@, @Chronic kidney disease, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Hypoxemia@, @Dysphagia, oropharyngeal phase@]
+New diagnoses: [@Other and unspecified coagulation defects@]
+Original procedures: [@Wide excision or destruction of lesion or tissue of bony palate@, @Other plastic repair of palate@, @Other excision of mouth@, @Other excision or destruction of lesion or tissue of pharynx@, @Insertion of other (naso-)gastric tube@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [B03A, D10A, R05D, D06A, M04A, B03B, C08C, R03A, C03C, N02A, B05C, N02B, A06A]
+New medications: [B02B]
+
+Second visit:
+Original diagnoses: [@Other septicemia due to gram-negative organisms@, @Acute kidney failure with lesion of tubular necrosis@, @Pneumonitis due to inhalation of food or vomitus@, @Other ascites@, @Acidosis@, @Oliguria and anuria@, @Calculus of gallbladder with acute cholecystitis, without mention of obstruction@, @Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Personal history of peptic ulcer disease@, @Severe sepsis@, @Hypoxemia@, @Encounter for palliative care@, @Hyperpotassemia@, @Backache, unspecified@, @Do not resuscitate status@, @Anorexia@, @Other and unspecified noninfectious gastroenteritis and colitis@, @Other disorders of plasma protein metabolism@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@]
+New diagnoses: [@Mixed acid-base balance disorder@]
+Original procedures: [@Percutaneous cystostomy@, @Percutaneous abdominal drainage@]
+New procedures: [@Drainage of Pancreas, Percutaneous Endoscopic Approach@]
+Original medications: [G03C, A03B, J01C, B03B, C01B, J01D, A07A, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+New medications: [B02B]
+
+Third visit:
+Original diagnoses: [@Other and unspecified noninfectious gastroenteritis and colitis@, @Other ascites@, @Other disorders of plasma protein metabolism@, @Urinary tract infection, site not specified@, @Portal hypertension@, @Chronic airway obstruction, not elsewhere classified@, @Constipation, unspecified@, @Gout, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@, @Other malaise and fatigue@, @Urinary frequency@, @Insomnia, unspecified@, @Body Mass Index between 19-24, adult@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@]
+New diagnoses: []
+Original procedures: [@Percutaneous abdominal drainage@]
+New procedures: []
+Original medications: [G03C, A07D, B03B, J01M, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+New medications: [B02B]
+---

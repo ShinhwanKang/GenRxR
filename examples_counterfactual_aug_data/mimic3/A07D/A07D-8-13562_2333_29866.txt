@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A07D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A07D.
+- We also have a list of medical variables possibly associated with A07D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Diaper or napkin rash@, @Other specified congenital anomalies of brain@, @Closed fracture of vault of skull with subarachnoid, subdural, and extradural hemorrhage, with loss of consciousness of unspecified duration@, @Other stomatitis and mucositis (ulcerative)@, @Other severe protein-calorie malnutrition@, @Viral pneumonia, unspecified@, @Retinal hemorrhage@, @Regional enteritis of small intestine@, @Injury to spleen without mention of open wound into cavity, unspecified injury@, @Amphetamine or related acting sympathomimetic abuse, unspecified@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Allogeneic bone marrow transplant without purging@, @Other destruction of lesion of liver@, @Partial shoulder replacement@, @Removal of ocular contents with synchronous implant into scleral shell@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Other incision of bone without division, other bones@].
+Medications: [V04C, M01C, L01A, A16A, C03X, L01D, A03A, P03A, L01B, B02A, J02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #13562:
+First visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Other and unspecified angina pectoris@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Acute kidney failure, unspecified@, @Dehydration@, @Acute posthemorrhagic anemia@, @Atrial fibrillation@, @Abnormal coagulation profile@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [J01E, B03B, C01D, C02D, R01A, N06A, N05C, R03A, C10A, C03C, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@, @Atrial fibrillation@, @Cardiac complications, not elsewhere classified@, @Subendocardial infarction, initial episode of care@, @Mitral valve disorders@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other iatrogenic hypotension@, @Aortocoronary bypass status@]
+Procedures: [@Endarterectomy, other vessels of head and neck@, @Procedure on single vessel@, @Infusion of vasopressor agent@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of other serum@, @Transfusion of packed cells@]
+Medications: [C03B, C03A, M04A, C01A, B03B, C01D, A02A, C02D, N06A, R03A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #2333:
+First visit
+Diagnoses: [@Disruption of internal operation (surgical) wound@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Pure hypercholesterolemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Aortocoronary bypass status@, @Unspecified acquired hypothyroidism@, @Gout, unspecified@, @Peripheral vascular disease, unspecified@]
+Procedures: [@Local excision of lesion or tissue of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Graft of muscle or fascia@, @Peritoneal dialysis@, @Transfusion of packed cells@]
+Medications: [H03B, N07A, C02D, C01C, J01M, N01A, A10A, N05C, C10A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Other specified complications of procedures not elsewhere classified@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Thyrotoxicosis without mention of goiter or other cause, and without mention of thyrotoxic crisis or storm@, @Other specified disorders of intestine@, @Hypotension, unspecified@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Exploratory laparotomy@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Peritoneal dialysis@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Hemodialysis@, @Venous catheterization for renal dialysis@]
+Medications: [H03B, M04A, D01A, N07A, V03A, C01D, D04A, A02A, J01C, C02D, C01C, R01A, N01A, A10A, N06A, R03A, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #29866:
+First visit
+Diagnoses: [@Acute and subacute bacterial endocarditis@, @Cerebral embolism with cerebral infarction@, @End stage renal disease@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Metabolic encephalopathy@, @Meningitis, unspecified@, @Anemia in chronic kidney disease@, @Duodenitis, without mention of hemorrhage@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@]
+Procedures: [@Other endoscopy of small intestine@, @Diagnostic ultrasound of heart@, @Spinal tap@, @Hemodialysis@]
+Medications: [C01D, J01C, C02D, J01D, N05A, N03A, A10A, A07A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified intracranial hemorrhage@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Long-term (current) use of insulin@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Renal dialysis status@, @Long-term (current) use of anticoagulants@, @Anemia in chronic kidney disease@, @Atherosclerosis of aorta@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+Procedures: [@Hemodialysis@, @Venous catheterization, not elsewhere classified@]
+Medications: [H04A, V03A, C08C, C02D, C09A, C10A, C07A, B05C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other and unspecified infection due to central venous catheter@, @End stage renal disease@, @Acute respiratory failure@, @Septic shock@, @Severe sepsis@, @Other encephalopathy@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acidosis@, @Coronary atherosclerosis of native coronary artery@, @Other late effects of cerebrovascular disease@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Other and unspecified hyperlipidemia@, @Renal dialysis status@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Central venous catheter placement with guidance@, @Hemodialysis@]
+Medications: [J01G, H04A, V03A, C08C, A02A, J01C, C02D, J01D, N03A, C09A, N01A, N05C, A07A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A07D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A07D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A07D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A07D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #13562:**
+- **First Visit:** This patient presents with a complex cardiovascular profile, including heart failure, atrial fibrillation, and coronary artery disease. They also have chronic kidney disease and acute kidney failure, which complicates their condition. The presence of dehydration and anemia suggests a compromised overall health status. The patient has undergone blood transfusions, indicating significant blood loss or anemia. Medications include antihypertensives, antidepressants, and anticoagulants, reflecting management of cardiovascular and mental health issues.
+- **Second Visit:** The patient's cardiovascular issues persist, with additional complications such as subendocardial infarction and mitral valve disorders. The chronic kidney disease has progressed to end-stage renal disease. Procedures include endarterectomy and nutritional infusions, indicating ongoing vascular and nutritional support. Medications remain focused on cardiovascular and renal support.
+
+**Patient #2333:**
+- **First Visit:** This patient has significant cardiovascular and renal issues, including chronic kidney disease and complications from previous surgical interventions. They also have diabetes and hypercholesterolemia, suggesting a metabolic component to their health issues. Procedures include dialysis and transfusions, indicating renal failure and anemia. Medications cover a range of cardiovascular, metabolic, and pain management needs.
+- **Second Visit:** The patient continues to experience cardiovascular complications, including coronary artery disease and infarction. Diabetes has led to renal manifestations, and thyroid issues are also present. Procedures reflect ongoing cardiac and renal interventions, including bypass surgery and dialysis. Medications continue to address cardiovascular, metabolic, and renal health.
+
+**Patient #29866:**
+- **First Visit:** This patient has severe cardiovascular and renal issues, including bacterial endocarditis and end-stage renal disease. Neurological complications such as metabolic encephalopathy and diabetes-related neuropathy are present. Procedures include hemodialysis and cardiac imaging, indicating severe renal and cardiac involvement. Medications address cardiovascular, renal, and neurological conditions.
+- **Second Visit:** The patient's condition includes intracranial hemorrhage and continued renal failure. Diabetes and its complications remain significant, with ongoing dialysis and anticoagulant use. Medications focus on managing cardiovascular, renal, and metabolic health.
+- **Third Visit:** The patient experiences acute complications, including septic shock and respiratory failure, alongside chronic issues like severe sepsis and encephalopathy. Procedures include mechanical ventilation and central venous catheter placement, indicating critical care needs. Medications continue to address a broad spectrum of health issues.
+
+2. Selection of the Most Suitable Patient:
+- **Selected Patient:** Patient #29866
+- **Reasoning:** This patient has severe gastrointestinal and renal issues, which could potentially benefit from A07D, a medication often used for gastrointestinal conditions. The presence of end-stage renal disease and diabetes with gastrointestinal manifestations suggests that managing gastrointestinal symptoms could improve their overall health status.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #29866:
+First visit:
+Original diagnoses: [@Acute and subacute bacterial endocarditis@, @Cerebral embolism with cerebral infarction@, @End stage renal disease@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Metabolic encephalopathy@, @Meningitis, unspecified@, @Anemia in chronic kidney disease@, @Duodenitis, without mention of hemorrhage@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@]
+New diagnoses: [@Regional enteritis of small intestine@]
+Original procedures: [@Other endoscopy of small intestine@, @Diagnostic ultrasound of heart@, @Spinal tap@, @Hemodialysis@]
+New procedures: [@Excision of lesion or tissue of spleen@]
+Original medications: [C01D, J01C, C02D, J01D, N05A, N03A, A10A, A07A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A07D, L01A]
+
+Second visit:
+Original diagnoses: [@Unspecified intracranial hemorrhage@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Long-term (current) use of insulin@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Renal dialysis status@, @Long-term (current) use of anticoagulants@, @Anemia in chronic kidney disease@, @Atherosclerosis of aorta@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+New diagnoses: [@Viral pneumonia, unspecified@]
+Original procedures: [@Hemodialysis@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Other destruction of lesion of liver@]
+Original medications: [H04A, V03A, C08C, C02D, C09A, C10A, C07A, B05C, B01A, A06A, A02B]
+New medications: [A07D, V04C]
+
+Third visit:
+Original diagnoses: [@Other and unspecified infection due to central venous catheter@, @End stage renal disease@, @Acute respiratory failure@, @Septic shock@, @Severe sepsis@, @Other encephalopathy@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acidosis@, @Coronary atherosclerosis of native coronary artery@, @Other late effects of cerebrovascular disease@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled@, @Background diabetic retinopathy@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Other and unspecified hyperlipidemia@, @Renal dialysis status@]
+New diagnoses: [@Other stomatitis and mucositis (ulcerative)@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Central venous catheter placement with guidance@, @Hemodialysis@]
+New procedures: [@Partial shoulder replacement@]
+Original medications: [J01G, H04A, V03A, C08C, A02A, J01C, C02D, J01D, N03A, C09A, N01A, N05C, A07A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [A07D, M01C]
+---

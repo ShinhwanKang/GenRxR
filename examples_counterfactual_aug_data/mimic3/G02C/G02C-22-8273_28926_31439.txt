@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G02C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G02C.
+- We also have a list of medical variables possibly associated with G02C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Secondary and unspecified malignant neoplasm of lymph nodes of multiple sites@, @Excessive or frequent menstruation@, @Urge incontinence@, @Acute, but ill-defined, cerebrovascular disease@, @Staphylococcal meningitis@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group A@, @Osteoarthrosis, localized, not specified whether primary or secondary, pelvic region and thigh@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Celiac artery compression syndrome@, @Meningitis due to gram-negative bacteria, not elsewhere classified@].
+Procedures: [@Cisternal puncture@, @Hip bearing surface, metal-on-polyethylene@, @Other operations on joint structures@, @Arthrodesis of knee@, @Revision of hip replacement, acetabular component@, @Insertion of temporary non-implantable extracorporeal circulatory assist device@, @Other partial ostectomy, tibia and fibula@, @Removal of intracranial neurostimulator lead(s)@, @Other therapeutic apheresis@, @Biopsy of bone, tibia and fibula@].
+Medications: [H03B, A03A, G03C, M03B, J04A, R06A, L02B, N03A, P01B, R03D, N01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #8273:
+First visit
+Diagnoses: [@Disruption of external operation (surgical) wound@, @Pneumonitis due to inhalation of food or vomitus@, @Liver replaced by transplant@, @Non-healing surgical wound@, @Incisional hernia without mention of obstruction or gangrene@, @Chronic kidney disease, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Peritoneal adhesions (postoperative) (postinfection)@]
+Procedures: [@Attachment of pedicle or flap graft to other sites@, @Other open incisional hernia repair with graft or prosthesis@, @Other skin graft to other sites@, @Excision or destruction of peritoneal tissue@, @Other lysis of peritoneal adhesions@, @Venous catheterization, not elsewhere classified@]
+Medications: [L04A, D10A, J01E, D04A, A04A, A02A, J01D, R01A, R03A, A07A, A12A, C03C, N02A, N02B, A12C, B01A]
+Second visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Alkalosis@, @Portal hypertension@, @Incisional hernia without mention of obstruction or gangrene@, @Esophageal reflux@, @Other and unspecified alcohol dependence, in remission@, @Open wound of scalp, without mention of complication@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Other transplant of liver@, @Other open incisional hernia repair with graft or prosthesis@, @Percutaneous abdominal drainage@, @Transfusion of packed cells@, @Parenteral infusion of concentrated nutritional substances@, @Closure of skin and subcutaneous tissue of other sites@, @Transfusion of platelets@, @Transfusion of other serum@]
+Medications: [L04A, J05A, N07B, S01E, D01A, J01E, D07A, A07E, D04A, J01C, N05A, R01A, N01A, A10A, N06A, R03A, A12A, C03C, C07A, B05C, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute diastolic heart failure@, @Acute kidney failure, unspecified@, @Primary pulmonary hypertension@, @Acidosis@, @Liver replaced by transplant@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Venous (peripheral) insufficiency, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Thrombocytopenia, unspecified@, @Morbid obesity@, @Tobacco use disorder@]
+Procedures: [@Right heart cardiac catheterization@, @Non-invasive mechanical ventilation@]
+Medications: [L04A, N07B, J01E, C01D, C01B, A02A, R01A, R03A, C03C, A12B, C07A, B05C, B01A, A06A]
+
+Patient #28926:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Acute respiratory failure@, @Dementia in conditions classified elsewhere with behavioral disturbance@, @Pulmonary collapse@, @Acute kidney failure, unspecified@, @Shock, unspecified@, @Septic shock@, @Pneumonia, organism unspecified@, @Subendocardial infarction, initial episode of care@, @Hyperosmolality and/or hypernatremia@, @Alkalosis@, @Alzheimer's disease@, @Hypoxemia@, @Unspecified essential hypertension@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Severe sepsis@, @Atrial fibrillation@, @Other and unspecified complications of medical care, not elsewhere classified@, @Congestive heart failure, unspecified@]
+Procedures: [@Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@, @Closed [endoscopic] biopsy of bronchus@, @Arterial catheterization@]
+Medications: [N06D, S01E, R05C, A07E, J01C, J01D, N05A, C01C, R01A, J01M, N05C, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute respiratory failure@, @Urinary tract infection, site not specified@, @Hyposmolality and/or hyponatremia@, @Diastolic heart failure, unspecified@, @Pressure ulcer, lower back@, @Atrial fibrillation@, @Hypoxemia@, @Congestive heart failure, unspecified@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Unspecified essential hypertension@, @Chronic airway obstruction, not elsewhere classified@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [N06D, J01F, J01C, R01A, N05C, R03A, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #31439:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Human immunodeficiency virus [HIV] disease@, @Septic shock@, @Cardiogenic shock@, @Acute kidney failure, unspecified@, @Acute pancreatitis@, @Chronic kidney disease, unspecified@, @Congestive heart failure, unspecified@, @Chronic hepatitis C without mention of hepatic coma@, @Secondary cardiomyopathy, unspecified@, @Acute and subacute necrosis of liver@, @Hyperpotassemia@, @Chronic airway obstruction, not elsewhere classified@, @Opioid abuse, unspecified@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Severe sepsis@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [R05D, N07B, C01A, J01E, N05B, R01A, J01M, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Hyperpotassemia@, @Chronic hepatitis C without mention of hepatic coma@, @Chronic airway obstruction, not elsewhere classified@, @Paroxysmal ventricular tachycardia@, @Secondary cardiomyopathy, unspecified@, @Congestive heart failure, unspecified@, @Human immunodeficiency virus [HIV] disease@, @Mitral valve disorders@, @Opioid type dependence, continuous@, @Chronic kidney disease, unspecified@, @Other specified cardiac dysrhythmias@, @Cardiotonic glycosides and drugs of similar action causing adverse effects in therapeutic use@, @Surgical or other procedure not carried out because of contraindication@]
+Procedures: [@Venous cutdown@]
+Medications: [C03A, J05A, N07B, J01E, C01C, N05B, N05C, C03C, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Human immunodeficiency virus [HIV] disease@, @Pneumonia, organism unspecified@, @Secondary cardiomyopathy, unspecified@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Opioid type dependence, continuous@, @Chronic hepatitis C without mention of hepatic coma@, @Chronic airway obstruction, not elsewhere classified@, @Diseases of tricuspid valve@, @Chronic kidney disease, unspecified@, @Paroxysmal ventricular tachycardia@]
+Procedures: [@Pulmonary artery wedge monitoring@]
+Medications: [C03B, J05A, N07B, C01A, J01E, A04A, C01B, C09A, C01C, R03A, A12A, C03C, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G02C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G02C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G02C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G02C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #8273:**
+During the first visit, this patient presented with complications related to surgical wounds, liver transplant, and sleep apnea. Procedures focused on grafts and hernia repair, while medications addressed infection, pain, and gastrointestinal issues. The second visit highlighted liver cirrhosis, portal hypertension, and diabetes, with treatments including liver transplant and nutritional support. By the third visit, the patient experienced heart and kidney failure, hypertension, and obesity, requiring cardiac catheterization and ventilation. The patient's complex liver and cardiovascular conditions might make G02C, which is often used for gynecological issues, less relevant.
+
+**Patient #28926:**
+Initially, this patient suffered from severe infections, respiratory failure, and heart complications, necessitating intubation and catheterization. Medications targeted infections, heart conditions, and mental health. The second visit continued with respiratory and heart failure, alongside dementia and hypertension, requiring mechanical ventilation. Given the focus on acute infections and respiratory support, G02C, which is related to gynecological conditions, may not be directly applicable.
+
+**Patient #31439:**
+This patient faced severe infections, HIV, and heart failure, with procedures for ventilation and catheterization. Medications addressed infections, cardiovascular issues, and mental health. The second visit involved kidney failure and cardiac issues, with a focus on managing heart rhythm and drug dependence. The third visit continued with HIV, pneumonia, and heart conditions, with monitoring of pulmonary artery pressure. The presence of chronic conditions and drug dependence might not align with the typical use of G02C for gynecological conditions.
+
+2. Selection of the Most Suitable Patient:
+Patient #8273 is the most plausible candidate for receiving G02C. The presence of conditions like obesity and diabetes, which can be associated with hormonal imbalances, suggests a potential benefit from G02C, typically used for gynecological and hormonal issues. The patient's complex history with multiple organ systems might justify exploring hormonal treatments.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #8273:
+
+First visit:
+Original diagnoses: [@Disruption of external operation (surgical) wound@, @Pneumonitis due to inhalation of food or vomitus@, @Liver replaced by transplant@, @Non-healing surgical wound@, @Incisional hernia without mention of obstruction or gangrene@, @Chronic kidney disease, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Peritoneal adhesions (postoperative) (postinfection)@]
+New diagnoses: [@Excessive or frequent menstruation@]
+Original procedures: [@Attachment of pedicle or flap graft to other sites@, @Other open incisional hernia repair with graft or prosthesis@, @Other skin graft to other sites@, @Excision or destruction of peritoneal tissue@, @Other lysis of peritoneal adhesions@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [L04A, D10A, J01E, D04A, A04A, A02A, J01D, R01A, R03A, A07A, A12A, C03C, N02A, N02B, A12C, B01A]
+New medications: [G02C]
+
+Second visit:
+Original diagnoses: [@Alcoholic cirrhosis of liver@, @Alkalosis@, @Portal hypertension@, @Incisional hernia without mention of obstruction or gangrene@, @Esophageal reflux@, @Other and unspecified alcohol dependence, in remission@, @Open wound of scalp, without mention of complication@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Urge incontinence@]
+Original procedures: [@Other transplant of liver@, @Other open incisional hernia repair with graft or prosthesis@, @Percutaneous abdominal drainage@, @Transfusion of packed cells@, @Parenteral infusion of concentrated nutritional substances@, @Closure of skin and subcutaneous tissue of other sites@, @Transfusion of platelets@, @Transfusion of other serum@]
+New procedures: []
+Original medications: [L04A, J05A, N07B, S01E, D01A, J01E, D07A, A07E, D04A, J01C, N05A, R01A, N01A, A10A, N06A, R03A, A12A, C03C, C07A, B05C, A12C, B01A, A06A, A02B]
+New medications: [G02C]
+
+Third visit:
+Original diagnoses: [@Acute diastolic heart failure@, @Acute kidney failure, unspecified@, @Primary pulmonary hypertension@, @Acidosis@, @Liver replaced by transplant@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Venous (peripheral) insufficiency, unspecified@, @Obstructive sleep apnea (adult)(pediatric)@, @Thrombocytopenia, unspecified@, @Morbid obesity@, @Tobacco use disorder@]
+New diagnoses: []
+Original procedures: [@Right heart cardiac catheterization@, @Non-invasive mechanical ventilation@]
+New procedures: []
+Original medications: [L04A, N07B, J01E, C01D, C01B, A02A, R01A, R03A, C03C, A12B, C07A, B05C, B01A, A06A]
+New medications: [G02C]
+---

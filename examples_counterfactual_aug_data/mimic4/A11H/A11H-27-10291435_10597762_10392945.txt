@@ -1,0 +1,149 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A11H).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A11H.
+- We also have a list of medical variables possibly associated with A11H (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Contusion of lung without mention of open wound into thorax@, @Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Contusion of scalp, initial encounter@, @Antisocial personality disorder@, @Homicidal ideations@, @Bipolar I disorder, most recent episode (or current) manic, unspecified@, @Cellulitis of left upper limb@, @Hallucinations@, @Delusional disorder@, @Major depressive disorder, recurrent, unspecified@].
+Procedures: [@Bypass Bilateral Ureters to Ileocutaneous with Autologous Tissue Substitute, Open Approach@, @Drainage of Left Kidney Pelvis, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Drainage of Peritoneum, Percutaneous Approach, Diagnostic@, @Revision of Drainage Device in Peritoneum, Percutaneous Approach@, @Excision of Left Ureter, Percutaneous Approach, Diagnostic@, @Excision of Right Ureter, Percutaneous Approach, Diagnostic@, @Excision of Left Tarsal, Percutaneous Approach, Diagnostic@, @Release of tarsal tunnel@, @Extirpation of Matter from Left Breast, Open Approach@, @Insertion of Intraluminal Device into Right Femoral Artery, Percutaneous Approach@].
+Medications: [A16A, P03A, C09X, N07X, B02A, G03X, C03X, G03B, J01A, L01D, H03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10291435:
+First visit
+Diagnoses: [@Other postoperative infection@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Other primary cardiomyopathies@, @Chronic systolic heart failure@, @Sepsis@, @Ostium secundum type atrial septal defect@, @Congestive heart failure, unspecified@, @Cellulitis and abscess of trunk@, @Cardiac pacemaker in situ@, @Hip joint replacement@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Knee joint replacement@, @Personal history of malignant neoplasm of large intestine@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in unspecified place@, @Personal history of Methicillin resistant Staphylococcus aureus@, @Acquired absence of intestine (large) (small)@, @Long-term (current) use of aspirin@, @Personal history of tobacco use@, @Other abnormal glucose@]
+Procedures: [@Incision of chest wall@]
+Medications: [C09C, J01E, C08C, C01B, A12B, C03C, C10A, A07A, C07A, A01A, B05C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Atrioventricular block, complete@, @Syncope and collapse@, @Other specified forms of chronic ischemic heart disease@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of large intestine@, @Knee joint replacement@, @Hip joint replacement@, @Personal history of tobacco use@, @Other and unspecified hyperlipidemia@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Long-term (current) use of aspirin@]
+Procedures: [@Initial insertion of dual-chamber device@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@]
+Medications: [C09C, C08C, C10A, A07A, A01A, N02B, B01A, A06A]
+
+Patient #10597762:
+First visit
+Diagnoses: [@Pain in joint, pelvic region and thigh@, @Pain in joint, lower leg@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@]
+Procedures: [@Arthrocentesis@]
+Medications: [L02B, R06A, A10B, M01A, B03B, R03A, H04A, C03C, C10A, A04A, A02A, C07A, A12A, A02B, B05C, N02B, A06A]
+Second visit
+Diagnoses: [@Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Disorder of bone and cartilage, unspecified@]
+Procedures: [@Attachment of pedicle or flap graft to other sites@, @Excision of lesion of other soft tissue@]
+Medications: [C08D, R05D, C09C, A10B, C03A, R01A, R03A, C10A, J01D, C07A, A02B, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, pelvic region and thigh@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Other alteration of consciousness@, @Personal history of other lymphatic and hematopoietic neoplasms@, @Other postprocedural status@]
+Procedures: [@Total hip replacement@]
+Medications: [L02B, B03A, A10B, R03A, C10A, A04A, J01D, A02A, C07A, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+
+Patient #10392945:
+First visit
+Diagnoses: [@Ileus, unspecified@, @Personal history of malignant neoplasm of esophagus@, @Emphysema, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of coronary angioplasty implant and graft@, @Personal history of nicotine dependence@, @Atherosclerotic heart disease of native coronary artery with other forms of angina pectoris@, @Old myocardial infarction@, @Nonrheumatic mitral (valve) insufficiency@, @Gastro-esophageal reflux disease without esophagitis@]
+Procedures: [@Resection of Right Large Intestine, Percutaneous Endoscopic Approach@]
+Medications: [C01D, D04A, A02B, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Encounter for antineoplastic chemotherapy@, @Gastro-esophageal reflux disease without esophagitis@, @Personal history of nicotine dependence@, @Essential (primary) hypertension@, @Presence of coronary angioplasty implant and graft@, @Gout, unspecified@, @Chronic obstructive pulmonary disease, unspecified@, @Iron deficiency anemia, unspecified@, @Atherosclerotic heart disease of native coronary artery with unspecified angina pectoris@, @Hyperlipidemia, unspecified@]
+Procedures: [@Introduction of Other Antineoplastic into Central Vein, Percutaneous Approach@]
+Medications: [C08C, N05A, N05B, A04A, A01A, A02B, B05C, A12C, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A11H, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A11H.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A11H.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A11H, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #10291435:**
+- **First Visit:** This patient presents with a complex cardiac history, including chronic heart failure and a history of atrial septal defect. They have undergone multiple joint replacements and have a pacemaker. Their history of infections, including MRSA and sepsis, suggests a vulnerability to postoperative complications. The patient is on a regimen of cardiovascular and anti-infective medications.
+- **Second Visit:** The focus remains on cardiac issues, with a complete atrioventricular block necessitating the insertion of a dual-chamber pacemaker. The patient continues to manage hypertension and hyperlipidemia, with a consistent medication regimen for cardiovascular support.
+
+**Patient #10597762:**
+- **First Visit:** This patient deals with joint pain and metabolic issues, including type II diabetes and hypertension. They have a history of asthma and esophageal reflux. Their treatment includes a mix of medications for metabolic control, pain management, and respiratory support.
+- **Second Visit:** The patient continues to manage chronic conditions such as diabetes and hypertension. A new concern is a disorder of bone and cartilage, which may relate to their joint pain.
+- **Third Visit:** The patient undergoes a total hip replacement, indicating significant joint degeneration. They maintain a consistent medication regimen for diabetes, hypertension, and hyperlipidemia, with additional support for bone health.
+
+**Patient #10392945:**
+- **First Visit:** This patient has a significant cardiac history, including coronary artery disease and previous myocardial infarction. They also have a history of emphysema and gastroesophageal reflux. Their treatment includes cardiovascular and gastrointestinal medications.
+- **Second Visit:** The patient is undergoing chemotherapy, suggesting a history of cancer. They continue to manage cardiac and pulmonary conditions, with additional concerns about gout and anemia. The medication regimen supports cardiovascular health and addresses chemotherapy side effects.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient:** Patient #10597762
+
+**Reasoning:** This patient is managing multiple chronic conditions, including diabetes, hypertension, and joint issues, which could potentially benefit from the nutritional support provided by A11H (a vitamin supplement). The presence of bone and cartilage disorders and the recent hip replacement suggest a need for enhanced nutritional support to aid recovery and manage chronic conditions.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #10597762:
+
+First visit:
+Original diagnoses: [@Pain in joint, pelvic region and thigh@, @Pain in joint, lower leg@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@]
+New diagnoses: [@Pain in joint, pelvic region and thigh@, @Pain in joint, lower leg@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Cellulitis of left upper limb@]
+Original procedures: [@Arthrocentesis@]
+New procedures: [@Arthrocentesis@]
+Original medications: [L02B, R06A, A10B, M01A, B03B, R03A, H04A, C03C, C10A, A04A, A02A, C07A, A12A, A02B, B05C, N02B, A06A]
+New medications: [A11H, L02B, R06A, A10B, M01A, B03B, R03A, H04A, C03C, C10A, A04A, A02A, C07A, A12A, A02B, B05C, N02B, A06A]
+
+Second visit:
+Original diagnoses: [@Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Disorder of bone and cartilage, unspecified@]
+New diagnoses: [@Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Disorder of bone and cartilage, unspecified@, @Major depressive disorder, recurrent, unspecified@]
+Original procedures: [@Attachment of pedicle or flap graft to other sites@, @Excision of lesion of other soft tissue@]
+New procedures: [@Attachment of pedicle or flap graft to other sites@, @Excision of lesion of other soft tissue@]
+Original medications: [C08D, R05D, C09C, A10B, C03A, R01A, R03A, C10A, J01D, C07A, A02B, N02B, B01A, A06A]
+New medications: [A11H, C08D, R05D, C09C, A10B, C03A, R01A, R03A, C10A, J01D, C07A, A02B, N02B, B01A, A06A]
+
+Third visit:
+Original diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, pelvic region and thigh@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Other alteration of consciousness@, @Personal history of other lymphatic and hematopoietic neoplasms@, @Other postprocedural status@]
+New diagnoses: [@Osteoarthrosis, unspecified whether generalized or localized, pelvic region and thigh@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Other alteration of consciousness@, @Personal history of other lymphatic and hematopoietic neoplasms@, @Other postprocedural status@, @Delusional disorder@]
+Original procedures: [@Total hip replacement@]
+New procedures: [@Total hip replacement@]
+Original medications: [L02B, B03A, A10B, R03A, C10A, A04A, J01D, A02A, C07A, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+New medications: [A11H, L02B, B03A, A10B, R03A, C10A, A04A, J01D, A02A, C07A, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+---

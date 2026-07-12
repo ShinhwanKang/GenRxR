@@ -1,0 +1,126 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01E.
+- We also have a list of medical variables possibly associated with C01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of one or more phalanges of foot@, @Closed fracture of eight or more ribs@, @Lyme Disease@, @Superficial injury of cornea@, @Assault by other and unspecified firearm@, @Closed fracture of shaft of clavicle@, @Other specified congenital anomalies of brain@, @Closed fracture of unspecified part of upper end of humerus@, @Injury to liver with open wound into cavity, laceration, unspecified@, @Accidental puncture or laceration of dura during a procedure@].
+Procedures: [@Other surgical occlusion of vessels, upper limb vessels@, @High-dose infusion interleukin-2 [IL-2]@, @Closed [percutaneous] [needle] biopsy of mediastinum@, @Other repair of nasal sinus@, @Refusion of dorsal and dorsolumbar spine, anterior column, anterior technique@, @Other incision of bone without division, other bones@, @Intravascular imaging, other specified vessel(s)@, @Intravascular imaging of intrathoracic vessels@, @Respiratory medication administered by nebulizer@, @Removal of spinal neurostimulator lead(s)@].
+Medications: [V04C, M01A, A16A, N02B, N07A, G03X, L01D, L01A, P03A, J01A, A03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #6706:
+First visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with brief [less than one hour] loss of consciousness@, @Atrial fibrillation@, @Aortic valve disorders@, @Pedal cycle accident injuring pedal cyclist@, @Unspecified essential hypertension@, @Open wound of lip, without mention of complication@]
+Procedures: [@Suture of laceration of lip@]
+Medications: [D10A, C02D, C09A, N06A, A12A, A12B, C07A, A01A, N02B, B01A, A02B]
+Second visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with brief [less than one hour] loss of consciousness@, @Atrial fibrillation@, @Pedal cycle accident injuring pedal cyclist@, @Unspecified essential hypertension@]
+Procedures: [@Incision of cerebral meninges@]
+Medications: [D04A, J01C, C02D, C09A, N06A, A12A, C07A, B05C, N02B, A06A, A02B]
+
+Patient #24712:
+First visit
+Diagnoses: [@Cirrhosis of liver without mention of alcohol@, @Unspecified viral hepatitis C without hepatic coma@, @Unspecified protein-calorie malnutrition@, @Acidosis@, @Alkalosis@, @Unspecified septicemia@, @Severe sepsis@, @Thrombocytopenia, unspecified@, @Acute kidney failure, unspecified@, @Awaiting organ transplant status@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Other chronic pulmonary heart diseases@, @Anemia in chronic kidney disease@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Percutaneous abdominal drainage@]
+Medications: [J05A, C03D, J01E, A03F, B02B, N03A, A10A, N06A, A12A, C03C, C07A, B05C, A01A, A12C, A06A]
+Second visit
+Diagnoses: [@Human immunodeficiency virus [HIV] disease@, @Pneumonia due to escherichia coli [E. coli]@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Esophageal varices with bleeding@, @Acute kidney failure, unspecified@, @Other and unspecified coagulation defects@, @Urinary tract infection, site not specified@, @Unspecified pleural effusion@, @Hepatic encephalopathy@, @Defibrination syndrome@, @Cirrhosis of liver without mention of alcohol@, @Unspecified septicemia@, @Sepsis@, @Hemorrhage of rectum and anus@, @Acute alcoholic hepatitis@, @Enlargement of lymph nodes@, @Portal hypertension@, @Unspecified hemorrhoids without mention of complication@, @Other chronic pulmonary heart diseases@, @Candidiasis of other urogenital sites@, @Acute bronchitis@, @Mononeuritis of unspecified site@, @Venous (peripheral) insufficiency, unspecified@, @Acute conjunctivitis, unspecified@, @Anemia of other chronic disease@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Other sequelae of chronic liver disease@]
+Procedures: [@Excision of inguinal lymph node@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Closed [endoscopic] biopsy of large intestine@, @Percutaneous abdominal drainage@, @Biopsy of bone marrow@, @Closed [endoscopic] biopsy of bronchus@, @Other endoscopy of small intestine@, @Transfusion of other serum@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Transfusion of packed cells@]
+Medications: [A03A, B02A, D06B, J02A, J05A, D10A, D06A, D01A, J01E, V03A, A03F, D07A, B02B, C01B, A02A, J01C, J01D, N05A, N03A, C01C, N05B, J01M, N06A, A07A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #12779:
+First visit
+Diagnoses: [@Acute pancreatitis@, @Perforation of intestine@, @Other and unspecified alcohol dependence, unspecified@, @Acidosis@, @Unspecified pleural effusion@, @Alcohol withdrawal@, @Peritoneal adhesions (postoperative) (postinfection)@, @Candidiasis of other urogenital sites@]
+Procedures: [@Exploratory laparotomy@, @Percutaneous abdominal drainage@, @Other lysis of peritoneal adhesions@, @Other repair of intestine@, @Other enterostomy@, @Insertion of other (naso-)gastric tube@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Other laparotomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Other miscellaneous procedures@]
+Medications: [A11D, C02A, D06A, A03F, B03B, B02B, D04A, J01C, C02D, J01D, N05B, N01A, A10A, N05C, R03A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #6706:**
+During the first visit, this patient experienced a subdural hemorrhage with brief loss of consciousness after a cycling accident, alongside atrial fibrillation, aortic valve disorders, and hypertension. Treatment included suturing a lip laceration and medications for cardiovascular and mental health management. In the second visit, the focus remained on managing atrial fibrillation and hypertension, with an additional procedure involving the cerebral meninges, suggesting ongoing neurological concerns.
+
+**Patient #24712:**
+The first visit highlights severe liver and kidney complications, including cirrhosis, viral hepatitis C, and acute kidney failure, compounded by nutritional deficiencies and sepsis. Treatments involved nutritional support, blood transfusions, and catheterization. The second visit showed progression with HIV disease, pneumonia, and further liver complications, requiring extensive diagnostic procedures and dialysis. The patient was on a broad range of medications addressing infections, cardiovascular issues, and mental health.
+
+**Patient #12779:**
+This patient presented with acute pancreatitis and intestinal perforation, likely linked to alcohol dependence and withdrawal. The first visit involved significant surgical interventions, including laparotomy and drainage, to manage abdominal complications. Treatment also addressed nutritional needs and pleural effusion. Medications targeted infections, cardiovascular health, and anxiety, reflecting a complex clinical picture of gastrointestinal and substance-related issues.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #6706** is the most plausible candidate for receiving C01E due to the presence of atrial fibrillation and aortic valve disorders. C01E, typically used for cardiovascular conditions, could potentially benefit this patient by addressing their heart-related issues, particularly given the absence of severe contraindications like those seen in the other patients.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #6706:
+First visit:
+Original diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with brief [less than one hour] loss of consciousness@, @Atrial fibrillation@, @Aortic valve disorders@, @Pedal cycle accident injuring pedal cyclist@, @Unspecified essential hypertension@, @Open wound of lip, without mention of complication@]
+New diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with brief [less than one hour] loss of consciousness@, @Atrial fibrillation@, @Aortic valve disorders@, @Pedal cycle accident injuring pedal cyclist@, @Unspecified essential hypertension@, @Open wound of lip, without mention of complication@, @Closed fracture of one or more phalanges of foot@]
+Original procedures: [@Suture of laceration of lip@]
+New procedures: [@Suture of laceration of lip@, @Other surgical occlusion of vessels, upper limb vessels@]
+Original medications: [D10A, C02D, C09A, N06A, A12A, A12B, C07A, A01A, N02B, B01A, A02B]
+New medications: [C01E, D10A, C02D, C09A, N06A, A12A, A12B, C07A, A01A, N02B, B01A, A02B]
+
+Second visit:
+Original diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with brief [less than one hour] loss of consciousness@, @Atrial fibrillation@, @Pedal cycle accident injuring pedal cyclist@, @Unspecified essential hypertension@]
+New diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with brief [less than one hour] loss of consciousness@, @Atrial fibrillation@, @Pedal cycle accident injuring pedal cyclist@, @Unspecified essential hypertension@, @Superficial injury of cornea@]
+Original procedures: [@Incision of cerebral meninges@]
+New procedures: [@Incision of cerebral meninges@, @Intravascular imaging, other specified vessel(s)@]
+Original medications: [D04A, J01C, C02D, C09A, N06A, A12A, C07A, B05C, N02B, A06A, A02B]
+New medications: [C01E, D04A, J01C, C02D, C09A, N06A, A12A, C07A, B05C, N02B, A06A, A02B]
+---

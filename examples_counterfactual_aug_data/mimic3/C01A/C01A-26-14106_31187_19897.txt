@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01A.
+- We also have a list of medical variables possibly associated with C01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute venous embolism and thrombosis of subclavian veins@, @Rheumatic aortic stenosis@, @Closed fracture of T1-T6 level with unspecified spinal cord injury@, @Unspecified erythematous condition@, @Diabetes with hyperosmolarity, type II or unspecified type, not stated as uncontrolled@, @Diverticulosis of small intestine (without mention of hemorrhage)@, @Chronic pulmonary embolism@, @Embolism and thrombosis of thoracic aorta@, @Personal history of poliomyelitis@, @Incomplete bladder emptying@].
+Procedures: [@Aspiration of bursa@, @Creation of conduit between left ventricle and aorta@, @Cisternal puncture@, @Implantation or replacement of cardiac resynchronization defibrillator pulse generator only [CRT-D]@, @Other and open repair of indirect inguinal hernia with graft or prosthesis@, @Removal of residual root@, @Total ureterectomy@, @Other nonoperative measurements and examinations@, @Other diagnostic procedures on liver@, @Replacement of cast on lower limb@].
+Medications: [M01C, C03D, C03C, B01A, C03B, M04A, B02B, C07A, C05A, C01B, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #14106:
+First visit
+Diagnoses: [@Influenza with other respiratory manifestations@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Acidosis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Pure hypercholesterolemia@, @Iron deficiency anemia, unspecified@, @Unspecified disorder of kidney and ureter@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Arterial catheterization@, @Insertion of endotracheal tube@, @Arthrocentesis@]
+Medications: [J01F, B03B, A07E, C09A, C01C, N05B, R01A, N01A, N05C, R03A, C10A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Cardiac arrest@, @Acidosis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic kidney disease, Stage V@, @Anemia in chronic kidney disease@, @Other and unspecified hyperlipidemia@, @Hypocalcemia@, @Gout, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [A11C, V03A, B03B, C01B, N05B, C10A, A12A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #31187:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Chronic diastolic heart failure@, @Surgical or other procedure not carried out because of contraindication@, @Coronary atherosclerosis of native coronary artery@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Abdominal aneurysm without mention of rupture@, @Unspecified essential hypertension@, @Other emphysema@, @Congestive heart failure, unspecified@]
+Procedures: [@Other endoscopy of small intestine@, @Colonoscopy@]
+Medications: [H04A, C02D, C01C, N01A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Urinary tract infection, site not specified@, @Candidiasis of other urogenital sites@, @Aortic valve disorders@, @Congestive heart failure, unspecified@, @Unspecified essential hypertension@, @Other emphysema@, @Atrial fibrillation@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Angiodysplasia of stomach and duodenum without mention of hemorrhage@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Coronary atherosclerosis of native coronary artery@, @Acute on chronic diastolic heart failure@, @Unspecified pleural effusion@, @Cardiac complications, not elsewhere classified@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Endoscopic excision or destruction of lesion of duodenum@]
+Medications: [S01E, D01A, N07A, A03F, B03B, C01D, J01C, J01D, C01C, J01M, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Acute diastolic heart failure@, @Acute respiratory failure@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Unspecified hearing loss@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Aortic valve disorders@, @Congestive heart failure, unspecified@, @Tobacco use disorder@, @Other specified forms of chronic ischemic heart disease@, @External hemorrhoids without mention of complication@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Endoscopic control of gastric or duodenal bleeding@, @Flexible sigmoidoscopy@, @Transfusion of packed cells@]
+Medications: [R01A, J01M, N01A, R03A, C10A, C03C, A12B, C07A, B05C, A01A, A06A, A02B]
+
+Patient #19897:
+First visit
+Diagnoses: [@Cerebral artery occlusion, unspecified with cerebral infarction@, @Retention of urine, unspecified@, @Urinary tract infection, site not specified@, @Aphasia@, @Hemiplegia, unspecified, affecting unspecified side@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [G04C, D10A, A10B, A04A, J01C, C09A, C10A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Urinary tract infection, site not specified@, @Subendocardial infarction, initial episode of care@, @Hematemesis@, @Other specified retention of urine@, @Chronic kidney disease, unspecified@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Severe sepsis@, @Hypotension, unspecified@, @Tachycardia, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Neurogenic bladder NOS@, @Coronary atherosclerosis of native coronary artery@, @Barrett's esophagus@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other and unspecified hyperlipidemia@, @Late effects of cerebrovascular disease, aphasia@, @Other late effects of cerebrovascular disease@, @Accidental cut, puncture, perforation or hemorrhage during other specified medical care@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Other endoscopy of small intestine@, @Insertion of other (naso-)gastric tube@]
+Medications: [A03B, C01E, A04A, A02A, J01C, C09A, J01M, C10A, A07A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #14106:**
+- **First Visit:** This patient experienced a severe respiratory illness, likely influenza, leading to acute respiratory failure and kidney issues. They also had chronic conditions like hypertension-related kidney disease and high cholesterol. Treatment involved mechanical ventilation and various medications for managing kidney disease, anemia, and hypertension.
+- **Second Visit:** The patient's condition worsened, with cardiac arrest and continued kidney failure. They also had chronic kidney disease and anemia. The focus was on managing these severe conditions, with treatments including mechanical ventilation and medications for heart and kidney health.
+
+**Patient #31187:**
+- **First Visit:** This patient had significant cardiovascular issues, including aortic valve disorders and chronic heart failure. They also suffered from gastrointestinal bleeding and hypertension. Endoscopic procedures were performed, and medications for heart failure and hypertension were administered.
+- **Second Visit:** The patient continued to struggle with heart issues, including atrial fibrillation and heart failure, alongside infections and hypertension. Surgical interventions like aortic valve replacement were necessary, and medications targeted heart health and infection control.
+- **Third Visit:** Acute heart failure and respiratory issues were prominent, along with gastrointestinal bleeding. The patient also had chronic heart conditions and anemia. Cardiac catheterization and blood transfusions were part of the treatment, with medications for heart and respiratory support.
+
+**Patient #19897:**
+- **First Visit:** This patient suffered a cerebral infarction with resulting neurological deficits like aphasia and hemiplegia. They also had urinary retention and hypertension. Mechanical ventilation and nutritional support were part of the care plan, with medications for hypertension and diabetes.
+- **Second Visit:** The patient's condition included severe infections, heart issues, and kidney disease. They experienced complications from medical procedures and had ongoing hypertension and diabetes. Cardiac catheterization and endoscopic procedures were performed, with medications for infection, heart, and kidney management.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #31187** is the most suitable candidate for receiving C01A. This patient has significant cardiovascular issues, including chronic and acute heart failure, aortic valve disorders, and atrial fibrillation, which are conditions where C01A, a cardiovascular medication, could be beneficial. The patient's history of surgical interventions and ongoing heart complications further supports the potential benefit of C01A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #31187:
+
+First visit:
+Original diagnoses: [@Aortic valve disorders@, @Chronic or unspecified duodenal ulcer with hemorrhage, without mention of obstruction@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Chronic diastolic heart failure@, @Surgical or other procedure not carried out because of contraindication@, @Coronary atherosclerosis of native coronary artery@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Abdominal aneurysm without mention of rupture@, @Unspecified essential hypertension@, @Other emphysema@, @Congestive heart failure, unspecified@]
+New diagnoses: [@Chronic pulmonary embolism@]
+Original procedures: [@Other endoscopy of small intestine@, @Colonoscopy@]
+New procedures: [@Implantation or replacement of cardiac resynchronization defibrillator pulse generator only [CRT-D]@]
+Original medications: [H04A, C02D, C01C, N01A, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [C01A, M01C]
+
+Second visit:
+Original diagnoses: [@Urinary tract infection, site not specified@, @Candidiasis of other urogenital sites@, @Aortic valve disorders@, @Congestive heart failure, unspecified@, @Unspecified essential hypertension@, @Other emphysema@, @Atrial fibrillation@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Angiodysplasia of stomach and duodenum without mention of hemorrhage@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, group D [Enterococcus]@, @Coronary atherosclerosis of native coronary artery@, @Acute on chronic diastolic heart failure@, @Unspecified pleural effusion@, @Cardiac complications, not elsewhere classified@]
+New diagnoses: [@Embolism and thrombosis of thoracic aorta@]
+Original procedures: [@Open and other replacement of aortic valve with tissue graft@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Endoscopic excision or destruction of lesion of duodenum@]
+New procedures: [@Aspiration of bursa@]
+Original medications: [S01E, D01A, N07A, A03F, B03B, C01D, J01C, J01D, C01C, J01M, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [C01A, C03D]
+
+Third visit:
+Original diagnoses: [@Acute diastolic heart failure@, @Acute respiratory failure@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Unspecified hearing loss@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Aortic valve disorders@, @Congestive heart failure, unspecified@, @Tobacco use disorder@, @Other specified forms of chronic ischemic heart disease@, @External hemorrhoids without mention of complication@]
+New diagnoses: [@Diabetes with hyperosmolarity, type II or unspecified type, not stated as uncontrolled@]
+Original procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Endoscopic control of gastric or duodenal bleeding@, @Flexible sigmoidoscopy@, @Transfusion of packed cells@]
+New procedures: [@Other diagnostic procedures on liver@]
+Original medications: [R01A, J01M, N01A, R03A, C10A, C03C, A12B, C07A, B05C, A01A, A06A, A02B]
+New medications: [C01A, B01A]
+---

@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D10A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D10A.
+- We also have a list of medical variables possibly associated with D10A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of orbital floor (blow-out)@, @Open wound of nose, unspecified site, without mention of complication@, @Other transitory neonatal electrolyte disturbances@, @Laceration of skin of eyelid and periocular area@, @Toxic shock syndrome@, @Lyme Disease@, @Superficial injury of cornea@, @Open wound of cheek, without mention of complication@, @Assault by striking by blunt or thrown object@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@].
+Procedures: [@Other open reduction of facial fracture@, @Open reduction of malar and zygomatic fracture@, @Insertion of synthetic implant in facial bone@, @Other mechanical vitrectomy@, @Other local excision or destruction of lesion of joint, wrist@, @Closed reduction of fracture with internal fixation, tarsals and metatarsals@, @Allogeneic bone marrow transplant without purging@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Injection of hemorrhoids@].
+Medications: [M01C, L01A, P01A, P01B, L01C, J01G, A16A, D06A, J01F, B02A, J04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #30011:
+First visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Pure hypercholesterolemia@, @Arthropathy, unspecified, site unspecified@, @Osteoporosis, unspecified@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Other postprocedural status@]
+Procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@, @Arteriography of cerebral arteries@]
+Medications: [A02A, C02D, N06A, N02A, A12B, C07A, A01A, N02B, A06A, A02B]
+Second visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Acute posthemorrhagic anemia@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Osteoporosis, unspecified@, @Headache@, @Abnormality of gait@]
+Procedures: [@Endovascular embolization or occlusion of vessel(s) of head or neck using bare coils@]
+Medications: [D04A, A04A, C02D, N06A, N02A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Postprocedural fever@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Osteoporosis, unspecified@, @Nausea with vomiting@, @Headache@]
+Procedures: [@Endovascular embolization or occlusion of vessel(s) of head or neck using bare coils@]
+Medications: [A03F, C08C, A04A, C02D, N06A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #7354:
+First visit
+Diagnoses: [@Chronic hepatitis C with hepatic coma@, @Hepatorenal syndrome@, @Hemorrhage complicating a procedure@, @Hematoma complicating a procedure@, @Bacteremia@, @Cholangitis@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Complications of transplanted liver@]
+Procedures: [@Other transplant of liver@, @Reopening of recent laparotomy site@, @Closed (percutaneous) [needle] biopsy of liver@, @Other laparotomy@, @Percutaneous abdominal drainage@, @Injection or infusion of oxazolidinone class of antibiotics@, @Endoscopic excision or destruction of lesion or tissue of esophagus@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Peritoneal dialysis@, @Other percutaneous procedures on biliary tract@]
+Medications: [D06B, M03B, G04B, L04A, C02A, J05A, D11A, N07B, J01F, C03D, A10B, J01X, S01E, A03B, D06A, D01A, J01E, V03A, C08C, D07A, B02B, A07E, D04A, C01B, J01C, C02D, J01D, N05A, C09A, C01C, N05B, R01A, J01M, N01A, A10A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Complications of transplanted liver@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other disorders of neurohypophysis@, @Candidiasis of other urogenital sites@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Non-invasive mechanical ventilation@, @Venous catheterization, not elsewhere classified@, @Spinal tap@, @Other transfusion of whole blood@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Closed (percutaneous) [needle] biopsy of liver@]
+Medications: [L01B, M03B, L04A, C02A, J05A, D01A, J01E, A04A, C01B, J01C, C02D, N05B, R01A, N01A, A10A, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, A12C, A02B]
+
+Patient #6395:
+First visit
+Diagnoses: [@Twin birth, mate liveborn, born in hospital, delivered without mention of cesarean section@, @Respiratory distress syndrome in newborn@, @Neonatal jaundice associated with preterm delivery@, @Other preterm infants, 2,000-2,499 grams@, @33-34 completed weeks of gestation@, @Observation for suspected infectious condition@, @Routine or ritual circumcision@, @Need for prophylactic vaccination and inoculation against viral hepatitis@]
+Procedures: [@Circumcision@, @Non-invasive mechanical ventilation@, @Other phototherapy@, @Prophylactic administration of vaccine against other diseases@]
+Medications: [D06A, J01C, A12B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D10A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D10A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D10A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D10A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #30011:**
+- **First Visit:** This patient has a nonruptured cerebral aneurysm and is dealing with high cholesterol and osteoporosis. They have undergone procedures involving the embolization and imaging of cerebral arteries. Their medication regimen includes treatments for hypertension, pain, and cholesterol management.
+- **Second Visit:** The cerebral aneurysm persists, now accompanied by anemia and hypertension. The patient experiences headaches and gait abnormalities. The treatment plan includes embolization of cerebral vessels and medications for nausea, hypertension, and blood thinning.
+- **Third Visit:** The aneurysm remains, with additional symptoms of fever and nausea. The patient continues to manage cholesterol and hypertension, with ongoing embolization procedures. Medications focus on cardiovascular health and symptom relief.
+
+**Patient #7354:**
+- **First Visit:** This patient has complex liver issues, including chronic hepatitis C and complications from a liver transplant. They have experienced procedural complications such as hemorrhage and hematoma. Procedures include liver biopsy and dialysis, while medications address infection, liver function, and hypertension.
+- **Second Visit:** The patient continues to face liver transplant complications, now with acute kidney failure and pleural effusion. Diabetes and candidiasis are also present. Treatment involves mechanical ventilation, blood transfusions, and a comprehensive medication regimen for infection control and metabolic management.
+
+**Patient #6395:**
+- **First Visit:** This newborn, part of a twin birth, has respiratory distress and jaundice due to preterm delivery. The infant has undergone circumcision and received phototherapy and vaccinations. Medications include antibiotics and supplements to support neonatal health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #7354** is the most plausible candidate for receiving D10A. This patient has a complex medical history involving liver complications and infections, which aligns with the potential benefits of D10A, a medication often used in dermatological conditions that might also address skin-related symptoms or complications arising from liver issues.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #7354:
+First visit:
+Original diagnoses: [@Chronic hepatitis C with hepatic coma@, @Hepatorenal syndrome@, @Hemorrhage complicating a procedure@, @Hematoma complicating a procedure@, @Bacteremia@, @Cholangitis@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Complications of transplanted liver@]
+New diagnoses: [@Chronic hepatitis C with hepatic coma@, @Hepatorenal syndrome@, @Hemorrhage complicating a procedure@, @Hematoma complicating a procedure@, @Bacteremia@, @Cholangitis@, @Esophageal varices in diseases classified elsewhere, with bleeding@, @Complications of transplanted liver@, @Superficial injury of cornea@]
+Original procedures: [@Other transplant of liver@, @Reopening of recent laparotomy site@, @Closed (percutaneous) [needle] biopsy of liver@, @Other laparotomy@, @Percutaneous abdominal drainage@, @Injection or infusion of oxazolidinone class of antibiotics@, @Endoscopic excision or destruction of lesion or tissue of esophagus@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Peritoneal dialysis@, @Other percutaneous procedures on biliary tract@]
+New procedures: [@Other transplant of liver@, @Reopening of recent laparotomy site@, @Closed (percutaneous) [needle] biopsy of liver@, @Other laparotomy@, @Percutaneous abdominal drainage@, @Injection or infusion of oxazolidinone class of antibiotics@, @Endoscopic excision or destruction of lesion or tissue of esophagus@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Peritoneal dialysis@, @Other percutaneous procedures on biliary tract@, @Other mechanical vitrectomy@]
+Original medications: [D06B, M03B, G04B, L04A, C02A, J05A, D11A, N07B, J01F, C03D, A10B, J01X, S01E, A03B, D06A, D01A, J01E, V03A, C08C, D07A, B02B, A07E, D04A, C01B, J01C, C02D, J01D, N05A, C09A, C01C, N05B, R01A, J01M, N01A, A10A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D10A, M01C, L01A, P01A, P01B, L01C, J01G, A16A, D06A, J01F, B02A, J04A]
+
+Second visit:
+Original diagnoses: [@Complications of transplanted liver@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other disorders of neurohypophysis@, @Candidiasis of other urogenital sites@]
+New diagnoses: [@Complications of transplanted liver@, @Acute kidney failure, unspecified@, @Unspecified pleural effusion@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other disorders of neurohypophysis@, @Candidiasis of other urogenital sites@, @Laceration of skin of eyelid and periocular area@]
+Original procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Non-invasive mechanical ventilation@, @Venous catheterization, not elsewhere classified@, @Spinal tap@, @Other transfusion of whole blood@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Closed (percutaneous) [needle] biopsy of liver@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Non-invasive mechanical ventilation@, @Venous catheterization, not elsewhere classified@, @Spinal tap@, @Other transfusion of whole blood@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Closed (percutaneous) [needle] biopsy of liver@, @Other open reduction of facial fracture@]
+Original medications: [L01B, M03B, L04A, C02A, J05A, D01A, J01E, A04A, C01B, J01C, C02D, N05B, R01A, N01A, A10A, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, A12C, A02B]
+New medications: [D10A, M01C, L01A, P01A, P01B, L01C, J01G, A16A, D06A, J01F, B02A, J04A]
+---

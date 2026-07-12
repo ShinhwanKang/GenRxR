@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R03D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R03D.
+- We also have a list of medical variables possibly associated with R03D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Coarctation of aorta (preductal) (postductal)@, @Asthma, unspecified type, with status asthmaticus@, @Glaucoma stage, unspecified@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Swelling, mass, or lump in chest@, @Takotsubo syndrome@, @Excessive or frequent menstruation@, @Postmenopausal bleeding@, @Personal history of allergy to other specified medicinal agents@, @Open wound of knee, leg [except thigh], and ankle, complicated@].
+Procedures: [@Other bunionectomy@, @Other surgical occlusion of vessels, aorta, abdominal@, @Thymectomy, not otherwise specified@, @Other excision or destruction of lesion or tissue of cervix@, @Other excision, fusion and repair of toes@, @Repair of hammer toe@, @Esophageal manometry@, @Closed [endoscopic] biopsy of stomach@, @Biopsy of bone, radius and ulna@, @Total elbow replacement@].
+Medications: [M01C, H03B, R03A, R06A, P01A, D07A, G03X, R01A, C08D, A07E, G03C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #2387:
+First visit
+Diagnoses: [@Unspecified pleural effusion@, @Pneumonitis due to inhalation of food or vomitus@, @Malignant neoplasm of other specified part of esophagus@, @Hyposmolality and/or hyponatremia@, @Hypovolemia@, @Other specified cardiac dysrhythmias@, @Anemia, unspecified@, @Long-term (current) use of anticoagulants@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Insertion of intercostal catheter for drainage@, @Injection into thoracic cavity@, @Other endoscopy of small intestine@, @Transfusion of packed cells@]
+Medications: [C01E, A03F, A04A, N05B, R01A, J01M, N01A, N06A, R03A, C10A, A07A, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Pressure ulcer, lower back@, @Malignant neoplasm of other specified part of esophagus@, @Secondary malignant neoplasm of retroperitoneum and peritoneum@, @Gastroparesis@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Personal history of venous thrombosis and embolism@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [R05D, D10A, A04A, N05A, N05B, N01A, N06A, C10A, A12A, N02A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified disease of pericardium@, @Malignant neoplasm of other specified part of esophagus@, @Secondary malignant neoplasm of bone and bone marrow@, @Atrial fibrillation@, @Pure hypercholesterolemia@, @Tachycardia, unspecified@, @Anxiety state, unspecified@, @Anemia of other chronic disease@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Accidents occurring in other specified places@, @Other specified cardiac dysrhythmias@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Pericardiotomy@, @Pericardiocentesis@, @Thoracentesis@, @Transfusion of packed cells@]
+Medications: [M01A, A03F, C01D, B02B, N05A, C01C, N05B, N01A, A10A, A07A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #19984:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Amyotrophic lateral sclerosis@, @Pneumonia, organism unspecified@, @Atrial fibrillation@, @Acute kidney failure with lesion of tubular necrosis@, @Blood in stool@, @Hypovolemia@, @Hyperosmolality and/or hypernatremia@, @Dependence on respirator, status@, @Inhalation and ingestion of other object causing obstruction of respiratory tract or suffocation@, @Foreign body in main bronchus@, @Gastrostomy status@, @Hypotension, unspecified@, @Infection with microorganisms resistant to penicillins@, @Other and unspecified hyperlipidemia@, @Penicillins causing adverse effects in therapeutic use@, @Anemia, unspecified@, @Acute conjunctivitis, unspecified@, @Diarrhea@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Non-invasive mechanical ventilation@, @Other lavage of bronchus and trachea@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+Medications: [D06B, D10A, C01B, J01C, N05A, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Dehydration@, @Atrial fibrillation@, @Amyotrophic lateral sclerosis@, @Acute kidney failure, unspecified@, @Chronic respiratory failure@, @Pneumonia, organism unspecified@, @Hypotension, unspecified@, @Tracheostomy status@, @Gastrostomy status@, @Diarrhea@, @Penicillins causing adverse effects in therapeutic use@, @Hyperosmolality and/or hypernatremia@, @Hypercalcemia@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [N05A, R01A, A12A, C07A, A01A, N02B, B01A, A02B]
+Third visit
+Diagnoses: [@Attention to gastrostomy@, @Amyotrophic lateral sclerosis@, @Dehydration@, @Atrial fibrillation@, @Chronic respiratory failure@, @Tracheostomy status@, @Depressive disorder, not elsewhere classified@, @Constipation, unspecified@, @Hypotension, unspecified@, @Anemia, unspecified@]
+Procedures: [@Other endoscopy of small intestine@, @Replacement of gastrostomy tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [C01B, N05A, R01A, N01A, R03A, N02A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #5448:
+First visit
+Diagnoses: [@Epilepsy, unspecified, without mention of intractable epilepsy@, @Seroma complicating a procedure@, @Bone marrow replaced by transplant@, @Retention of urine, unspecified@, @Hyposmolality and/or hyponatremia@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Transfusion of packed cells@, @Percutaneous abdominal drainage@]
+Medications: [L01B, L04A, J05A, D01A, C08C, B03B, A04A, C01B, N03A, A10A, A07A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Burkitt's tumor or lymphoma, unspecified site, extranodal and solid organ sites@, @Bacteremia@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Complications of transplanted bone marrow@, @Hyposmolality and/or hyponatremia@, @Seroma complicating a procedure@, @Acquired hypertrophic pyloric stenosis@, @Paralysis of vocal cords or larynx, unspecified@]
+Procedures: [@Allogeneic hematopoietic stem cell transpant without purging@, @Injection or infusion of oxazolidinone class of antibiotics@, @Teleradiotherapy using photons@, @Injection or infusion of cancer chemotherapeutic substance@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Closed [endoscopic] biopsy of large intestine@, @Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Spinal tap@, @Transfusion of packed cells@]
+Medications: [L01B, D06B, J02A, L04A, A07D, J05A, J01F, M04A, J01X, D06A, D01A, J01E, R05C, B03B, A07E, D04A, A04A, C01B, A02A, N05A, N05B, R01A, J01M, A10A, N05C, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R03D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R03D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R03D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R03D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #2387:
+This patient has a complex medical history marked by malignant neoplasm of the esophagus, recurrent atrial fibrillation, and a history of venous thrombosis. Across multiple visits, they have experienced complications such as pleural effusion, gastrointestinal hemorrhage, and various cardiac dysrhythmias. Treatments include anticoagulants, transfusions, and procedures like pericardiotomy. The presence of respiratory and cardiac issues might suggest a potential benefit from R03D, which is often used for respiratory conditions.
+
+Patient #19984:
+This patient suffers from amyotrophic lateral sclerosis, leading to chronic respiratory failure and dependence on mechanical ventilation. They have also experienced acute respiratory failure, pneumonia, and atrial fibrillation. The management of their condition involves tracheostomy, enteral nutrition, and vasopressor support. Given their respiratory challenges, R03D could be considered to aid in managing respiratory symptoms.
+
+Patient #5448:
+This patient has a history of epilepsy and complications from bone marrow transplant, including infections and seroma formation. They have undergone various procedures related to cancer treatment and management of transplant complications. While they have hyponatremia and urinary retention, their primary issues are not directly related to respiratory conditions, making R03D less immediately relevant.
+
+2. Selection of the Most Suitable Patient:
+Patient #19984 is the most plausible candidate for receiving R03D. Their chronic respiratory failure and dependence on mechanical ventilation suggest that a medication targeting respiratory function could be beneficial. The presence of conditions like pneumonia and acute respiratory failure further supports the potential utility of R03D.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19984:
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Amyotrophic lateral sclerosis@, @Pneumonia, organism unspecified@, @Atrial fibrillation@, @Acute kidney failure with lesion of tubular necrosis@, @Blood in stool@, @Hypovolemia@, @Hyperosmolality and/or hypernatremia@, @Dependence on respirator, status@, @Inhalation and ingestion of other object causing obstruction of respiratory tract or suffocation@, @Foreign body in main bronchus@, @Gastrostomy status@, @Hypotension, unspecified@, @Infection with microorganisms resistant to penicillins@, @Other and unspecified hyperlipidemia@, @Penicillins causing adverse effects in therapeutic use@, @Anemia, unspecified@, @Acute conjunctivitis, unspecified@, @Diarrhea@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Non-invasive mechanical ventilation@, @Other lavage of bronchus and trachea@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Esophageal manometry@]
+Original medications: [D06B, D10A, C01B, J01C, N05A, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R03D, R06A]
+
+Second visit:
+Original diagnoses: [@Dehydration@, @Atrial fibrillation@, @Amyotrophic lateral sclerosis@, @Acute kidney failure, unspecified@, @Chronic respiratory failure@, @Pneumonia, organism unspecified@, @Hypotension, unspecified@, @Tracheostomy status@, @Gastrostomy status@, @Diarrhea@, @Penicillins causing adverse effects in therapeutic use@, @Hyperosmolality and/or hypernatremia@, @Hypercalcemia@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: []
+Original medications: [N05A, R01A, A12A, C07A, A01A, N02B, B01A, A02B]
+New medications: [R03D, R06A]
+
+Third visit:
+Original diagnoses: [@Attention to gastrostomy@, @Amyotrophic lateral sclerosis@, @Dehydration@, @Atrial fibrillation@, @Chronic respiratory failure@, @Tracheostomy status@, @Depressive disorder, not elsewhere classified@, @Constipation, unspecified@, @Hypotension, unspecified@, @Anemia, unspecified@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Other endoscopy of small intestine@, @Replacement of gastrostomy tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: []
+Original medications: [C01B, N05A, R01A, N01A, R03A, N02A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [R03D, R06A]
+---

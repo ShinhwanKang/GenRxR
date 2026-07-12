@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D04A.
+- We also have a list of medical variables possibly associated with D04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Need for desensitization to allergens@, @Unspecified adjustment reaction@, @Diplopia@, @Flail chest@, @Traumatic subcutaneous emphysema@, @Toxic shock syndrome@, @Closed fracture of patella@, @Atrioventricular block, unspecified@, @Encounter for antineoplastic immunotherapy@, @Accidental fall from ladder@].
+Procedures: [@Immunization for allergy@, @Transplant from live non-related donor@, @Allogeneic hematopoietic stem cell transpant without purging@, @Transplant from live related donor@, @Intrathoracic esophagogastrostomy@, @Autologous hematopoietic stem cell transplant without purging@, @Total ostectomy, other bones@, @Therapeutic photopheresis@, @Control of epistaxis by other means@, @Other incision of perirenal or periureteral tissue@].
+Medications: [A16A, V04C, N01B, L01D, L01C, L01A, B02A, L01B, P02B, M01C, J02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20101:
+First visit
+Diagnoses: [@Abdominal aneurysm without mention of rupture@, @Cardiac complications, not elsewhere classified@, @Chronic kidney disease, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Atrial fibrillation@, @Acidosis@, @Diseases of tricuspid valve@, @Mitral valve disorders@, @Congestive heart failure, unspecified@, @Other specified cardiac dysrhythmias@, @Unspecified disease of pericardium@, @Paralysis agitans@, @Unspecified essential hypertension@, @Unspecified sleep apnea@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Scoliosis [and kyphoscoliosis], idiopathic@, @Benzodiazepine-based tranquilizers causing adverse effects in therapeutic use@]
+Procedures: [@Endovascular implantation of other graft in abdominal aorta@, @Transfusion of packed cells@, @Infusion of vasopressor agent@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [N04B, A11D, C03D, B03B, A07E, C01B, J01C, J01M, N01A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Gastroesophageal laceration-hemorrhage syndrome@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Paralysis agitans@, @Scoliosis [and kyphoscoliosis], idiopathic@, @Esophageal reflux@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of platelets@, @Transfusion of packed cells@]
+Medications: [N04B, B02B, A12B, C07A, B05C, A01A, A12C, A02B]
+Third visit
+Diagnoses: [@Infection and inflammatory reaction due to indwelling urinary catheter@, @Unspecified septicemia@, @Cerebral artery occlusion, unspecified with cerebral infarction@, @Pneumonia, organism unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Severe sepsis@, @Acute respiratory failure@, @Acute kidney failure with lesion of tubular necrosis@, @Chronic kidney disease, unspecified@, @Seroma complicating a procedure@, @Volume depletion, unspecified@, @Acidosis@, @Urinary tract infection, site not specified@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Dementia with lewy bodies@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Anemia, unspecified@, @Other specified diseases of pericardium@, @Scoliosis [and kyphoscoliosis], idiopathic@, @Esophageal reflux@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N04B, C01B, R01A, J01M, A10A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #18233:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute on chronic diastolic heart failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Unspecified pleural effusion@, @Unspecified disease of pericardium@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Congestive heart failure, unspecified@, @Status of other artificial opening of gastrointestinal tract@, @Gastroparesis@, @Esophageal reflux@, @Other specified diseases of pancreas@, @Personal history of malignant neoplasm of esophagus@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@]
+Medications: [J01F, A03F, D07A, A07E, R01A, N01A, R03A, A07A, C03C, N02A, A12B, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Chronic diastolic heart failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Congestive heart failure, unspecified@, @Gastrostomy status@, @Other chronic pulmonary heart diseases@, @Personal history of malignant neoplasm of esophagus@, @Stricture and stenosis of esophagus@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Esophageal reflux@, @Pure hypercholesterolemia@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@]
+Medications: [J01F, H04A, D07A, A07E, J01D, R01A, J01M, R03A, C10A, A07A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Malignant neoplasm of cardia@, @Paralytic ileus@, @Chronic airway obstruction, not elsewhere classified@, @Hematemesis@, @Mechanical complication of colostomy and enterostomy@, @Chronic pancreatitis@, @Drug induced neutropenia@, @Stomatitis and mucositis, unspecified@, @Anemia in neoplastic disease@, @Other and unspecified noninfectious gastroenteritis and colitis@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Personal history of irradiation, presenting hazards to health@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Systemic inflammatory response syndrome due to noninfectious process without acute organ dysfunction@]
+Procedures: [@Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Other radiotherapeutic procedure@, @Replacement of tube or enterostomy device of small intestine@, @Transfusion of packed cells@, @Transfusion of platelets@]
+Medications: [D06A, D07A, C01B, A02A, C01C, R01A, N01A, N06A, N05C, R03A, A07A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #21592:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonitis due to inhalation of food or vomitus@, @Acute respiratory failure@, @Malignant neoplasm of bronchus and lung, unspecified@, @Hyperosmolality and/or hypernatremia@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Hemorrhage of gastrointestinal tract, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Acidosis@, @Urinary tract infection, site not specified@, @Atrial fibrillation@, @Severe sepsis@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Herpes zoster without mention of complication@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Procedures: [@Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [B02B, C01B, C02D, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #20101:**
+  - **First Visit:** This patient presents with a complex cardiovascular profile, including atrial fibrillation and congestive heart failure, alongside chronic kidney disease. They have undergone significant procedures such as endovascular graft implantation and mechanical ventilation. The medication regimen is extensive, addressing cardiovascular, renal, and neurological conditions.
+  - **Second Visit:** The focus shifts to gastrointestinal issues, with a diagnosis of gastroesophageal laceration-hemorrhage syndrome. Atrial fibrillation and diabetes remain persistent concerns. The treatment includes endoscopic procedures and transfusions, indicating ongoing management of bleeding and cardiovascular stability.
+  - **Third Visit:** A critical condition emerges with severe sepsis and acute respiratory failure, compounded by chronic kidney disease and diabetes. The patient receives intensive care, including mechanical ventilation and nutritional support, reflecting a severe systemic infection and organ dysfunction.
+
+- **Patient #18233:**
+  - **First Visit:** This patient has a history of respiratory complications, including pneumonitis and chronic bronchitis, alongside heart failure and esophageal issues. The presence of a malignant neoplasm history suggests a complex oncological background. Nutritional support is a key component of care.
+  - **Second Visit:** Respiratory and cardiac conditions persist, with a notable history of esophageal cancer. The patient continues to receive nutritional support, indicating ongoing gastrointestinal challenges.
+  - **Third Visit:** The patient's condition is complicated by septicemia and gastrointestinal issues, including paralytic ileus and pancreatitis. There is a history of cancer treatment, as indicated by radiation exposure. The treatment involves intensive nutritional and transfusion support, reflecting severe systemic and digestive complications.
+
+- **Patient #21592:**
+  - **First Visit:** The patient presents with acute respiratory failure and septicemia, alongside chronic kidney disease and atrial fibrillation. There is a history of lung cancer and gallbladder issues, suggesting a multifaceted medical background. Treatment includes transfusions and catheterization, indicating critical care for systemic and respiratory conditions.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #20101** is the most plausible candidate for receiving D04A. This decision is based on the patient's complex cardiovascular and respiratory conditions, which align with the potential benefits of D04A, particularly in managing allergic and immune-related complications that may arise in such a multifaceted clinical picture.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #20101:
+First visit:
+Original diagnoses: [@Abdominal aneurysm without mention of rupture@, @Cardiac complications, not elsewhere classified@, @Chronic kidney disease, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@, @Atrial fibrillation@, @Acidosis@, @Diseases of tricuspid valve@, @Mitral valve disorders@, @Congestive heart failure, unspecified@, @Other specified cardiac dysrhythmias@, @Unspecified disease of pericardium@, @Paralysis agitans@, @Unspecified essential hypertension@, @Unspecified sleep apnea@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Scoliosis [and kyphoscoliosis], idiopathic@, @Benzodiazepine-based tranquilizers causing adverse effects in therapeutic use@]
+New diagnoses: [@Need for desensitization to allergens@, @Unspecified adjustment reaction@]
+Original procedures: [@Endovascular implantation of other graft in abdominal aorta@, @Transfusion of packed cells@, @Infusion of vasopressor agent@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+New procedures: [@Immunization for allergy@]
+Original medications: [N04B, A11D, C03D, B03B, A07E, C01B, J01C, J01M, N01A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D04A, A16A]
+
+Second visit:
+Original diagnoses: [@Gastroesophageal laceration-hemorrhage syndrome@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Paralysis agitans@, @Scoliosis [and kyphoscoliosis], idiopathic@, @Esophageal reflux@]
+New diagnoses: [@Diplopia@]
+Original procedures: [@Other endoscopy of small intestine@, @Transfusion of platelets@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [N04B, B02B, A12B, C07A, B05C, A01A, A12C, A02B]
+New medications: [D04A]
+
+Third visit:
+Original diagnoses: [@Infection and inflammatory reaction due to indwelling urinary catheter@, @Unspecified septicemia@, @Cerebral artery occlusion, unspecified with cerebral infarction@, @Pneumonia, organism unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Severe sepsis@, @Acute respiratory failure@, @Acute kidney failure with lesion of tubular necrosis@, @Chronic kidney disease, unspecified@, @Seroma complicating a procedure@, @Volume depletion, unspecified@, @Acidosis@, @Urinary tract infection, site not specified@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Dementia with lewy bodies@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Anemia, unspecified@, @Other specified diseases of pericardium@, @Scoliosis [and kyphoscoliosis], idiopathic@, @Esophageal reflux@]
+New diagnoses: [@Toxic shock syndrome@]
+Original procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [N04B, C01B, R01A, J01M, A10A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [D04A, V04C]
+---

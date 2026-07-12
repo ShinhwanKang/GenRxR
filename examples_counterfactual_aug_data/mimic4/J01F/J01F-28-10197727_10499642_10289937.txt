@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01F).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01F.
+- We also have a list of medical variables possibly associated with J01F (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Helicobacter pylori [H. pylori]@, @Acute bronchitis@, @Influenza with other respiratory manifestations@, @Chronic obstructive asthma with (acute) exacerbation@, @Bacterial pneumonia, unspecified@, @Asthma, unspecified type, with (acute) exacerbation@, @Pneumonia, organism unspecified@, @Bronchiectasis without acute exacerbation@, @Human immunodeficiency virus [HIV] disease@, @Malignant neoplasm of other parts of bronchus or lung@].
+Procedures: [@Biopsy of anus@, @Drainage of Lumbar Vertebral Joint, Percutaneous Approach, Diagnostic@, @Change Pressure Dressing on Neck@, @Manual reduction of rectal prolapse@, @Drainage of Right Hip Joint, Percutaneous Approach@, @Fluoroscopy of Right Jugular Veins using High Osmolar Contrast, Guidance@, @Excision of Multiple Parathyroid Glands, Open Approach@, @Release Ileum, Percutaneous Endoscopic Approach@, @Extraction of Trachea, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Repair Chest Wall, External Approach@].
+Medications: [P01A, R01A, D06B, J05A, G03A, J02A, M03A, R03A, J01A, L01D, A12C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10197727:
+First visit
+Diagnoses: [@Acute respiratory failure, unspecified whether with hypoxia or hypercapnia@, @Other pulmonary embolism without acute cor pulmonale@, @Body mass index [BMI] 40.0-44.9, adult@, @Acute posthemorrhagic anemia@, @Laceration without foreign body of other part of head, initial encounter@, @Alcohol abuse with intoxication, unspecified@, @Obesity, unspecified@, @Thrombocytopenia, unspecified@, @Personal history of nicotine dependence@, @Encounter for examination for normal comparison and control in clinical research program@]
+Procedures: [@Restriction of Thoracic Aorta, Ascending/Arch with Intraluminal Device, Percutaneous Approach@, @Reposition Right Acetabulum with Internal Fixation Device, Open Approach@, @Reposition Sacrum with Internal Fixation Device, Open Approach@, @Reposition Left Tibia with Internal Fixation Device, Open Approach@, @Traction of Left Lower Extremity@, @Insertion of Monitoring Device into Upper Artery, Percutaneous Approach@, @Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening@, @Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Approach@, @Respiratory Ventilation, 24-96 Consecutive Hours@]
+Medications: [B03B, N01A, D04A, A02A, C07A, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Sepsis, unspecified organism@, @Acute posthemorrhagic anemia@, @Gangrene, not elsewhere classified@, @Methicillin susceptible Staphylococcus aureus infection as the cause of diseases classified elsewhere@, @Unspecified asthma, uncomplicated@, @Presence of prosthetic heart valve@, @Personal history of nicotine dependence@, @Long term (current) use of antithrombotics/antiplatelets@]
+Procedures: [@Excision of Right Acetabulum, Open Approach@, @Excision of Right Acetabulum, Open Approach, Diagnostic@, @Extraction of Right Upper Leg Subcutaneous Tissue and Fascia, Open Approach@, @Extraction of Right Acetabulum, Open Approach@, @Excision of Right Upper Leg Subcutaneous Tissue and Fascia, Open Approach, Diagnostic@, @Repair Right Upper Leg Skin, External Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [R03A, A02A, A12A, N02A, A12C, A06A]
+
+Patient #10499642:
+First visit
+Diagnoses: [@Swelling, mass, or lump in head and neck@, @Asthma, unspecified type, unspecified@, @Personal history of tobacco use@, @Other acute postoperative pain@]
+Procedures: [@Arthroplasty of carpocarpal or carpometacarpal joint without implant@, @Excision of lesion of muscle@]
+Medications: [D10A, D07A, C01E, R03A, A04A, N02A, B05C, N02B, A06A]
+Second visit
+Diagnoses: [@Other mechanical complication of other internal orthopedic device, implant, and graft@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Other acute postoperative pain@]
+Procedures: [@Other partial ostectomy, carpals and metacarpals@, @Metacarpocarpal fusion@, @Excision of bone for graft, carpals and metacarpals@, @Removal of implanted devices from bone, carpals and metacarpals@, @Division or crushing of other cranial and peripheral nerves@]
+Medications: [D10A, M01A, R03A, A04A, A02A, N02A, B05C, N02B]
+
+Patient #10289937:
+First visit
+Diagnoses: [@Sepsis, unspecified organism@, @Pressure ulcer of sacral region, stage 4@, @Toxic encephalopathy@, @Urinary tract infection, site not specified@, @Enterocolitis due to Clostridium difficile, not specified as recurrent@, @Acute kidney failure, unspecified@, @Hyperosmolality and hypernatremia@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic diastolic (congestive) heart failure@, @Do not resuscitate@, @Encounter for palliative care@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Chronic kidney disease, unspecified@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Other specified diseases of pancreas@, @Long term (current) use of insulin@, @Long term (current) use of anticoagulants@, @Personal history of other venous thrombosis and embolism@, @Personal history of pulmonary embolism@]
+Procedures: [@Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [A10A, A07A, A12A, B05C, A12C]
+Second visit
+Diagnoses: [@Other postprocedural shock, initial encounter@, @Acute kidney failure, unspecified@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic diastolic (congestive) heart failure@, @Chronic pulmonary embolism@, @Hemorrhagic disorder due to extrinsic circulating anticoagulants@, @Acidosis@, @Acute posthemorrhagic anemia@, @Adverse effect of anticoagulants, initial encounter@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Chronic kidney disease, unspecified@, @Unspecified osteoarthritis, unspecified site@, @Unspecified atrial fibrillation@, @Do not resuscitate@, @Personal history of malignant neoplasm of breast@, @Elevated white blood cell count, unspecified@, @Long term (current) use of anticoagulants@, @Long term (current) use of insulin@, @Personal history of other venous thrombosis and embolism@, @Hypoxemia@, @Pressure ulcer of sacral region, unstageable@]
+Procedures: [@Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [B02B, A10A, A02A, A12A, A02B, B05C, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Type 2 diabetes mellitus with diabetic peripheral angiopathy with gangrene@, @Gangrene, not elsewhere classified@, @Other pulmonary embolism without acute cor pulmonale@, @Hypertensive heart and chronic kidney disease with heart failure and stage 1 through stage 4 chronic kidney disease, or unspecified chronic kidney disease@, @Chronic diastolic (congestive) heart failure@, @Embolism and thrombosis of arteries of the lower extremities@, @Acute embolism and thrombosis of right femoral vein@, @Do not resuscitate@, @Unspecified dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Type 2 diabetes mellitus with diabetic chronic kidney disease@, @Chronic kidney disease, unspecified@, @Hyperlipidemia, unspecified@, @Unspecified hearing loss, unspecified ear@, @Type 2 diabetes mellitus with hypoglycemia without coma@, @Dependence on wheelchair@, @Long term (current) use of insulin@, @Personal history of malignant neoplasm of breast@, @Long term (current) use of anticoagulants@]
+Procedures: [@Detachment at Right Upper Leg, Low, Open Approach@, @Extirpation of Matter from Right Common Iliac Artery, Bifurcation, Open Approach@, @Extirpation of Matter from Right Femoral Artery, Bifurcation, Open Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [B02B, A10A, A07A, A12A, A01A, B05C, A12C, N02B, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01F, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01F.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01F.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01F, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10197727:**
+  During the first visit, this patient presented with severe respiratory issues, including acute respiratory failure and a history of obesity and alcohol abuse. They underwent several orthopedic and respiratory procedures, such as the insertion of an endotracheal airway and drainage of the pleural cavity. Medications focused on pain management, respiratory support, and anticoagulation. In the second visit, the patient developed sepsis and a Staphylococcus aureus infection, alongside ongoing asthma and a history of nicotine dependence. Procedures included excisions and extractions related to orthopedic complications. The medication regimen included treatments for respiratory conditions and pain relief.
+
+- **Patient #10499642:**
+  Initially, this patient experienced asthma and postoperative pain, with a history of tobacco use. They underwent joint-related procedures and muscle lesion excision. Medications were aimed at pain relief and respiratory support. In the second visit, the patient faced complications from orthopedic implants and continued to experience postoperative pain. Procedures involved bone and nerve interventions. The medication regimen remained focused on pain management and respiratory support.
+
+- **Patient #10289937:**
+  This patient had a complex medical history, including sepsis, kidney failure, and chronic heart conditions, with a focus on palliative care. They also had diabetes with kidney complications and a history of embolism. Procedures were minimal, focusing on infusion device insertion. Medications included insulin and anticoagulants. In the second visit, the patient dealt with shock, kidney failure, and heart disease, with a history of anticoagulant use leading to complications. The third visit involved diabetes-related gangrene and embolism issues, with ongoing chronic conditions. Medications continued to address diabetes, anticoagulation, and heart failure.
+
+2. Selection of the Most Suitable Patient:
+
+Patient #10197727 is the most suitable candidate for receiving J01F. This is due to their respiratory complications, including asthma and a history of bacterial infection (Staphylococcus aureus), which align with the potential benefits of prescribing J01F, an antibiotic class that could address bacterial pneumonia and related infections.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10197727:
+First visit:
+Original diagnoses: [@Acute respiratory failure, unspecified whether with hypoxia or hypercapnia@, @Other pulmonary embolism without acute cor pulmonale@, @Body mass index [BMI] 40.0-44.9, adult@, @Acute posthemorrhagic anemia@, @Laceration without foreign body of other part of head, initial encounter@, @Alcohol abuse with intoxication, unspecified@, @Obesity, unspecified@, @Thrombocytopenia, unspecified@, @Personal history of nicotine dependence@, @Encounter for examination for normal comparison and control in clinical research program@]
+New diagnoses: [@Bacterial pneumonia, unspecified@]
+Original procedures: [@Restriction of Thoracic Aorta, Ascending/Arch with Intraluminal Device, Percutaneous Approach@, @Reposition Right Acetabulum with Internal Fixation Device, Open Approach@, @Reposition Sacrum with Internal Fixation Device, Open Approach@, @Reposition Left Tibia with Internal Fixation Device, Open Approach@, @Traction of Left Lower Extremity@, @Insertion of Monitoring Device into Upper Artery, Percutaneous Approach@, @Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening@, @Drainage of Left Pleural Cavity with Drainage Device, Percutaneous Approach@, @Respiratory Ventilation, 24-96 Consecutive Hours@]
+New procedures: []
+Original medications: [B03B, N01A, D04A, A02A, C07A, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+New medications: [J01F]
+
+Second visit:
+Original diagnoses: [@Sepsis, unspecified organism@, @Acute posthemorrhagic anemia@, @Gangrene, not elsewhere classified@, @Methicillin susceptible Staphylococcus aureus infection as the cause of diseases classified elsewhere@, @Unspecified asthma, uncomplicated@, @Presence of prosthetic heart valve@, @Personal history of nicotine dependence@, @Long term (current) use of antithrombotics/antiplatelets@]
+New diagnoses: [@Pneumonia, organism unspecified@]
+Original procedures: [@Excision of Right Acetabulum, Open Approach@, @Excision of Right Acetabulum, Open Approach, Diagnostic@, @Extraction of Right Upper Leg Subcutaneous Tissue and Fascia, Open Approach@, @Extraction of Right Acetabulum, Open Approach@, @Excision of Right Upper Leg Subcutaneous Tissue and Fascia, Open Approach, Diagnostic@, @Repair Right Upper Leg Skin, External Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+New procedures: []
+Original medications: [R03A, A02A, A12A, N02A, A12C, A06A]
+New medications: [J01F]
+---

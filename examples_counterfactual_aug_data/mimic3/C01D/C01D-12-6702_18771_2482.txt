@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01D.
+- We also have a list of medical variables possibly associated with C01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Malignant neoplasm of bladder, part unspecified@, @Encounter for antineoplastic immunotherapy@, @Body Mass Index 45.0-49.9, adult@, @Rheumatic aortic stenosis@, @Accidents occurring in public building@, @Accidental fall from commode@, @Elevated blood pressure reading without diagnosis of hypertension@, @Open fracture of unspecified part of fibula with tibia@, @Glaucoma stage, unspecified@, @Unspecified congenital anomaly of heart@].
+Procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Revision of lead [electrode]@, @Repair of atrial septal defect with tissue graft@, @Replacement of automatic cardioverter/defibrillator lead(s) only@, @Percutaneous nephrostomy with fragmentation@, @Allogeneic bone marrow transplant without purging@, @Insertion of sternal fixation device with rigid plates@, @Aspiration of bursa@, @Heart revascularization by arterial implant@, @Phacoemulsification and aspiration of cataract@].
+Medications: [C07A, N07A, C10A, A01A, A03F, C03C, C02D, A10A, C03B, C03A, C08C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #6702:
+First visit
+Diagnoses: [@Cerebral embolism with cerebral infarction@, @Atrial fibrillation@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Diseases of tricuspid valve@, @Iron deficiency anemia, unspecified@, @Esophagitis, unspecified@]
+Procedures: [@Injection or infusion of thrombolytic agent@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Transfusion of packed cells@]
+Medications: [C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute posthemorrhagic anemia@, @Atrial fibrillation@, @Other esophagitis@, @Esophageal hemorrhage@, @Acute gastritis, with hemorrhage@, @Other vitamin B12 deficiency anemia@, @Personal history of tobacco use@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@]
+Procedures: [@Other endoscopy of small intestine@, @Gastric lavage@]
+Medications: [B03B, N06A, N05C, A12A, A12B, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Nutritional marasmus@, @Pneumonitis due to inhalation of food or vomitus@, @Cerebral embolism with cerebral infarction@, @Acute respiratory failure@, @Acute kidney failure with lesion of tubular necrosis@, @Pneumonia due to other gram-negative bacteria@, @Encephalopathy, unspecified@, @Pneumonia due to Pseudomonas@, @Urinary tract infection, site not specified@, @Candidal esophagitis@, @Pressure ulcer, lower back@, @Other and unspecified infection due to central venous catheter@, @Septicemia due to escherichia coli [E. coli]@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Personal history of malignant neoplasm of stomach@, @Intestinal bypass or anastomosis status@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Bladder neck obstruction@, @Other diseases of trachea and bronchus@, @Foreign body in larynx@, @Inhalation and ingestion of other object causing obstruction of respiratory tract or suffocation@, @Esophageal reflux@, @Personal history of other diseases of circulatory system@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Anemia of other chronic disease@, @Other specified antibiotics causing adverse effects in therapeutic use@, @Other diuretics causing adverse effects in therapeutic use@]
+Procedures: [@Temporary tracheostomy@, @Other enterostomy@, @Injection or infusion of oxazolidinone class of antibiotics@, @Injection or infusion of thrombolytic agent@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@, @Closed [endoscopic] biopsy of bronchus@, @Replacement of tube or enterostomy device of small intestine@, @Other intubation of respiratory tract@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [J01G, C03B, J02A, D10A, C03D, J01X, S01E, C01A, D06A, D01A, R05C, A03F, B02B, A04A, C01B, J01D, R01A, J01M, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #18771:
+First visit
+Diagnoses: [@Mitral valve insufficiency and aortic valve stenosis@, @Rheumatic heart failure (congestive)@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Anemia, unspecified@, @Other left bundle branch block@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Continuous intra-arterial blood gas monitoring@, @Extracorporeal circulation auxiliary to open heart surgery@, @Transfusion of packed cells@]
+Medications: [N07A, H03A, C01B, A02A, C02D, J01D, C09A, C01C, J01M, N01A, A10A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Rheumatic heart failure (congestive)@, @Mitral valve insufficiency and aortic valve stenosis@, @Urinary tract infection, site not specified@, @Other chronic pulmonary heart diseases@, @Other and unspecified hyperlipidemia@, @Other left bundle branch block@, @Unspecified acquired hypothyroidism@, @Delirium due to conditions classified elsewhere@, @Benzodiazepine-based tranquilizers causing adverse effects in therapeutic use@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [C09C, A03B, J01E, H03A, A02A, N05A, R01A, N05C, R03A, C10A, C03C, A12B, C07A, A01A, A12C, B01A, A06A]
+
+Patient #2482:
+First visit
+Diagnoses: [@Other mechanical complication of other internal orthopedic device, implant, and graft@, @Pathologic fracture of vertebrae@, @Secondary malignant neoplasm of brain and spinal cord@, @Secondary malignant neoplasm of bone and bone marrow@, @Hemorrhage complicating a procedure@, @Personal history of malignant neoplasm of thyroid@, @Pneumonia, organism unspecified@, @Malignant neoplasm of liver, secondary@, @Acute posthemorrhagic anemia@, @Candidiasis of mouth@, @Secondary malignant neoplasm of other specified sites@, @Unspecified pleural effusion@, @Neoplasm related pain (acute) (chronic)@, @Personal history of irradiation, presenting hazards to health@, @Personal history of malignant neoplasm of kidney@, @Acquired absence of kidney@, @Anticoagulants causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Long-term (current) use of steroids@]
+Procedures: [@Refusion of dorsal and dorsolumbar spine, anterior column, anterior technique@, @Refusion of other cervical spine, anterior column, anterior technique@, @Excision of intervertebral disc@, @Excision or destruction of lesion of spinal cord or spinal meninges@, @Insertion or replacement of skull tongs or halo traction device@, @Excision or destruction of lesion or tissue of mediastinum@, @Local excision of lesion or tissue of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Spinal traction using skull device@, @Fusion or refusion of 2-3 vertebrae@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@]
+Medications: [M03B, G04C, S01E, C01E, B03B, H03A, D04A, C01B, J01C, C02D, J01D, N03A, C01C, N05B, J01M, N01A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of bone and bone marrow@, @Secondary malignant neoplasm of other parts of nervous system@, @Malignant neoplasm of thyroid gland@, @Personal history of malignant neoplasm of kidney@, @Acquired absence of kidney@, @Unspecified essential hypertension@]
+Procedures: [@Other cervical fusion of the posterior column, posterior technique@, @Other endovascular procedures on other vessels@, @Other exploration and decompression of spinal canal@, @Arteriography of other specified sites@, @Fusion or refusion of 4-8 vertebrae@]
+Medications: [C08C, B03B, H03A, C02D, N05C, A12B, B05C, N02B, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #6702:**
+- **First Visit:** This patient has a history of cerebral embolism and atrial fibrillation, which are significant cardiovascular conditions. They also have a malignant lymphoma and tricuspid valve disease. Treatments included thrombolytic therapy and blood transfusions, indicating acute cardiovascular or hematological issues. The medication regimen includes beta-blockers and antacids, suggesting management of heart and gastrointestinal conditions.
+- **Second Visit:** The patient continues to experience atrial fibrillation and develops acute anemia and esophageal issues, including hemorrhage and gastritis. The presence of vitamin B12 deficiency anemia suggests nutritional concerns. Procedures focus on gastrointestinal assessment and management, while medications include antidepressants and tranquilizers, indicating psychological or neurological considerations.
+- **Third Visit:** The patient's condition has deteriorated, presenting with severe respiratory and renal failures, multiple infections, and sepsis. There is ongoing atrial fibrillation and a history of stomach cancer. Procedures indicate intensive care interventions, including tracheostomy and nutritional support. Medications now include a broad range of antibiotics and diuretics, reflecting the complexity of their condition.
+
+**Patient #18771:**
+- **First Visit:** This patient has significant valvular heart disease, including mitral insufficiency and aortic stenosis, alongside atrial fibrillation and hypertension. They have undergone major cardiac procedures, such as valve replacement and blood transfusions, indicating severe cardiac dysfunction. Medications include antiarrhythmics and antihypertensives, aligning with their cardiovascular needs.
+- **Second Visit:** The patient continues to struggle with heart failure and valvular issues, with additional complications like urinary tract infections and pulmonary heart disease. Procedures focus on cardiac catheterization and arteriography, suggesting ongoing cardiac assessment. The medication list includes lipid-lowering agents and thyroid medications, indicating management of metabolic and endocrine issues.
+
+**Patient #2482:**
+- **First Visit:** This patient has a complex oncological history, including secondary malignancies in the brain, bone, and liver. They also have orthopedic complications and a history of thyroid and kidney cancer. Procedures are extensive, focusing on spinal and bone interventions, indicating severe musculoskeletal and neurological involvement. Medications include muscle relaxants and antibiotics, reflecting the need for pain management and infection control.
+- **Second Visit:** The oncological focus continues with secondary malignancies and a history of kidney cancer. Procedures involve spinal fusion and vascular interventions, suggesting ongoing management of skeletal and circulatory complications. Medications remain consistent with the need for cardiovascular and endocrine support.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #6702** is the most plausible candidate for receiving C01D. This patient has persistent atrial fibrillation and a history of cardiovascular issues, which are relevant for the use of C01D, a medication often used in managing heart conditions. The presence of multiple comorbidities, including heart failure and anemia, suggests potential benefits from C01D in stabilizing their cardiovascular status.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #6702:
+
+First visit:
+Original diagnoses: [@Cerebral embolism with cerebral infarction@, @Atrial fibrillation@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Diseases of tricuspid valve@, @Iron deficiency anemia, unspecified@, @Esophagitis, unspecified@]
+New diagnoses: [@Elevated blood pressure reading without diagnosis of hypertension@]
+Original procedures: [@Injection or infusion of thrombolytic agent@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Transfusion of packed cells@]
+New procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@]
+Original medications: [C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01D, C03C]
+
+Second visit:
+Original diagnoses: [@Acute posthemorrhagic anemia@, @Atrial fibrillation@, @Other esophagitis@, @Esophageal hemorrhage@, @Acute gastritis, with hemorrhage@, @Other vitamin B12 deficiency anemia@, @Personal history of tobacco use@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@]
+New diagnoses: [@Rheumatic aortic stenosis@]
+Original procedures: [@Other endoscopy of small intestine@, @Gastric lavage@]
+New procedures: []
+Original medications: [B03B, N06A, N05C, A12A, A12B, N02B, A12C, A06A, A02B]
+New medications: [C01D, C03B]
+
+Third visit:
+Original diagnoses: [@Nutritional marasmus@, @Pneumonitis due to inhalation of food or vomitus@, @Cerebral embolism with cerebral infarction@, @Acute respiratory failure@, @Acute kidney failure with lesion of tubular necrosis@, @Pneumonia due to other gram-negative bacteria@, @Encephalopathy, unspecified@, @Pneumonia due to Pseudomonas@, @Urinary tract infection, site not specified@, @Candidal esophagitis@, @Pressure ulcer, lower back@, @Other and unspecified infection due to central venous catheter@, @Septicemia due to escherichia coli [E. coli]@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Personal history of malignant neoplasm of stomach@, @Intestinal bypass or anastomosis status@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Bladder neck obstruction@, @Other diseases of trachea and bronchus@, @Foreign body in larynx@, @Inhalation and ingestion of other object causing obstruction of respiratory tract or suffocation@, @Esophageal reflux@, @Personal history of other diseases of circulatory system@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Anemia of other chronic disease@, @Other specified antibiotics causing adverse effects in therapeutic use@, @Other diuretics causing adverse effects in therapeutic use@]
+New diagnoses: [@Glaucoma stage, unspecified@]
+Original procedures: [@Temporary tracheostomy@, @Other enterostomy@, @Injection or infusion of oxazolidinone class of antibiotics@, @Injection or infusion of thrombolytic agent@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Other endoscopy of small intestine@, @Closed [endoscopic] biopsy of bronchus@, @Replacement of tube or enterostomy device of small intestine@, @Other intubation of respiratory tract@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+New procedures: [@Heart revascularization by arterial implant@]
+Original medications: [J01G, C03B, J02A, D10A, C03D, J01X, S01E, C01A, D06A, D01A, R05C, A03F, B02B, A04A, C01B, J01D, R01A, J01M, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01D, C08C]
+---

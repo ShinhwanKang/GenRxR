@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D06B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D06B.
+- We also have a list of medical variables possibly associated with D06B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Peripheral stem cells replaced by transplant@, @Multiple myeloma, without mention of having achieved remission@, @Herpes simplex without mention of complication@, @Hallucinations@, @Acute myeloid leukemia, without mention of having achieved remission@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Drug induced neutropenia@, @Aseptic necrosis of head and neck of femur@, @Hypogammaglobulinemia, unspecified@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@].
+Procedures: [@Allogeneic bone marrow transplant without purging@, @Cord blood stem cell transplant@, @Closure of laceration of liver@, @Other division of bone, tibia and fibula@, @Removal of other therapeutic device@, @Other suture of abdominal wall@, @Closed reduction of fracture without internal fixation, other specified bone@, @Transfer Abdomen Subcutaneous Tissue and Fascia with Skin, Subcutaneous Tissue and Fascia, Open Approach@, @Range of motion testing@, @Other permanent tracheostomy@].
+Medications: [P03A, L01A, L01C, L01D, L01B, J02A, P01A, D01A, A05A, L01X, R01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10542388:
+First visit
+Diagnoses: [@Accidental fall on or from other stairs or steps@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Open reduction of fracture with internal fixation, tibia and fibula@, @Debridement of open fracture site, tibia and fibula@]
+Medications: [C03A, H03A, A04A, J01D, N02A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Disruption of external operation (surgical) wound@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Venous catheterization, not elsewhere classified@]
+Medications: [C03A, H03A, J01M, N05B, A04A, A07A, A02A, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10390538:
+First visit
+Diagnoses: [@Abdominal aortic aneurysm, without rupture@, @Essential (primary) hypertension@, @Type 2 diabetes mellitus without complications@, @Hyperlipidemia, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Old myocardial infarction@, @Presence of aortocoronary bypass graft@, @Personal history of nicotine dependence@]
+Procedures: [@Restriction of Abdominal Aorta with Intraluminal Device, Percutaneous Approach@]
+Medications: [C03B, N03A, A10A, C07A, B05C, A12C, B01A]
+Second visit
+Diagnoses: [@Surgical operation with anastomosis, bypass or graft as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Patient room in hospital as the place of occurrence of the external cause@, @Abdominal aortic aneurysm, without rupture@, @Type 2 diabetes mellitus without complications@]
+Procedures: [@Restriction of Abdominal Aorta with Intraluminal Device, Percutaneous Approach@, @Occlusion of Inferior Mesenteric Artery with Intraluminal Device, Percutaneous Approach@, @Restriction of Right Internal Iliac Artery with Intraluminal Device, Percutaneous Approach@]
+Medications: [A12A]
+
+Patient #10144872:
+First visit
+Diagnoses: [@Acute pancreatitis@, @Cyst and pseudocyst of pancreas@, @Other and unspecified alcohol dependence, continuous@, @Dehydration@, @Anorexia@, @Personal history of noncompliance with medical treatment, presenting hazards to health@]
+Procedures: [@Contrast pancreatogram@]
+Medications: [N07B, N05C, B03B, A12B, A04A, N06A, A02B, N02A, N02B, B01A]
+Second visit
+Diagnoses: [@Malignant neoplasm of upper lobe, right bronchus or lung@, @Unspecified severe protein-calorie malnutrition@, @Cachexia@, @Pseudocyst of pancreas@, @Acidosis@, @Other chronic pancreatitis@, @Dehydration@, @Body mass index [BMI] 19.9 or less, adult@, @Nicotine dependence, cigarettes, uncomplicated@, @Deficiency of other specified B group vitamins@, @Essential (primary) hypertension@, @Hypomagnesemia@, @Adult failure to thrive@, @Major depressive disorder, single episode, unspecified@, @Anemia, unspecified@]
+Procedures: [@Excision of Right Upper Lung Lobe, Percutaneous Approach, Diagnostic@, @Introduction of Nutritional Substance into Upper GI, Via Natural or Artificial Opening@]
+Medications: [B03B, C09A, N05B, C03C, N06A, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Malignant neoplasm of upper lobe, right bronchus or lung@, @Cachexia@, @Body mass index [BMI] 19.9 or less, adult@, @Nicotine dependence, cigarettes, uncomplicated@, @Alcohol dependence, uncomplicated@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Operating room of hospital as the place of occurrence of the external cause@, @Retention of urine, unspecified@, @Family history of malignant neoplasm of trachea, bronchus and lung@]
+Procedures: [@Inspection of Right Lung, Percutaneous Endoscopic Approach@, @Excision of Thorax Lymphatic, Percutaneous Endoscopic Approach, Diagnostic@]
+Medications: [A12A, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D06B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D06B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D06B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D06B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10542388:**
+This patient initially presented with a fracture of the tibia and fibula, which required surgical intervention and internal fixation. They also have chronic conditions such as hypertension and hypothyroidism. During a subsequent visit, they experienced complications from surgery, including infection and wound disruption. The patient's treatment included antibiotics, pain management, and medications for their chronic conditions. Given their surgical history and postoperative complications, the patient does not present conditions directly related to the use of D06B, which is often associated with conditions like multiple myeloma or leukemia.
+
+**Patient #10390538:**
+This patient has a complex cardiovascular history, including an abdominal aortic aneurysm, coronary artery disease, and a history of myocardial infarction. They have undergone procedures to manage their vascular conditions, such as the placement of intraluminal devices. Their medication regimen includes treatments for hypertension, diabetes, and cholesterol management. Although they have significant cardiovascular issues, there is no direct indication for D06B, which is more relevant to hematological or immunological conditions.
+
+**Patient #10144872:**
+This patient has a history of acute and chronic pancreatitis, complicated by alcohol dependence and malnutrition. They have also been diagnosed with lung cancer, which has led to significant weight loss and cachexia. Their treatment has involved nutritional support and management of depression and anemia. The presence of a malignant neoplasm and cachexia suggests a potential benefit from D06B, as it is associated with conditions like multiple myeloma and leukemia, where supportive care with such medications might be relevant.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10144872** is the most plausible candidate for receiving D06B. This decision is based on their diagnosis of a malignant neoplasm and associated cachexia, conditions that might benefit from treatments related to D06B, which is often used in contexts involving hematological malignancies or severe immunosuppression.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10144872:
+First visit:
+Original diagnoses: [@Acute pancreatitis@, @Cyst and pseudocyst of pancreas@, @Other and unspecified alcohol dependence, continuous@, @Dehydration@, @Anorexia@, @Personal history of noncompliance with medical treatment, presenting hazards to health@]
+New diagnoses: [@Hypogammaglobulinemia, unspecified@]
+Original procedures: [@Contrast pancreatogram@]
+New procedures: [@Range of motion testing@]
+Original medications: [N07B, N05C, B03B, A12B, A04A, N06A, A02B, N02A, N02B, B01A]
+New medications: [D06B, L01A]
+
+Second visit:
+Original diagnoses: [@Malignant neoplasm of upper lobe, right bronchus or lung@, @Unspecified severe protein-calorie malnutrition@, @Cachexia@, @Pseudocyst of pancreas@, @Acidosis@, @Other chronic pancreatitis@, @Dehydration@, @Body mass index [BMI] 19.9 or less, adult@, @Nicotine dependence, cigarettes, uncomplicated@, @Deficiency of other specified B group vitamins@, @Essential (primary) hypertension@, @Hypomagnesemia@, @Adult failure to thrive@, @Major depressive disorder, single episode, unspecified@, @Anemia, unspecified@]
+New diagnoses: [@Multiple myeloma, without mention of having achieved remission@]
+Original procedures: [@Excision of Right Upper Lung Lobe, Percutaneous Approach, Diagnostic@, @Introduction of Nutritional Substance into Upper GI, Via Natural or Artificial Opening@]
+New procedures: [@Allogeneic bone marrow transplant without purging@]
+Original medications: [B03B, C09A, N05B, C03C, N06A, A12C, B01A, A06A]
+New medications: [D06B, L01C]
+
+Third visit:
+Original diagnoses: [@Malignant neoplasm of upper lobe, right bronchus or lung@, @Cachexia@, @Body mass index [BMI] 19.9 or less, adult@, @Nicotine dependence, cigarettes, uncomplicated@, @Alcohol dependence, uncomplicated@, @Other medical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Operating room of hospital as the place of occurrence of the external cause@, @Retention of urine, unspecified@, @Family history of malignant neoplasm of trachea, bronchus and lung@]
+New diagnoses: [@Drug induced neutropenia@]
+Original procedures: [@Inspection of Right Lung, Percutaneous Endoscopic Approach@, @Excision of Thorax Lymphatic, Percutaneous Endoscopic Approach, Diagnostic@]
+New procedures: [@Cord blood stem cell transplant@]
+Original medications: [A12A, N02B, B01A, A06A]
+New medications: [D06B, L01D]
+---

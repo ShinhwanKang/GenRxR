@@ -1,0 +1,129 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D06B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D06B.
+- We also have a list of medical variables possibly associated with D06B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute lymphoid leukemia, without mention of having achieved remission@, @Tumor lysis syndrome@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Open wound of chest (wall), without mention of complication@, @Rheumatic aortic stenosis@, @Herpetic gingivostomatitis@, @Complications of transplanted bone marrow@, @Chronic graft-versus-host disease@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Therapeutic photopheresis@, @Allogeneic bone marrow transplant without purging@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Ventricular shunt to thoracic cavity@, @Insertion of vessel-to-vessel cannula@, @Lysis of adhesions of trachea or larynx@, @Perineal prostatectomy@, @Other repair and reconstruction of skin and subcutaneous tissue@, @Biopsy of uvula and soft palate@].
+Medications: [L01D, L01A, L01B, J02A, P01A, L01C, B02A, L01X, J01E, J01G, J05A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20249:
+First visit
+Diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Paroxysmal ventricular tachycardia@, @Hydronephrosis@, @Retention of urine, unspecified@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@]
+Procedures: [@Insertion of non-drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Insertion of indwelling urinary catheter@, @Irrigation of other indwelling urinary catheter@]
+Medications: [G04C, A03B, C01B, N05B, C10A, A12B, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Subendocardial infarction, initial episode of care@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Hyperpotassemia@, @Dehydration@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Esophageal reflux@, @Unspecified essential hypertension@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Old myocardial infarction@, @Anemia, unspecified@, @Pure hypercholesterolemia@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [N06A, A07A, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+
+Patient #13185:
+First visit
+Diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Unspecified viral hepatitis C without hepatic coma@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Hematoma complicating a procedure@, @Paralytic ileus@, @Complications of transplanted kidney@, @Thrombocytopenia, unspecified@, @Bacteremia@, @Other shock without mention of trauma@, @Congestive heart failure, unspecified@, @Acute and subacute necrosis of liver@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other alteration of consciousness@]
+Procedures: [@Other kidney transplantation@, @Reopening of recent laparotomy site@, @Transplant from cadaver@, @Closed [percutaneous] [needle] biopsy of kidney@, @Hemodialysis@, @Transfusion of packed cells@, @Transfusion of other serum@]
+Medications: [L04A, C02A, J05A, D11A, N07B, J01E, V03A, C08C, D07A, B02B, A07E, D04A, A02A, C02D, N05A, A10A, A07A, A12A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Streptococcal septicemia@, @Sepsis@, @Unspecified viral hepatitis C without hepatic coma@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Other chronic pulmonary heart diseases@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Tobacco use disorder@, @Opioid type dependence, in remission@]
+Procedures: [@Revision of arteriovenous shunt for renal dialysis@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Diagnostic ultrasound of heart@]
+Medications: [C02A, J05A, C09C, V03A, C08C, J01C, C02D, N01A, A10A, N05C, A07A, A12A, N02A, C07A, B05C, N02B, A02B]
+
+Patient #32786:
+First visit
+Diagnoses: [@Other and unspecified infection due to central venous catheter@, @Pressure ulcer, lower back@, @Hyperosmolality and/or hypernatremia@, @Unspecified protein-calorie malnutrition@, @Candidiasis of mouth@, @Acute kidney failure, unspecified@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Hepatitis, unspecified@, @Late effects of cerebrovascular disease, cognitive deficits@, @Cerebral aneurysm, nonruptured@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Tracheostomy status@, @Gastrostomy status@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@]
+Medications: [C02D, N03A, C09A, R01A, A10A, R03A, C10A, A07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subarachnoid hemorrhage@, @Obstructive hydrocephalus@, @Unspecified protein-calorie malnutrition@, @Cerebral artery occlusion, unspecified with cerebral infarction@, @Acute respiratory failure@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Atrial fibrillation@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Background diabetic retinopathy@]
+Procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@, @Temporary tracheostomy@, @Interruption of the vena cava@, @Arteriography of cerebral arteries@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [J01G, C03A, M03A, D01A, C02D, J01D, N03A, C09A, R01A, N01A, A10A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D06B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D06B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D06B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D06B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #20249:
+During the first visit, this patient experienced a severe cardiovascular event, specifically a myocardial infarction, accompanied by acute kidney failure and hypertensive chronic kidney disease. The treatment involved cardiac catheterization and stenting, alongside managing urinary retention. In the second visit, the patient faced complications such as septicemia and acute respiratory failure, indicating a severe systemic infection. The patient also had a history of heart failure and chronic kidney disease, which were managed with medications targeting heart and kidney function.
+
+Patient #13185:
+This patient has a complex medical history involving end-stage renal disease and complications from kidney transplantation, including viral hepatitis infections and thrombocytopenia. The first visit focused on managing these chronic conditions and complications from a transplant, requiring dialysis and blood transfusions. The second visit highlighted an infection related to vascular devices and ongoing renal issues, with a history of substance use disorders, indicating a need for careful management of infections and renal function.
+
+Patient #32786:
+The first visit for this patient involved managing infections related to central venous catheters and nutritional deficiencies, alongside chronic conditions like diabetes and hypertension. The patient also had a history of cerebrovascular disease and cerebral aneurysm. The second visit was marked by a subarachnoid hemorrhage and obstructive hydrocephalus, requiring intensive respiratory support and procedures to manage cerebral circulation. The patient's diabetes and hypertension continued to be significant concerns.
+
+2. Selection of the Most Suitable Patient:
+Patient #13185 is the most plausible candidate for receiving D06B. This patient has a history of complications related to kidney transplantation and infections, which align with the potential benefits of D06B, particularly in managing conditions associated with bone marrow transplants and related complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #13185:
+First visit:
+Original diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Unspecified viral hepatitis C without hepatic coma@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Hematoma complicating a procedure@, @Paralytic ileus@, @Complications of transplanted kidney@, @Thrombocytopenia, unspecified@, @Bacteremia@, @Other shock without mention of trauma@, @Congestive heart failure, unspecified@, @Acute and subacute necrosis of liver@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other alteration of consciousness@]
+New diagnoses: [@Complications of transplanted bone marrow@, @Chronic graft-versus-host disease@]
+Original procedures: [@Other kidney transplantation@, @Reopening of recent laparotomy site@, @Transplant from cadaver@, @Closed [percutaneous] [needle] biopsy of kidney@, @Hemodialysis@, @Transfusion of packed cells@, @Transfusion of other serum@]
+New procedures: [@Allogeneic bone marrow transplant without purging@]
+Original medications: [L04A, C02A, J05A, D11A, N07B, J01E, V03A, C08C, D07A, B02B, A07E, D04A, A02A, C02D, N05A, A10A, A07A, A12A, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [D06B, L01D]
+
+Second visit:
+Original diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Streptococcal septicemia@, @Sepsis@, @Unspecified viral hepatitis C without hepatic coma@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Other chronic pulmonary heart diseases@, @Kidney dialysis as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Tobacco use disorder@, @Opioid type dependence, in remission@]
+New diagnoses: [@Tumor lysis syndrome@]
+Original procedures: [@Revision of arteriovenous shunt for renal dialysis@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Diagnostic ultrasound of heart@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [C02A, J05A, C09C, V03A, C08C, J01C, C02D, N01A, A10A, N05C, A07A, A12A, N02A, C07A, B05C, N02B, A02B]
+New medications: [D06B, L01A]
+---

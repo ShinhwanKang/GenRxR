@@ -1,0 +1,137 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A16A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A16A.
+- We also have a list of medical variables possibly associated with A16A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other forms of epilepsy and recurrent seizures, without mention of intractable epilepsy@, @Mechanical complication of colostomy and enterostomy@, @Secondary cardiomyopathy, unspecified@, @Other acute postoperative pain@, @Surgical or other procedure not carried out because of patient's decision@, @Volvulus@, @Acute hepatitis C without mention of hepatic coma@, @Personal history of malignant neoplasm of cervix uteri@, @Acute venous embolism and thrombosis of unspecified deep vessels of lower extremity@, @Abdominal pain, unspecified site@].
+Procedures: [@Other fixation of large intestine@, @Re-entry operation (aorta)@, @Intra-abdominal manipulation of large intestine@, @Control of epistaxis by cauterization (and packing)@, @Video and radio-telemetered electroencephalographic monitoring@, @Other intra-abdominal vascular shunt or bypass@, @Revision of stoma of small intestine@, @Open and other resection of transverse colon@, @Other incidental appendectomy@, @Other and unspecified partial excision of large intestine@].
+Medications: [B02A, D04A, P01A, J04A, A07D, B03B, M03A, J05A, C09C, A02A, J01C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #5362:
+First visit
+Diagnoses: [@Multiple myeloma, without mention of having achieved remission@, @Other nervous system complications@, @Atrial fibrillation@, @Acute respiratory failure@, @Septicemia due to escherichia coli [E. coli]@, @Meningitis due to gram-negative bacteria, not elsewhere classified@, @Severe sepsis@, @Other postoperative infection@, @Disruption of internal operation (surgical) wound@, @Chronic osteomyelitis, other specified sites@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Fitting and adjustment of cardiac pacemaker@, @Unspecified hereditary and idiopathic peripheral neuropathy@, @Long-term (current) use of anticoagulants@, @Personal history of venous thrombosis and embolism@, @Personal history of irradiation, presenting hazards to health@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Encephalopathy, unspecified@]
+Procedures: [@Other hernia repair@, @Other exploration and decompression of spinal canal@, @Other repair and plastic operations on spinal cord structures@, @Excision of lesion of other soft tissue@, @Spinal tap@, @Aspiration of other soft tissue@, @Contrast myelogram@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of immunoglobulin@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [A07D, M03A, D10A, A10B, D06A, J01E, R05C, A03F, D07A, H03A, D04A, C01B, A02A, C02D, N03A, N05B, R01A, N01A, A10A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Disruption of external operation (surgical) wound@, @Other postoperative infection@, @Multiple myeloma, without mention of having achieved remission@, @Other nervous system complications@, @Staphylococcal meningitis@, @Meningitis due to gram-negative bacteria, not elsewhere classified@, @Cellulitis and abscess of trunk@, @Acute, but ill-defined, cerebrovascular disease@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Attachment of pedicle or flap graft to other sites@, @Graft of muscle or fascia@, @Incision of abdominal wall@, @Other myectomy@, @Local excision of lesion or tissue of bone, other bones@, @Other immobilization, pressure, and attention to wound@, @Other incision with drainage of skin and subcutaneous tissue@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Cisternal puncture@]
+Medications: [G02C, N07B, C01A, A03B, D01A, C05A, B02B, N03A, N05B, J01M, N01A, N05C, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other postoperative infection@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Cellulitis and abscess of trunk@, @Unspecified septicemia@, @Systemic inflammatory response syndrome, unspecified@, @Intestinal infection due to Clostridium difficile@, @Multiple myeloma, without mention of having achieved remission@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Catheter based invasive electrophysiologic testing@, @Atrial cardioversion@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Venous catheterization, not elsewhere classified@, @Aspiration of other soft tissue@, @Diagnostic ultrasound of heart@, @Injection or infusion of immunoglobulin@]
+Medications: [C01A, C05A, B02B, A07E, C01B, J01C, N03A, N05B, J01M, N01A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11585:
+First visit
+Diagnoses: [@Other convulsions@, @Pneumonia, organism unspecified@, @Congestive heart failure, unspecified@, @Acute venous embolism and thrombosis of unspecified deep vessels of lower extremity@, @Other impaction of intestine@, @Presence of cerebrospinal fluid drainage device@, @Diverticulosis of colon (without mention of hemorrhage)@, @Hemiplegia, unspecified, affecting unspecified side@, @Aphasia@]
+Procedures: [@Colonoscopy@, @Other endoscopy of small intestine@, @Flexible sigmoidoscopy@, @Spinal tap@, @Venous catheterization, not elsewhere classified@, @Removal of impacted feces@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [J01C, C02D, N05A, N03A, C09A, R01A, J01M, R03A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Other convulsions@, @Paroxysmal ventricular tachycardia@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Old myocardial infarction@]
+Procedures: [@Clipping of aneurysm@, @Arteriography of cerebral arteries@]
+Medications: [M03B, D04A, C02D, N03A, C09A, N02A, C07A, B05C, N02B, B01A, A06A]
+
+Patient #18333:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Pneumonia due to other gram-negative bacteria@, @Candidiasis of lung@, @Acute kidney failure, unspecified@, @Acidosis@, @Chronic kidney disease, Stage IV (severe)@, @Acute pancreatitis@, @Candidiasis of mouth@, @Primary hypercoagulable state@, @Paralysis agitans@, @Long-term (current) use of anticoagulants@, @Anemia of other chronic disease@, @Pure hypercholesterolemia@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [N04B, C01E, D01A, C01B, N03A, J01M, N01A, N06A, C10A, C03C, N02A, A12B, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other staphylococcal septicemia@, @Acute respiratory failure@, @Septic shock@, @Pneumonia due to escherichia coli [E. coli]@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Unspecified peritonitis@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Hemoperitoneum (nontraumatic)@, @Primary hypercoagulable state@, @Streptococcal septicemia@, @Severe sepsis@, @Accidental cut, puncture, perforation or hemorrhage during other specified medical care@, @Chronic kidney disease, unspecified@, @Pressure ulcer, lower back@, @Pressure ulcer, unspecified stage@, @Paralysis agitans@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of bronchus@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [N04B, J02A, J01X, J01D, N06A, N05C, C10A, A07A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A16A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A16A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A16A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A16A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #5362:**
+- **First Visit:** This patient presents with multiple complex conditions, including multiple myeloma and atrial fibrillation, alongside severe infections such as septicemia and meningitis. The patient has undergone various procedures, including spinal interventions and mechanical ventilation, indicating significant medical interventions. The medication regimen is extensive, covering antibiotics, anticoagulants, and treatments for diabetes and nervous system complications.
+- **Second Visit:** The focus remains on managing infections and complications from previous surgeries, with septicemia and postoperative infections being prominent. The patient continues to receive surgical and wound care procedures, and the medication list reflects ongoing management of infections and nervous system issues.
+- **Third Visit:** The patient's condition includes systemic inflammatory responses and multiple myeloma, with continued focus on infection management. Procedures include cardiac interventions and catheterizations, suggesting ongoing cardiovascular monitoring and treatment. The medication list remains comprehensive, addressing various chronic and acute conditions.
+
+**Patient #11585:**
+- **First Visit:** This patient has a history of convulsions, heart failure, and venous thrombosis, with additional gastrointestinal and neurological issues. Procedures focus on gastrointestinal and respiratory support, indicating acute management needs. Medications include treatments for cardiovascular and neurological conditions.
+- **Second Visit:** The patient presents with heart-related issues, including heart failure and coronary artery disease, alongside convulsions. Procedures are focused on managing cerebral aneurysms, indicating significant neurological interventions. Medications continue to address cardiovascular and neurological conditions.
+
+**Patient #18333:**
+- **First Visit:** The patient suffers from severe respiratory and kidney failures, alongside infections and metabolic imbalances. Procedures indicate respiratory support, and medications address infections, kidney issues, and metabolic conditions.
+- **Second Visit:** The patient's condition includes severe sepsis and respiratory failure, with additional complications such as urinary tract infections and chronic kidney disease. Procedures focus on respiratory and vascular support, and medications continue to address infections and chronic conditions.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #11585** is the most plausible candidate for receiving A16A. This decision is based on the presence of convulsions and cardiovascular issues, which align with the potential benefits of A16A. The patient's neurological and cardiovascular conditions suggest that A16A could be beneficial in managing these comorbidities.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #11585:
+First visit:
+Original diagnoses: [@Other convulsions@, @Pneumonia, organism unspecified@, @Congestive heart failure, unspecified@, @Acute venous embolism and thrombosis of unspecified deep vessels of lower extremity@, @Other impaction of intestine@, @Presence of cerebrospinal fluid drainage device@, @Diverticulosis of colon (without mention of hemorrhage)@, @Hemiplegia, unspecified, affecting unspecified side@, @Aphasia@]
+New diagnoses: [@Other forms of epilepsy and recurrent seizures, without mention of intractable epilepsy@]
+Original procedures: [@Colonoscopy@, @Other endoscopy of small intestine@, @Flexible sigmoidoscopy@, @Spinal tap@, @Venous catheterization, not elsewhere classified@, @Removal of impacted feces@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: [@Video and radio-telemetered electroencephalographic monitoring@]
+Original medications: [J01C, C02D, N05A, N03A, C09A, R01A, J01M, R03A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A16A, B02A]
+
+Second visit:
+Original diagnoses: [@Cerebral aneurysm, nonruptured@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Other convulsions@, @Paroxysmal ventricular tachycardia@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Old myocardial infarction@]
+New diagnoses: [@Secondary cardiomyopathy, unspecified@]
+Original procedures: [@Clipping of aneurysm@, @Arteriography of cerebral arteries@]
+New procedures: []
+Original medications: [M03B, D04A, C02D, N03A, C09A, N02A, C07A, B05C, N02B, B01A, A06A]
+New medications: [A16A, J04A]
+---

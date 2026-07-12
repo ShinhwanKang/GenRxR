@@ -1,0 +1,137 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01A.
+- We also have a list of medical variables possibly associated with L01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Wegener's granulomatosis@, @Other and unspecified intracranial hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Malignant neoplasm of other parts of brain@, @Unspecified otitis media@, @Cystitis, unspecified@, @Acute idiopathic pericarditis@, @Sialoadenitis@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Autologous bone marrow transplant without purging@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Allogeneic bone marrow transplant without purging@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Allogeneic hematopoietic stem cell transpant without purging@, @Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@, @Injection or infusion of cancer chemotherapeutic substance@, @Injection of other agent into spinal canal@].
+Medications: [L01B, L01D, P01A, D06B, J02A, A07D, G03C, L01X, B02B, J01E, D07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7161:
+First visit
+Diagnoses: [@Other and unspecified intracranial hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Traumatic pneumothorax without mention of open wound into thorax@, @Pneumonia due to escherichia coli [E. coli]@, @Pneumonia due to Pseudomonas@, @Other emphysema@, @Acute respiratory failure@, @Closed fracture of one rib@, @Diverticulitis of colon (without mention of hemorrhage)@, @Accidental fall on or from other stairs or steps@]
+Procedures: [@Incision of cerebral meninges@, @Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [M03A, C02A, N07B, D10A, D01A, A03F, B03B, J01C, C02D, J01D, N05A, N03A, C09A, C01C, J01M, N01A, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Drug-induced delirium@, @Hyposmolality and/or hyponatremia@, @Chronic airway obstruction, not elsewhere classified@, @Pneumonitis due to inhalation of food or vomitus@, @Pressure ulcer, lower back@, @Tracheostomy status@, @Gastrostomy status@, @Alcohol abuse, unspecified@, @Hypercalcemia@, @Other chronic pulmonary heart diseases@]
+Procedures: [@Spinal tap@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J01G, N07B, J01C, R01A, J01M, R03A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #29553:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Anemia, unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of one coronary artery@, @Extracorporeal circulation auxiliary to open heart surgery@, @Peritoneal dialysis@, @Transfusion of packed cells@]
+Medications: [H05B, A11C, M01A, N07A, A03F, B03B, C01D, J01D, N03A, C01C, N01A, A10A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Influenza with pneumonia@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Urinary tract infection, site not specified@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute posthemorrhagic anemia@, @Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Gastroesophageal laceration-hemorrhage syndrome@, @Infection with microorganisms resistant to penicillins@, @Diverticulosis of colon (without mention of hemorrhage)@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of bronchus@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@, @Peritoneal dialysis@]
+Medications: [J05A, J01F, D06A, V03A, C08C, C02D, J01D, N05A, C09A, N05B, R01A, J01M, N01A, A10A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute on chronic systolic heart failure@, @End stage renal disease@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Other primary cardiomyopathies@, @Hyperpotassemia@, @Congestive heart failure, unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@]
+Procedures: [@Peritoneal dialysis@]
+Medications: [A11C, V03A, C08C, C01D, N03A, R01A, A10A, R03A, C03C, N02A, C07A, A01A, B01A]
+
+Patient #8447:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Other complications due to renal dialysis device, implant, and graft@, @End stage renal disease@, @Mitral valve disorders@, @Kidney replaced by transplant@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Chronic hepatitis C without mention of hepatic coma@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Background diabetic retinopathy@, @Osteoporosis, unspecified@]
+Procedures: [@Revision of arteriovenous shunt for renal dialysis@]
+Medications: [D11A, J01E, V03A, A03F, N05A, C09A, A10A, N06A, C10A, C03C, N02A, B01A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Acute and subacute bacterial endocarditis@, @Chronic hepatitis C without mention of hepatic coma@, @Bacteremia@, @Diseases of tricuspid valve@, @Chronic airway obstruction, not elsewhere classified@, @Hyposmolality and/or hyponatremia@, @Diabetes with ketoacidosis, type II or unspecified type, not stated as uncontrolled@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Rheumatic heart failure (congestive)@, @Mitral valve insufficiency and aortic valve insufficiency@, @Pure hypercholesterolemia@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Diarrhea@]
+Procedures: [@Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@, @Hemodialysis@]
+Medications: [A11C, A07D, S01E, D06A, A03F, B03B, J01C, C02D, C09A, R01A, A10A, N06A, R03A, C10A, A07A, C03C, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Complications of transplanted kidney@, @Hyperosmolality and/or hypernatremia@, @Ulcer of other part of lower limb@, @Pure hypercholesterolemia@, @Secondary hyperparathyroidism (of renal origin)@, @Disorders of phosphorus metabolism@, @Depressive disorder, not elsewhere classified@, @Personal history of other infectious and parasitic diseases@]
+Procedures: [@Other kidney transplantation@, @Transplant from cadaver@, @Closed [percutaneous] [needle] biopsy of kidney@, @Hemodialysis@]
+Medications: [L04A, J05A, D11A, J01E, A03F, A07E, D04A, A02A, C01C, A10A, A07A, A12A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #7161:**
+During the first visit, this patient experienced a traumatic event resulting in a head injury without loss of consciousness, a pneumothorax, and multiple types of pneumonia, leading to acute respiratory failure. The treatment involved surgical interventions such as a tracheostomy and mechanical ventilation, indicating severe respiratory distress. In the second visit, the patient showed signs of drug-induced delirium and electrolyte imbalances, alongside chronic respiratory and cardiac conditions. The presence of a tracheostomy and gastrostomy suggests ongoing respiratory and nutritional support. The combination of respiratory failure and chronic pulmonary conditions could make this patient a candidate for L01A if related to a neoplastic process.
+
+**Patient #29553:**
+This patient has a history of coronary artery disease and end-stage renal disease, complicated by diabetes and hypertension. They underwent coronary artery bypass surgery and require dialysis, indicating severe cardiovascular and renal issues. In subsequent visits, the patient faced acute respiratory failure and infections, including pneumonia, alongside persistent renal disease and anemia. The third visit highlighted chronic heart failure and hyperkalemia, with ongoing dialysis needs. While the patient has multiple chronic conditions, there is no direct indication of a neoplastic process that would warrant L01A.
+
+**Patient #8447:**
+Initially, this patient presented with heart failure and complications from renal dialysis, alongside a history of a kidney transplant and diabetes with eye complications. The second visit involved infections related to vascular devices and bacterial endocarditis, with ongoing hepatitis C and valve disorders. The third visit focused on complications from the kidney transplant and electrolyte imbalances, with persistent renal disease and hyperparathyroidism. Although the patient has complex medical needs, there is no clear indication of a condition that would benefit from L01A.
+
+2. Selection of the Most Suitable Patient:
+Patient #7161 is the most plausible candidate for receiving L01A. This decision is based on the presence of severe respiratory conditions and the potential for a neoplastic process, as suggested by the need for invasive procedures and chronic pulmonary issues. The other patients, while having complex medical histories, do not exhibit conditions directly associated with the use of L01A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #7161:
+First visit:
+Original diagnoses: [@Other and unspecified intracranial hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Traumatic pneumothorax without mention of open wound into thorax@, @Pneumonia due to escherichia coli [E. coli]@, @Pneumonia due to Pseudomonas@, @Other emphysema@, @Acute respiratory failure@, @Closed fracture of one rib@, @Diverticulitis of colon (without mention of hemorrhage)@, @Accidental fall on or from other stairs or steps@]
+New diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Incision of cerebral meninges@, @Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [M03A, C02A, N07B, D10A, D01A, A03F, B03B, J01C, C02D, J01D, N05A, N03A, C09A, C01C, J01M, N01A, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01A, L01B]
+
+Second visit:
+Original diagnoses: [@Drug-induced delirium@, @Hyposmolality and/or hyponatremia@, @Chronic airway obstruction, not elsewhere classified@, @Pneumonitis due to inhalation of food or vomitus@, @Pressure ulcer, lower back@, @Tracheostomy status@, @Gastrostomy status@, @Alcohol abuse, unspecified@, @Hypercalcemia@, @Other chronic pulmonary heart diseases@]
+New diagnoses: [@Encounter for antineoplastic immunotherapy@]
+Original procedures: [@Spinal tap@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@]
+Original medications: [J01G, N07B, J01C, R01A, J01M, R03A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+New medications: [L01A, L01D]
+---

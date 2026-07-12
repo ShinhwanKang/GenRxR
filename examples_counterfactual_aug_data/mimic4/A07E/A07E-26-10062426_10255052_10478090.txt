@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A07E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A07E.
+- We also have a list of medical variables possibly associated with A07E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Pancreas replaced by transplant@, @Asthma, unspecified type, with (acute) exacerbation@, @Long-term (current) use of steroids@, @Kidney transplant failure@, @Diffuse large B-cell lymphoma, lymph nodes of multiple sites@, @Surgical operation with transplant of whole organ as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Glucocorticoid deficiency@, @Kidney replaced by transplant@, @Threatened premature labor, antepartum condition or complication@, @Chronic obstructive asthma with (acute) exacerbation@].
+Procedures: [@Transfusion of Nonautologous Globulin into Central Vein, Percutaneous Approach@, @Removal of Infusion Device from Lower Vein, External Approach@, @Total hepatectomy@, @Cord blood stem cell transplant@, @Infusion of immunosuppressive antibody therapy@, @Removal of skull plate@, @Laparoscopic total intra-abdominal colectomy@, @Drainage of Right Vitreous, Percutaneous Approach@, @Inspection of Liver, Open Approach@, @Plication of the diaphragm@].
+Medications: [L01D, L04A, P01A, D06B, J01A, D11A, J05A, P01B, J01E, D01A, L01C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10062426:
+First visit
+Diagnoses: [@Type 2 diabetes mellitus with other specified complication@, @Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene@, @Essential (primary) hypertension@, @Stricture of artery@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place or not applicable@]
+Procedures: [@Bypass Left Popliteal Artery to Foot Artery with Autologous Venous Tissue, Open Approach@, @Excision of Left Metatarsal, Open Approach@, @Excision of Left Toe Phalanx, Open Approach@, @Excision of Left Saphenous Vein, Open Approach@, @Fluoroscopy of Left Lower Extremity Arteries using Low Osmolar Contrast@, @Fluoroscopy of Abdominal Aorta using Low Osmolar Contrast@]
+Medications: [A10A, A07A, A12A, A01A, N02A, B05C, A12C, N02B]
+
+Patient #10255052:
+First visit
+Diagnoses: [@Thoracic aneurysm without mention of rupture@, @Urinary tract infection, site not specified@, @Peripheral vascular disease, unspecified@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Hypoxemia@, @Occlusion and stenosis of multiple and bilateral precerebral arteries without mention of cerebral infarction@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Atherosclerosis of aorta@, @Diarrhea@, @Anxiety state, unspecified@, @Other alteration of consciousness@]
+Procedures: [@Endovascular implantation of graft in thoracic aorta@, @Other exploration and decompression of spinal canal@, @Aortography@, @Venous catheterization, not elsewhere classified@]
+Medications: [G04C, C09C, J01E, C05A, N05C, C01D, C02D, N05A, R03A, N05B, A12B, C03C, C07A, A01A, A02B, A12C, N02B, B01A, A06A]
+
+Patient #10478090:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of lung@, @Acute posthemorrhagic anemia@, @Gross hematuria@, @Other chronic pain@, @Thrombocytopenia, unspecified@, @Dehydration@, @Other constipation@, @Personal history of malignant melanoma of skin@, @Personal history of irradiation, presenting hazards to health@, @Personal history of antineoplastic chemotherapy@]
+Procedures: [@Arteriography of renal arteries@, @Injection or infusion of other therapeutic or prophylactic substance@]
+Medications: [R05C, N05B, A12B, A12A, N02A, B05C, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of bone and bone marrow@, @Pneumonia, organism unspecified@, @Unspecified septicemia@, @Other postoperative infection@, @Severe sepsis@, @Pulmonary insufficiency following trauma and surgery@, @Personal history of malignant melanoma of skin@, @Personal history of irradiation, presenting hazards to health@, @Personal history of antineoplastic chemotherapy@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@]
+Procedures: [@Other cervical fusion of the posterior column, posterior technique@, @Fusion or refusion of 2-3 vertebrae@]
+Medications: [C01C, N05C, N01A, J01M, N05B, H04A, A12B, C03C, A07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Secondary malignant neoplasm of bone and bone marrow@, @Pathologic fracture of vertebrae@, @Malignant neoplasm of liver, secondary@, @Personal history of malignant melanoma of skin@, @Personal history of irradiation, presenting hazards to health@, @Personal history of antineoplastic chemotherapy@, @Dysphagia, unspecified@, @Other acute postoperative pain@, @Neoplasm related pain (acute) (chronic)@, @Anxiety state, unspecified@, @Leukocytopenia, unspecified@]
+Procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Excision of intervertebral disc@, @Biopsy of bone, other bones@, @Insertion of interbody spinal fusion device@, @Fusion or refusion of 2-3 vertebrae@]
+Medications: [N05B, A04A, J01D, A01A, A02B, N02A, A12C, N02B, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A07E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A07E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A07E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A07E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #10062426:
+This patient presents with type 2 diabetes complicated by peripheral angiopathy and hypertension. They have undergone multiple vascular procedures, including bypass and excision surgeries, indicating significant vascular disease. The patient's medication regimen includes antidiabetics, analgesics, and supplements. Given the vascular complications and surgical history, the patient may benefit from medications that manage gastrointestinal symptoms or complications, which could be relevant for A07E.
+
+Patient #10255052:
+The patient has a complex cardiovascular profile, including thoracic aneurysm, peripheral vascular disease, and coronary atherosclerosis, alongside hypertension and hyperlipidemia. They have undergone endovascular procedures and aortography. Medications include antihypertensives, anxiolytics, and antibiotics. The presence of diarrhea suggests gastrointestinal issues, which might make A07E relevant if linked to their cardiovascular treatments.
+
+Patient #10478090:
+This patient has a history of metastatic cancer with secondary malignancies affecting the lungs, bones, and liver. They have experienced anemia, thrombocytopenia, and severe infections, requiring multiple hospital visits. Procedures include spinal fusion and biopsies. The medication list reflects treatment for pain, infections, and gastrointestinal issues. The patient's complex oncological and post-surgical profile may warrant the use of A07E to manage potential gastrointestinal complications from their treatments.
+
+2. Selection of the Most Suitable Patient:
+Patient #10478090 is the most plausible candidate for receiving A07E. The patient's history of metastatic cancer, severe infections, and gastrointestinal issues, combined with a complex medication regimen, suggests a need for managing gastrointestinal symptoms, which A07E could address.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10478090:
+
+First visit:
+Original diagnoses: [@Secondary malignant neoplasm of lung@, @Acute posthemorrhagic anemia@, @Gross hematuria@, @Other chronic pain@, @Thrombocytopenia, unspecified@, @Dehydration@, @Other constipation@, @Personal history of malignant melanoma of skin@, @Personal history of irradiation, presenting hazards to health@, @Personal history of antineoplastic chemotherapy@]
+New diagnoses: [@Secondary malignant neoplasm of lung@, @Acute posthemorrhagic anemia@, @Gross hematuria@, @Other chronic pain@, @Thrombocytopenia, unspecified@, @Dehydration@, @Other constipation@, @Personal history of malignant melanoma of skin@, @Personal history of irradiation, presenting hazards to health@, @Personal history of antineoplastic chemotherapy@, @Chronic obstructive asthma with (acute) exacerbation@]
+Original procedures: [@Arteriography of renal arteries@, @Injection or infusion of other therapeutic or prophylactic substance@]
+New procedures: [@Arteriography of renal arteries@, @Injection or infusion of other therapeutic or prophylactic substance@, @Infusion of immunosuppressive antibody therapy@]
+Original medications: [R05C, N05B, A12B, A12A, N02A, B05C, A12C, N02B, A06A]
+New medications: [A07E, R05C, N05B, A12B, A12A, N02A, B05C, A12C, N02B, A06A, L04A]
+
+Second visit:
+Original diagnoses: [@Secondary malignant neoplasm of bone and bone marrow@, @Pneumonia, organism unspecified@, @Unspecified septicemia@, @Other postoperative infection@, @Severe sepsis@, @Pulmonary insufficiency following trauma and surgery@, @Personal history of malignant melanoma of skin@, @Personal history of irradiation, presenting hazards to health@, @Personal history of antineoplastic chemotherapy@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@]
+New diagnoses: [@Secondary malignant neoplasm of bone and bone marrow@, @Pneumonia, organism unspecified@, @Unspecified septicemia@, @Other postoperative infection@, @Severe sepsis@, @Pulmonary insufficiency following trauma and surgery@, @Personal history of malignant melanoma of skin@, @Personal history of irradiation, presenting hazards to health@, @Personal history of antineoplastic chemotherapy@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Glucocorticoid deficiency@]
+Original procedures: [@Other cervical fusion of the posterior column, posterior technique@, @Fusion or refusion of 2-3 vertebrae@]
+New procedures: [@Other cervical fusion of the posterior column, posterior technique@, @Fusion or refusion of 2-3 vertebrae@, @Cord blood stem cell transplant@]
+Original medications: [C01C, N05C, N01A, J01M, N05B, H04A, A12B, C03C, A07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [A07E, C01C, N05C, N01A, J01M, N05B, H04A, A12B, C03C, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A, L01D]
+
+Third visit:
+Original diagnoses: [@Secondary malignant neoplasm of bone and bone marrow@, @Pathologic fracture of vertebrae@, @Malignant neoplasm of liver, secondary@, @Personal history of malignant melanoma of skin@, @Personal history of irradiation, presenting hazards to health@, @Personal history of antineoplastic chemotherapy@, @Dysphagia, unspecified@, @Other acute postoperative pain@, @Neoplasm related pain (acute) (chronic)@, @Anxiety state, unspecified@, @Leukocytopenia, unspecified@]
+New diagnoses: [@Secondary malignant neoplasm of bone and bone marrow@, @Pathologic fracture of vertebrae@, @Malignant neoplasm of liver, secondary@, @Personal history of malignant melanoma of skin@, @Personal history of irradiation, presenting hazards to health@, @Personal history of antineoplastic chemotherapy@, @Dysphagia, unspecified@, @Other acute postoperative pain@, @Neoplasm related pain (acute) (chronic)@, @Anxiety state, unspecified@, @Leukocytopenia, unspecified@, @Threatened premature labor, antepartum condition or complication@]
+Original procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Excision of intervertebral disc@, @Biopsy of bone, other bones@, @Insertion of interbody spinal fusion device@, @Fusion or refusion of 2-3 vertebrae@]
+New procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Excision of intervertebral disc@, @Biopsy of bone, other bones@, @Insertion of interbody spinal fusion device@, @Fusion or refusion of 2-3 vertebrae@, @Transfusion of Nonautologous Globulin into Central Vein, Percutaneous Approach@]
+Original medications: [N05B, A04A, J01D, A01A, A02B, N02A, A12C, N02B, A06A]
+New medications: [A07E, N05B, A04A, J01D, A01A, A02B, N02A, A12C, N02B, A06A, J05A]
+---

@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C07A.
+- We also have a list of medical variables possibly associated with C07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Dissection of aorta, thoracic@, @Dissection of aorta, thoracoabdominal@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage I through stage IV, or unspecified@, @Acute combined systolic and diastolic heart failure@, @Abdominal aneurysm, ruptured@, @Cellulitis and abscess of toe, unspecified@, @Acute myocardial infarction of inferoposterior wall, initial episode of care@, @Thoracoabdominal aneurysm, without mention of rupture@, @Contusion of face, scalp, and neck except eye(s)@, @Dissection of coronary artery@].
+Procedures: [@Continuous intra-arterial blood gas monitoring@, @Nonoperative removal of heart assist system@, @(Aorto)coronary bypass of four or more coronary arteries@, @Aorta-iliac-femoral bypass@, @Endovascular implantation of other graft in abdominal aorta@, @Other repair of vessel@, @Mediastinoscopy@, @Delayed closure of granulating abdominal wound@, @Repair of blood vessel with synthetic patch graft@, @Other repair of aneurysm@].
+Medications: [C10A, C01D, A01A, C09X, P02B, M01C, V04C, C02D, C03C, C09A, N07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7979:
+First visit
+Diagnoses: [@Localization-related (focal) (partial) epilepsy and epileptic syndromes with complex partial seizures, with intractable epilepsy@, @Glucocorticoid deficiency@, @Other specified hemiplegia and hemiparesis affecting unspecified side@, @Obstructive hydrocephalus@, @Hypothermia not associated with low environmental temperature@, @Other specified acquired hypothyroidism@, @Long-term (current) use of steroids@, @Benign neoplasm of cerebral meninges@, @Personal history of irradiation, presenting hazards to health@, @Presence of cerebrospinal fluid drainage device@, @Obstructive sleep apnea (adult)(pediatric)@, @Osteoporosis, unspecified@, @Personal history of other malignant neoplasm of skin@, @Obesity, unspecified@, @Do not resuscitate status@]
+Procedures: [@Video and radio-telemetered electroencephalographic monitoring@]
+Medications: [H04A, C01E, H03A, A02A, N03A, N05B, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #23483:
+First visit
+Diagnoses: [@Acute on chronic systolic heart failure@, @Atrial fibrillation@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Septicemia due to escherichia coli [E. coli]@, @Hyposmolality and/or hyponatremia@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Acute kidney failure, unspecified@, @Severe sepsis@, @Hematoma complicating a procedure@, @Other postablative hypothyroidism@, @Chronic passive congestion of liver@, @Old myocardial infarction@, @Aortocoronary bypass status@, @Abnormal coagulation profile@, @Other chronic pulmonary heart diseases@, @Headache@, @Other diseases of lung, not elsewhere classified@]
+Procedures: [@Infusion of vasopressor agent@, @Pulmonary artery wedge monitoring@, @Venous catheterization, not elsewhere classified@]
+Medications: [C09C, C03D, C01A, H03A, C01D, B02B, C02D, J01D, N03A, N05B, R01A, J01M, N06A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute on chronic combined systolic and diastolic heart failure@, @Mitral valve disorders@, @Hematoma complicating a procedure@, @Acute kidney failure, unspecified@, @Other primary cardiomyopathies@, @Hyposmolality and/or hyponatremia@, @Cardiotonic glycosides and drugs of similar action causing adverse effects in therapeutic use@, @Fitting and adjustment of automatic implantable cardiac defibrillator@, @Atrial fibrillation@, @Backache, unspecified@, @Unspecified acquired hypothyroidism@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Diarrhea@]
+Procedures: [@Replacement of automatic cardioverter/defibrillator pulse generator only@, @Transfusion of packed cells@]
+Medications: [C09C, C03D, H03A, B02B, C02D, J01D, C09A, N05B, N01A, N06A, N05C, C10A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Chronic combined systolic and diastolic heart failure@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Atrial fibrillation@, @Hyposmolality and/or hyponatremia@, @Thrombocytopenia, unspecified@, @Acidosis@, @Urinary tract infection, site not specified@, @Awaiting organ transplant status@, @Other specified forms of chronic ischemic heart disease@, @Other chronic pulmonary heart diseases@, @Long-term (current) use of anticoagulants@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Automatic implantable cardiac defibrillator in situ@, @Cardiac rhythm regulators causing adverse effects in therapeutic use@, @Diseases of tricuspid valve@]
+Procedures: [@Right heart cardiac catheterization@, @Coronary arteriography using a single catheter@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+Medications: [H03A, C09A, C01C, N05B, J01M, N06A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #21447:
+First visit
+Diagnoses: [@Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Atrial fibrillation@, @Hyperpotassemia@, @Acidosis@, @Cellulitis and abscess of leg, except foot@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Background diabetic retinopathy@]
+Procedures: [@Peritoneal dialysis@]
+Medications: [A11C, V03A, A03F, H03A, N03A, C01C, A10A, A12A, B05C, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cerebral embolism with cerebral infarction@, @Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Pneumonitis due to inhalation of food or vomitus@, @Atrial fibrillation@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Background diabetic retinopathy@, @Polyneuropathy in diabetes@]
+Procedures: [@Peritoneal dialysis@]
+Medications: [A11C, D06A, V03A, A03F, H03A, N05A, N03A, C01C, A10A, C10A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #7979:**
+This patient presents with a complex neurological and endocrine profile, including intractable epilepsy, glucocorticoid deficiency, and obstructive hydrocephalus. They have a history of steroid use and hypothyroidism, alongside obesity and osteoporosis. The presence of a cerebrospinal fluid drainage device suggests ongoing management of hydrocephalus. The patient's cardiovascular profile is not prominently featured, which may limit the immediate relevance of C07A, typically used for cardiovascular conditions.
+
+**Patient #23483:**
+This patient has a significant cardiovascular history, including chronic heart failure, atrial fibrillation, and previous myocardial infarction. They have undergone procedures like aortocoronary bypass and have an automatic implantable cardiac defibrillator. The patient also experiences kidney issues and has a history of sepsis. Across multiple visits, their heart failure progresses from acute to chronic, with combined systolic and diastolic dysfunction, making them a potential candidate for C07A, which can aid in managing heart failure and hypertension.
+
+**Patient #21447:**
+This patient primarily deals with complications from type I diabetes, including renal and ophthalmic manifestations, and diabetic retinopathy. They have atrial fibrillation and have undergone peritoneal dialysis, indicating significant renal involvement. The presence of cerebral embolism and pneumonitis suggests additional complexity. While C07A could be considered for atrial fibrillation, the primary focus here is on managing diabetes and renal complications.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #23483** is the most suitable candidate for receiving C07A. This is due to their extensive cardiovascular history, including chronic heart failure, atrial fibrillation, and previous myocardial infarction. C07A, a beta-blocker, is often used to manage heart failure and hypertension, making it a plausible addition to their treatment regimen.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #23483:
+
+First visit:
+Original diagnoses: [@Acute on chronic systolic heart failure@, @Atrial fibrillation@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Septicemia due to escherichia coli [E. coli]@, @Hyposmolality and/or hyponatremia@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Acute kidney failure, unspecified@, @Severe sepsis@, @Hematoma complicating a procedure@, @Other postablative hypothyroidism@, @Chronic passive congestion of liver@, @Old myocardial infarction@, @Aortocoronary bypass status@, @Abnormal coagulation profile@, @Other chronic pulmonary heart diseases@, @Headache@, @Other diseases of lung, not elsewhere classified@]
+New diagnoses: [@Acute on chronic systolic heart failure@, @Atrial fibrillation@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage I through stage IV, or unspecified@]
+Original procedures: [@Infusion of vasopressor agent@, @Pulmonary artery wedge monitoring@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Infusion of vasopressor agent@, @Pulmonary artery wedge monitoring@, @Venous catheterization, not elsewhere classified@]
+Original medications: [C09C, C03D, C01A, H03A, C01D, B02B, C02D, J01D, N03A, N05B, R01A, J01M, N06A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C07A, C09C, C03D, C01A, H03A, C01D, B02B, C02D, J01D, N03A, N05B, R01A, J01M, N06A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Acute on chronic combined systolic and diastolic heart failure@, @Mitral valve disorders@, @Hematoma complicating a procedure@, @Acute kidney failure, unspecified@, @Other primary cardiomyopathies@, @Hyposmolality and/or hyponatremia@, @Cardiotonic glycosides and drugs of similar action causing adverse effects in therapeutic use@, @Fitting and adjustment of automatic implantable cardiac defibrillator@, @Atrial fibrillation@, @Backache, unspecified@, @Unspecified acquired hypothyroidism@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Diarrhea@]
+New diagnoses: [@Acute on chronic combined systolic and diastolic heart failure@, @Mitral valve disorders@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage I through stage IV, or unspecified@]
+Original procedures: [@Replacement of automatic cardioverter/defibrillator pulse generator only@, @Transfusion of packed cells@]
+New procedures: [@Replacement of automatic cardioverter/defibrillator pulse generator only@, @Transfusion of packed cells@]
+Original medications: [C09C, C03D, H03A, B02B, C02D, J01D, C09A, N05B, N01A, N06A, N05C, C10A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C07A, C09C, C03D, H03A, B02B, C02D, J01D, C09A, N05B, N01A, N06A, N05C, C10A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Chronic combined systolic and diastolic heart failure@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Atrial fibrillation@, @Hyposmolality and/or hyponatremia@, @Thrombocytopenia, unspecified@, @Acidosis@, @Urinary tract infection, site not specified@, @Awaiting organ transplant status@, @Other specified forms of chronic ischemic heart disease@, @Other chronic pulmonary heart diseases@, @Long-term (current) use of anticoagulants@, @Aortocoronary bypass status@, @Old myocardial infarction@, @Automatic implantable cardiac defibrillator in situ@, @Cardiac rhythm regulators causing adverse effects in therapeutic use@, @Diseases of tricuspid valve@]
+New diagnoses: [@Chronic combined systolic and diastolic heart failure@, @Mitral valve disorders@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage I through stage IV, or unspecified@]
+Original procedures: [@Right heart cardiac catheterization@, @Coronary arteriography using a single catheter@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Right heart cardiac catheterization@, @Coronary arteriography using a single catheter@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@]
+Original medications: [H03A, C09A, C01C, N05B, J01M, N06A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [C07A, H03A, C09A, C01C, N05B, J01M, N06A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+---

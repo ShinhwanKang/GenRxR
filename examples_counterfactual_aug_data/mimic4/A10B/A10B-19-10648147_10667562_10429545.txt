@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A10B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A10B.
+- We also have a list of medical variables possibly associated with A10B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Myasthenia gravis without (acute) exacerbation@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Cellulitis and abscess of toe, unspecified@, @Abrasion of other part of head, initial encounter@, @Thoracic aneurysm without mention of rupture@, @Other antihypertensive agents causing adverse effects in therapeutic use@, @Polycystic ovaries@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@, @Subarachnoid hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@].
+Procedures: [@Repair of perirectal fistula@, @Cricopharyngeal myotomy@, @Other repair of esophagus@, @Division of joint capsule, ligament, or cartilage, shoulder@, @Release of tarsal tunnel@, @Implantation or replacement of carotid sinus stimulation device, total system@, @Open reduction of dislocation of hand and finger@, @Suture of tendon sheath of hand@, @Percutaneous angioscopy@, @Drainage of Left Hand Skin, External Approach@].
+Medications: [C09X, H04A, N07A, B05C, C10A, C09A, G03B, A10A, C03A, C08D, C09C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10648147:
+First visit
+Diagnoses: [@Post term pregnancy, delivered, with or without mention of antepartum condition@, @Infection of amniotic cavity, delivered, with or without mention of antepartum condition@, @Elderly multigravida, delivered with or without mention of antepartum condition@, @Secondary uterine inertia, delivered, with or without mention of antepartum condition@, @Abnormality in fetal heart rate or rhythm, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@]
+Procedures: [@Low cervical cesarean section@, @Fetal EKG (scalp)@, @Medical induction of labor@, @Other artificial rupture of membranes@, @Amnioinfusion@]
+Medications: [D06A, A03F, C05A, M01A, J01C, C01E, A04A, A02A, A12A, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Systemic lupus erythematosus@, @Other current conditions classifiable elsewhere of mother, antepartum condition or complication@, @Localization-related (focal) (partial) epilepsy and epileptic syndromes with complex partial seizures, without mention of intractable epilepsy@, @Sicca syndrome@]
+Procedures: [@Video and radio-telemetered electroencephalographic monitoring@]
+Medications: [N03A, N02B]
+
+Patient #10667562:
+First visit
+Diagnoses: [@Other chest pain@, @Major depressive affective disorder, recurrent episode, unspecified@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Asthma, unspecified type, unspecified@, @Dizziness and giddiness@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [C08D, C02C, S01E, D07A, N05A, R03A, C10A, A04A, N06A, C07A, A01A, A02B, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Body mass index [BMI] 45.0-49.9, adult@, @Unspecified atrial fibrillation@, @Major depressive disorder, single episode, unspecified@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place in unspecified non-institutional (private) residence as the place of occurrence of the external cause@, @Morbid (severe) obesity due to excess calories@, @Mild intermittent asthma, uncomplicated@, @Other chronic pain@, @Low back pain@, @Panic disorder [episodic paroxysmal anxiety]@]
+Procedures: [@Removal of Synthetic Substitute from Right Knee Joint, Open Approach@, @Excision of Right Knee Joint, Open Approach@, @Insertion of Spacer into Right Knee Joint, Open Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+Medications: [C02A, N05C, D04A, N05A, J01D, A07A, A02A, A12A, A12C, N02B, A06A]
+Third visit
+Diagnoses: [@Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@]
+Procedures: [@Triple arthrodesis@, @Other tenotomy@]
+Medications: [C08D, C02C, S01E, M01A, N05C, N05A, R03A, N05B, A04A, A12A, A02B, N02A, N02B, B01A, A06A]
+
+Patient #10429545:
+First visit
+Diagnoses: [@Tumors of body of uterus, delivered, with or without mention of antepartum condition@, @Leiomyoma of uterus, unspecified@, @Elderly primigravida, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@]
+Procedures: [@Low cervical cesarean section@]
+Medications: [A03F, C05A, M01A, C01E, A04A, A02A, A12A, N02B, A06A]
+Second visit
+Diagnoses: [@Excessive or frequent menstruation@, @Leiomyoma of uterus, unspecified@, @Other digestive system complications@, @Nausea alone@, @Other acute postoperative pain@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in residential institution@, @Need for prophylactic vaccination and inoculation against influenza@]
+Procedures: [@Uterine artery embolization [UAE] without coils@, @Arteriography of femoral and other lower extremity arteries@]
+Medications: [M01A, C01E, A04A, A12C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A10B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A10B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A10B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A10B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #10648147:
+During the first visit, this patient experienced a complex pregnancy with complications such as post-term delivery, infection, and fetal heart irregularities, leading to a cesarean section. The treatments included labor induction and amnioinfusion, supported by medications for pain, infection, and other pregnancy-related conditions. In the second visit, the patient presented with systemic lupus erythematosus and epilepsy, managed with anticonvulsants and pain relief. The presence of lupus and epilepsy suggests a complex medical background but does not directly indicate a need for A10B, which is primarily used for diabetes management.
+
+Patient #10667562:
+Initially, this patient dealt with cardiovascular issues, depression, migraines, and asthma, undergoing cardiac catheterization and arteriography. Medications addressed heart conditions, mental health, and asthma. In the second visit, the patient faced obesity, atrial fibrillation, and chronic pain, with procedures focusing on knee joint issues and infusion device insertion. The third visit reiterated thyroid and migraine concerns. The patient's obesity and cardiovascular issues could potentially benefit from A10B, given its role in managing diabetes and related metabolic conditions.
+
+Patient #10429545:
+This patient’s first visit involved uterine tumors and leiomyoma, resulting in a cesarean delivery. The treatment focused on pain management and uterine health. During the second visit, the patient experienced menstrual irregularities and digestive complications, with interventions like uterine artery embolization. The clinical picture does not suggest a direct need for A10B, as the focus remains on reproductive and digestive health rather than metabolic or diabetic conditions.
+
+2. Selection of the Most Suitable Patient:
+Patient #10667562 is the most plausible candidate for receiving A10B. The patient's comorbidities, including obesity, atrial fibrillation, and chronic pain, suggest a metabolic profile that could benefit from A10B, which is often used to manage type 2 diabetes and related metabolic disorders.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10667562:
+
+First visit:
+Original diagnoses: [@Other chest pain@, @Major depressive affective disorder, recurrent episode, unspecified@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Asthma, unspecified type, unspecified@, @Dizziness and giddiness@]
+New diagnoses: [@Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Original procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+New procedures: []
+Original medications: [C08D, C02C, S01E, D07A, N05A, R03A, C10A, A04A, N06A, C07A, A01A, A02B, N02B, B01A, A06A]
+New medications: [A10B, C09A]
+
+Second visit:
+Original diagnoses: [@Body mass index [BMI] 45.0-49.9, adult@, @Unspecified atrial fibrillation@, @Major depressive disorder, single episode, unspecified@, @Other surgical procedures as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place in unspecified non-institutional (private) residence as the place of occurrence of the external cause@, @Morbid (severe) obesity due to excess calories@, @Mild intermittent asthma, uncomplicated@, @Other chronic pain@, @Low back pain@, @Panic disorder [episodic paroxysmal anxiety]@]
+New diagnoses: [@Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@]
+Original procedures: [@Removal of Synthetic Substitute from Right Knee Joint, Open Approach@, @Excision of Right Knee Joint, Open Approach@, @Insertion of Spacer into Right Knee Joint, Open Approach@, @Insertion of Infusion Device into Superior Vena Cava, Percutaneous Approach@]
+New procedures: []
+Original medications: [C02A, N05C, D04A, N05A, J01D, A07A, A02A, A12A, A12C, N02B, A06A]
+New medications: [A10B, C09C]
+
+Third visit:
+Original diagnoses: [@Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@]
+New diagnoses: []
+Original procedures: [@Triple arthrodesis@, @Other tenotomy@]
+New procedures: []
+Original medications: [C08D, C02C, S01E, M01A, N05C, N05A, R03A, N05B, A04A, A12A, A02B, N02A, N02B, B01A, A06A]
+New medications: [A10B, C09X]
+---

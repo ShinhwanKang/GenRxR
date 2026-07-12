@@ -1,0 +1,135 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (M01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed M01C.
+- We also have a list of medical variables possibly associated with M01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Aspiration of fluid as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Personal history of contact with and (suspected) exposure to asbestos@, @Other specified forms of effusion, except tuberculous@, @Hypoglycemia, unspecified@, @Abscess of intestine@, @Fitting and adjustment of automatic implantable cardiac defibrillator@, @Pneumonia due to escherichia coli [E. coli]@, @Other and unspecified mycoses@, @Other colostomy and enterostomy complication@, @Metabolic encephalopathy@].
+Procedures: [@Dermal regenerative graft@, @Thoracoscopic decortication of lung@, @Other permanent ileostomy@, @Other repair of abdominal wall@, @Injection into thoracic cavity@, @Small-to-small intestinal anastomosis@, @Other incision of pleura@, @Thoracentesis@, @Other partial resection of small intestine@, @Other enterostomy@].
+Medications: [N06B, J01G, H05B, R03D, J02A, A07D, G04C, A07E, C02A, J01D, N07B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7612:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Cardiac complications, not elsewhere classified@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Acute posthemorrhagic anemia@, @Chronic airway obstruction, not elsewhere classified@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Insertion of drug-eluting coronary artery stent(s)@]
+Medications: [B03B, C01D, D04A, C02D, C09A, J01M, N05C, C10A, A07A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Chronic vascular insufficiency of intestine@, @Other complications due to other vascular device, implant, and graft@, @Cardiac arrest@, @Other pulmonary insufficiency, not elsewhere classified@, @Unspecified hypertensive heart disease with heart failure@, @Acute diastolic heart failure@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@]
+Procedures: [@Aortography@, @Arteriography of other intra-abdominal arteries@, @Venous catheterization, not elsewhere classified@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Insertion of endotracheal tube@, @Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Cardiopulmonary resuscitation, not otherwise specified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C08C, B03B, A02A, C02D, N05A, N05B, N01A, N05C, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11885:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Delirium due to conditions classified elsewhere@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Abdominal aneurysm without mention of rupture@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of three coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [N07A, D04A, A02A, C02D, C09A, C01C, N05B, N01A, A10A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Occlusion and stenosis of carotid artery with cerebral infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Personal history of tobacco use@]
+Procedures: [@Endarterectomy, other vessels of head and neck@]
+Medications: [C09A, C10A, A12A, N02A, A12B, C07A, A01A, A12C, B01A, A02B]
+
+Patient #3319:
+First visit
+Diagnoses: [@Neoplasm of uncertain behavior of brain and spinal cord@, @Intracerebral hemorrhage@, @Chronic hepatitis C without mention of hepatic coma@, @Urinary tract infection, site not specified@, @Other disorders of muscle, ligament, and fascia@, @Unspecified essential hypertension@, @Unspecified fall@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [J01D, N03A, N05B, N05C, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of brain, unspecified@, @Chronic hepatitis C without mention of hepatic coma@, @Other persistent mental disorders due to conditions classified elsewhere@, @Anxiety state, unspecified@, @Unspecified essential hypertension@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@]
+Medications: [C02D, N05A, N03A, N05B, N06A, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing M01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving M01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received M01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [M01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #7612:**
+  - **First Visit:** This patient has a history of severe cardiovascular issues, including atherosclerosis and a recent myocardial infarction, which have led to procedures such as coronary artery stenting and heart catheterization. The patient is on a comprehensive medication regimen addressing heart conditions, blood pressure, and cholesterol management. The presence of chronic airway obstruction suggests respiratory complications.
+  - **Second Visit:** The patient's cardiovascular complications have progressed, leading to heart failure and cardiac arrest. Procedures during this visit include invasive diagnostics and life-support interventions like mechanical ventilation. The medication list remains extensive, focusing on cardiovascular and respiratory management.
+
+- **Patient #11885:**
+  - **First Visit:** This patient presents with coronary artery disease, atrial fibrillation, and diabetes, indicating a complex cardiovascular profile. Surgical interventions include coronary bypass and catheterization, supported by medications for heart rhythm, cholesterol, and diabetes management.
+  - **Second Visit:** The patient experienced a stroke due to carotid artery issues, with a history of hypertension and hypercholesterolemia. The treatment approach includes surgical intervention on the carotid artery and continued management of cardiovascular risk factors.
+
+- **Patient #3319:**
+  - **First Visit:** The patient has neurological concerns, including a brain neoplasm and intracerebral hemorrhage, alongside chronic hepatitis C and hypertension. Procedures focus on vascular access, and the medication regimen addresses neurological and cardiovascular stability.
+  - **Second Visit:** The patient's condition has evolved to a malignant brain tumor, with persistent mental health issues and anxiety. Treatment includes surgical intervention on the brain, with medications targeting neurological and psychological symptoms.
+
+2. Selection of the Most Suitable Patient:
+
+- **Selected Patient:** Patient #7612
+- **Reasoning:** This patient exhibits a complex cardiovascular profile with chronic conditions and acute episodes, such as heart failure and cardiac arrest, which could potentially benefit from the anti-inflammatory and pain-relieving properties of M01C. The presence of chronic airway obstruction may also align with the medication's potential effects on respiratory conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #7612:
+
+First visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with rest pain@, @Cardiac complications, not elsewhere classified@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Acute posthemorrhagic anemia@, @Chronic airway obstruction, not elsewhere classified@]
+New diagnoses: [@Hypoglycemia, unspecified@, @Other specified forms of effusion, except tuberculous@]
+Original procedures: [@Other (peripheral) vascular shunt or bypass@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Insertion of drug-eluting coronary artery stent(s)@]
+New procedures: [@Thoracentesis@]
+Original medications: [B03B, C01D, D04A, C02D, C09A, J01M, N05C, C10A, A07A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [M01C, N06B]
+
+Second visit:
+Original diagnoses: [@Chronic vascular insufficiency of intestine@, @Other complications due to other vascular device, implant, and graft@, @Cardiac arrest@, @Other pulmonary insufficiency, not elsewhere classified@, @Unspecified hypertensive heart disease with heart failure@, @Acute diastolic heart failure@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@]
+New diagnoses: [@Metabolic encephalopathy@]
+Original procedures: [@Aortography@, @Arteriography of other intra-abdominal arteries@, @Venous catheterization, not elsewhere classified@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Insertion of endotracheal tube@, @Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Cardiopulmonary resuscitation, not otherwise specified@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Other repair of abdominal wall@]
+Original medications: [C08C, B03B, A02A, C02D, N05A, N05B, N01A, N05C, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [M01C, J01G]
+---

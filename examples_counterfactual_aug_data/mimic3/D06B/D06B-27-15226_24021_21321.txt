@@ -1,0 +1,129 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D06B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D06B.
+- We also have a list of medical variables possibly associated with D06B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute lymphoid leukemia, without mention of having achieved remission@, @Tumor lysis syndrome@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Open wound of chest (wall), without mention of complication@, @Rheumatic aortic stenosis@, @Herpetic gingivostomatitis@, @Complications of transplanted bone marrow@, @Chronic graft-versus-host disease@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Therapeutic photopheresis@, @Allogeneic bone marrow transplant without purging@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Ventricular shunt to thoracic cavity@, @Insertion of vessel-to-vessel cannula@, @Lysis of adhesions of trachea or larynx@, @Perineal prostatectomy@, @Other repair and reconstruction of skin and subcutaneous tissue@, @Biopsy of uvula and soft palate@].
+Medications: [L01D, L01A, L01B, J02A, P01A, L01C, B02A, L01X, J01E, J01G, J05A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #15226:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using a single catheter@, @Venous catheterization, not elsewhere classified@]
+Medications: [M01A, C09C, C01E, N07A, C05A, A07E, D04A, C02D, N05B, N01A, A10A, N06A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other complications due to other cardiac device, implant, and graft@, @Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled@, @Epistaxis@, @Anticoagulants causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Anemia, unspecified@]
+Procedures: [@Left heart cardiac catheterization@, @Control of epistaxis by posterior (and anterior) packing@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+Medications: [C01E, B03B, A07E, D04A, J01D, R01A, J01M, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #24021:
+First visit
+Diagnoses: [@Mitral stenosis with insufficiency@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Hemorrhage complicating a procedure@, @Unspecified viral hepatitis C without hepatic coma@, @Chronic obstructive asthma, unspecified@, @Retention of urine, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@]
+Procedures: [@Open and other replacement of mitral valve with tissue graft@, @Combined right and left heart cardiac catheterization@, @(Aorto)coronary bypass of one coronary artery@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+Medications: [N07B, N07A, C01B, A02A, C02D, C09A, C01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cerebral artery occlusion, unspecified with cerebral infarction@, @Acute respiratory failure@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified viral hepatitis C without hepatic coma@, @Heart valve replaced by transplant@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+Procedures: [@Injection or infusion of thrombolytic agent@, @Venous catheterization, not elsewhere classified@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R01A, N01A, A10A, C10A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #21321:
+First visit
+Diagnoses: [@Other specified septicemias@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Septic shock@, @Disruption of internal operation (surgical) wound@, @Acute kidney failure, unspecified@, @Atrial fibrillation@, @Acute and chronic respiratory failure@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@]
+Procedures: [@Graft of muscle or fascia@, @Local excision of lesion or tissue of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@, @Spinal tap@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Other incision of skin and subcutaneous tissue@]
+Medications: [M03A, D01A, A03F, A07E, J01C, N03A, C01C, N01A, A10A, A07A, A12A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congestive heart failure, unspecified@, @Acquired coagulation factor deficiency@, @Pulmonary collapse@, @Cardiac complications, not elsewhere classified@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Temporary tracheostomy@, @(Aorto)coronary bypass of one coronary artery@, @Extracorporeal circulation auxiliary to open heart surgery@, @Arteriography of cerebral arteries@, @Injection or infusion of thrombolytic agent@, @Hemodialysis@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Monitoring of cardiac output by other technique@, @Other electric countershock of heart@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Transfusion of packed cells@]
+Medications: [N07A, V03A, C02D, N03A, C01C, N05B, J01M, N01A, A10A, N05C, R03A, A07A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D06B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D06B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D06B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D06B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #15226:
+This patient has a history of coronary artery disease, hypertension, and type I diabetes, with complications involving cardiac devices and anticoagulant use. The first visit involved significant cardiac interventions, including coronary artery bypass and catheterization. The second visit focused on managing complications from cardiac devices and anticoagulant therapy, alongside persistent coronary artery disease and hypertension. The patient’s conditions are primarily cardiovascular, with no direct indications for D06B, which is associated with conditions like leukemia or bone marrow transplant complications.
+
+Patient #24021:
+This patient presents with complex cardiac issues, including mitral valve disease, heart failure, and coronary artery disease, alongside chronic conditions like hepatitis C and diabetes. The first visit involved major cardiac surgeries, including mitral valve replacement and coronary bypass. The second visit addressed acute complications like cerebral infarction and respiratory failure, with ongoing management of heart failure and coronary disease. The patient’s profile does not align with the typical indications for D06B, which is more relevant for hematological or transplant-related conditions.
+
+Patient #21321:
+This patient has a critical medical history involving septicemia, acute kidney failure, and heart failure, with complications from vascular devices. The first visit included intensive care procedures such as mechanical ventilation and hemodialysis. The second visit continued to manage severe cardiovascular and renal issues, with additional complications like cerebrovascular events and pulmonary collapse. Given the presence of severe complications and the need for intensive interventions, this patient might benefit from D06B if they develop conditions like graft-versus-host disease or require a bone marrow transplant.
+
+2. Selection of the Most Suitable Patient:
+Patient #21321 is the most plausible candidate for receiving D06B. This patient has a complex medical history that includes severe infections, kidney failure, and complications from vascular devices, which could potentially lead to conditions like graft-versus-host disease or necessitate a bone marrow transplant—scenarios where D06B might be beneficial.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #21321:
+First visit:
+Original diagnoses: [@Other specified septicemias@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Septic shock@, @Disruption of internal operation (surgical) wound@, @Acute kidney failure, unspecified@, @Atrial fibrillation@, @Acute and chronic respiratory failure@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@]
+New diagnoses: [@Chronic graft-versus-host disease@, @Complications of transplanted bone marrow@]
+Original procedures: [@Graft of muscle or fascia@, @Local excision of lesion or tissue of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@, @Spinal tap@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Other incision of skin and subcutaneous tissue@]
+New procedures: [@Autologous hematopoietic stem cell transplant without purging@]
+Original medications: [M03A, D01A, A03F, A07E, J01C, N03A, C01C, N01A, A10A, A07A, A12A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [D06B, L01D]
+
+Second visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congestive heart failure, unspecified@, @Acquired coagulation factor deficiency@, @Pulmonary collapse@, @Cardiac complications, not elsewhere classified@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Acute lymphoid leukemia, without mention of having achieved remission@]
+Original procedures: [@Single internal mammary-coronary artery bypass@, @Temporary tracheostomy@, @(Aorto)coronary bypass of one coronary artery@, @Extracorporeal circulation auxiliary to open heart surgery@, @Arteriography of cerebral arteries@, @Injection or infusion of thrombolytic agent@, @Hemodialysis@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Monitoring of cardiac output by other technique@, @Other electric countershock of heart@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Transfusion of packed cells@]
+New procedures: [@Allogeneic bone marrow transplant without purging@]
+Original medications: [N07A, V03A, C02D, N03A, C01C, N05B, J01M, N01A, A10A, N05C, R03A, A07A, A12A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D06B, L01A]
+---

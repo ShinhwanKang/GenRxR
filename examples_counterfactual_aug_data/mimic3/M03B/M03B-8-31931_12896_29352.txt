@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (M03B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed M03B.
+- We also have a list of medical variables possibly associated with M03B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other specified congenital anomalies of brain@, @Open fracture of unspecified part of fibula with tibia@, @Accidents occurring in industrial places and premises@, @Personal history of traumatic brain injury@, @Left heart failure@, @Multiple sclerosis@, @Quadriplegia, unspecified@, @Hiccough@, @Poisoning by methadone@, @Paraplegia@].
+Procedures: [@Lumbar and lumbosacral fusion of the posterior column, posterior technique@, @Triple arthrodesis@, @Reopening of laminectomy site@, @Refusion of dorsal and dorsolumbar spine, anterior column, anterior technique@, @Suture of laceration of scrotum and tunica vaginalis@, @Removal of spinal neurostimulator lead(s)@, @Other diagnostic procedures on liver@, @Other excision, fusion and repair of toes@, @Percutaneous aspiration of seminal vesicle@, @Revision of hip replacement, acetabular liner and/or femoral head only@].
+Medications: [A03A, L01A, G03X, G02C, N03A, N07B, L01B, N06B, N02A, N06A, N05B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #31931:
+First visit
+Diagnoses: [@Flail chest@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Unspecified protein-calorie malnutrition@, @Unspecified pleural effusion@, @Acute respiratory failure@, @Contusion of face, scalp, and neck except eye(s)@, @Closed fracture of multiple ribs, unspecified@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring driver of motor vehicle other than motorcycle@, @Chronic hepatitis C without mention of hepatic coma@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Interruption of the vena cava@, @Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Thoracentesis@, @Insertion of intercostal catheter for drainage@, @Arteriography of other intrathoracic vessels@, @Other bronchoscopy@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@]
+Medications: [N01B, C03A, N07B, D10A, R05C, A03F, D04A, C01B, J01C, C02D, N05A, C01C, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cholangitis@, @Atrial fibrillation@, @Chronic hepatitis C without mention of hepatic coma@, @Cirrhosis of liver without mention of alcohol@, @Unspecified essential hypertension@, @Esophageal reflux@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Hypoxemia@, @Other persistent mental disorders due to conditions classified elsewhere@, @Coronary atherosclerosis of native coronary artery@, @Long-term (current) use of insulin@, @Other postprocedural status@]
+Procedures: [@Endoscopic insertion of stent (tube) into bile duct@]
+Medications: [N06D, H04A, C05A, D04A, J01D, C09A, R01A, J01M, A10A, N06A, R03A, N02A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #12896:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Acute respiratory failure@, @Aortic valve disorders@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Primary pulmonary hypertension@, @Hyposmolality and/or hyponatremia@, @Mixed acid-base balance disorder@, @Chronic airway obstruction, not elsewhere classified@, @Diastolic heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified disc disorder, lumbar region@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Hypotension, unspecified@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of non-drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Combined right and left heart cardiac catheterization@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Transfusion of other serum@]
+Medications: [A07D, S01E, C01A, A03B, R05C, B02B, C01B, J01C, N05A, C01C, R01A, N06A, N05C, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Psoas muscle abscess@, @Other retroperitoneal abscess@, @Bacteremia@, @Acute respiratory failure@, @Diastolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Aortic valve disorders@, @Atrial fibrillation@, @Hyposmolality and/or hyponatremia@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@]
+Procedures: [@Percutaneous abdominal drainage@, @Diagnostic ultrasound of heart@, @Non-invasive mechanical ventilation@, @Venous catheterization, not elsewhere classified@]
+Medications: [M01A, A10B, C01A, D06A, C05A, D07A, C01B, J01C, N05B, R01A, J01M, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #29352:
+First visit
+Diagnoses: [@Epilepsy, unspecified, without mention of intractable epilepsy@, @Urinary tract infection, site not specified@, @Schizoaffective disorder, chronic@, @Dehydration@, @Encounter for therapeutic drug monitoring@, @Long-term (current) use of other medications@, @Unspecified intellectual disabilities@, @Pure hypercholesterolemia@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Spinal tap@]
+Medications: [J01E, B03B, N05A, N03A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Generalized convulsive epilepsy, without mention of intractable epilepsy@, @Schizophrenic disorders, residual type, chronic@, @Unspecified intellectual disabilities@, @Pure hypercholesterolemia@, @Essential and other specified forms of tremor@, @Dysthymic disorder@, @Long-term (current) use of aspirin@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Spinal tap@]
+Medications: [N06D, A02A, J01D, N03A, N01A, C10A, A07A, A12B, A01A, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing M03B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving M03B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received M03B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [M03B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #31931:**
+During the first visit, this patient presented with severe trauma-related conditions, including chest injuries and acute respiratory failure, likely from a motor vehicle accident. They also had chronic issues such as hepatitis C and atrial fibrillation. The treatment involved intensive respiratory support and nutritional interventions. In the second visit, the focus shifted to liver complications, including cholangitis and cirrhosis, alongside ongoing heart and metabolic issues like hypertension and diabetes. The treatment included a bile duct stent insertion, indicating a need for managing liver-related complications.
+
+**Patient #12896:**
+Initially, this patient suffered from significant cardiac and respiratory issues, including heart failure and pulmonary hypertension, compounded by metabolic imbalances. The treatment involved cardiac interventions like stent placements and mechanical ventilation support. In the second visit, the patient developed infections, including a psoas muscle abscess and bacteremia, while continuing to manage heart and respiratory conditions. Treatment focused on drainage procedures and maintaining respiratory support.
+
+**Patient #29352:**
+This patient primarily dealt with neurological and psychiatric conditions, including epilepsy and schizoaffective disorder, alongside intellectual disabilities. Their treatment involved monitoring and managing these chronic conditions. In the second visit, the focus remained on neurological and psychiatric management, with additional concerns about tremors and mood disorders. The treatment included continued monitoring and medication adjustments for these chronic issues.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #29352** is the most plausible candidate for receiving M03B. This patient has epilepsy and other neurological disorders, which are relevant to the potential use of M03B, a medication often associated with neurological conditions. The presence of tremors and the need for neurological management further justify considering M03B as a treatment option.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #29352:
+First visit:
+Original diagnoses: [@Epilepsy, unspecified, without mention of intractable epilepsy@, @Urinary tract infection, site not specified@, @Schizoaffective disorder, chronic@, @Dehydration@, @Encounter for therapeutic drug monitoring@, @Long-term (current) use of other medications@, @Unspecified intellectual disabilities@, @Pure hypercholesterolemia@, @Depressive disorder, not elsewhere classified@]
+New diagnoses: [@Essential and other specified forms of tremor@]
+Original procedures: [@Spinal tap@]
+New procedures: []
+Original medications: [J01E, B03B, N05A, N03A, A12B, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [M03B, N03A]
+
+Second visit:
+Original diagnoses: [@Generalized convulsive epilepsy, without mention of intractable epilepsy@, @Schizophrenic disorders, residual type, chronic@, @Unspecified intellectual disabilities@, @Pure hypercholesterolemia@, @Essential and other specified forms of tremor@, @Dysthymic disorder@, @Long-term (current) use of aspirin@]
+New diagnoses: []
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Spinal tap@]
+New procedures: []
+Original medications: [N06D, A02A, J01D, N03A, N01A, C10A, A07A, A12B, A01A, A12C, A06A, A02B]
+New medications: [M03B, N03A]
+---

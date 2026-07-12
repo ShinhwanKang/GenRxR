@@ -1,0 +1,122 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R05D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R05D.
+- We also have a list of medical variables possibly associated with R05D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other accident caused by striking against or being struck accidentally by objects or persons@, @Other stomatitis and mucositis (ulcerative)@, @Glaucoma stage, unspecified@, @Pneumonia due to Legionnaires' disease@, @Dermatophytosis of foot@, @Extrinsic asthma, unspecified@, @Takotsubo syndrome@, @Fracture of lateral malleolus, closed@, @Other specified disorders of the teeth and supporting structures@, @Mycosis fungoides, unspecified site, extranodal and solid organ sites@].
+Procedures: [@Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Thymectomy, not otherwise specified@, @Replacement of other device for musculoskeletal immobilization@, @Other soft tissue x-ray of face, head, and neck@, @Other excision or destruction of lesion or tissue of cervix@, @Open and other multiple segmental resection of large intestine@, @Other operations on joint structures@].
+Medications: [C03X, L01A, R01B, R05C, L01C, P01A, R01A, J01F, R03A, L01B, H03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #9263:
+First visit
+Diagnoses: [@Other postoperative infection@, @Disruption of internal operation (surgical) wound@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Unspecified essential hypertension@, @Aortocoronary bypass status@, @Anemia, unspecified@]
+Procedures: [@Local excision of lesion or tissue of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Other repair of chest wall@, @Venous catheterization, not elsewhere classified@]
+Medications: [M01A, D06A, C01E, B03B, C01D, B02B, C01B, C09A, J01M, C10A, A07A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Cardiac complications, not elsewhere classified@, @Coronary atherosclerosis of native coronary artery@, @Atrial fibrillation@, @Unspecified essential hypertension@]
+Procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+Medications: [A03B, N07A, A03F, B03B, C01D, C01B, N05A, C09A, C01C, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #31185:
+First visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Unspecified septicemia@, @Severe sepsis@, @Pneumonia, organism unspecified@, @Acute on chronic diastolic heart failure@, @Cardiogenic shock@, @Other chronic pulmonary heart diseases@, @Obstructive sleep apnea (adult)(pediatric)@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Morbid obesity@, @Congestive heart failure, unspecified@, @Polycythemia vera@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Other psoriasis@, @Chronic airway obstruction, not elsewhere classified@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@, @Pulmonary artery wedge monitoring@, @Administration of inhaled nitric oxide@]
+Medications: [C03A, N07B, J01F, M04A, C01A, D07A, B02B, J01D, C01C, R01A, A10A, N05C, R03A, C10A, A07A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #25039:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to cardiac device, implant, and graft@, @Acute and subacute bacterial endocarditis@, @Subendocardial infarction, initial episode of care@, @Acute diastolic heart failure@, @Pneumonia, organism unspecified@, @Coronary atherosclerosis of autologous vein bypass graft@, @Embolism and thrombosis of other specified artery@, @Bacteremia@, @Atrial flutter@, @Other disorders of neurohypophysis@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, other streptococcus@, @Heart valve replaced by other means@, @Long-term (current) use of anticoagulants@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Atrial fibrillation@, @Asthma, unspecified type, unspecified@, @Anemia, unspecified@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of four or more vascular stents@, @Left heart cardiac catheterization@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@]
+Medications: [N07B, A03B, H04A, D06A, C05A, R05C, C01D, D04A, C01B, J01C, C09A, N05B, R01A, J01M, N06A, N05C, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Mechanical complication due to heart valve prosthesis@, @Acute and subacute bacterial endocarditis@, @Toxic encephalopathy@, @Coronary atherosclerosis of autologous vein bypass graft@, @Atrial flutter@, @Ostium secundum type atrial septal defect@, @Infection and inflammatory reaction due to cardiac device, implant, and graft@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Subendocardial infarction, subsequent episode of care@, @Coronary atherosclerosis of native coronary artery@, @Atrial fibrillation@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, other streptococcus@, @Rheumatic mitral insufficiency@, @Diseases of tricuspid valve@, @Other iatrogenic hypotension@, @Other ill-defined heart diseases@, @Other specified disorders of liver@, @Chronic obstructive asthma, unspecified@, @Percutaneous transluminal coronary angioplasty status@, @Other abnormal glucose@, @Thrombocytopenia, unspecified@, @Unspecified essential hypertension@, @Thoracic aneurysm without mention of rupture@, @Pressure ulcer, buttock@, @Pressure ulcer, unstageable@, @Heart valve replaced by other means@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Other and unspecified hyperlipidemia@, @Other chronic pain@, @Pain in joint, shoulder region@, @Anemia, unspecified@, @Anxiety state, unspecified@]
+Procedures: [@Open and other replacement of aortic valve@, @Left heart cardiac catheterization@, @Annuloplasty@, @(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Other repair of chest wall@, @Extracorporeal circulation auxiliary to open heart surgery@, @Other conversion of cardiac rhythm@, @Other electric countershock of heart@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@, @Coronary arteriography using two catheters@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [M03B, C03A, M03A, C03D, S01E, C01A, A03B, H04A, N07A, C05A, A03F, C01D, B02B, C01B, A02A, J01D, C09A, C01C, N05B, R01A, N01A, A10A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Aortic valve disorders@, @Atrial fibrillation@, @Coronary atherosclerosis of autologous vein bypass graft@, @Cellulitis and abscess of hand, except fingers and thumb@]
+Procedures: [@Open and other replacement of aortic valve@, @(Aorto)coronary bypass of one coronary artery@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M01A, N07A, R05C, C01B, J01D, C01C, R01A, J01M, N01A, A10A, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R05D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R05D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R05D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R05D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #9263:**
+During the first visit, this patient experienced complications related to surgery, including infections and wound disruptions. They also have a history of heart disease, hypertension, and anemia. Procedures focused on addressing chest and bone issues, while medications included treatments for pain, cardiovascular conditions, and anemia. In the second visit, the patient suffered a heart attack and underwent extensive cardiac procedures, including bypass surgery and heart catheterization. Medications were adjusted to manage heart conditions, blood pressure, and pain.
+
+**Patient #31185:**
+This patient presented with severe respiratory and cardiac issues, including respiratory failure, sepsis, and heart failure. They also have sleep apnea, obesity, diabetes, and hypertension. Procedures were intensive, involving mechanical ventilation and monitoring. Medications addressed cardiovascular health, respiratory issues, and diabetes. The patient's complex condition and respiratory problems could potentially benefit from medications targeting respiratory symptoms.
+
+**Patient #25039:**
+The first visit involved complications from cardiac devices and infections, with a history of heart disease and diabetes. Procedures included coronary interventions and diagnostic imaging. Medications covered a range of cardiovascular and respiratory treatments. In the second visit, the patient faced complications from heart valve prostheses and infections, requiring surgical interventions and medication adjustments. The third visit focused on aortic valve disorders and coronary artery disease, with surgical procedures and medications targeting heart health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #31185** is the most suitable candidate for receiving R05D. This patient has significant respiratory issues, including acute and chronic respiratory failure, pneumonia, and chronic pulmonary heart disease. The potential benefits of R05D, which is often used for respiratory conditions, align well with this patient's clinical needs.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #31185:
+First visit:
+Original diagnoses: [@Acute and chronic respiratory failure@, @Unspecified septicemia@, @Severe sepsis@, @Pneumonia, organism unspecified@, @Acute on chronic diastolic heart failure@, @Cardiogenic shock@, @Other chronic pulmonary heart diseases@, @Obstructive sleep apnea (adult)(pediatric)@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Morbid obesity@, @Congestive heart failure, unspecified@, @Polycythemia vera@, @Other and unspecified hyperlipidemia@, @Gout, unspecified@, @Other psoriasis@, @Chronic airway obstruction, not elsewhere classified@]
+New diagnoses: [@Extrinsic asthma, unspecified@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@, @Pulmonary artery wedge monitoring@, @Administration of inhaled nitric oxide@]
+New procedures: [@Other soft tissue x-ray of face, head, and neck@]
+Original medications: [C03A, N07B, J01F, M04A, C01A, D07A, B02B, J01D, C01C, R01A, A10A, N05C, R03A, C10A, A07A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [R05D, R05C]
+---

@@ -1,0 +1,131 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A03B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A03B.
+- We also have a list of medical variables possibly associated with A03B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Glaucoma stage, unspecified@, @True posterior wall infarction, initial episode of care@, @Accidental cut, puncture, perforation or hemorrhage during heart catheterization@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Other agents affecting blood constituents causing adverse effects in therapeutic use@, @Aneurysm of heart (wall)@, @Acute myocardial infarction of inferoposterior wall, initial episode of care@, @Acute myocardial infarction of other inferior wall, initial episode of care@, @Other complications due to other cardiac device, implant, and graft@].
+Procedures: [@High-dose infusion interleukin-2 [IL-2]@, @Thoracoplasty@, @Other enucleation of eyeball@, @Removal of ocular contents with synchronous implant into scleral shell@, @Creation of conduit between left ventricle and aorta@, @Cisternal puncture@, @Repair of retinal tear by laser photocoagulation@, @Cervical esophagostomy@, @Monitoring of coronary blood flow@, @Repair and plastic operations on spleen@].
+Medications: [M01C, A01A, A03A, C10A, B01A, C01D, N07A, C07A, C09A, C03B, R05C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #3903:
+First visit
+Diagnoses: [@Rheumatic heart failure (congestive)@, @Mitral valve insufficiency and aortic valve stenosis@, @Diseases of tricuspid valve@, @Atrial fibrillation@, @Acquired cardiac septal defect@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute kidney failure, unspecified@, @Diverticulosis of colon with hemorrhage@, @Other and unspecified coagulation defects@, @Chronic airway obstruction, not elsewhere classified@, @Thoracic aneurysm without mention of rupture@, @Sinoatrial node dysfunction@, @Anticoagulants causing adverse effects in therapeutic use@, @Other chronic pulmonary heart diseases@, @Gout, unspecified@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Combined right and left heart cardiac catheterization@, @Injection or infusion of nesiritide@, @Open and other replacement of mitral valve with tissue graft@, @Open heart valvuloplasty of tricuspid valve without replacement@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Resection of vessel with replacement, thoracic vessels@, @Other and unspecified repair of atrial septal defect@, @Coronary arteriography using two catheters@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+Medications: [J01X, N07A, C01D, A02A, C02D, C01C, R01A, J01M, N01A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Cardiogenic shock@, @Mitral valve disorders@, @Atrial fibrillation@, @Acute kidney failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Acquired coagulation factor deficiency@, @Diseases of tricuspid valve@, @Long-term (current) use of anticoagulants@, @Contusion of buttock@, @Anticoagulants causing adverse effects in therapeutic use@, @Unspecified disorder of kidney and ureter@, @Dermatitis due to drugs and medicines taken internally@, @Gout, unspecified@]
+Procedures: [@Aquapheresis@, @Injection or infusion of nesiritide@, @Diagnostic ultrasound of heart@, @Other electric countershock of heart@, @Pulmonary artery wedge monitoring@, @Transfusion of packed cells@, @Infusion of vasopressor agent@]
+Medications: [C01D, B02B, D04A, A02A, C09A, C01C, N05B, J01M, A10A, N05C, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #5163:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Other pulmonary embolism and infarction@, @Iatrogenic pneumothorax@, @Paralytic ileus@, @Acute conjunctivitis, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Closed biopsy of skin and subcutaneous tissue@, @Insertion of endotracheal tube@, @Other bronchoscopy@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J01G, J01F, D10A, D06A, C01E, A03F, C01B, J01C, N05B, R01A, N01A, A10A, N05C, A07A, A12A, C03C, N02A, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #27414:
+First visit
+Diagnoses: [@Abdominal aneurysm without mention of rupture@, @Cardiac complications, not elsewhere classified@, @Paroxysmal ventricular tachycardia@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Aneurysm of iliac artery@, @Atrial fibrillation@, @Other specified cardiac dysrhythmias@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Morbid obesity@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Pure hypercholesterolemia@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Endovascular implantation of other graft in abdominal aorta@, @Other endovascular procedures on other vessels@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Bronchoscopy through artificial stoma@, @Other electric countershock of heart@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@]
+Medications: [C03A, M03A, A10B, S01E, D07A, H03A, C01D, A07E, C01B, C02D, N03A, C01C, R01A, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Aneurysm of artery of lower extremity@, @Chronic airway obstruction, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Edema@, @Unspecified sleep apnea@, @Abdominal aneurysm without mention of rupture@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on single vessel@, @Insertion of two vascular stents@]
+Medications: [H03A, N01A, N06A, R03A, C10A, N02A, C07A, A01A, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Aneurysm of iliac artery@, @Chronic airway obstruction, not elsewhere classified@, @Abdominal aneurysm without mention of rupture@, @Morbid obesity@, @Unspecified sleep apnea@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Elevated blood pressure reading without diagnosis of hypertension@]
+Procedures: [@Other endovascular procedures on other vessels@]
+Medications: [A03F, H03A, C01D, A04A, N01A, N06A, R03A, C10A, A12A, N02A, C07A, A01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A03B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A03B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A03B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A03B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #3903:**
+During their first visit, this patient presented with complex cardiac issues, including rheumatic heart failure and valve disorders, alongside chronic kidney disease and acute kidney failure. They also had respiratory and coagulation complications. Treatment involved extensive cardiac procedures, such as valve replacements and catheterizations, and medications addressing heart conditions, kidney issues, and anticoagulation. In the second visit, the patient continued to experience heart failure and atrial fibrillation, with added complications like cardiogenic shock and coagulation factor deficiency. The treatment focus remained on heart support and anticoagulation management.
+
+**Patient #5163:**
+This patient faced severe respiratory challenges, including acute respiratory failure and pulmonary embolism, complicated by a pneumothorax and paralytic ileus. They underwent intensive respiratory support with mechanical ventilation and bronchoscopy. Medications were primarily focused on managing infections and cardiovascular support. The primary concern was stabilizing respiratory function and managing embolic events.
+
+**Patient #27414:**
+In the first visit, the patient dealt with cardiac complications, including congestive heart failure and various aneurysms, alongside chronic airway obstruction and obesity. Treatments included vascular interventions and respiratory support. The second visit saw continued management of aneurysms and hypertension, with procedures focusing on vascular stenting. By the third visit, the patient had ongoing issues with aneurysms and airway obstruction, with additional concerns like sleep apnea and elevated blood pressure. The treatment strategy focused on vascular health and managing chronic conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #3903** is the most plausible candidate for receiving A03B. This patient has significant cardiac and gastrointestinal issues, including diverticulosis with hemorrhage, which may benefit from the antispasmodic properties of A03B. Their complex cardiac and renal conditions, alongside anticoagulation therapy, suggest a need for careful management of gastrointestinal symptoms, making A03B a potentially beneficial addition.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #3903:
+
+First visit:
+Original diagnoses: [@Rheumatic heart failure (congestive)@, @Mitral valve insufficiency and aortic valve stenosis@, @Diseases of tricuspid valve@, @Atrial fibrillation@, @Acquired cardiac septal defect@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute kidney failure, unspecified@, @Diverticulosis of colon with hemorrhage@, @Other and unspecified coagulation defects@, @Chronic airway obstruction, not elsewhere classified@, @Thoracic aneurysm without mention of rupture@, @Sinoatrial node dysfunction@, @Anticoagulants causing adverse effects in therapeutic use@, @Other chronic pulmonary heart diseases@, @Gout, unspecified@]
+New diagnoses: [@Glaucoma stage, unspecified@]
+Original procedures: [@Open and other replacement of aortic valve with tissue graft@, @Combined right and left heart cardiac catheterization@, @Injection or infusion of nesiritide@, @Open and other replacement of mitral valve with tissue graft@, @Open heart valvuloplasty of tricuspid valve without replacement@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Resection of vessel with replacement, thoracic vessels@, @Other and unspecified repair of atrial septal defect@, @Coronary arteriography using two catheters@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+New procedures: [@Monitoring of coronary blood flow@]
+Original medications: [J01X, N07A, C01D, A02A, C02D, C01C, R01A, J01M, N01A, N05C, R03A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A03B, C10A]
+
+Second visit:
+Original diagnoses: [@Congestive heart failure, unspecified@, @Cardiogenic shock@, @Mitral valve disorders@, @Atrial fibrillation@, @Acute kidney failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Acquired coagulation factor deficiency@, @Diseases of tricuspid valve@, @Long-term (current) use of anticoagulants@, @Contusion of buttock@, @Anticoagulants causing adverse effects in therapeutic use@, @Unspecified disorder of kidney and ureter@, @Dermatitis due to drugs and medicines taken internally@, @Gout, unspecified@]
+New diagnoses: [@Aneurysm of heart (wall)@]
+Original procedures: [@Aquapheresis@, @Injection or infusion of nesiritide@, @Diagnostic ultrasound of heart@, @Other electric countershock of heart@, @Pulmonary artery wedge monitoring@, @Transfusion of packed cells@, @Infusion of vasopressor agent@]
+New procedures: [@Repair and plastic operations on spleen@]
+Original medications: [C01D, B02B, D04A, A02A, C09A, C01C, N05B, J01M, A10A, N05C, A07A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A03B, M01C]
+---

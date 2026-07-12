@@ -1,0 +1,132 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A10B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A10B.
+- We also have a list of medical variables possibly associated with A10B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Allergic rhinitis, cause unspecified@, @Rheumatic aortic stenosis@, @Accidents occurring in public building@, @Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Secondary and unspecified malignant neoplasm of intrapelvic lymph nodes@, @Motor vehicle traffic accident of unspecified nature injuring driver of motor vehicle other than motorcycle@, @Secondary and unspecified malignant neoplasm of lymph nodes of inguinal region and lower limb@, @Flail chest@, @Malignant neoplasm of pancreas, part unspecified@, @Thoracic or lumbosacral neuritis or radiculitis, unspecified@].
+Procedures: [@Other excision of vessels, abdominal veins@, @Excision of cyst of epididymis@, @Other repair or plastic operations on bone, tarsals and metatarsals@, @Achillotenotomy@, @Stretching of foreskin@, @Monitoring of coronary blood flow@, @Other repair of rectum@, @Other partial excision of thymus@, @Pedicle or flap graft, not otherwise specified@, @Other operations on joint structures@].
+Medications: [P02B, N07A, C10A, C09A, L02B, C07A, A10A, C03C, C01D, N02B, M01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #7654:
+First visit
+Diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Cardiogenic shock@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Implant of pulsation balloon@, @Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of two vascular stents@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [N07B, C01A, A03B, B03B, C01B, C09A, N05B, R01A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11932:
+First visit
+Diagnoses: [@Other septicemia due to gram-negative organisms@, @Acute kidney failure, unspecified@, @Septic shock@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Mitral valve disorders@, @Cirrhosis of liver without mention of alcohol@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Acidosis@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Severe sepsis@, @Candidiasis of other urogenital sites@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [C03D, D01A, R05C, A03F, C01C, R01A, A10A, N06A, R03A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cellulitis and abscess of neck@, @Other pulmonary insufficiency, not elsewhere classified@, @Stridor@, @Congestive heart failure, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Mitral valve disorders@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Thrombocytopenia, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anemia, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [D10A, B03B, J01C, N01A, R03A, A07A, A12A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #14093:
+First visit
+Diagnoses: [@Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Subendocardial infarction, initial episode of care@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Other primary cardiomyopathies@, @Atrial fibrillation@, @Mitral valve disorders@, @Diseases of tricuspid valve@, @Unspecified analgesic and antipyretic causing adverse effects in therapeutic use@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Barrett's esophagus@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Transfusion of packed cells@]
+Medications: [C01A, C08C, C09A, N05C, C10A, A12B, C07A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other malignant lymphomas, lymph nodes of multiple sites@, @Acute posthemorrhagic anemia@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Chronic kidney disease, unspecified@, @Hydronephrosis@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Other specified forms of chronic ischemic heart disease@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Subendocardial infarction, subsequent episode of care@]
+Procedures: [@Transfusion of packed cells@, @Endoscopic control of gastric or duodenal bleeding@]
+Medications: [N05C, C10A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Streptococcal septicemia@, @Septic shock@, @Cholangitis@, @Acute kidney failure with lesion of tubular necrosis@, @Acute and subacute bacterial endocarditis@, @Other malignant lymphomas, unspecified site, extranodal and solid organ sites@, @Chronic systolic heart failure@, @Other primary cardiomyopathies@, @Calculus of bile duct without mention of cholecystitis, with obstruction@, @Hematemesis@, @Severe sepsis@, @Chronic kidney disease, Stage III (moderate)@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Endoscopic insertion of stent (tube) into bile duct@, @Venous catheterization, not elsewhere classified@]
+Medications: [G04C, C03D, C01A, C08C, B02B, J01C, C01C, J01M, N01A, N06A, R03A, A07A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A10B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A10B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A10B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A10B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #7654:**
+This patient experienced a severe cardiac event, characterized by an acute myocardial infarction and subsequent cardiogenic shock. The patient also suffers from congestive heart failure and atrial fibrillation, indicating significant cardiovascular compromise. Treatment involved multiple cardiac interventions, including angioplasty and stent placement, alongside medications for heart rhythm control, blood pressure management, and cholesterol reduction. Given the cardiovascular focus, the introduction of A10B (an antidiabetic medication) may not be directly relevant unless diabetes is a concern.
+
+**Patient #11932:**
+Initially, this patient presented with severe infections leading to septicemia and septic shock, complicated by acute kidney failure and liver cirrhosis. The patient also has a history of uncontrolled type II diabetes and congestive heart failure. Treatment included antibiotics, fluid management, and medications for heart failure and diabetes. In subsequent visits, the patient continued to struggle with infections and cardiovascular issues, with additional complications like pulmonary insufficiency and hypertension. The presence of diabetes suggests that A10B could be beneficial in managing glycemic control.
+
+**Patient #14093:**
+This patient has a complex medical history involving cardiovascular issues, such as atrial fibrillation and heart failure, alongside gastrointestinal bleeding and chronic kidney disease. The patient also has a history of lymphoma and other chronic conditions. Across multiple visits, the patient experienced severe infections, including septicemia and endocarditis, and required interventions for bleeding and bile duct obstruction. The ongoing management of heart failure and hypertension is evident, but diabetes is not a noted concern, making A10B less immediately relevant.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #11932** is the most suitable candidate for receiving A10B. This decision is based on the presence of uncontrolled type II diabetes, which directly aligns with the therapeutic use of A10B. Managing diabetes effectively could potentially improve the patient's overall health status and reduce complications associated with their other conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #11932:
+
+First visit:
+Original diagnoses: [@Other septicemia due to gram-negative organisms@, @Acute kidney failure, unspecified@, @Septic shock@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Mitral valve disorders@, @Cirrhosis of liver without mention of alcohol@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Acidosis@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Severe sepsis@, @Candidiasis of other urogenital sites@]
+New diagnoses: [@Other septicemia due to gram-negative organisms@, @Acute kidney failure, unspecified@, @Septic shock@, @Congestive heart failure, unspecified@, @Thrombocytopenia, unspecified@, @Mitral valve disorders@, @Cirrhosis of liver without mention of alcohol@, @Diabetes mellitus without mention of complication, type II or unspecified type, controlled@, @Acidosis@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Severe sepsis@, @Candidiasis of other urogenital sites@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Original medications: [C03D, D01A, R05C, A03F, C01C, R01A, A10A, N06A, R03A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A10B, C03D, D01A, R05C, A03F, C01C, R01A, N06A, R03A, A12A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Cellulitis and abscess of neck@, @Other pulmonary insufficiency, not elsewhere classified@, @Stridor@, @Congestive heart failure, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Mitral valve disorders@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Thrombocytopenia, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anemia, unspecified@]
+New diagnoses: [@Cellulitis and abscess of neck@, @Other pulmonary insufficiency, not elsewhere classified@, @Stridor@, @Congestive heart failure, unspecified@, @Cirrhosis of liver without mention of alcohol@, @Mitral valve disorders@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Thrombocytopenia, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anemia, unspecified@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Original medications: [D10A, B03B, J01C, N01A, R03A, A07A, A12A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [A10B, D10A, B03B, J01C, N01A, R03A, A07A, A12A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+---

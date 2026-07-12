@@ -1,0 +1,137 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C07A.
+- We also have a list of medical variables possibly associated with C07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Dissection of aorta, thoracic@, @Dissection of aorta, thoracoabdominal@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage I through stage IV, or unspecified@, @Acute combined systolic and diastolic heart failure@, @Abdominal aneurysm, ruptured@, @Cellulitis and abscess of toe, unspecified@, @Acute myocardial infarction of inferoposterior wall, initial episode of care@, @Thoracoabdominal aneurysm, without mention of rupture@, @Contusion of face, scalp, and neck except eye(s)@, @Dissection of coronary artery@].
+Procedures: [@Continuous intra-arterial blood gas monitoring@, @Nonoperative removal of heart assist system@, @(Aorto)coronary bypass of four or more coronary arteries@, @Aorta-iliac-femoral bypass@, @Endovascular implantation of other graft in abdominal aorta@, @Other repair of vessel@, @Mediastinoscopy@, @Delayed closure of granulating abdominal wound@, @Repair of blood vessel with synthetic patch graft@, @Other repair of aneurysm@].
+Medications: [C10A, C01D, A01A, C09X, P02B, M01C, V04C, C02D, C03C, C09A, N07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #15865:
+First visit
+Diagnoses: [@Congenital hydrocephalus@, @27-28 completed weeks of gestation@, @Routine or ritual circumcision@, @Observation for suspected infectious condition@]
+Procedures: [@Ventriculopuncture through previously implanted catheter@, @Circumcision@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D06A, A07A]
+Second visit
+Diagnoses: [@Twin birth, mate liveborn, born in hospital, delivered by cesarean section@, @Respiratory distress syndrome in newborn@, @Septicemia [sepsis] of newborn@, @Neonatal jaundice associated with preterm delivery@, @Obstructive hydrocephalus@, @Intraventricular hemorrhage unspecified grade@, @Interstitial emphysema and related conditions@, @Other preterm infants, 1,000-1,249 grams@, @27-28 completed weeks of gestation@, @Patent ductus arteriosus@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@]
+Procedures: [@Ventricular shunt to structure in head and neck@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Non-invasive mechanical ventilation@, @Insertion of intercostal catheter for drainage@, @Venous catheterization, not elsewhere classified@, @Other phototherapy@, @Spinal tap@, @Transfusion of packed cells@]
+Medications: [J04A, S01E, D06A, J01C, A07A, C03C, N02A, A12B, N02B, A12C, A06A]
+
+Patient #16676:
+First visit
+Diagnoses: [@Cardiac arrest@, @Accidental fall on or from other stairs or steps@, @Traumatic hemothorax without mention of open wound into thorax@, @Closed fracture of six ribs@, @Closed fracture of seventh cervical vertebra@, @Closed fracture of dorsal [thoracic] vertebra without mention of spinal cord injury@, @Alcohol abuse, unspecified@, @Acute and subacute necrosis of liver@, @Acquired coagulation factor deficiency@, @Unspecified essential hypertension@, @Unspecified osteomyelitis, other specified sites@]
+Procedures: [@Pericardiotomy@, @Exploratory laparotomy@, @Open chest cardiac massage@, @Insertion of intercostal catheter for drainage@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Transfusion of packed cells@, @Arterial catheterization@]
+Medications: [N01A, A12A, B05C, A01A, A02B]
+Second visit
+Diagnoses: [@Hepatic encephalopathy@, @Alcoholic cirrhosis of liver@, @Acute and subacute bacterial endocarditis@, @Other and unspecified alcohol dependence, unspecified@, @Hyperosmolality and/or hypernatremia@, @Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@, @Acquired coagulation factor deficiency@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@, @Unspecified osteomyelitis, other specified sites@, @Other and unspecified diseases of the oral soft tissues@, @Candidiasis of other urogenital sites@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D01A, B02B, J01C, N05A, N02A, A12B, B05C, A01A, A12C, A06A, A02B]
+
+Patient #17336:
+First visit
+Diagnoses: [@Pulmonary collapse@, @Other postoperative infection@, @Cellulitis and abscess of leg, except foot@, @Late effect of fracture of lower extremities@, @Late effects of motor vehicle accident@]
+Procedures: [@Graft of muscle or fascia@, @Other skin graft to other sites@, @Other repair of abdominal wall@, @Removal of implanted devices from bone, other bones@, @Local excision of lesion or tissue of bone, femur@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Application of pressure dressing@]
+Medications: [A07E, D04A, J01C, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Closed fracture of shaft of femur@, @Closed fracture of lumbar vertebra without mention of spinal cord injury@, @Motor vehicle traffic accident due to loss of control, without collision on the highway, injuring driver of motor vehicle other than motorcycle@]
+Procedures: [@Open reduction of fracture with internal fixation, femur@, @Open reduction of fracture with internal fixation, radius and ulna@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Debridement of open fracture site, radius and ulna@, @Other myectomy@, @Bone graft, radius and ulna@, @Tendon transfer or transplantation@, @Colostomy, not otherwise specified@, @Other local excision or destruction of vulva and perineum@, @Application of external fixator device, radius and ulna@, @Other skin graft to other sites@, @Injection or infusion of other therapeutic or prophylactic substance@, @Rigid proctosigmoidoscopy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R05D, C02A, N07B, D10A, S01E, D06A, B02B, D04A, J01C, N05B, N01A, A10A, R03A, A07A, A12A, N02A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #15865:**
+- **First Visit:** This newborn patient, born prematurely at 27-28 weeks, faced congenital hydrocephalus and underwent ventriculopuncture. The infant also had routine procedures like circumcision and received nutritional support. The focus was on managing congenital conditions and monitoring for infections.
+- **Second Visit:** The patient experienced significant complications associated with prematurity, including respiratory distress, sepsis, and intraventricular hemorrhage. Treatments included mechanical ventilation and shunting for hydrocephalus. The infant also had a patent ductus arteriosus and required multiple interventions to stabilize various critical conditions.
+
+**Patient #16676:**
+- **First Visit:** This patient suffered a traumatic event resulting in cardiac arrest and multiple fractures, including ribs and vertebrae. The patient had a history of alcohol abuse and liver issues, which complicated recovery. Essential hypertension was noted, but the primary focus was on acute trauma management and stabilization.
+- **Second Visit:** The patient's condition progressed to include hepatic encephalopathy and alcoholic cirrhosis, alongside bacterial endocarditis and heart failure. Acute kidney failure and coagulation issues were also present. The focus was on managing chronic liver disease complications and heart failure, with hypertension being a relevant concern.
+
+**Patient #17336:**
+- **First Visit:** This patient dealt with complications from a previous motor vehicle accident, including infections and cellulitis. Postoperative care involved skin grafts and removal of bone implants. The focus was on managing late effects of trauma and infections.
+- **Second Visit:** The patient experienced new fractures from another motor vehicle accident, requiring surgical fixation and extensive orthopedic procedures. The focus was on addressing acute trauma and ensuring proper healing of fractures.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: #16676**
+
+**Reasoning:** Patient #16676 is the most plausible candidate for receiving C07A, which is typically prescribed for hypertension and heart-related conditions. This patient has a history of essential hypertension and heart failure, making them a suitable candidate for C07A to help manage these conditions alongside their chronic liver disease and other complications.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #16676:
+
+**First visit:**
+- Original diagnoses: [@Cardiac arrest@, @Accidental fall on or from other stairs or steps@, @Traumatic hemothorax without mention of open wound into thorax@, @Closed fracture of six ribs@, @Closed fracture of seventh cervical vertebra@, @Closed fracture of dorsal [thoracic] vertebra without mention of spinal cord injury@, @Alcohol abuse, unspecified@, @Acute and subacute necrosis of liver@, @Acquired coagulation factor deficiency@, @Unspecified essential hypertension@, @Unspecified osteomyelitis, other specified sites@]
+- New diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage I through stage IV, or unspecified@]
+- Original procedures: [@Pericardiotomy@, @Exploratory laparotomy@, @Open chest cardiac massage@, @Insertion of intercostal catheter for drainage@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Transfusion of packed cells@, @Arterial catheterization@]
+- New procedures: [@Continuous intra-arterial blood gas monitoring@]
+- Original medications: [N01A, A12A, B05C, A01A, A02B]
+- New medications: [C07A, C09A]
+
+**Second visit:**
+- Original diagnoses: [@Hepatic encephalopathy@, @Alcoholic cirrhosis of liver@, @Acute and subacute bacterial endocarditis@, @Other and unspecified alcohol dependence, unspecified@, @Hyperosmolality and/or hypernatremia@, @Congestive heart failure, unspecified@, @Acute kidney failure, unspecified@, @Acquired coagulation factor deficiency@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@, @Unspecified osteomyelitis, other specified sites@, @Other and unspecified diseases of the oral soft tissues@, @Candidiasis of other urogenital sites@]
+- New diagnoses: [@Acute combined systolic and diastolic heart failure@]
+- Original procedures: [@Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+- New procedures: [@Aorta-iliac-femoral bypass@]
+- Original medications: [D01A, B02B, J01C, N05A, N02A, A12B, B05C, A01A, A12C, A06A, A02B]
+- New medications: [C07A, C03C]
+
+---

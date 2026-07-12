@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01A.
+- We also have a list of medical variables possibly associated with J01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Gastroesophageal laceration-hemorrhage syndrome@, @Penicillins causing adverse effects in therapeutic use@, @Other septicemia due to gram-negative organisms@, @Other sequelae of chronic liver disease@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Severe sepsis@, @Thyrotoxicosis without mention of goiter or other cause, and without mention of thyrotoxic crisis or storm@, @Other specified gastritis, without mention of hemorrhage@, @Pulmonary insufficiency following trauma and surgery@, @Septicemia due to escherichia coli [E. coli]@].
+Procedures: [@Other bile duct anastomosis@, @Phlebography of other Intra-Abdominal veins using contrast material@, @Cord blood stem cell transplant@, @Incision of vessel, abdominal veins@, @Excision of other bile duct@, @Other transplant of liver@, @Lobectomy of liver@, @Intra-abdominal venous shunt@, @Anastomosis of hepatic duct to gastrointestinal tract@, @Temporary tracheostomy@].
+Medications: [J01D, A07A, J01X, M03A, B05C, J05A, J02A, P01A, D01A, H01C, A01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10367532:
+First visit
+Diagnoses: [@Urinary complications, not elsewhere classified@, @Multiple sclerosis@, @Unspecified pleural effusion@, @Other iatrogenic hypotension@, @Oliguria and anuria@, @Other abnormal glucose@, @Atrial fibrillation@, @Anemia, unspecified@, @Unspecified pruritic disorder@, @Personal history of malignant neoplasm of breast@, @Personal history of irradiation, presenting hazards to health@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Open and other replacement of aortic valve@, @Reopening of recent thoracotomy site@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous intra-arterial blood gas monitoring@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of coagulation factors@, @Transfusion of other serum@, @Thoracentesis@]
+Medications: [L02B, N04B, N07A, C03A, C01C, A03F, M01A, N05C, C01D, N01A, C08C, C01E, D04A, C01B, N05B, A12B, C03C, C10A, A04A, N06A, A10A, A07A, C07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10616382:
+First visit
+Diagnoses: [@Personal history of nicotine dependence@, @Essential (primary) hypertension@, @Unspecified asthma, uncomplicated@, @Unspecified osteoarthritis, unspecified site@, @Hyperlipidemia, unspecified@, @Encounter for immunization@]
+Procedures: [@Excision of Face Subcutaneous Tissue and Fascia, Open Approach@, @Transfer Left Neck Subcutaneous Tissue and Fascia with Skin, Subcutaneous Tissue and Fascia, Open Approach@, @Resection of Left Neck Lymphatic, Open Approach@, @Resection of Left Parotid Gland, Open Approach@, @Excision of Facial Nerve, Open Approach@, @Excision of Upper Lip, Open Approach@, @Replacement of Face Subcutaneous Tissue and Fascia with Autologous Tissue Substitute, Open Approach@, @Excision of Left Lower Arm Subcutaneous Tissue and Fascia, Open Approach@, @Transfer Left Lower Arm Subcutaneous Tissue and Fascia with Skin, Subcutaneous Tissue and Fascia, Open Approach@, @Supplement of Face Subcutaneous Tissue and Fascia with Autologous Tissue Substitute, Percutaneous Approach@, @Replacement of Left Lower Arm Skin with Autologous Tissue Substitute, Partial Thickness, External Approach@, @Excision of Nasal Mucosa and Soft Tissue, Open Approach@, @Excision of Left Upper Leg Skin, External Approach@]
+Medications: [A10A, A12A, A01A, A02B, A06A]
+Second visit
+Diagnoses: [@Essential (primary) hypertension@, @Personal history of nicotine dependence@]
+Procedures: [@Fusion of 2 or more Cervical Vertebral Joints with Interbody Fusion Device, Anterior Approach, Anterior Column, Open Approach@, @Excision of Cervical Vertebral Disc, Open Approach@]
+Medications: [M03B, N03A, A12B, A04A, J01D, A01A, A02B, N02B, A06A]
+
+Patient #10007795:
+First visit
+Diagnoses: [@Acute pancreatitis@, @Cyst and pseudocyst of pancreas@, @Other specified diseases of pancreas@, @Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anemia, unspecified@, @Personal history of malignant neoplasm of breast@, @Acquired absence of breast and nipple@, @Personal history of antineoplastic chemotherapy@, @Alcohol abuse, unspecified@]
+Procedures: [@Other excision or destruction of lesion or tissue of pancreas or pancreatic duct@, @Drainage of pancreatic cyst by catheter@, @Enteral infusion of concentrated nutritional substances@, @Central venous catheter placement with guidance@]
+Medications: [L02B, J02A, N07B, N03A, C10A, N06A, A07A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Cyst and pseudocyst of pancreas@, @Colostomy status@, @Loss of weight@, @Constipation, unspecified@, @Unspecified essential hypertension@, @Personal history of other diseases of digestive system@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anemia of other chronic disease@, @Personal history of malignant neoplasm of breast@, @Pure hypercholesterolemia@, @Body Mass Index between 19-24, adult@, @Tobacco use disorder@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@]
+Medications: [L02B, J02A, A09A, C02D, N03A, H04A, C10A, N06A, A10A, A02A, A12A, N02A, B05C, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Cyst and pseudocyst of pancreas@, @Acute pancreatitis@, @Pneumonia, organism unspecified@, @Acute edema of lung, unspecified@, @Pulmonary collapse@, @Other and unspecified coagulation defects@, @Chronic pancreatitis@, @Acute alcoholic hepatitis@, @Other and unspecified alcohol dependence, in remission@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Long-term (current) use of insulin@, @Depressive disorder, not elsewhere classified@, @Anemia of other chronic disease@, @Personal history of malignant neoplasm of breast@, @Solitary pulmonary nodule@, @Diverticulosis of colon (without mention of hemorrhage)@, @Colostomy status@, @Dermatitis due to drugs and medicines taken internally@, @Accidents occurring in residential institution@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Other operations on intestines@, @Other endoscopy of small intestine@, @Diagnostic ultrasound of digestive system@, @Percutaneous abdominal drainage@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [L02B, J02A, D01A, N07B, R05D, R01A, J01C, J01M, D04A, R03A, N03A, N05B, H04A, C03C, N06A, A07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10367532:**
+  This patient has a complex medical history, including multiple sclerosis and atrial fibrillation, with a history of breast cancer and irradiation. They have undergone significant cardiac procedures, including aortic valve replacement and thoracotomy, and have received various transfusions. Their medication regimen is extensive, addressing cardiovascular, neurological, and metabolic conditions. The presence of atrial fibrillation and anemia suggests a potential risk for infections, which might justify the use of antibiotics like J01A.
+
+- **Patient #10616382:**
+  This patient's primary concerns are hypertension, asthma, and osteoarthritis, with a history of nicotine dependence. They have undergone numerous surgical procedures on the face and neck, possibly related to reconstructive or cosmetic surgery. Their medication list is relatively short, focusing on managing hypertension and providing nutritional supplements. The absence of significant infections or conditions that typically require antibiotics makes J01A less immediately relevant.
+
+- **Patient #10007795:**
+  This patient has a history of pancreatic issues, including acute and chronic pancreatitis, and secondary diabetes. They have a history of breast cancer and alcohol-related liver disease. Procedures have focused on managing pancreatic cysts and nutritional support. The third visit notes pneumonia and pulmonary complications, suggesting a potential need for antibiotics. Their medication regimen includes antifungals and other agents, indicating a complex management plan for their conditions.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #10007795** is the most plausible candidate for receiving J01A. The presence of pneumonia and pulmonary complications in their third visit suggests a potential bacterial infection that could benefit from antibiotic treatment. Their complex medical history, including pancreatic and liver issues, aligns with conditions that might require broad-spectrum antibiotics.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10007795:
+
+First visit:
+Original diagnoses: [@Acute pancreatitis@, @Cyst and pseudocyst of pancreas@, @Other specified diseases of pancreas@, @Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anemia, unspecified@, @Personal history of malignant neoplasm of breast@, @Acquired absence of breast and nipple@, @Personal history of antineoplastic chemotherapy@, @Alcohol abuse, unspecified@]
+New diagnoses: [@Acute pancreatitis@, @Cyst and pseudocyst of pancreas@, @Other specified diseases of pancreas@, @Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anemia, unspecified@, @Personal history of malignant neoplasm of breast@, @Acquired absence of breast and nipple@, @Personal history of antineoplastic chemotherapy@, @Alcohol abuse, unspecified@]
+Original procedures: [@Other excision or destruction of lesion or tissue of pancreas or pancreatic duct@, @Drainage of pancreatic cyst by catheter@, @Enteral infusion of concentrated nutritional substances@, @Central venous catheter placement with guidance@]
+New procedures: [@Other excision or destruction of lesion or tissue of pancreas or pancreatic duct@, @Drainage of pancreatic cyst by catheter@, @Enteral infusion of concentrated nutritional substances@, @Central venous catheter placement with guidance@]
+Original medications: [L02B, J02A, N07B, N03A, C10A, N06A, A07A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [J01A, L02B, J02A, N07B, N03A, C10A, N06A, A07A, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Second visit:
+Original diagnoses: [@Cyst and pseudocyst of pancreas@, @Colostomy status@, @Loss of weight@, @Constipation, unspecified@, @Unspecified essential hypertension@, @Personal history of other diseases of digestive system@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anemia of other chronic disease@, @Personal history of malignant neoplasm of breast@, @Pure hypercholesterolemia@, @Body Mass Index between 19-24, adult@, @Tobacco use disorder@]
+New diagnoses: [@Cyst and pseudocyst of pancreas@, @Colostomy status@, @Loss of weight@, @Constipation, unspecified@, @Unspecified essential hypertension@, @Personal history of other diseases of digestive system@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Anemia of other chronic disease@, @Personal history of malignant neoplasm of breast@, @Pure hypercholesterolemia@, @Body Mass Index between 19-24, adult@, @Tobacco use disorder@]
+Original procedures: [@Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Enteral infusion of concentrated nutritional substances@]
+Original medications: [L02B, J02A, A09A, C02D, N03A, H04A, C10A, N06A, A10A, A02A, A12A, N02A, B05C, A12C, B01A, A06A]
+New medications: [J01A, L02B, J02A, A09A, C02D, N03A, H04A, C10A, N06A, A10A, A02A, A12A, N02A, B05C, A12C, B01A, A06A]
+
+Third visit:
+Original diagnoses: [@Cyst and pseudocyst of pancreas@, @Acute pancreatitis@, @Pneumonia, organism unspecified@, @Acute edema of lung, unspecified@, @Pulmonary collapse@, @Other and unspecified coagulation defects@, @Chronic pancreatitis@, @Acute alcoholic hepatitis@, @Other and unspecified alcohol dependence, in remission@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Long-term (current) use of insulin@, @Depressive disorder, not elsewhere classified@, @Anemia of other chronic disease@, @Personal history of malignant neoplasm of breast@, @Solitary pulmonary nodule@, @Diverticulosis of colon (without mention of hemorrhage)@, @Colostomy status@, @Dermatitis due to drugs and medicines taken internally@, @Accidents occurring in residential institution@]
+New diagnoses: [@Cyst and pseudocyst of pancreas@, @Acute pancreatitis@, @Pneumonia, organism unspecified@, @Acute edema of lung, unspecified@, @Pulmonary collapse@, @Other and unspecified coagulation defects@, @Chronic pancreatitis@, @Acute alcoholic hepatitis@, @Other and unspecified alcohol dependence, in remission@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Long-term (current) use of insulin@, @Depressive disorder, not elsewhere classified@, @Anemia of other chronic disease@, @Personal history of malignant neoplasm of breast@, @Solitary pulmonary nodule@, @Diverticulosis of colon (without mention of hemorrhage)@, @Colostomy status@, @Dermatitis due to drugs and medicines taken internally@, @Accidents occurring in residential institution@]
+Original procedures: [@Parenteral infusion of concentrated nutritional substances@, @Other operations on intestines@, @Other endoscopy of small intestine@, @Diagnostic ultrasound of digestive system@, @Percutaneous abdominal drainage@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Parenteral infusion of concentrated nutritional substances@, @Other operations on intestines@, @Other endoscopy of small intestine@, @Diagnostic ultrasound of digestive system@, @Percutaneous abdominal drainage@, @Enteral infusion of concentrated nutritional substances@]
+Original medications: [L02B, J02A, D01A, N07B, R05D, R01A, J01C, J01M, D04A, R03A, N03A, N05B, H04A, C03C, N06A, A07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [J01A, L02B, J02A, D01A, N07B, R05D, R01A, J01C, J01M, D04A, R03A, N03A, N05B, H04A, C03C, N06A, A07A, A12A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+---

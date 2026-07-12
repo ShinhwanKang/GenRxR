@@ -1,0 +1,135 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (V04C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed V04C.
+- We also have a list of medical variables possibly associated with V04C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Adjustment disorder with mixed anxiety and depressed mood@, @Disorders of bursae and tendons in shoulder region, unspecified@, @Nausea alone@, @Incisional ventral hernia with obstruction@, @Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Peritoneal abscess@, @Fistula of intestine, excluding rectum and anus@, @Peritoneal adhesions (postoperative) (postinfection)@, @Other diseases of lung, not elsewhere classified@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@].
+Procedures: [@Retroperitoneal fistulogram@, @Debridement of nail, nail bed, or nail fold@, @Closure of fistula of small intestine, except duodenum@, @Other open incisional hernia repair with graft or prosthesis@, @Percutaneous aspiration of gallbladder@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@, @Cholecystectomy@, @Other lysis of peritoneal adhesions@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@].
+Medications: [N01B, A07D, M01A, D06A, C01E, D04A, A04A, J01C, C02D, J01D, N05A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #1442:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Mitral valve disorders@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Old myocardial infarction@, @Kyphosis (acquired) (postural)@, @Anemia, unspecified@, @Osteoporosis, unspecified@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @(Aorto)coronary bypass of one coronary artery@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Intraoperative cardiac pacemaker@]
+Medications: [C09C, N07A, C02D, J01D, C01C, N01A, A10A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #7059:
+First visit
+Diagnoses: [@Subarachnoid hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Acute respiratory failure@, @Other convulsions@, @Atrial fibrillation@, @Pneumonia, organism unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Fall from other slipping, tripping, or stumbling@]
+Procedures: [@Temporary tracheostomy@, @Other craniotomy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [G04B, C02A, C01E, D01A, B03B, B02B, J01C, C02D, N03A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Other convulsions@, @Chronic hepatitis C without mention of hepatic coma@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Accidental fall from wheelchair@, @Tracheostomy status@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Replacement of tracheostomy tube@]
+Medications: [C02D, N03A, A12B, C07A, N02B, A02B]
+Third visit
+Diagnoses: [@Subdural hemorrhage@, @Acute respiratory failure@, @Pneumonia due to escherichia coli [E. coli]@, @Unspecified protein-calorie malnutrition@, @Atrial fibrillation@, @Other convulsions@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@]
+Procedures: [@Other incision of brain@, @Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@]
+Medications: [C02A, C05A, B02B, J01C, C02D, N03A, N01A, A10A, A07A, A12A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+
+Patient #14701:
+First visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Hemorrhage of gastrointestinal tract, unspecified@, @Candidal esophagitis@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Background diabetic retinopathy@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@, @Major depressive affective disorder, single episode, unspecified@, @Polyneuropathy in diabetes@, @Peripheral autonomic neuropathy in disorders classified elsewhere@, @Unspecified essential hypertension@, @Other esophagitis@, @Pure hypercholesterolemia@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [D01A, A03F, A02A, N05A, N03A, C09A, C01C, N05B, A10A, N06A, N05C, C10A, A12A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing V04C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving V04C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received V04C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [V04C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #1442:**
+This patient presents with a complex cardiovascular profile, including congestive heart failure, coronary artery disease, and a history of myocardial infarction. They also have type II diabetes and unspecified anemia, which complicates their overall health status. The patient has undergone significant cardiac procedures, such as coronary artery bypass grafting and pacemaker insertion, indicating advanced heart disease management. The medication regimen includes antihypertensives, antidiabetics, and lipid-lowering agents, reflecting a comprehensive approach to managing cardiovascular risk factors. The presence of osteoporosis and kyphosis adds a musculoskeletal dimension to their health profile.
+
+**Patient #7059:**
+The primary concerns for this patient revolve around neurological and respiratory issues. They have experienced subarachnoid and subdural hemorrhages, acute respiratory failure, and convulsions, necessitating interventions like tracheostomy and mechanical ventilation. The patient also has type II diabetes and hypertension, which are managed alongside their acute conditions. Over multiple visits, the patient has shown a pattern of recurrent neurological issues and respiratory complications, with a history of falls and depressive disorder. The medication list includes antiepileptics, antihypertensives, and antibiotics, indicating a need for broad-spectrum management of their complex clinical picture.
+
+**Patient #14701:**
+This patient is primarily dealing with severe diabetes-related complications, including ketoacidosis, renal and ophthalmic manifestations, and neuropathy. They also have gastrointestinal issues, such as candidal esophagitis and gastritis, alongside a history of breast cancer. The presence of major depressive disorder adds a psychological component to their health challenges. The treatment plan involves managing diabetes aggressively with insulin and addressing hypertension and hypercholesterolemia. The patient's history of esophagogastroduodenoscopy suggests ongoing monitoring of gastrointestinal health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #7059** is the most suitable candidate for receiving V04C. This decision is based on their complex clinical picture involving neurological and respiratory conditions, which align with the potential associations of V04C, such as adjustment disorders and other lung diseases. The recurrent nature of their neurological issues and the presence of depressive disorder suggest that V04C could be beneficial in managing these aspects.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #7059:
+
+First visit:
+Original diagnoses: [@Subarachnoid hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Acute respiratory failure@, @Other convulsions@, @Atrial fibrillation@, @Pneumonia, organism unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Fall from other slipping, tripping, or stumbling@]
+New diagnoses: [@Adjustment disorder with mixed anxiety and depressed mood@, @Other diseases of lung, not elsewhere classified@]
+Original procedures: [@Temporary tracheostomy@, @Other craniotomy@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Parenteral infusion of concentrated nutritional substances@]
+Original medications: [G04B, C02A, C01E, D01A, B03B, B02B, J01C, C02D, N03A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [V04C, N05A]
+
+Second visit:
+Original diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Other convulsions@, @Chronic hepatitis C without mention of hepatic coma@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Accidental fall from wheelchair@, @Tracheostomy status@, @Depressive disorder, not elsewhere classified@]
+New diagnoses: [@Nausea alone@]
+Original procedures: [@Replacement of tracheostomy tube@]
+New procedures: []
+Original medications: [C02D, N03A, A12B, C07A, N02B, A02B]
+New medications: [V04C]
+
+Third visit:
+Original diagnoses: [@Subdural hemorrhage@, @Acute respiratory failure@, @Pneumonia due to escherichia coli [E. coli]@, @Unspecified protein-calorie malnutrition@, @Atrial fibrillation@, @Other convulsions@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@]
+New diagnoses: [@Peritoneal adhesions (postoperative) (postinfection)@]
+Original procedures: [@Other incision of brain@, @Temporary tracheostomy@, @Percutaneous [endoscopic] gastrostomy [PEG]@]
+New procedures: [@Transfusion of packed cells@]
+Original medications: [C02A, C05A, B02B, J01C, C02D, N03A, N01A, A10A, A07A, A12A, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [V04C]
+---

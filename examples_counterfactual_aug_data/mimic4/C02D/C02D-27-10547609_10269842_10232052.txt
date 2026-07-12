@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C02D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C02D.
+- We also have a list of medical variables possibly associated with C02D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility@, @Neurologic neglect syndrome@, @Cerebral infarction due to embolism of right middle cerebral artery@, @Other nontraumatic intracerebral hemorrhage@, @Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Compression of brain@, @Traumatic subarachnoid hemorrhage with loss of consciousness of unspecified duration, initial encounter@, @Intracerebral hemorrhage@, @Occlusion and stenosis of right carotid artery@, @Cerebral infarction due to embolism of left middle cerebral artery@].
+Procedures: [@Excision of lesion or tissue of cerebral meninges@, @Restriction of Left Internal Carotid Artery with Intraluminal Device, Percutaneous Approach@, @Extirpation of Matter from Right Internal Carotid Artery, Open Approach@, @Supplement Right Internal Carotid Artery with Nonautologous Tissue Substitute, Open Approach@, @Other incision of brain@, @Extirpation of Matter from Right External Carotid Artery, Open Approach@, @Occlusion of Intracranial Artery with Intraluminal Device, Percutaneous Approach@, @Excision of Cerebellum, Open Approach@, @Control Bleeding in Retroperitoneum, Open Approach@, @Insertion of Implantable Heart Assist System into Heart, Open Approach@].
+Medications: [C03X, C02A, C01D, M03A, C03B, N07A, A12C, C08C, N01A, C07A, A10A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10547609:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Malignant neoplasm of upper lobe, bronchus or lung@, @Urinary tract infection, site not specified@, @Chronic airway obstruction, not elsewhere classified@, @Esophagitis, unspecified@, @Leukocytosis, unspecified@, @Unspecified psychosis@, @Hematuria, unspecified@, @Diaphragmatic hernia without mention of obstruction or gangrene@, @Unspecified essential hypertension@, @Vascular dementia, uncomplicated@, @Cerebral atherosclerosis@, @Radiological procedure and radiotherapy as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Unspecified cataract@, @Unspecified hearing loss@, @Macular degeneration (senile), unspecified@, @Personal history of colonic polyps@, @Other postprocedural status@, @Personal history of malignant neoplasm of prostate@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@, @Other irrigation of (naso-)gastric tube@]
+Medications: [C08D, B03A, G04B, G04C, R05C, R01A, J01M, C09A, C01B, R03A, A02B, B05C, A12C, N02B, A06A]
+Second visit
+Diagnoses: [@Abnormality of gait@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Urinary incontinence, unspecified@, @Personal history of malignant neoplasm of prostate@, @Unspecified essential hypertension@, @Chronic airway obstruction, not elsewhere classified@]
+Procedures: [@Spinal tap@, @Other puncture of vein@, @Functional evaluation@]
+Medications: [G04B, C09A]
+
+Patient #10269842:
+First visit
+Diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Atrial fibrillation@, @Polymyalgia rheumatica@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Other constipation@, @Anemia, unspecified@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Total knee replacement@]
+Medications: [H03A, D04A, C01B, N03A, C03C, A04A, J01D, A02A, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Polymyalgia rheumatica@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Hypoxemia@]
+Procedures: [@Partial shoulder replacement@]
+Medications: [G03C, A03A, N05C, H03A, C01B, N05A, N03A, C10A, A04A, J01D, A02A, C07A, A12A, A02B, N02A, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, pelvic region and thigh@, @Atrial fibrillation@, @Polymyalgia rheumatica@, @Unspecified essential hypertension@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Other constipation@, @Osteoporosis, unspecified@, @Knee joint replacement@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Total hip replacement@, @Hip bearing surface, ceramic-on-polyethylene@]
+Medications: [A03A, B03B, H03A, C01B, C10A, A04A, J01D, A02A, A12A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+
+Patient #10232052:
+First visit
+Diagnoses: [@Body mass index [BMI] 40.0-44.9, adult@, @Unspecified asthma, uncomplicated@, @Bipolar disorder, unspecified@, @Obesity, unspecified@, @Nicotine dependence, cigarettes, uncomplicated@, @Anxiety disorder, unspecified@, @Patient's noncompliance with other medical treatment and regimen@, @Elevated white blood cell count, unspecified@]
+Procedures: [@Drainage of Spinal Canal with Drainage Device, Percutaneous Approach@]
+Medications: [A02B, A12C, B01A]
+Second visit
+Diagnoses: [@Body mass index [BMI] 40.0-44.9, adult@, @Nicotine dependence, cigarettes, uncomplicated@, @Contact with and (suspected) exposure to other viral communicable diseases@, @Unspecified asthma, uncomplicated@, @Obesity, unspecified@, @Gastro-esophageal reflux disease without esophagitis@]
+Procedures: [@Drainage of Lumbar Spinal Cord with Drainage Device, Percutaneous Approach@, @Inspection of Nasal Mucosa and Soft Tissue, Via Natural or Artificial Opening Endoscopic@]
+Medications: [A12A, N02A]
+Third visit
+Diagnoses: [@Body mass index [BMI] 40.0-44.9, adult@, @Unspecified asthma, uncomplicated@, @Bipolar disorder, unspecified@, @Nicotine dependence, cigarettes, uncomplicated@, @Obesity, unspecified@, @Elevated white blood cell count, unspecified@]
+Procedures: [@Resection of Left Ethmoid Sinus, Percutaneous Endoscopic Approach@, @Supplement Dura Mater with Autologous Tissue Substitute, Percutaneous Endoscopic Approach@, @Excision of Nasal Turbinate, Percutaneous Endoscopic Approach@, @Excision of Abdomen Subcutaneous Tissue and Fascia, Percutaneous Approach@, @Drainage of Left Frontal Sinus, Percutaneous Endoscopic Approach@, @Drainage of Lower Back with Drainage Device, Percutaneous Approach@]
+Medications: [R01A, D07A, A07E, C01B, N03A, J01D, A02A, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C02D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C02D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C02D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C02D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10547609:**
+During the first visit, this patient presented with a range of conditions including acute kidney failure, anemia, and a history of lung cancer. They also had chronic conditions like hypertension and chronic airway obstruction. Procedures involved endoscopy and transfusion, indicating gastrointestinal and hematological concerns. Medications included antihypertensives and treatments for respiratory and gastrointestinal issues. In the second visit, the focus shifted to urological issues, with benign prostatic hypertrophy and urinary incontinence being prominent. Hypertension and airway obstruction persisted, and treatments continued to address these chronic conditions.
+
+**Patient #10269842:**
+This patient has a history of cardiovascular issues, notably atrial fibrillation and hypertension, alongside musculoskeletal problems like osteoarthrosis. They have undergone joint replacements, reflecting significant orthopedic interventions. Medications include anticoagulants, antihypertensives, and lipid-lowering agents, addressing both cardiovascular and metabolic concerns. Across visits, consistent management of atrial fibrillation and polymyalgia rheumatica is evident, with ongoing use of anticoagulants and treatments for hyperlipidemia and hypothyroidism.
+
+**Patient #10232052:**
+This patient is characterized by obesity and related metabolic issues, such as asthma and nicotine dependence. Mental health conditions like bipolar disorder and anxiety are also present. Procedures have focused on drainage and endoscopic interventions, likely related to sinus and respiratory issues. Medications target gastrointestinal symptoms, pain management, and anticoagulation. Across visits, the focus remains on managing obesity, respiratory issues, and mental health, with consistent medication use.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10269842** is the most suitable candidate for receiving C02D. This patient has a history of cardiovascular conditions, including atrial fibrillation and hypertension, which are relevant to the potential benefits of C02D, a medication often used in managing blood pressure and related cardiovascular issues. The presence of hyperlipidemia and ongoing anticoagulant use further supports the potential benefit of C02D in this context.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10269842:
+
+First visit:
+Original diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Atrial fibrillation@, @Polymyalgia rheumatica@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Other constipation@, @Anemia, unspecified@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Occlusion and stenosis of right carotid artery@]
+Original procedures: [@Total knee replacement@]
+New procedures: [@Restriction of Left Internal Carotid Artery with Intraluminal Device, Percutaneous Approach@]
+Original medications: [H03A, D04A, C01B, N03A, C03C, A04A, J01D, A02A, A12A, A02B, N02A, A12C, N02B, B01A, A06A]
+New medications: [C02D, C03X]
+
+Second visit:
+Original diagnoses: [@Polymyalgia rheumatica@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Hypoxemia@]
+New diagnoses: [@Cerebral infarction due to embolism of right middle cerebral artery@]
+Original procedures: [@Partial shoulder replacement@]
+New procedures: [@Excision of lesion or tissue of cerebral meninges@]
+Original medications: [G03C, A03A, N05C, H03A, C01B, N05A, N03A, C10A, A04A, J01D, A02A, C07A, A12A, A02B, N02A, N02B, B01A, A06A]
+New medications: [C02D, C02A]
+
+Third visit:
+Original diagnoses: [@Osteoarthrosis, localized, not specified whether primary or secondary, pelvic region and thigh@, @Atrial fibrillation@, @Polymyalgia rheumatica@, @Unspecified essential hypertension@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Other constipation@, @Osteoporosis, unspecified@, @Knee joint replacement@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Compression of brain@]
+Original procedures: [@Total hip replacement@, @Hip bearing surface, ceramic-on-polyethylene@]
+New procedures: [@Occlusion of Intracranial Artery with Intraluminal Device, Percutaneous Approach@]
+Original medications: [A03A, B03B, H03A, C01B, C10A, A04A, J01D, A02A, A12A, A01A, A02B, N02A, A12C, N02B, B01A, A06A]
+New medications: [C02D, C01D]
+---

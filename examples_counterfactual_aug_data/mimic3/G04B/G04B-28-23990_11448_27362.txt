@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G04B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G04B.
+- We also have a list of medical variables possibly associated with G04B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Family history of stroke (cerebrovascular)@, @Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection@, @Closed fracture of mandible, unspecified site@, @Struck accidentally by falling object@, @Body Mass Index 45.0-49.9, adult@, @Accidental fall from commode@, @Alcohol-induced persisting amnestic disorder@, @Irradiation cystitis@, @Brachial neuritis or radiculitis NOS@, @Staphylococcal meningitis@].
+Procedures: [@Other bunionectomy@, @Other repair or plastic operations on bone, tarsals and metatarsals@, @Achillotenotomy@, @Suture of laceration of scrotum and tunica vaginalis@, @Total ureterectomy@, @Magnetic resonance imaging of chest and myocardium@, @Control of (postoperative) hemorrhage of bladder@, @Other excision, fusion and repair of toes@, @Repair of hammer toe@, @Monitoring of cardiac output by oxygen consumption technique@].
+Medications: [G03X, C03X, A16A, B02A, A03A, G04C, P01B, M03B, N04B, L01X, C03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #23990:
+First visit
+Diagnoses: [@Malignant neoplasm of ascending colon@, @Infection and inflammatory reaction due to other internal prosthetic device, implant, and graft@, @Acute kidney failure, unspecified@, @Unspecified septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Alcoholic cirrhosis of liver@, @Atrial fibrillation@, @Acidosis@, @Hepatic encephalopathy@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Ventral, unspecified, hernia without mention of obstruction or gangrene@, @Unspecified essential hypertension@, @Other iatrogenic hypotension@]
+Procedures: [@Open and other right hemicolectomy@, @Removal of foreign body from peritoneal cavity@, @Large-to-large intestinal anastomosis@, @Repair of other hernia of anterior abdominal wall@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization for renal dialysis@, @Other bronchoscopy@]
+Medications: [C03D, A03B, B02B, D04A, J01C, C02D, N03A, C01C, N01A, A10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumococcal septicemia [Streptococcus pneumoniae septicemia]@, @Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Acute respiratory failure@, @Severe sepsis@, @Septic shock@, @Acute kidney failure with lesion of tubular necrosis@, @Atrial fibrillation@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Atrial cardioversion@, @Enteral infusion of concentrated nutritional substances@, @Parenteral infusion of concentrated nutritional substances@, @Percutaneous abdominal drainage@, @Thoracentesis@]
+Medications: [S01E, A03B, B02B, J01C, C01C, R01A, N01A, A10A, N06A, N05C, R03A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11448:
+First visit
+Diagnoses: [@Personal history of malignant neoplasm of breast@]
+Procedures: [@Muscle flap graft to breast@]
+Medications: [J01D, N03A, N05B, N06A, A12A, B05C, A01A, N02B, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of other specified sites of female breast@, @Secondary and unspecified malignant neoplasm of lymph nodes of axilla and upper limb@, @Personal history of malignant neoplasm of breast@]
+Procedures: [@Unilateral extended simple mastectomy@, @Unilateral simple mastectomy@, @Insertion of breast tissue expander@]
+Medications: [A02A, J01D, N03A, N05B, N02A, A12B, A01A, N02B, A06A]
+
+Patient #27362:
+First visit
+Diagnoses: [@Complications of transplanted kidney@, @End stage renal disease@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Pneumonia, organism unspecified@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in unspecified place@, @Anemia in chronic kidney disease@]
+Procedures: [@Hemodialysis@]
+Medications: [C02A, D11A, C09C, V03A, C01D, A07E, A04A, C02D, N05A, N05B, J01M, N05C, C03C, N02A, C07A, B05C, N02B, A12C, A06A]
+Second visit
+Diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Complications of transplanted kidney@, @Other non-autoimmune hemolytic anemias@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Cardiomegaly@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Edema@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Accidents occurring in unspecified place@, @Other specified peripheral vascular diseases@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Hemodialysis@]
+Medications: [C02A, C09C, V03A, C01D, A07E, A04A, C01B, C02D, N05A, C09A, C03C, C07A, B05C, B01A]
+Third visit
+Diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Acute kidney failure, unspecified@, @End stage renal disease@, @Unspecified disease of pericardium@, @Kidney replaced by transplant@, @Anemia in chronic kidney disease@, @Headache@, @Depressive disorder, not elsewhere classified@, @Long-term (current) use of steroids@]
+Procedures: [@Closed [percutaneous] [needle] biopsy of kidney@, @Hemodialysis@, @Transfusion of packed cells@]
+Medications: [A11C, C02A, D11A, C09C, V03A, C08C, B03B, C01D, A07E, D04A, A04A, C01B, A02A, C02D, N05C, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G04B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G04B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G04B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G04B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #23990:**
+  - **First Visit:** This patient presents with a complex medical history, including a malignant tumor in the colon and severe liver disease due to alcohol use. They have experienced acute kidney failure and severe sepsis, leading to respiratory failure. The patient has undergone significant surgical interventions, including a right hemicolectomy and hernia repair, and requires mechanical ventilation. Their medication regimen includes treatments for hypertension, diabetes, and pain management.
+  - **Second Visit:** The patient's condition has worsened, with severe infections like pneumococcal septicemia and pneumonia. They continue to experience acute respiratory failure and septic shock, necessitating intensive care measures such as mechanical ventilation and nutritional support. The medication list reflects ongoing management of cardiovascular and respiratory conditions.
+
+- **Patient #11448:**
+  - **First Visit:** This patient has a history of breast cancer and has undergone reconstructive surgery using a muscle flap graft. Their medication regimen includes antibiotics, anticonvulsants, and mood stabilizers, suggesting management of potential infection risks and mental health.
+  - **Second Visit:** The cancer has recurred in the breast and spread to lymph nodes. Surgical interventions include mastectomy and tissue expander placement, indicating ongoing cancer treatment. The medication profile remains focused on managing pain and potential side effects of cancer treatment.
+
+- **Patient #27362:**
+  - **First Visit:** This patient suffers from end-stage renal disease and complications from a kidney transplant. They have hypertension-related kidney disease and anemia, requiring regular hemodialysis. The medication regimen supports cardiovascular health and addresses anemia.
+  - **Second Visit:** The patient continues to manage end-stage renal disease and transplant complications, with additional concerns like migraines and peripheral vascular disease. The treatment plan includes hemodialysis and medications for blood pressure and anemia.
+  - **Third Visit:** The patient's renal disease persists, with acute kidney failure and anemia. They also experience depressive symptoms and headaches, likely related to their chronic condition. The treatment continues with dialysis and medications for cardiovascular and mental health support.
+
+2. Selection of the Most Suitable Patient:
+
+Patient #27362 is the most plausible candidate for receiving G04B. This patient has a complex medical history involving end-stage renal disease and hypertension, which are conditions that could potentially benefit from medications in the G04B category, often used for urinary-related issues. The presence of chronic kidney disease and complications from a kidney transplant suggests that managing urinary symptoms could be beneficial.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #27362:
+First visit:
+Original diagnoses: [@Complications of transplanted kidney@, @End stage renal disease@, @Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Pneumonia, organism unspecified@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in unspecified place@, @Anemia in chronic kidney disease@]
+New diagnoses: [@Irradiation cystitis@]
+Original procedures: [@Hemodialysis@]
+New procedures: []
+Original medications: [C02A, D11A, C09C, V03A, C01D, A07E, A04A, C02D, N05A, N05B, J01M, N05C, C03C, N02A, C07A, B05C, N02B, A12C, A06A]
+New medications: [G04B]
+
+Second visit:
+Original diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Complications of transplanted kidney@, @Other non-autoimmune hemolytic anemias@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Cardiomegaly@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Edema@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Accidents occurring in unspecified place@, @Other specified peripheral vascular diseases@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+New diagnoses: [@Brachial neuritis or radiculitis NOS@]
+Original procedures: [@Hemodialysis@]
+New procedures: []
+Original medications: [C02A, C09C, V03A, C01D, A07E, A04A, C01B, C02D, N05A, C09A, C03C, C07A, B05C, B01A]
+New medications: [G04B]
+
+Third visit:
+Original diagnoses: [@Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage V or end stage renal disease@, @Acute kidney failure, unspecified@, @End stage renal disease@, @Unspecified disease of pericardium@, @Kidney replaced by transplant@, @Anemia in chronic kidney disease@, @Headache@, @Depressive disorder, not elsewhere classified@, @Long-term (current) use of steroids@]
+New diagnoses: [@Body Mass Index 45.0-49.9, adult@]
+Original procedures: [@Closed [percutaneous] [needle] biopsy of kidney@, @Hemodialysis@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [A11C, C02A, D11A, C09C, V03A, C08C, B03B, C01D, A07E, D04A, A04A, C01B, A02A, C02D, N05C, C03C, N02A, C07A, B05C, N02B, A12C, B01A, A06A]
+New medications: [G04B]
+---

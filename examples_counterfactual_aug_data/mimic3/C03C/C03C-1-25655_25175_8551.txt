@@ -1,0 +1,135 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03C.
+- We also have a list of medical variables possibly associated with C03C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Mitral stenosis with insufficiency@, @Rupture of chordae tendineae@, @Disorders of diaphragm@, @Acute glomerulonephritis with other specified pathological lesion in kidney@, @Other severe protein-calorie malnutrition@, @Other hyperalimentation@, @Other specified hypersensitivity angiitis@, @Other digestive system complications@, @Other bilateral bundle branch block@, @Psychophysical visual disturbances@].
+Procedures: [@Cardioplegia@, @Other operations on heart and pericardium@, @Open heart valvuloplasty of tricuspid valve without replacement@, @Endarterectomy, aorta@, @Trocar cholecystostomy@, @Total esophagectomy@, @Open and other replacement of tricuspid valve with tissue graft@, @Endarterectomy, abdominal arteries@, @Dermal regenerative graft@, @Other lobectomy of lung@].
+Medications: [C03B, A06A, C03X, P02B, M01C, C07A, C03D, N07A, B05C, A01A, A12B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #25655:
+First visit
+Diagnoses: [@Postmyocardial infarction syndrome@, @Paroxysmal ventricular tachycardia@, @Congestive heart failure, unspecified@, @Acute myocardial infarction of other anterior wall, subsequent episode of care@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Esophageal reflux@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+Medications: [N07B, C01E, N03A, C09A, N06A, N05C, C10A, C07A, A01A, N02B, B01A, A02B]
+Second visit
+Diagnoses: [@Poisoning by other opiates and related narcotics@, @Alcohol withdrawal@, @Alcohol abuse, continuous@, @Accidental poisoning by other opiates and related narcotics@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Esophageal reflux@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [A11D, C01E, B03B, C09A, N05B, N01A, N06A, N05C, C10A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #25175:
+First visit
+Diagnoses: [@Closed fracture of lumbar spine with spinal cord injury@, @Closed fracture of malar and maxillary bones@, @Closed fracture of T7-T12 level with unspecified spinal cord injury@, @Closed fracture of C1-C4 level with unspecified spinal cord injury@, @Traumatic pneumohemothorax without mention of open wound into thorax@, @Closed fracture of sternum@, @Closed fracture of other facial bones@, @Closed fracture of multiple ribs, unspecified@, @Injury to other intra-abdominal organs without mention of open wound into cavity, peritoneum@, @Pneumonia due to other gram-negative bacteria@, @Contusion of lung without mention of open wound into thorax@, @Bipolar disorder, unspecified@, @Other and unspecified coagulation defects@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Repair of vertebral fracture@, @Excision of bone for graft, other bones@, @Interruption of the vena cava@, @Open reduction of maxillary fracture@, @Insertion of synthetic implant in facial bone@, @Elevation of skull fracture fragments@, @Other repair and plastic operations on spinal cord structures@, @Fusion or refusion of 4-8 vertebrae@, @Closed [endoscopic] biopsy of bronchus@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Rigid proctosigmoidoscopy@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Transfusion of coagulation factors@, @Transfusion of other serum@, @Insertion of intercostal catheter for drainage@, @Insertion of endotracheal tube@]
+Medications: [D10A, C01E, A03F, B02B, D04A, J01C, J01D, N05A, N03A, R01A, N01A, N05C, R03A, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Intestinal infection due to Clostridium difficile@, @Universal ulcerative (chronic) colitis@, @Paraplegia@, @Late effect of spinal cord injury@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of immunoglobulin@]
+Medications: [A03F, D04A, N05A, N05B, R03A, A07A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #8551:
+First visit
+Diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, uncontrolled@, @Other convulsions@, @Chronic airway obstruction, not elsewhere classified@, @Urinary complications, not elsewhere classified@, @Retention of urine, unspecified@, @Unspecified protein-calorie malnutrition@, @Gastroparesis@, @Diabetes with other specified manifestations, type II or unspecified type, uncontrolled@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Peripheral vascular disease, unspecified@, @Unspecified sleep apnea@, @Below knee amputation status@]
+Procedures: [@Other enterostomy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [G04C, D04A, C01B, N05A, N03A, A10A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Other convulsions@, @Acute posthemorrhagic anemia@, @Esophageal hemorrhage@, @Polyneuropathy in diabetes@, @Gastroparesis@, @Long-term (current) use of insulin@, @Unspecified essential hypertension@, @Old myocardial infarction@, @Other and unspecified hyperlipidemia@, @Other esophagitis@, @Below knee amputation status@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [A11D, N07B, A03F, D04A, N05A, N03A, C01C, N05B, N01A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Other convulsions@, @Acidosis@, @Esophageal hemorrhage@, @Systemic inflammatory response syndrome due to noninfectious process with acute organ dysfunction@, @Unspecified essential hypertension@, @Below knee amputation status@, @Iron deficiency anemia, unspecified@, @Diabetes with ketoacidosis, type II or unspecified type, not stated as uncontrolled@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Gastroparesis@, @Polyneuropathy in diabetes@, @Peripheral vascular disease, unspecified@, @Other esophagitis@, @Attention to other artificial opening of digestive tract@]
+Procedures: [@Percutaneous (endoscopic) jejunostomy [PEJ]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Replacement of gastrostomy tube@]
+Medications: [D10A, A03F, D04A, N05A, N03A, C01C, N05B, A10A, N06A, A07A, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #25655:**
+This patient has a history of significant cardiac issues, including myocardial infarction, ventricular tachycardia, and congestive heart failure. They have undergone cardiac catheterization and coronary arteriography, indicating severe coronary artery disease. Their medication regimen includes treatments for hypertension, cholesterol, and heart conditions, alongside medications for mental health and pain management. In the second visit, substance abuse issues are evident, with diagnoses of opiate poisoning and alcohol abuse. The patient's cardiac history and current treatments suggest they are at risk for fluid retention, which could make them a candidate for diuretics like C03C.
+
+**Patient #25175:**
+This patient has experienced multiple traumatic injuries, including spinal fractures and pneumohemothorax, leading to complex surgical interventions like spinal fusion and tracheostomy. They also have a history of pneumonia and bipolar disorder. In the second visit, they are treated for a Clostridium difficile infection and chronic colitis, with paraplegia as a late effect of spinal injury. Their medication regimen includes antibiotics, anticoagulants, and psychiatric medications. The focus on trauma and infection management suggests less immediate relevance for C03C, which is typically used for cardiac-related fluid management.
+
+**Patient #8551:**
+This patient has uncontrolled diabetes with complications such as neuropathy and gastroparesis, alongside cardiovascular issues like hypertension and peripheral vascular disease. They have undergone nutritional support procedures and have a history of below-knee amputation. Subsequent visits reveal anemia, esophageal issues, and septicemia, with treatments including insulin and nutritional infusions. The presence of hypertension and cardiovascular disease indicates a potential benefit from C03C to manage fluid balance and blood pressure.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #25655** is the most suitable candidate for receiving C03C. Their history of congestive heart failure and hypertension suggests that managing fluid retention could be beneficial. The presence of coronary artery disease and previous myocardial infarctions further supports the potential use of a diuretic to alleviate cardiac workload.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #25655:
+
+First visit:
+Original diagnoses: [@Postmyocardial infarction syndrome@, @Paroxysmal ventricular tachycardia@, @Congestive heart failure, unspecified@, @Acute myocardial infarction of other anterior wall, subsequent episode of care@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Esophageal reflux@, @Percutaneous transluminal coronary angioplasty status@]
+New diagnoses: [@Other bilateral bundle branch block@]
+Original procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@]
+New procedures: [@Other operations on heart and pericardium@]
+Original medications: [N07B, C01E, N03A, C09A, N06A, N05C, C10A, C07A, A01A, N02B, B01A, A02B]
+New medications: [C03C, C03B]
+
+Second visit:
+Original diagnoses: [@Poisoning by other opiates and related narcotics@, @Alcohol withdrawal@, @Alcohol abuse, continuous@, @Accidental poisoning by other opiates and related narcotics@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Esophageal reflux@]
+New diagnoses: [@Other severe protein-calorie malnutrition@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+New procedures: [@Endarterectomy, aorta@]
+Original medications: [A11D, C01E, B03B, C09A, N05B, N01A, N06A, N05C, C10A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [C03C, C03X]
+---

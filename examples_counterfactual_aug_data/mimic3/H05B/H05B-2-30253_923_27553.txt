@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (H05B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed H05B.
+- We also have a list of medical variables possibly associated with H05B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@End stage renal disease@, @Other and unspecified disc disorder, cervical region@, @Closed fracture of patella@, @Encounter for antineoplastic immunotherapy@, @Other finger(s) amputation status@, @Primary hyperparathyroidism@, @Other psychotropic agents causing adverse effects in therapeutic use@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Accidental poisoning by central nervous system stimulants@, @Poisoning by other sedatives and hypnotics@].
+Procedures: [@Amputation and disarticulation of finger@, @Local excision of lesion or tissue of bone, unspecified site@, @Incision of pilonidal sinus or cyst@, @Replacement of other device for musculoskeletal immobilization@, @Cardiovascular and hematopoietic scan and radioisotope function study@, @Local excision of lesion or tissue of bone, radius and ulna@, @Biopsy of bone, tarsals and metatarsals@, @Removal of peritoneal drainage device@, @Removal of external immobilization device@, @Excision or destruction of lesion or tissue of scrotum@].
+Medications: [M01C, V03A, R01B, A11C, J02A, D06A, H03B, A04A, C08C, J04A, C02A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #30253:
+First visit
+Diagnoses: [@Intestinovesical fistula@, @Other suppurative peritonitis@, @Other postoperative infection@, @Severe sepsis@, @Septic shock@, @Acute kidney failure with lesion of tubular necrosis@, @Septicemia due to pseudomonas@, @Dehydration@, @Diverticulitis of colon (without mention of hemorrhage)@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Tachypnea@, @Laparoscopic surgical procedure converted to open procedure@, @Anemia, unspecified@, @Tobacco use disorder@]
+Procedures: [@Repair of fistula involving bladder and intestine@, @Open and other resection of transverse colon@, @Revision of anastomosis of large intestine@, @Temporary colostomy@, @Colonoscopy@]
+Medications: [M01A, C01E, A03F, A04A, J01D, C01C, J01M, N01A, N05C, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Pneumonia, organism unspecified@, @Chronic kidney disease, unspecified@, @Insulins and antidiabetic agents causing adverse effects in therapeutic use@, @Acute kidney failure with lesion of tubular necrosis@, @Anemia in chronic kidney disease@, @Secondary hyperparathyroidism (of renal origin)@, @Colostomy status@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Diverticulosis of colon (without mention of hemorrhage)@, @Pure hypercholesterolemia@, @Arthrodesis status@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [G04C, H04A, D01A, A02A, J01C, J01D, J01M, A10A, B05C, A01A, N02B, A12C, B01A]
+
+Patient #923:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Malignant neoplasm of upper lobe, bronchus or lung@, @Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes@, @Other and unspecified angina pectoris@, @Delirium due to conditions classified elsewhere@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Displacement of lumbar intervertebral disc without myelopathy@, @Tobacco use disorder@]
+Procedures: [@(Aorto)coronary bypass of one coronary artery@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Incision of mediastinum@, @Simple excision of other lymphatic structure@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Transfusion of packed cells@]
+Medications: [M03B, M01A, N07B, A10B, N07A, D07A, D04A, A02A, C02D, N05A, N03A, C09A, C01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of upper lobe, bronchus or lung@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Pulmonary collapse@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Aortocoronary bypass status@]
+Procedures: [@Mediastinoscopy@, @Biopsy of lymphatic structure@, @Suture of artery@, @Fiber-optic bronchoscopy@, @Other intubation of respiratory tract@]
+Medications: [N01B, M01A, C01E, R05C, D04A, C01C, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #27553:
+First visit
+Diagnoses: [@Cholangitis@, @Acute pancreatitis@, @Calculus of bile duct with acute cholecystitis, with obstruction@, @Septic shock@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Intestinal infection due to Clostridium difficile@, @Acute kidney failure with lesion of tubular necrosis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Other primary cardiomyopathies@, @Acidosis@, @Unspecified septicemia@, @Severe sepsis@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Endoscopic insertion of stent (tube) into bile duct@, @Endoscopic retrograde cholangiopancreatography [ERCP]@, @Venous catheterization, not elsewhere classified@, @Replacement of stent (tube) in biliary or pancreatic duct@, @Endoscopic sphincterotomy and papillotomy@, @Endoscopic removal of stone(s) from biliary tract@, @Removal of T-tube, other bile duct tube, or liver tube@, @Percutaneous aspiration of gallbladder@, @Transfusion of other serum@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [M03A, D10A, C05A, V03A, A03F, B02B, D04A, A02A, J01C, C02D, C01C, J01M, N01A, A10A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Atrial fibrillation@, @Hypovolemia@, @Severe sepsis@, @Long-term (current) use of anticoagulants@, @Venous (peripheral) insufficiency, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Unspecified essential hypertension@]
+Procedures: [@Cardiopulmonary resuscitation, not otherwise specified@, @Venous catheterization, not elsewhere classified@]
+Medications: [C01C, B05C, A12C]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing H05B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving H05B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received H05B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [H05B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #30253:**
+During the first visit, this patient presented with severe gastrointestinal and systemic infections, including a fistula between the intestine and bladder, peritonitis, and septic shock. The patient also had acute kidney failure and diabetes, alongside hypertension and hyperlipidemia. Surgical interventions included fistula repair and colostomy, and the patient was on a broad range of medications, including antibiotics and antihypertensives. In the second visit, the patient's condition evolved to include chronic kidney disease and secondary hyperparathyroidism, likely due to renal issues. The patient continued to manage diabetes and hypertension, with a focus on managing anemia and hypercholesterolemia.
+
+**Patient #923:**
+Initially, this patient had coronary artery disease and lung cancer, with complications such as delirium and hypertension. The patient underwent coronary bypass surgery and lymph node excision, with a medication regimen addressing cardiovascular and cancer-related issues. In the second visit, the focus remained on managing lung cancer and coronary artery disease, with additional complications like pulmonary collapse. The patient continued to receive cardiovascular and cancer-related treatments, with adjustments for procedural complications.
+
+**Patient #27553:**
+This patient experienced severe biliary and pancreatic conditions, including cholangitis and pancreatitis, alongside septic shock and renal failure. The patient had end-stage renal disease and underwent multiple endoscopic procedures for biliary management, as well as hemodialysis. The medication regimen included treatments for infections, hypertension, and anticoagulation. In the second visit, the patient faced continued sepsis and cardiovascular issues, with interventions like cardiopulmonary resuscitation and venous catheterization, maintaining a focus on managing hypertension and anticoagulation.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #27553** is the most plausible candidate for receiving H05B. The presence of end-stage renal disease and hypertensive chronic kidney disease aligns with the potential benefits of H05B, which is often used in managing conditions related to parathyroid and calcium metabolism, frequently seen in advanced renal disease.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #27553:
+First visit:
+Original diagnoses: [@Cholangitis@, @Acute pancreatitis@, @Calculus of bile duct with acute cholecystitis, with obstruction@, @Septic shock@, @Atrial fibrillation@, @Urinary tract infection, site not specified@, @Intestinal infection due to Clostridium difficile@, @Acute kidney failure with lesion of tubular necrosis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Other primary cardiomyopathies@, @Acidosis@, @Unspecified septicemia@, @Severe sepsis@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Primary hyperparathyroidism@]
+Original procedures: [@Endoscopic insertion of stent (tube) into bile duct@, @Endoscopic retrograde cholangiopancreatography [ERCP]@, @Venous catheterization, not elsewhere classified@, @Replacement of stent (tube) in biliary or pancreatic duct@, @Endoscopic sphincterotomy and papillotomy@, @Endoscopic removal of stone(s) from biliary tract@, @Removal of T-tube, other bile duct tube, or liver tube@, @Percutaneous aspiration of gallbladder@, @Transfusion of other serum@, @Hemodialysis@, @Venous catheterization for renal dialysis@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [M03A, D10A, C05A, V03A, A03F, B02B, D04A, A02A, J01C, C02D, C01C, J01M, N01A, A10A, N05C, R03A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [H05B]
+
+Second visit:
+Original diagnoses: [@Unspecified septicemia@, @Septic shock@, @Atrial fibrillation@, @Hypovolemia@, @Severe sepsis@, @Long-term (current) use of anticoagulants@, @Venous (peripheral) insufficiency, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Unspecified essential hypertension@]
+New diagnoses: []
+Original procedures: [@Cardiopulmonary resuscitation, not otherwise specified@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [C01C, B05C, A12C]
+New medications: [H05B]
+---

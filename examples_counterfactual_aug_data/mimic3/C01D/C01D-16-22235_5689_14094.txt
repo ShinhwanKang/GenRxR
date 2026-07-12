@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01D.
+- We also have a list of medical variables possibly associated with C01D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Malignant neoplasm of bladder, part unspecified@, @Encounter for antineoplastic immunotherapy@, @Body Mass Index 45.0-49.9, adult@, @Rheumatic aortic stenosis@, @Accidents occurring in public building@, @Accidental fall from commode@, @Elevated blood pressure reading without diagnosis of hypertension@, @Open fracture of unspecified part of fibula with tibia@, @Glaucoma stage, unspecified@, @Unspecified congenital anomaly of heart@].
+Procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Revision of lead [electrode]@, @Repair of atrial septal defect with tissue graft@, @Replacement of automatic cardioverter/defibrillator lead(s) only@, @Percutaneous nephrostomy with fragmentation@, @Allogeneic bone marrow transplant without purging@, @Insertion of sternal fixation device with rigid plates@, @Aspiration of bursa@, @Heart revascularization by arterial implant@, @Phacoemulsification and aspiration of cataract@].
+Medications: [C07A, N07A, C10A, A01A, A03F, C03C, C02D, A10A, C03B, C03A, C08C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #22235:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Pneumonia, organism unspecified@, @Secondary malignant neoplasm of bone and bone marrow@, @Malignant neoplasm of bronchus and lung, unspecified@, @Thrombocytopenia, unspecified@, @Sympatholytics [antiadrenergics] causing adverse effects in therapeutic use@, @Compression of vein@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Computerized axial tomography of head@, @Other immobilization, pressure, and attention to wound@]
+Medications: [N05B, N02A, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of bone and bone marrow@, @Pneumonia, organism unspecified@, @Acute respiratory failure@, @Secondary malignant neoplasm of brain and spinal cord@, @Malignant neoplasm of other parts of bronchus or lung@, @Other convulsions@, @Ventricular fibrillation@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Fiber-optic bronchoscopy@, @Cardiopulmonary resuscitation, not otherwise specified@]
+Medications: [M03A, J01F, J01E, D07A, C01C, N05B, N01A, A10A, N05C, A07A, N02A, A12B, B05C, A01A, N02B, A12C, B01A]
+
+Patient #5689:
+First visit
+Diagnoses: [@Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Complications of transplanted kidney@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Hematoma complicating a procedure@, @Congestive heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Anemia of other chronic disease@]
+Procedures: [@Other kidney transplantation@, @Transplant from cadaver@, @Ureteral catheterization@, @Ureterotomy@, @Nephroureterectomy@, @Incision of vessel, abdominal veins@, @Closed [percutaneous] [needle] biopsy of kidney@, @Injection or infusion of oxazolidinone class of antibiotics@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@, @Atrial cardioversion@, @Transfusion of packed cells@]
+Medications: [L04A, J05A, D11A, J01X, J01E, D07A, A07E, D04A, C01B, C01C, N05B, A10A, N05C, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Intestinal infection due to other organism, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Hypotension of hemodialysis@, @Chronic diastolic heart failure@, @Pressure ulcer, lower back@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Automatic implantable cardiac defibrillator in situ@, @Unspecified disorder of kidney and ureter@]
+Procedures: [@Hemodialysis@]
+Medications: [C01A, C01E, V03A, A04A, J01C, R01A, R03A, C10A, A07A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute vascular insufficiency of intestine@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other ascites@, @Pressure ulcer, lower back@, @Unspecified septicemia@, @Severe sepsis@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Cirrhosis of liver without mention of alcohol@, @Fitting and adjustment of cardiac pacemaker@]
+Procedures: [@Exploratory laparotomy@, @Venous catheterization, not elsewhere classified@]
+Medications: [D10A, A04A, A12A, N02A, C07A, B05C, A01A, A12C, B01A, A02B]
+
+Patient #14094:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute kidney failure, unspecified@, @Atrial flutter@, @Pneumonia, organism unspecified@, @Cirrhosis of liver without mention of alcohol@, @Alcohol abuse, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [B03B, C09A, N05B, J01M, A10A, N06A, A12B, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure with lesion of tubular necrosis@, @Acute respiratory failure@, @Malignant neoplasm of liver, primary@, @Anemia, unspecified@, @Toxic encephalopathy@, @Acidosis@, @Anoxic brain damage@, @Alcoholic cirrhosis of liver@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Thrombocytopenia, unspecified@, @Do not resuscitate status@, @Atrial fibrillation@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@]
+Medications: [M03A, A03B, H04A, C01B, J01C, J01D, C01C, N05B, N05C, A07A, A12A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### 1. Summaries of Each Patient:
+
+**Patient #22235:**
+During the first visit, this patient presented with multiple secondary malignant neoplasms affecting the brain, spinal cord, and bone marrow, along with pneumonia and thrombocytopenia. They underwent brain lesion excision and imaging procedures, and were treated with a range of medications including analgesics and anti-inflammatory drugs. In the second visit, the patient's condition escalated to include acute respiratory failure and ventricular fibrillation, requiring mechanical ventilation and resuscitation efforts. The treatment regimen expanded to include antibiotics and cardiovascular support medications.
+
+**Patient #5689:**
+Initially, this patient dealt with complications from diabetes and chronic kidney disease, alongside cardiac issues such as atrial fibrillation and heart failure. The treatment involved kidney transplantation and dialysis, supported by medications for heart and kidney function. In the second visit, the patient faced intestinal infections and continued renal and cardiac challenges, necessitating ongoing dialysis and cardiovascular medications. By the third visit, the patient's condition included severe sepsis and liver cirrhosis, with interventions focusing on managing heart failure and kidney disease.
+
+**Patient #14094:**
+The first visit for this patient involved septicemia and acute kidney failure, complicated by liver cirrhosis and alcohol abuse. Treatment included venous catheterization and medications for blood pressure and mental health. In the second visit, the patient's condition worsened to include respiratory failure and malignant liver neoplasm, with additional complications like acidosis and brain damage. Intensive care measures such as mechanical ventilation and arterial catheterization were employed, alongside a comprehensive medication regimen addressing multiple organ systems.
+
+### 2. Selection of the Most Suitable Patient:
+
+**Patient #5689** is the most suitable candidate for receiving C01D. This decision is based on the patient's history of cardiac complications, including atrial fibrillation and heart failure, which are relevant conditions where C01D, a cardiovascular medication, could potentially provide therapeutic benefits.
+
+### 3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #5689:
+
+First visit:
+Original diagnoses: [@Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Complications of transplanted kidney@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Hematoma complicating a procedure@, @Congestive heart failure, unspecified@, @Acute posthemorrhagic anemia@, @Anemia of other chronic disease@]
+New diagnoses: [@Elevated blood pressure reading without diagnosis of hypertension@]
+Original procedures: [@Other kidney transplantation@, @Transplant from cadaver@, @Ureteral catheterization@, @Ureterotomy@, @Nephroureterectomy@, @Incision of vessel, abdominal veins@, @Closed [percutaneous] [needle] biopsy of kidney@, @Injection or infusion of oxazolidinone class of antibiotics@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@, @Atrial cardioversion@, @Transfusion of packed cells@]
+New procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@]
+Original medications: [L04A, J05A, D11A, J01X, J01E, D07A, A07E, D04A, C01B, C01C, N05B, A10A, N05C, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01D, C03B]
+
+Second visit:
+Original diagnoses: [@Intestinal infection due to other organism, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @End stage renal disease@, @Congestive heart failure, unspecified@, @Hypotension of hemodialysis@, @Chronic diastolic heart failure@, @Pressure ulcer, lower back@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Automatic implantable cardiac defibrillator in situ@, @Unspecified disorder of kidney and ureter@]
+New diagnoses: [@Rheumatic aortic stenosis@]
+Original procedures: [@Hemodialysis@]
+New procedures: [@Heart revascularization by arterial implant@]
+Original medications: [C01A, C01E, V03A, A04A, J01C, R01A, R03A, C10A, A07A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01D, C03A]
+
+Third visit:
+Original diagnoses: [@Acute vascular insufficiency of intestine@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Other ascites@, @Pressure ulcer, lower back@, @Unspecified septicemia@, @Severe sepsis@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Old myocardial infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Cirrhosis of liver without mention of alcohol@, @Fitting and adjustment of cardiac pacemaker@]
+New diagnoses: [@Glaucoma stage, unspecified@]
+Original procedures: [@Exploratory laparotomy@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Phacoemulsification and aspiration of cataract@]
+Original medications: [D10A, A04A, A12A, N02A, C07A, B05C, A01A, A12C, B01A, A02B]
+New medications: [C01D, C08C]
+---

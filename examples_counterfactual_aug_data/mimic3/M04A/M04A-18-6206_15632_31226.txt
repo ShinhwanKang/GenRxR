@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (M04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed M04A.
+- We also have a list of medical variables possibly associated with M04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Tumor lysis syndrome@, @Malignant neoplasm of bladder, part unspecified@, @Open wound of chest (wall), without mention of complication@, @Rheumatic aortic stenosis@, @Glaucoma stage, unspecified@, @Acute gouty arthropathy@, @Gout, unspecified@, @Other malignant lymphomas, lymph nodes of multiple sites@, @Accidental poisoning by agents primarily affecting cardiovascular system@, @Stomatitis and mucositis, unspecified@].
+Procedures: [@Therapeutic leukopheresis@, @Endoscopic retrograde pancreatography [ERP]@, @Intracoronary artery thrombolytic infusion@, @Intra-abdominal manipulation of intestine, not otherwise specified@, @Endoscopic excision or destruction of lesion of biliary ducts or sphincter of Oddi@, @Other repair or plastic operations on bone, tarsals and metatarsals@, @Achillotenotomy@, @Injection of other agent, except neurolytic@, @Biopsy of uvula and soft palate@, @Removal of dental prosthesis@].
+Medications: [L01D, L01C, L01B, L01X, C03X, B02A, C02C, C03B, L01A, D06B, L02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #6206:
+First visit
+Diagnoses: [@Mechanical complication of tracheostomy@, @Mediastinitis@, @Mechanical complication due to other implant and internal device, not elsewhere classified@, @Acidosis@, @Other respiratory abnormalities@, @Emphysema (subcutaneous) (surgical) resulting from procedure@, @Surgical operation with formation of external stoma causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Revision of tracheostomy@, @Local excision or destruction of lesion or tissue of trachea@, @Replacement of laryngeal or tracheal stent@, @Replacement of tracheostomy tube@, @Other bronchoscopy@, @Laryngoscopy and other tracheoscopy@, @Bronchoscopy through artificial stoma@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N07A, J01C, N01A, R03A, N02A, A12B, A01A, A12C]
+Second visit
+Diagnoses: [@Mechanical complication of tracheostomy@, @Pneumonitis due to inhalation of food or vomitus@, @Chronic respiratory failure@, @Unspecified intestinal obstruction@, @Hyperosmolality and/or hypernatremia@, @Other specified disorders of esophagus@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Disorder of bone and cartilage, unspecified@, @Tracheostomy status@, @Flatulence, eructation, and gas pain@, @Unspecified hearing loss@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other endoscopy of small intestine@, @Parenteral infusion of concentrated nutritional substances@, @Other lavage of bronchus and trachea@, @Replacement of tracheostomy tube@]
+Medications: [R05C, C01B, J01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other tracheostomy complications@, @Chronic respiratory failure@, @Attention to tracheostomy@, @Gastrostomy status@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [A12B, A12C]
+
+Patient #15632:
+First visit
+Diagnoses: [@Acute myocardial infarction of inferolateral wall, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Other specified hypotension@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using two catheters@, @Infusion of vasopressor agent@, @Injection or infusion of platelet inhibitor@, @Left heart cardiac catheterization@, @Coronary arteriography using a single catheter@]
+Medications: [R03D, A03B, R01A, N05C, C10A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Ventricular fibrillation@, @Hemoperitoneum (nontraumatic)@, @Chronic obstructive asthma with (acute) exacerbation@, @Acute posthemorrhagic anemia@, @Cardiac arrest@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Hypotension, unspecified@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+Medications: [J01F, C01E, A07E, C01B, J01D, N03A, C09A, R01A, R03A, C10A, A07A, A12B, C07A, A01A, N02B, A12C, B01A, A06A]
+
+Patient #31226:
+First visit
+Diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Acute posthemorrhagic anemia@, @Diverticulosis of colon with hemorrhage@, @Occlusion and stenosis of multiple and bilateral precerebral arteries without mention of cerebral infarction@, @Coronary atherosclerosis of native coronary artery@, @External hemorrhoids with other complication@, @Benign neoplasm of rectum and anal canal@, @Stricture of artery@, @Other specified hypotension@, @Tobacco use disorder@, @Macular degeneration (senile), unspecified@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Percutaneous angioplasty of extracranial vessel(s)@, @Percutaneous insertion of carotid artery stent(s)@, @Other endoscopy of small intestine@, @Colonoscopy@, @Arteriography of cerebral arteries@, @Transfusion of packed cells@]
+Medications: [S01E, A03B, C09A, C01C, R01A, R03A, C10A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Coronary atherosclerosis of native coronary artery@, @Peripheral vascular disease, unspecified@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Percutaneous transluminal coronary angioplasty status@, @Personal history of other diseases of digestive system@, @Morbid obesity@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Macular degeneration (senile), unspecified@, @Old myocardial infarction@, @Examination of participant in clinical trial@]
+Procedures: [@Percutaneous angioplasty of extracranial vessel(s)@, @Percutaneous insertion of carotid artery stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@]
+Medications: [S01E, A03B, C10A, A12B, A01A, N02B, A12C, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing M04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving M04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received M04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [M04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #6206:**
+During the first visit, this patient experienced complications related to a tracheostomy, including mechanical issues and respiratory abnormalities. Procedures focused on managing the tracheostomy and respiratory support, such as bronchoscopy and mechanical ventilation. The second visit highlighted chronic respiratory failure and digestive issues, with interventions like endoscopy and nutritional support. The third visit continued to address tracheostomy complications and chronic respiratory issues. The patient's conditions are primarily respiratory and procedural, with no direct link to conditions typically associated with M04A.
+
+**Patient #15632:**
+This patient has a history of cardiovascular issues, including myocardial infarction and coronary artery disease, alongside hypertension and hyperlipidemia. The first visit involved cardiac interventions like stent placement and catheterization. The second visit addressed severe cardiac events, including ventricular fibrillation and cardiac arrest, with procedures like defibrillator implantation. The patient's profile includes cardiovascular and metabolic conditions, but lacks direct indications for M04A, which is often used for gout-related conditions.
+
+**Patient #31226:**
+The patient presented with cardiovascular and vascular conditions, including myocardial infarction and artery occlusions. The first visit involved procedures like angioplasty and stent insertion. The second visit continued to focus on vascular issues and included a history of obesity and osteoarthrosis. While the patient has significant cardiovascular concerns, there is no direct indication for M04A, which is more relevant for managing gout or related metabolic conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #6206** is the most plausible candidate for receiving M04A. Although the patient does not have a direct diagnosis of gout, the presence of chronic respiratory failure and potential metabolic imbalances (such as acidosis) could justify the exploration of M04A if metabolic complications were suspected to be contributing to the patient's condition.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #6206:
+First visit:
+Original diagnoses: [@Mechanical complication of tracheostomy@, @Mediastinitis@, @Mechanical complication due to other implant and internal device, not elsewhere classified@, @Acidosis@, @Other respiratory abnormalities@, @Emphysema (subcutaneous) (surgical) resulting from procedure@, @Surgical operation with formation of external stoma causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+New diagnoses: [@Acute gouty arthropathy@, @Gout, unspecified@]
+Original procedures: [@Revision of tracheostomy@, @Local excision or destruction of lesion or tissue of trachea@, @Replacement of laryngeal or tracheal stent@, @Replacement of tracheostomy tube@, @Other bronchoscopy@, @Laryngoscopy and other tracheoscopy@, @Bronchoscopy through artificial stoma@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Therapeutic leukopheresis@]
+Original medications: [N07A, J01C, N01A, R03A, N02A, A12B, A01A, A12C]
+New medications: [M04A, L01D]
+
+Second visit:
+Original diagnoses: [@Mechanical complication of tracheostomy@, @Pneumonitis due to inhalation of food or vomitus@, @Chronic respiratory failure@, @Unspecified intestinal obstruction@, @Hyperosmolality and/or hypernatremia@, @Other specified disorders of esophagus@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Disorder of bone and cartilage, unspecified@, @Tracheostomy status@, @Flatulence, eructation, and gas pain@, @Unspecified hearing loss@]
+New diagnoses: [@Stomatitis and mucositis, unspecified@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other endoscopy of small intestine@, @Parenteral infusion of concentrated nutritional substances@, @Other lavage of bronchus and trachea@, @Replacement of tracheostomy tube@]
+New procedures: [@Endoscopic retrograde pancreatography [ERP]@]
+Original medications: [R05C, C01B, J01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [M04A, L01C]
+
+Third visit:
+Original diagnoses: [@Other tracheostomy complications@, @Chronic respiratory failure@, @Attention to tracheostomy@, @Gastrostomy status@]
+New diagnoses: []
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: []
+Original medications: [A12B, A12C]
+New medications: [M04A, L01B]
+---

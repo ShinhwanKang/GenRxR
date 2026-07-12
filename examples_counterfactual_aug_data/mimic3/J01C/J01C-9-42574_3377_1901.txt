@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01C.
+- We also have a list of medical variables possibly associated with J01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Extreme immaturity, 500-749 grams@, @Neonatal hypoglycemia@, @Intraventricular hemorrhage, grade I@, @Other hemochromatosis@, @Hemolytic disease of fetus or newborn due to other and unspecified isoimmunization@, @Twin birth, mate liveborn, born in hospital, delivered without mention of cesarean section@, @Other multiple birth (three or more), mates all liveborn, born in hospital, delivered by cesarean section@, @Other preterm infants, 1,500-1,749 grams@, @Traumatic subcutaneous emphysema@, @Closed fracture of patella@].
+Procedures: [@Dermal regenerative graft@, @Incision and drainage of scrotum and tunica vaginalis@, @Excision of other bile duct@, @Other local excision or destruction of lesion of joint, ankle@, @Excision of inguinal lymph node@, @Other repair of stomach@, @Re-entry operation (aorta)@, @Scarification of pleura@, @Other incision of perirenal or periureteral tissue@, @Other excision of common duct@].
+Medications: [V04C, A16A, A12C, A07A, D01A, P02B, M01C, M03A, J04A, B05C, A07D].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #42574:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Acute posthemorrhagic anemia@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Peripheral vascular disease, unspecified@, @Gout, unspecified@, @Other diseases of lung, not elsewhere classified@, @Examination of participant in clinical trial@, @Other and unspecified angina pectoris@, @Stricture of artery@]
+Procedures: [@(Aorto)coronary bypass of four or more coronary arteries@, @Combined right and left heart cardiac catheterization@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Arteriography of other intra-abdominal arteries@, @Arteriography of other intrathoracic vessels@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [H04A, D06A, N07A, A03F, C08C, C01D, D04A, A04A, A02A, C09A, C01C, N01A, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Gout, unspecified@]
+Procedures: [@Percutaneous angioplasty of extracranial vessel(s)@, @Percutaneous insertion of other extracranial artery stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@]
+Medications: [A03F, C01D, A04A, C09A, C01C, A12A, N02A, A12B, B05C, A01A, N02B, B01A, A06A]
+
+Patient #3377:
+First visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness@, @Compression of brain@, @Acute on chronic combined systolic and diastolic heart failure@, @Delirium due to conditions classified elsewhere@, @Primary pulmonary hypertension@, @Pneumonitis due to inhalation of food or vomitus@, @Alkalosis@, @Hyposmolality and/or hyponatremia@, @Unspecified fall@, @Congestive heart failure, unspecified@, @Unspecified essential hypertension@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Atrial fibrillation@, @Tricuspid valve disorders, specified as nonrheumatic@, @Other abnormal glucose@, @Other ill-defined heart diseases@, @Retention of urine, unspecified@]
+Procedures: [@Other incision of brain@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [S01E, B02B, A02A, C02D, N05A, N03A, C09A, R01A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Mitral valve disorders@, @Atrial fibrillation@, @Adhesive pericarditis@, @Diseases of tricuspid valve@, @Other chronic pulmonary heart diseases@, @Raynaud's syndrome@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Hiccough@, @Heart disease, unspecified@, @Abnormal coagulation profile@, @Long-term (current) use of anticoagulants@, @Encounter for therapeutic drug monitoring@]
+Procedures: [@Annuloplasty@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Pericardiectomy@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Transfusion of other serum@, @Transfusion of packed cells@]
+Medications: [N07A, B02B, C02D, N05A, C09A, C01C, N01A, A10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #1901:
+First visit
+Diagnoses: [@Empyema without mention of fistula@, @Pneumonitis due to inhalation of food or vomitus@, @Rheumatic heart failure (congestive)@, @Infection of colostomy or enterostomy@, @Chronic kidney disease, Stage III (moderate)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute kidney failure, unspecified@, @Hemorrhage complicating a procedure@, @Volume depletion, unspecified@, @Unspecified protein-calorie malnutrition@, @Acute posthemorrhagic anemia@, @Pressure ulcer, lower back@, @Pressure ulcer, heel@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Subendocardial infarction, subsequent episode of care@, @Aortocoronary bypass status@, @Other specified forms of chronic ischemic heart disease@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Anemia of other chronic disease@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Thoracentesis@, @Injection or infusion of oxazolidinone class of antibiotics@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [G04C, J01F, C09C, D10A, J01X, C01A, C01E, C05A, C01D, A04A, C01B, C02D, C09A, R01A, A10A, R03A, C10A, A07A, C03C, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Chronic kidney disease, unspecified@, @Mitral valve insufficiency and aortic valve insufficiency@, @Hypovolemia@, @Rheumatic heart failure (congestive)@, @Esophageal reflux@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Old myocardial infarction@, @Aortocoronary bypass status@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Subendocardial infarction, subsequent episode of care@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of other serum@, @Transfusion of packed cells@]
+Medications: [A10B, N05A, J01M, N05C, C10A, C03C, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #42574:**
+During the first visit, this patient presented with a range of cardiovascular issues, including coronary artery disease, hypertension, and hyperlipidemia, alongside a history of tobacco use and peripheral vascular disease. They underwent significant cardiac procedures, such as coronary artery bypass surgery, and were on a comprehensive medication regimen addressing cardiovascular health, pain, and gastrointestinal issues. In the second visit, the focus shifted towards managing hypertension, cholesterol, and gout, with procedures targeting vascular health, including angioplasty and stenting.
+
+**Patient #3377:**
+This patient initially dealt with complex cardiac and neurological conditions, including heart failure, atrial fibrillation, and brain compression due to a subdural hemorrhage. They also experienced respiratory complications and electrolyte imbalances. Treatment involved brain surgery and nutritional support, alongside medications for cardiovascular and respiratory health. In the second visit, the emphasis was on managing heart valve disorders and atrial fibrillation, with procedures like annuloplasty and pericardiectomy, and continued anticoagulation therapy.
+
+**Patient #1901:**
+The first visit highlighted severe respiratory and renal issues, such as empyema and acute kidney failure, compounded by heart failure and infections. The patient underwent procedures like gastrostomy and thoracentesis, with medications addressing cardiovascular, renal, and infection-related conditions. In the second visit, the focus was on acute kidney failure, pneumonia, and gastrointestinal bleeding, with treatments including transfusions and medications for heart and renal health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #1901** is the most suitable candidate for receiving J01C. This patient has a history of infections, including methicillin-susceptible Staphylococcus aureus and penicillin-resistant microorganisms, which suggests a potential need for antibiotic therapy. J01C, being an antibiotic, could be beneficial in managing or preventing further infectious complications, especially given the patient's recurrent respiratory and renal infections.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #1901:
+First visit:
+Original diagnoses: [@Empyema without mention of fistula@, @Pneumonitis due to inhalation of food or vomitus@, @Rheumatic heart failure (congestive)@, @Infection of colostomy or enterostomy@, @Chronic kidney disease, Stage III (moderate)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Acute kidney failure, unspecified@, @Hemorrhage complicating a procedure@, @Volume depletion, unspecified@, @Unspecified protein-calorie malnutrition@, @Acute posthemorrhagic anemia@, @Pressure ulcer, lower back@, @Pressure ulcer, heel@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Subendocardial infarction, subsequent episode of care@, @Aortocoronary bypass status@, @Other specified forms of chronic ischemic heart disease@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Anemia of other chronic disease@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Neonatal hypoglycemia@, @Intraventricular hemorrhage, grade I@]
+Original procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Thoracentesis@, @Injection or infusion of oxazolidinone class of antibiotics@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Dermal regenerative graft@]
+Original medications: [G04C, J01F, C09C, D10A, J01X, C01A, C01E, C05A, C01D, A04A, C01B, C02D, C09A, R01A, A10A, R03A, C10A, A07A, C03C, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01C, V04C]
+
+Second visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Pneumonia, organism unspecified@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Chronic kidney disease, unspecified@, @Mitral valve insufficiency and aortic valve insufficiency@, @Hypovolemia@, @Rheumatic heart failure (congestive)@, @Esophageal reflux@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Old myocardial infarction@, @Aortocoronary bypass status@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Subendocardial infarction, subsequent episode of care@]
+New diagnoses: [@Other hemochromatosis@]
+Original procedures: [@Other endoscopy of small intestine@, @Transfusion of other serum@, @Transfusion of packed cells@]
+New procedures: [@Excision of other bile duct@]
+Original medications: [A10B, N05A, J01M, N05C, C10A, C03C, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [J01C, A16A]
+---

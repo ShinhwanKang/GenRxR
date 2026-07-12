@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01G).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01G.
+- We also have a list of medical variables possibly associated with J01G (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Vascular disorders of male genital organs@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Superficial injury of cornea@, @Postmenopausal bleeding@, @Vomiting alone@, @Late effects of cerebrovascular disease, hemiplegia affecting nondominant side@, @Arthropathy, unspecified, lower leg@, @Pneumonia due to Pseudomonas@].
+Procedures: [@Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Other enucleation of eyeball@, @Partial substernal thyroidectomy@, @Closed [endoscopic] biopsy of trachea@, @Suture of laceration of scrotum and tunica vaginalis@, @Puncture of nasal sinus for aspiration or lavage@, @Biopsy of uvula and soft palate@, @Gastric gavage@, @Biopsy of bone, humerus@].
+Medications: [M01C, J01A, A07A, A12C, B05C, J02A, L01C, L01D, J01X, P01A, D06A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #13593:
+First visit
+Diagnoses: [@Other respiratory abnormalities@, @Human immunodeficiency virus [HIV] disease@, @Chronic obstructive asthma, unspecified@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Other primary cardiomyopathies@, @Mitral valve disorders@]
+Procedures: [@Hemodialysis@]
+Medications: [J05A, D06A, C05A, J01E, V03A, C01D, A07E, C01B, N05A, R03A, A07A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Chronic hepatitis C without mention of hepatic coma@, @Chronic obstructive asthma with (acute) exacerbation@]
+Procedures: [@Hemodialysis@]
+Medications: [J05A, J01F, C09C, J01E, V03A, A07E, D04A, N05A, R01A, R03A, A12B, A01A, B01A]
+Third visit
+Diagnoses: [@Epistaxis@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Primary pulmonary hypertension@, @Anemia, unspecified@, @Chronic hepatitis C without mention of hepatic coma@, @Chronic obstructive asthma, unspecified@, @Asymptomatic human immunodeficiency virus [HIV] infection status@]
+Procedures: [@Hemodialysis@]
+Medications: [H05B, R06A, A11C, R05D, J05A, C09C, S01E, D06A, C05A, J01E, V03A, B03B, A07E, J01D, N05A, R03A, C07A, N02B, B01A, A06A, A02B]
+
+Patient #15036:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Excisional debridement of wound, infection, or burn@, @Transfusion of packed cells@]
+Medications: [D10A, A02A, N05A, J01M, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with other specified manifestations, type I [juvenile type], not stated as uncontrolled@, @Ulcer of other part of lower limb@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Unspecified septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Congestive heart failure, unspecified@, @Venous (peripheral) insufficiency, unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Anemia, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Unspecified essential hypertension@]
+Procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other bronchoscopy@, @Insertion of endotracheal tube@, @Bronchoscopy through artificial stoma@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@, @Diagnostic ultrasound of heart@, @Thoracentesis@]
+Medications: [C09C, A10B, J01X, D01A, J01E, C01D, B02B, J01C, C02D, N03A, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #23368:
+First visit
+Diagnoses: [@Closed fracture of dorsal [thoracic] vertebra without mention of spinal cord injury@, @Paralytic ileus@, @Other accidental fall from one level to another@, @Other chest pain@, @Postprocedural fever@, @Aortocoronary bypass status@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Asthma, unspecified type, unspecified@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@]
+Procedures: [@Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Repair of vertebral fracture@, @Excision of bone for graft, other bones@, @Fusion or refusion of 4-8 vertebrae@, @Insertion of recombinant bone morphogenetic protein@, @Intra-operative neurophysiologic monitoring@]
+Medications: [M03B, M01A, D06A, C08C, D04A, A04A, J01C, C02D, N05B, C10A, A07A, A12A, N02A, A12B, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Pure hypercholesterolemia@, @Calculus of kidney@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Left heart cardiac catheterization@, @(Aorto)coronary bypass of three coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous intra-arterial blood gas monitoring@, @Implant of pulsation balloon@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Injection or infusion of platelet inhibitor@, @Nonoperative removal of heart assist system@, @Transfusion of packed cells@]
+Medications: [M01A, C01E, N07A, A03F, D04A, A02A, C02D, N01A, A10A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01G, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01G.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01G.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01G, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #13593:**
+- **First Visit:** This patient presents with severe respiratory and cardiovascular issues, including chronic asthma and congestive heart failure. The presence of end-stage renal disease necessitates regular hemodialysis. Medications focus on managing heart failure, asthma, and renal complications.
+- **Second Visit:** The patient's condition remains critical with ongoing heart and kidney issues, now complicated by chronic hepatitis C. Asthma exacerbations are noted, and treatment continues to focus on managing these chronic conditions.
+- **Third Visit:** The patient continues to struggle with respiratory and cardiovascular issues, alongside anemia and HIV. The treatment plan remains consistent with previous visits, focusing on managing these chronic conditions.
+
+**Patient #15036:**
+- **First Visit:** This patient has severe peripheral vascular disease with gangrene, alongside diabetes and heart failure. Treatments include vascular procedures and insulin therapy, indicating a complex interplay of cardiovascular and metabolic disorders.
+- **Second Visit:** The patient's condition has deteriorated, with acute infections and respiratory failure. Sepsis and pneumonia are present, requiring intensive care interventions, including mechanical ventilation and antibiotic therapy.
+
+**Patient #23368:**
+- **First Visit:** This patient has a history of spinal injury and hypertension, with complications from surgical implants. Treatments include spinal fusion and management of hypertension and hyperlipidemia.
+- **Second Visit:** The patient experiences a cardiac event, with coronary artery disease and kidney stones. Surgical interventions focus on coronary bypass and cardiac catheterization, with medications addressing heart health and cholesterol.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #15036** is the most plausible candidate for receiving J01G. This patient has a history of severe infections, including septicemia and pneumonia, which could benefit from the antibiotic properties of J01G. The presence of acute respiratory failure and the need for intensive care suggest that an additional antibiotic could be beneficial in managing potential bacterial complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #15036:
+First visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@]
+New diagnoses: [@Pneumonia due to Pseudomonas@]
+Original procedures: [@Other (peripheral) vascular shunt or bypass@, @Excisional debridement of wound, infection, or burn@, @Transfusion of packed cells@]
+New procedures: []
+Original medications: [D10A, A02A, N05A, J01M, A10A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01G]
+
+Second visit:
+Original diagnoses: [@Diabetes with other specified manifestations, type I [juvenile type], not stated as uncontrolled@, @Ulcer of other part of lower limb@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Unspecified septicemia@, @Severe sepsis@, @Acute respiratory failure@, @Pneumonia, organism unspecified@, @Congestive heart failure, unspecified@, @Venous (peripheral) insufficiency, unspecified@, @Acute kidney failure with lesion of tubular necrosis@, @Anemia, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Unspecified essential hypertension@]
+New diagnoses: []
+Original procedures: [@Temporary tracheostomy@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other bronchoscopy@, @Insertion of endotracheal tube@, @Bronchoscopy through artificial stoma@, @Injection or infusion of oxazolidinone class of antibiotics@, @Venous catheterization, not elsewhere classified@, @Non-invasive mechanical ventilation@, @Enteral infusion of concentrated nutritional substances@, @Diagnostic ultrasound of heart@, @Thoracentesis@]
+New procedures: []
+Original medications: [C09C, A10B, J01X, D01A, J01E, C01D, B02B, J01C, C02D, N03A, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01G]
+---

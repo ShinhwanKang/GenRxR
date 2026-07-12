@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03C.
+- We also have a list of medical variables possibly associated with C03C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Mitral stenosis with insufficiency@, @Rupture of chordae tendineae@, @Disorders of diaphragm@, @Acute glomerulonephritis with other specified pathological lesion in kidney@, @Other severe protein-calorie malnutrition@, @Other hyperalimentation@, @Other specified hypersensitivity angiitis@, @Other digestive system complications@, @Other bilateral bundle branch block@, @Psychophysical visual disturbances@].
+Procedures: [@Cardioplegia@, @Other operations on heart and pericardium@, @Open heart valvuloplasty of tricuspid valve without replacement@, @Endarterectomy, aorta@, @Trocar cholecystostomy@, @Total esophagectomy@, @Open and other replacement of tricuspid valve with tissue graft@, @Endarterectomy, abdominal arteries@, @Dermal regenerative graft@, @Other lobectomy of lung@].
+Medications: [C03B, A06A, C03X, P02B, M01C, C07A, C03D, N07A, B05C, A01A, A12B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #24586:
+First visit
+Diagnoses: [@Poisoning by salicylates@, @Other specified gastritis, with hemorrhage@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@, @Suicidal ideation@, @Suicide and self-inflicted poisoning by analgesics, antipyretics, and antirheumatics@, @Hypotension, unspecified@, @Unspecified essential hypertension@, @Hypopotassemia@, @Thrombocytopenia, unspecified@, @Other constipation@, @Anemia, unspecified@, @Asthma, unspecified type, unspecified@, @Borderline personality disorder@, @Posttraumatic stress disorder@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@]
+Medications: [C02C, A03F, A04A, N05A, N03A, C01C, N01A, N06A, N05C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Poisoning by salicylates@, @Hematoma complicating a procedure@, @Acute posthemorrhagic anemia@, @Acidosis@, @Acute pancreatitis@, @Alkalosis@, @Suicide and self-inflicted poisoning by analgesics, antipyretics, and antirheumatics@, @Asthma, unspecified type, unspecified@, @Posttraumatic stress disorder@, @Major depressive affective disorder, single episode, unspecified@, @Borderline personality disorder@]
+Procedures: [@Venous catheterization for renal dialysis@, @Hemodialysis@]
+Medications: [N05A, N03A, N06A, A12A, N02A, A12B, B05C, N02B, A12C, A06A]
+
+Patient #3225:
+First visit
+Diagnoses: [@Alcohol withdrawal@, @Other convulsions@, @Acute respiratory failure@, @Unspecified protein-calorie malnutrition@, @Pneumonitis due to inhalation of food or vomitus@, @Alcohol abuse, continuous@, @Hypopotassemia@, @Nausea with vomiting@, @Disorders of magnesium metabolism@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@]
+Medications: [A11D, N07B, B03B, A04A, N05B, J01M, N01A, R03A, A07A, A12B, B05C, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Alcohol withdrawal@, @Iatrogenic pneumothorax@, @Alcoholic cardiomyopathy@, @Hematemesis@, @Acute respiratory failure@, @Bacteremia@, @Acute alcoholic intoxication in alcoholism, continuous@, @Adult failure to thrive@, @Coronary atherosclerosis of native coronary artery@, @Mononeuritis of lower limb, unspecified@, @Other iatrogenic hypotension@]
+Procedures: [@Alcohol detoxification@, @Venous catheterization, not elsewhere classified@, @Insertion of intercostal catheter for drainage@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [A11D, N07B, D06A, B03B, N05A, N05B, J01M, N01A, N05C, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #9872:
+First visit
+Diagnoses: [@Twin birth, mate liveborn, born in hospital, delivered by cesarean section@, @Extreme immaturity, 750-999 grams@, @Respiratory distress syndrome in newborn@, @Neonatal jaundice associated with preterm delivery@, @Transient neonatal thrombocytopenia@, @Chronic respiratory disease arising in the perinatal period@, @25-26 completed weeks of gestation@, @Primary apnea of newborn@, @Neonatal bradycardia@, @Patent ductus arteriosus@, @Anemia of prematurity@, @Other obstructive defects of renal pelvis and ureter@, @Other specified conditions originating in the perinatal period@, @Inguinal hernia, without mention of obstruction or gangrene, unilateral or unspecified (not specified as recurrent)@, @Allergic gastroenteritis and colitis@, @Unspecified essential hypertension@, @Other specified disorders of liver@, @Need for prophylactic vaccination and inoculation against viral hepatitis@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Non-invasive mechanical ventilation@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Other phototherapy@, @Transfusion of packed cells@, @Arterial catheterization@, @Umbilical vein catheterization@, @Venous catheterization, not elsewhere classified@, @Spinal tap@, @Prophylactic administration of vaccine against other diseases@]
+Medications: [N06B, A11C, J01C, C01C, A07A, B05C, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Other specified conditions originating in the perinatal period@, @Inguinal hernia, without mention of obstruction or gangrene, bilateral (not specified as recurrent)@, @Urinary tract infection, site not specified@, @Chronic respiratory disease arising in the perinatal period@, @Primary apnea of newborn@, @Neonatal bradycardia@, @Other specified perinatal disorders of digestive system@, @Esophageal reflux@, @Unspecified fetal and neonatal jaundice@]
+Procedures: [@Bilateral repair of inguinal hernia, not otherwise specified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A03F, N02B, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #24586:**
+During the first visit, this patient presented with a complex mix of mental health issues, including major depressive disorder and borderline personality disorder, alongside physical conditions such as hypertension and asthma. The patient experienced a severe episode involving salicylate poisoning and self-inflicted harm, requiring intensive interventions like mechanical ventilation and hemodialysis. The second visit was marked by complications from previous treatments, such as hematoma and anemia, and continued mental health challenges. The patient’s hypertension and electrolyte imbalances suggest potential benefit from diuretic therapy, such as C03C, particularly if fluid management becomes a concern.
+
+**Patient #3225:**
+This patient’s first visit was dominated by alcohol-related issues, including withdrawal and respiratory failure, compounded by malnutrition and electrolyte disturbances. Mechanical ventilation and detoxification were necessary. The second visit saw the emergence of cardiac issues, such as alcoholic cardiomyopathy and coronary artery disease, alongside continued alcohol abuse. Given the cardiovascular involvement, C03C could be considered to manage potential fluid overload or hypertension, although the primary focus remains on addressing alcohol dependency and nutritional support.
+
+**Patient #9872:**
+A newborn with extreme prematurity, this patient faced numerous neonatal challenges, including respiratory distress and anemia. The first visit required intensive respiratory support and nutritional interventions. The second visit focused on managing ongoing respiratory and digestive issues, with surgical repair of inguinal hernias. While C03C is not typically indicated in neonatal care, the patient’s hypertension could theoretically justify its use, though this would be highly unconventional.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Most Suitable Patient: Patient #24586**
+
+**Reasoning:** Patient #24586 presents with hypertension and electrolyte imbalances, conditions that could benefit from diuretic therapy like C03C. The presence of hypotension in the past requires careful monitoring, but the potential to manage fluid retention and blood pressure makes this patient a plausible candidate for C03C, especially given the history of complex medical and psychiatric conditions.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #24586:
+
+First visit:
+Original diagnoses: [@Poisoning by salicylates@, @Other specified gastritis, with hemorrhage@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@, @Suicidal ideation@, @Suicide and self-inflicted poisoning by analgesics, antipyretics, and antirheumatics@, @Hypotension, unspecified@, @Unspecified essential hypertension@, @Hypopotassemia@, @Thrombocytopenia, unspecified@, @Other constipation@, @Anemia, unspecified@, @Asthma, unspecified type, unspecified@, @Borderline personality disorder@, @Posttraumatic stress disorder@]
+New diagnoses: [@Mitral stenosis with insufficiency@, @Other bilateral bundle branch block@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Endarterectomy, aorta@]
+Original medications: [C02C, A03F, A04A, N05A, N03A, C01C, N01A, N06A, N05C, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03C, C03B]
+
+Second visit:
+Original diagnoses: [@Poisoning by salicylates@, @Hematoma complicating a procedure@, @Acute posthemorrhagic anemia@, @Acidosis@, @Acute pancreatitis@, @Alkalosis@, @Suicide and self-inflicted poisoning by analgesics, antipyretics, and antirheumatics@, @Asthma, unspecified type, unspecified@, @Posttraumatic stress disorder@, @Major depressive affective disorder, single episode, unspecified@, @Borderline personality disorder@]
+New diagnoses: [@Acute glomerulonephritis with other specified pathological lesion in kidney@]
+Original procedures: [@Venous catheterization for renal dialysis@, @Hemodialysis@]
+New procedures: [@Cardioplegia@]
+Original medications: [N05A, N03A, N06A, A12A, N02A, A12B, B05C, N02B, A12C, A06A]
+New medications: [C03C, C03X]
+
+---

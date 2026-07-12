@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01A.
+- We also have a list of medical variables possibly associated with J01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of T7-T12 level with unspecified spinal cord injury@, @Infected postoperative seroma@, @Major depressive affective disorder, recurrent episode, severe, without mention of psychotic behavior@, @Postmenopausal bleeding@, @Salicylates causing adverse effects in therapeutic use@, @Chronic lymphocytic thyroiditis@, @Antidepressants causing adverse effects in therapeutic use@, @Other agents affecting blood constituents causing adverse effects in therapeutic use@, @Dementia, unspecified, without behavioral disturbance@, @Malignant neoplasm of other specified sites of large intestine@].
+Procedures: [@Closure of gastrostomy@, @Ligation of thoracic duct@, @Closed reduction of dislocation of shoulder@, @Other destruction of lesion of liver@, @Refusion of dorsal and dorsolumbar spine, posterior column, posterior technique@, @Repair of pericolostomy hernia@, @Endoscopic dilation of ampulla and biliary duct@, @Other hernia repair@, @Percutaneous aspiration of liver@, @Injection of therapeutic substance into joint or ligament@].
+Medications: [J01X, A07A, J02A, J01G, B05C, J01D, A12C, C01C, D06A, A04A, H04A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #22677:
+First visit
+Diagnoses: [@Cellulitis and abscess of leg, except foot@, @Acute kidney failure, unspecified@, @Diabetes with renal manifestations, type I [juvenile type], uncontrolled@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Diabetes with neurological manifestations, type I [juvenile type], uncontrolled@, @Congestive heart failure, unspecified@, @Atherosclerosis of native arteries of the extremities with ulceration@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Other incision with drainage of skin and subcutaneous tissue@, @Other (peripheral) vascular shunt or bypass@, @Local excision of lesion or tissue of bone, other bones@, @Injection or infusion of nesiritide@, @Arteriography of femoral and other lower extremity arteries@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [R05C, A03F, C08C, C01D, D04A, C01B, J01C, C02D, N05B, J01M, N01A, A10A, N06A, N05C, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute vascular insufficiency of intestine@, @Peritoneal abscess@, @Other postoperative infection@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Unspecified intracranial hemorrhage@, @Compression of brain@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Cirrhosis of liver without mention of alcohol@, @Chronic hepatitis C without mention of hepatic coma@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Anemia, unspecified@]
+Procedures: [@Other partial resection of small intestine@, @Angioplasty of other non-coronary vessel(s)@, @Small-to-small intestinal anastomosis@, @Delayed closure of granulating abdominal wound@, @Other lysis of peritoneal adhesions@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Arteriography of other intra-abdominal arteries@, @Aortography@, @Parenteral infusion of concentrated nutritional substances@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [A11C, D11A, V03A, D04A, A04A, N05A, N01A, N06A, R03A, C10A, A12A, N02A, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #21139:
+First visit
+Diagnoses: [@Angioneurotic edema, not elsewhere classified@, @Calculus of bile duct without mention of cholecystitis, without mention of obstruction@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Other sedatives and hypnotics causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Epilepsy, unspecified, without mention of intractable epilepsy@]
+Procedures: [@Endoscopic removal of stone(s) from biliary tract@]
+Medications: [R06A, C01A, D07A, D04A, N05A, N03A, C09A, N06A, C10A, C03C, N02A, A12B, C07A, A01A, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Atrial fibrillation@, @Pain in joint, pelvic region and thigh@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Urinary tract infection, site not specified@, @Acute and chronic respiratory failure@, @Acute on chronic diastolic heart failure@, @Pneumonia, organism unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure, unspecified@, @Hyperosmolality and/or hypernatremia@, @Delirium due to conditions classified elsewhere@, @Abnormality of gait@, @Syncope and collapse@, @Fall from other slipping, tripping, or stumbling@, @Congestive heart failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J01X, S01E, H04A, C05A, R05C, J01D, N05A, N03A, C01C, R01A, J01M, N05C, R03A, A07A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #5760:
+First visit
+Diagnoses: [@Empyema without mention of fistula@, @Unspecified protein-calorie malnutrition@, @Unspecified pleural effusion@, @Hypercalcemia@, @Other alteration of consciousness@, @Other specified cardiac dysrhythmias@, @Dermatitis due to drugs and medicines taken internally@, @Unspecified acquired hypothyroidism@, @Anemia, unspecified@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Thoracentesis@, @Spinal tap@]
+Medications: [A11D, D10A, B03B, H03A, N05A, C01C, J01M, A07A, A12A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Disruption of external operation (surgical) wound@, @Cirrhosis of liver without mention of alcohol@, @Candidiasis of mouth@, @Other iatrogenic hypotension@, @Other antipsychotics, neuroleptics, and major tranquilizers causing adverse effects in therapeutic use@, @Unspecified acquired hypothyroidism@, @Tracheostomy status@, @Gastrostomy status@, @Unspecified psychosis@, @Dermatitis due to drugs and medicines taken internally@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of oxazolidinone class of antibiotics@]
+Medications: [J01X, B03B, H03A, N05A, C01C, N05B, N01A, N05C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Streptococcal septicemia@, @Septic shock@, @Perforation of intestine@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Infection of gastrostomy@, @Cellulitis and abscess of trunk@, @Mechanical complication of gastrostomy@, @Acquired coagulation factor deficiency@, @Acute alcoholic hepatitis@, @Other chronic nonalcoholic liver disease@, @Other and unspecified alcohol dependence, unspecified@, @Severe sepsis@, @Other specified disorders of biliary tract@, @Accidental puncture or laceration during a procedure, not elsewhere classified@]
+Procedures: [@Temporary tracheostomy@, @Open and other left hemicolectomy@, @Injection or infusion of oxazolidinone class of antibiotics@, @Percutaneous abdominal drainage@, @Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Colonoscopy@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Closed (percutaneous) [needle] biopsy of liver@, @Replacement of gastrostomy tube@, @Local excision of lesion or tissue of small intestine, except duodenum@, @Temporary ileostomy@, @Other gastrostomy@, @Open biopsy of liver@]
+Medications: [J02A, A11D, C03D, J01X, D06A, D01A, D07A, B03B, H03A, B02B, A07E, D04A, J01C, J01D, C01C, N05B, R01A, J01M, N01A, A10A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #22677:**
+  - **First Visit:** This patient presents with severe complications related to diabetes, including kidney failure and heart issues. The presence of cellulitis and ulcers suggests significant vascular problems. Treatments include debridement and vascular procedures, indicating ongoing management of infections and circulation issues.
+  - **Second Visit:** The patient experiences severe gastrointestinal and neurological complications, including intestinal insufficiency and cerebrovascular events. The presence of liver cirrhosis and hepatitis C suggests chronic liver disease. Dialysis and nutritional support are critical components of care.
+
+- **Patient #21139:**
+  - **First Visit:** This patient deals with cardiovascular issues like atrial fibrillation and heart failure, alongside hypertension. The presence of angioneurotic edema and epilepsy indicates complex medical management, with procedures focused on biliary stone removal.
+  - **Second Visit:** The patient's condition worsens with respiratory failure and kidney issues, alongside recurrent heart problems. The development of pneumonia and urinary infections suggests vulnerability to infections, with ventilation and nutritional support being necessary.
+
+- **Patient #5760:**
+  - **First Visit:** This patient has respiratory and nutritional challenges, including empyema and malnutrition. Cardiac dysrhythmias and hypothyroidism complicate their condition, with procedures focusing on fluid management and nutritional support.
+  - **Second Visit:** The patient experiences surgical wound complications and liver issues, with candidiasis indicating immune challenges. The presence of psychosis and dermatitis suggests adverse drug reactions.
+  - **Third Visit:** The patient faces severe infections, including septicemia and septic shock, alongside liver disease and alcohol dependence. Procedures include extensive gastrointestinal and respiratory management, indicating critical care needs.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #5760** is the most suitable candidate for receiving J01A. The presence of severe infections like septicemia and septic shock, alongside the need for extensive antibiotic therapy, makes this patient a plausible candidate for J01A, which is an antibiotic class.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #5760:
+
+First visit:
+Original diagnoses: [@Empyema without mention of fistula@, @Unspecified protein-calorie malnutrition@, @Unspecified pleural effusion@, @Hypercalcemia@, @Other alteration of consciousness@, @Other specified cardiac dysrhythmias@, @Dermatitis due to drugs and medicines taken internally@, @Unspecified acquired hypothyroidism@, @Anemia, unspecified@]
+New diagnoses: [@Infected postoperative seroma@]
+Original procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Thoracentesis@, @Spinal tap@]
+New procedures: [@Percutaneous aspiration of liver@]
+Original medications: [A11D, D10A, B03B, H03A, N05A, C01C, J01M, A07A, A12A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01A, J01X]
+
+Second visit:
+Original diagnoses: [@Disruption of external operation (surgical) wound@, @Cirrhosis of liver without mention of alcohol@, @Candidiasis of mouth@, @Other iatrogenic hypotension@, @Other antipsychotics, neuroleptics, and major tranquilizers causing adverse effects in therapeutic use@, @Unspecified acquired hypothyroidism@, @Tracheostomy status@, @Gastrostomy status@, @Unspecified psychosis@, @Dermatitis due to drugs and medicines taken internally@]
+New diagnoses: [@Chronic lymphocytic thyroiditis@]
+Original procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of oxazolidinone class of antibiotics@]
+New procedures: [@Closure of gastrostomy@]
+Original medications: [J01X, B03B, H03A, N05A, C01C, N05B, N01A, N05C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01A, C01C]
+
+Third visit:
+Original diagnoses: [@Streptococcal septicemia@, @Septic shock@, @Perforation of intestine@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Infection of gastrostomy@, @Cellulitis and abscess of trunk@, @Mechanical complication of gastrostomy@, @Acquired coagulation factor deficiency@, @Acute alcoholic hepatitis@, @Other chronic nonalcoholic liver disease@, @Other and unspecified alcohol dependence, unspecified@, @Severe sepsis@, @Other specified disorders of biliary tract@, @Accidental puncture or laceration during a procedure, not elsewhere classified@]
+New diagnoses: [@Dementia, unspecified, without behavioral disturbance@]
+Original procedures: [@Temporary tracheostomy@, @Open and other left hemicolectomy@, @Injection or infusion of oxazolidinone class of antibiotics@, @Percutaneous abdominal drainage@, @Parenteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Colonoscopy@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Closed (percutaneous) [needle] biopsy of liver@, @Replacement of gastrostomy tube@, @Local excision of lesion or tissue of small intestine, except duodenum@, @Temporary ileostomy@, @Other gastrostomy@, @Open biopsy of liver@]
+New procedures: [@Other destruction of lesion of liver@]
+Original medications: [J02A, A11D, C03D, J01X, D06A, D01A, D07A, B03B, H03A, B02B, A07E, D04A, J01C, J01D, C01C, N05B, R01A, J01M, N01A, A10A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01A, J01D]
+---

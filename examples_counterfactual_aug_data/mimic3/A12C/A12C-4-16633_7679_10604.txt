@@ -1,0 +1,126 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A12C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A12C.
+- We also have a list of medical variables possibly associated with A12C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Fistula of intestine, excluding rectum and anus@, @Glucocorticoid deficiency@, @Severe sepsis@, @Empyema without mention of fistula@, @Disorders of magnesium metabolism@, @Chronic vascular insufficiency of intestine@, @Other nonspecific abnormal serum enzyme levels@, @Acute alcoholic hepatitis@, @Neutropenia, unspecified@, @Other disorders of plasma protein metabolism@].
+Procedures: [@Other transplant of liver@, @Transplant from cadaver@, @Open and other replacement of mitral valve with tissue graft@, @Reopening of recent laparotomy site@, @Other incision of pleura@, @Continuous intra-arterial blood gas monitoring@, @Reopening of recent thoracotomy site@, @Other kidney transplantation@, @Other irrigation of (naso-)gastric tube@, @Percutaneous [endoscopic] gastrojejunostomy@].
+Medications: [A02B, B05C, A06A, A12A, A07A, C01C, N01A, J02A, J01A, R01B, A16A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #16633:
+First visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Acidosis@, @Acute kidney failure, unspecified@, @Alkalosis@, @Retention of urine, unspecified@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Non-invasive mechanical ventilation@]
+Medications: [H03A, C09A, R01A, R03A, A07A, C03C, A12B, C07A, A01A, N02B, B01A, A06A]
+
+Patient #7679:
+First visit
+Diagnoses: [@Other specified conditions originating in the perinatal period@, @Anemia of prematurity@, @Chronic respiratory disease arising in the perinatal period@, @Other specified hypoglycemia@, @Retrolental fibroplasia@, @Allergic gastroenteritis and colitis@, @Esophageal reflux@, @Other specified disorders of biliary tract@, @Nonspecific elevation of levels of transaminase or lactic acid dehydrogenase [LDH]@, @Abnormal coagulation profile@, @Ostium secundum type atrial septal defect@, @Septicemia [sepsis] of newborn@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@]
+Medications: [N06B, H04A, B02B, J01C, C02D, J01D, A07A, C03C, A01A, B01A]
+Second visit
+Diagnoses: [@Single liveborn, born in hospital, delivered without mention of cesarean section@, @Extreme immaturity, 500-749 grams@, @Respiratory distress syndrome in newborn@, @Neonatal jaundice associated with preterm delivery@, @Intraventricular hemorrhage, grade II@, @Chronic respiratory disease arising in the perinatal period@, @24 completed weeks of gestation@, @Patent ductus arteriosus@, @Primary apnea of newborn@, @Neonatal bradycardia@, @Anemia of prematurity@, @Retrolental fibroplasia@, @Observation for suspected infectious condition@]
+Procedures: [@Other surgical occlusion of vessels, thoracic vessels@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Other phototherapy@, @Spinal tap@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [N06B, A11C, B02B, J01C, C01C, R03A, A07A, C03C, B05C, N02B, B01A, A06A]
+
+Patient #10604:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Other specified cardiac dysrhythmias@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Other diseases of pharynx, not elsewhere classified@, @Unspecified sleep apnea@, @Obesity, unspecified@, @Other abnormal glucose@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Catheter based invasive electrophysiologic testing@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Pulmonary artery wedge monitoring@, @Non-invasive mechanical ventilation@]
+Medications: [C01A, C08C, C02D, C09A, N05B, N05C, R03A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A02B]
+Second visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Paroxysmal ventricular tachycardia@, @Systolic heart failure, unspecified@, @Other chronic pulmonary heart diseases@, @Asthma, unspecified type, unspecified@, @Fitting and adjustment of automatic implantable cardiac defibrillator@, @Unspecified essential hypertension@]
+Procedures: [@Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@, @Injection or infusion of nesiritide@, @Biopsy of heart@]
+Medications: [J01F, C01A, C01E, C01D, A02A, C09A, R03A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A12C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A12C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A12C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A12C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. **Summaries of Each Patient:**
+
+   - **Patient #16633:**
+     This patient is primarily dealing with severe respiratory and cardiac issues, including chronic respiratory failure and heart failure. They also experience metabolic imbalances like acidosis and alkalosis, and have acute kidney failure. The treatment includes non-invasive mechanical ventilation and a range of medications addressing thyroid function, blood pressure, and respiratory issues. Given the complexity of their conditions, the introduction of A12C might be considered if it addresses any underlying metabolic or cardiac insufficiencies.
+
+   - **Patient #7679:**
+     A newborn with a history of extreme prematurity and associated complications, including respiratory distress and anemia. The patient has undergone intensive procedures like mechanical ventilation and nutritional infusions. The medication regimen is extensive, addressing infections, respiratory support, and coagulation. The focus is on stabilizing the infant's critical conditions, and the introduction of A12C would depend on its benefits in managing metabolic or nutritional deficiencies.
+
+   - **Patient #10604:**
+     This patient presents with heart failure and cardiomyopathy, alongside hypertension and asthma. They have undergone cardiac procedures, including catheterization and defibrillator implantation. The medication list includes treatments for heart conditions, hypertension, and respiratory issues. Given the cardiac focus, A12C might be considered if it offers benefits in managing heart failure or related metabolic conditions.
+
+2. **Selection of the Most Suitable Patient:**
+
+   - **Patient #10604** is the most plausible candidate for receiving A12C. This decision is based on their complex cardiac conditions, including heart failure and cardiomyopathy, which align with the potential benefits of A12C in managing metabolic or cardiac insufficiencies. The patient's existing treatment regimen and history of cardiac procedures suggest that A12C could be integrated to address any additional metabolic needs.
+
+3. **Generate Counterfactual Data for the Selected Patient:**
+
+   ---
+   Counterfactual Data for Patient #10604:
+   First visit:
+   Original diagnoses: [@Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Other specified cardiac dysrhythmias@, @Unspecified essential hypertension@, @Asthma, unspecified type, unspecified@, @Other diseases of pharynx, not elsewhere classified@, @Unspecified sleep apnea@, @Obesity, unspecified@, @Other abnormal glucose@]
+   New diagnoses: [@Disorders of magnesium metabolism@]
+   Original procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Catheter based invasive electrophysiologic testing@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Pulmonary artery wedge monitoring@, @Non-invasive mechanical ventilation@]
+   New procedures: [@Continuous intra-arterial blood gas monitoring@]
+   Original medications: [C01A, C08C, C02D, C09A, N05B, N05C, R03A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A02B]
+   New medications: [A12C]
+
+   Second visit:
+   Original diagnoses: [@Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Paroxysmal ventricular tachycardia@, @Systolic heart failure, unspecified@, @Other chronic pulmonary heart diseases@, @Asthma, unspecified type, unspecified@, @Fitting and adjustment of automatic implantable cardiac defibrillator@, @Unspecified essential hypertension@]
+   New diagnoses: [@Chronic vascular insufficiency of intestine@]
+   Original procedures: [@Implantation or replacement of automatic cardioverter/defibrillator, total system [AICD]@, @Injection or infusion of nesiritide@, @Biopsy of heart@]
+   New procedures: [@Other transplant of liver@]
+   Original medications: [J01F, C01A, C01E, C01D, A02A, C09A, R03A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A02B]
+   New medications: [A12C]
+   ---

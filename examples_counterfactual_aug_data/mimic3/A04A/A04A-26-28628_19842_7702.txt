@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (A04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed A04A.
+- We also have a list of medical variables possibly associated with A04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other digestive system complications@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Tumor lysis syndrome@, @Acute pain due to trauma@, @Other and unspecified alcohol dependence, episodic@, @Assault by other and unspecified firearm@, @Malignant ascites@, @Injury to kidney without mention of open wound into cavity, hematoma without rupture of capsule@, @Closed fracture of five ribs@, @Other specified congenital anomalies of brain@].
+Procedures: [@Injection of other agent into spinal canal@, @Endovascular embolization or occlusion of vessel(s) of head or neck using bare coils@, @Suture of laceration of diaphragm@, @Insertion of skull plate@, @Autologous hematopoietic stem cell transplant without purging@, @Biopsy of bone, tibia and fibula@, @Other computerized axial tomography@, @Blepharorrhaphy@, @Removal of (cement) spacer@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@].
+Medications: [L01D, C03X, V04C, L01C, C09X, J01A, L01B, L01A, H04A, A06A, P02B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #28628:
+First visit
+Diagnoses: [@Mechanical complication of tracheostomy@, @Acute respiratory failure@, @Bacteremia@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Other diseases of trachea and bronchus@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Gastrostomy status@, @Other specified paralytic syndrome@]
+Procedures: [@Revision of tracheostomy@, @Fiber-optic bronchoscopy@, @Bronchoscopy through artificial stoma@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [C01E, D04A, J01D, N03A, J01M, N01A, N05C, A07A, A12A, C03C, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Mechanical complication of tracheostomy@, @Other diseases of trachea and bronchus@, @Other diseases of respiratory system, not elsewhere classified@, @Epilepsy, unspecified, without mention of intractable epilepsy@]
+Procedures: [@Revision of tracheostomy@, @Endoscopic excision or destruction of lesion or tissue of bronchus@, @Removal of intraluminal foreign body from trachea and bronchus without incision@, @Other intubation of respiratory tract@, @Bronchoscopy through artificial stoma@, @Replacement of tracheostomy tube@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [R05D, D06A, R05C, C01B, N03A, N05B, N01A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other tracheostomy complications@, @Quadriplegia, unspecified@, @Pneumonia, organism unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Other diseases of trachea and bronchus@, @Profound impairment, both eyes, impairment level not further specified@, @Personal history of other infectious and parasitic diseases@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Bronchoscopy through artificial stoma@, @Replacement of tracheostomy tube@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N03A, N05B, A12A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #19842:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Urinary complications, not elsewhere classified@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Anemia in chronic kidney disease@, @Cardiac pacemaker in situ@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Insertion of four or more vascular stents@, @Procedure on single vessel@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+Medications: [C09C, A03B, H03A, C02D, N05A, J01M, C10A, C03C, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diastolic heart failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Other pulmonary insufficiency, not elsewhere classified@, @Congestive heart failure, unspecified@, @Subendocardial infarction, subsequent episode of care@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@, @Coronary atherosclerosis of native coronary artery@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [H03A, C01B, J01M, N06A, N05C, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other chest pain@, @Acute on chronic diastolic heart failure@, @Chronic kidney disease, unspecified@, @Congestive heart failure, unspecified@, @Hemorrhage of gastrointestinal tract, unspecified@, @Iron deficiency anemia secondary to blood loss (chronic)@, @Other and unspecified angina pectoris@, @Anemia in chronic kidney disease@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Cardiac pacemaker in situ@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Gout, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Acute myocardial infarction of other inferior wall, subsequent episode of care@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Catheter based invasive electrophysiologic testing@, @Transfusion of packed cells@, @Other electric countershock of heart@]
+Medications: [C09C, A03F, H03A, A07E, C01B, A02A, C02D, N05B, R01A, N05C, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #7702:
+First visit
+Diagnoses: [@Myasthenia gravis with (acute) exacerbation@, @Acute respiratory failure@, @Cellulitis and abscess of upper arm and forearm@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Phlebitis and thrombophlebitis of other sites@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Therapeutic plasmapheresis@, @Venous catheterization, not elsewhere classified@]
+Medications: [C01E, N07A, A07E, J01D, N01A, A12A, A12B, B05C, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Myasthenia gravis with (acute) exacerbation@, @Other pulmonary insufficiency, not elsewhere classified@]
+Procedures: [@Parenteral infusion of concentrated nutritional substances@, @Non-invasive mechanical ventilation@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Therapeutic plasmapheresis@]
+Medications: [C01E, A07E, N05B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing A04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving A04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received A04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [A04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #28628:**
+- **First Visit:** This patient presents with respiratory complications, primarily due to a tracheostomy, leading to acute respiratory failure and bacterial infections. They undergo procedures to manage their airway and receive nutritional support. The medication regimen includes antibiotics, anticonvulsants, and cardiovascular drugs, reflecting their complex medical needs.
+- **Second Visit:** The focus remains on respiratory issues, with continued tracheostomy complications and bronchial procedures. The medication list suggests ongoing management of epilepsy and cardiovascular conditions.
+- **Third Visit:** The patient continues to struggle with respiratory and neurological issues, including quadriplegia and pneumonia. The treatment plan involves airway management and nutritional support, with medications addressing epilepsy and cardiovascular health.
+
+**Patient #19842:**
+- **First Visit:** This patient has significant cardiovascular issues, including a recent heart attack and coronary artery disease, alongside kidney complications. They undergo cardiac procedures such as angioplasty and stenting. Medications target heart health, hypertension, and cholesterol management.
+- **Second Visit:** The patient experiences heart failure and pulmonary issues, with continued management of their cardiovascular and respiratory health. The medication regimen remains focused on heart and kidney function.
+- **Third Visit:** The patient faces chronic heart and kidney conditions, with additional concerns like gastrointestinal bleeding and anemia. Cardiac procedures and medications for heart failure, hypertension, and cholesterol are central to their care.
+
+**Patient #7702:**
+- **First Visit:** This patient suffers from myasthenia gravis exacerbation, leading to respiratory failure and infections. They receive mechanical ventilation and plasmapheresis, with medications for cardiovascular support and infection control.
+- **Second Visit:** The focus is on managing myasthenia gravis and respiratory insufficiency, with non-invasive ventilation and plasmapheresis. Medications continue to support cardiovascular health and address pain and inflammation.
+
+2. Selection of the Most Suitable Patient:
+- **Selected Patient:** Patient #7702
+- **Reasoning:** Patient #7702, with myasthenia gravis and respiratory failure, presents a plausible case for A04A, which is often used to manage nausea and vomiting in severe conditions. The patient's complex medical condition and treatment regimen, including plasmapheresis and ventilation, suggest potential benefits from A04A to improve their overall management and quality of life.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #7702:
+
+First visit:
+Original diagnoses: [@Myasthenia gravis with (acute) exacerbation@, @Acute respiratory failure@, @Cellulitis and abscess of upper arm and forearm@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Phlebitis and thrombophlebitis of other sites@]
+New diagnoses: [@Myasthenia gravis with (acute) exacerbation@, @Acute respiratory failure@, @Cellulitis and abscess of upper arm and forearm@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Phlebitis and thrombophlebitis of other sites@, @Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Therapeutic plasmapheresis@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Therapeutic plasmapheresis@, @Venous catheterization, not elsewhere classified@]
+Original medications: [C01E, N07A, A07E, J01D, N01A, A12A, A12B, B05C, N02B, B01A, A06A, A02B]
+New medications: [A04A, C01E, N07A, A07E, J01D, N01A, A12A, A12B, B05C, N02B, B01A, A06A, A02B]
+
+Second visit:
+Original diagnoses: [@Myasthenia gravis with (acute) exacerbation@, @Other pulmonary insufficiency, not elsewhere classified@]
+New diagnoses: [@Myasthenia gravis with (acute) exacerbation@, @Other pulmonary insufficiency, not elsewhere classified@, @Other digestive system complications@]
+Original procedures: [@Parenteral infusion of concentrated nutritional substances@, @Non-invasive mechanical ventilation@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Therapeutic plasmapheresis@]
+New procedures: [@Parenteral infusion of concentrated nutritional substances@, @Non-invasive mechanical ventilation@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Therapeutic plasmapheresis@]
+Original medications: [C01E, A07E, N05B, B05C, N02B, A12C, B01A, A06A, A02B]
+New medications: [A04A, C01E, A07E, N05B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+---

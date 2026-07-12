@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01C.
+- We also have a list of medical variables possibly associated with C01C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Benign neoplasm of heart@, @Flail chest@, @Takotsubo syndrome@, @Toxic shock syndrome@, @Alcoholic fatty liver@, @Other specified disorders of the teeth and supporting structures@, @Closed fracture of scapula, unspecified part@, @Atrioventricular block, unspecified@, @Injury to diaphragm, without mention of open wound into cavity@, @Suicide and self-inflicted injury by hanging@].
+Procedures: [@Operations on other structures adjacent to valves of heart@, @Other repair of heart and pericardium@, @Excision, destruction, or exclusion of left atrial appendage (LAA)@, @Open and other replacement of tricuspid valve with tissue graft@, @Other nonoperative replacements@, @Repair of fistula involving bladder and intestine@, @Other repair of esophagus@, @Other arthrotomy, shoulder@, @Repair of atrial septal defect with prosthesis, open technique@, @Other excision of pleura@].
+Medications: [B05C, A12C, C03X, V04C, A12A, A01A, N07A, N01A, M03A, J01A, A07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #30217:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with ulceration@, @Ulcer of other part of foot@, @Unspecified essential hypertension@, @Myalgia and myositis, unspecified@, @Unspecified glaucoma@, @Lumbago@, @Anemia, unspecified@, @Hypotension, unspecified@]
+Procedures: [@Other (peripheral) vascular shunt or bypass@, @Aortography@, @Arteriography of femoral and other lower extremity arteries@]
+Medications: [S01E, H04A, C08C, D07A, H03A, C01D, A07E, A02A, N05A, N03A, J01M, N06A, C10A, A07A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Kyphosis (acquired) (postural)@, @Pressure ulcer, lower back@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Acute posthemorrhagic anemia@, @Pathologic fracture of vertebrae@, @Iatrogenic pneumothorax@, @Body Mass Index less than 19, adult@, @Accidental cut, puncture, perforation or hemorrhage during surgical operation@, @Unspecified acquired hypothyroidism@, @Unspecified essential hypertension@, @Myalgia and myositis, unspecified@, @Osteoporosis, unspecified@, @Irritable bowel syndrome@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Thrombocytopenia, unspecified@, @Tobacco use disorder@]
+Procedures: [@Dorsal and dorsolumbar fusion of the anterior column, anterior technique@, @Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Other repair and plastic operations on spinal cord structures@, @Other partial ostectomy, other bones@, @Total ostectomy, other bones@, @Other exploration and decompression of spinal canal@, @Excision of bone for graft, other bones@, @Percutaneous vertebroplasty@, @Fusion or refusion of 2-3 vertebrae@, @Insertion of interbody spinal fusion device@, @Insertion of recombinant bone morphogenetic protein@, @Fusion or refusion of 9 or more vertebrae@, @Transfusion of packed cells@, @Transfusion of platelets@]
+Medications: [S01E, C08C, H03A, A07E, D04A, C01B, J01D, N05A, N03A, N01A, N06A, C10A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Unspecified essential hypertension@, @Unspecified acquired hypothyroidism@, @Diarrhea@]
+Procedures: [@Endarterectomy, other vessels of head and neck@, @Procedure on single vessel@]
+Medications: [L04A, A07D, S01E, D06A, H03A, C01D, A07E, A04A, C01B, C02D, N05A, N03A, C09A, N01A, N06A, C10A, N02A, A12B, C07A, A01A, N02B, A02B]
+
+Patient #13267:
+First visit
+Diagnoses: [@Pulmonary collapse@, @Congestive heart failure, unspecified@, @Unspecified disorder of kidney and ureter@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Mitral valve disorders@, @Old myocardial infarction@]
+Procedures: [@Partial ureterectomy@, @Ureteroneocystostomy@, @Ureteral catheterization@, @Closed [endoscopic] biopsy of bronchus@, @Percutaneous pyelogram@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [D11A, A03B, C01D, C02D, R03A, A12A, C03C, N02A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Closed fracture of base of skull with subarachnoid, subdural, and extradural hemorrhage, with brief [less than one hour] loss of consciousness@, @Congestive heart failure, unspecified@, @Other closed fractures of distal end of radius (alone)@, @Closed fracture of other facial bones@, @Closed fracture of one rib@, @Unspecified disorder of kidney and ureter@, @Unspecified essential hypertension@]
+Procedures: [@Closure of skin and subcutaneous tissue of other sites@]
+Medications: [D11A, N03A, A12A, C07A, N02B, A12C, B01A, A06A]
+
+Patient #11242:
+First visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Acute kidney failure, unspecified@, @Acidosis@, @Other primary cardiomyopathies@, @Chronic combined systolic and diastolic heart failure@, @Congestive heart failure, unspecified@, @Dehydration@, @Pure hypercholesterolemia@, @Esophageal reflux@, @Unspecified essential hypertension@]
+Procedures: [@Arterial catheterization@]
+Medications: [C09A, A10A, C10A, A07A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], uncontrolled@, @Acute on chronic systolic heart failure@, @Hyperosmolality and/or hypernatremia@, @Secondary cardiomyopathy, unspecified@, @Congestive heart failure, unspecified@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Esophageal reflux@, @Anemia, unspecified@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01E, A04A, J01M, A10A, C10A, A12A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Acute kidney failure, unspecified@, @Acidosis@, @Esophageal reflux@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@]
+Procedures: [@Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Venous catheterization, not elsewhere classified@]
+Medications: [C09A, A10A, C10A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #30217:**
+- **First Visit:** This patient presents with peripheral artery disease, hypertension, and anemia, alongside musculoskeletal pain and glaucoma. They underwent vascular imaging and interventions, likely to address arterial blockages. The medication regimen includes antihypertensives, pain relief, and treatments for glaucoma and anemia.
+- **Second Visit:** The patient experiences complications from a surgical procedure, including pneumothorax and anemia, alongside osteoporosis and hypothyroidism. They underwent extensive spinal surgeries, possibly for vertebral fractures. Medications now include treatments for hypothyroidism and pain management.
+- **Third Visit:** The focus shifts to carotid artery disease, with procedures targeting vascular occlusions. The medication list remains extensive, addressing hypertension, hypothyroidism, and gastrointestinal issues.
+
+**Patient #13267:**
+- **First Visit:** This patient has heart failure, hypertension, and coronary artery disease, with a history of myocardial infarction. They underwent urological and bronchial procedures, possibly for concurrent renal and respiratory issues. Medications include cardiovascular and renal treatments.
+- **Second Visit:** The patient suffers from multiple fractures, including a skull fracture with hemorrhage, alongside persistent heart failure and hypertension. The treatment remains consistent with cardiovascular support, with added focus on managing trauma-related conditions.
+
+**Patient #11242:**
+- **First Visit:** This patient deals with type I diabetes with ketoacidosis, acute kidney failure, and heart failure. They also have hypercholesterolemia and hypertension. The treatment includes diabetes management, cardiovascular support, and cholesterol-lowering agents.
+- **Second Visit:** The patient's condition includes acute heart failure and electrolyte imbalances, with ongoing diabetes and hypertension. The treatment is adjusted to address these acute issues while maintaining chronic condition management.
+- **Third Visit:** The focus remains on managing heart failure, diabetes, and kidney issues, with procedures for cardiac assessment. The medication regimen is consistent with managing these chronic conditions.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #13267** is the most plausible candidate for receiving C01C. This patient has a history of heart failure and coronary artery disease, conditions that could benefit from the vasodilatory and cardioprotective effects of C01C. The presence of hypertension and previous myocardial infarction further supports the potential benefit of this medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #13267:
+First visit:
+Original diagnoses: [@Pulmonary collapse@, @Congestive heart failure, unspecified@, @Unspecified disorder of kidney and ureter@, @Unspecified essential hypertension@, @Coronary atherosclerosis of native coronary artery@, @Mitral valve disorders@, @Old myocardial infarction@]
+New diagnoses: [@Takotsubo syndrome@]
+Original procedures: [@Partial ureterectomy@, @Ureteroneocystostomy@, @Ureteral catheterization@, @Closed [endoscopic] biopsy of bronchus@, @Percutaneous pyelogram@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: [@Operations on other structures adjacent to valves of heart@]
+Original medications: [D11A, A03B, C01D, C02D, R03A, A12A, C03C, N02A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01C, B05C]
+
+Second visit:
+Original diagnoses: [@Closed fracture of base of skull with subarachnoid, subdural, and extradural hemorrhage, with brief [less than one hour] loss of consciousness@, @Congestive heart failure, unspecified@, @Other closed fractures of distal end of radius (alone)@, @Closed fracture of other facial bones@, @Closed fracture of one rib@, @Unspecified disorder of kidney and ureter@, @Unspecified essential hypertension@]
+New diagnoses: [@Atrioventricular block, unspecified@]
+Original procedures: [@Closure of skin and subcutaneous tissue of other sites@]
+New procedures: [@Excision, destruction, or exclusion of left atrial appendage (LAA)@]
+Original medications: [D11A, N03A, A12A, C07A, N02B, A12C, B01A, A06A]
+New medications: [C01C, N07A]
+---

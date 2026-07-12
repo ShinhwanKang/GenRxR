@@ -1,0 +1,142 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (B03B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed B03B.
+- We also have a list of medical variables possibly associated with B03B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Contusion of scalp, initial encounter@, @Bipolar I disorder, most recent episode (or current) manic, unspecified@, @Alcohol withdrawal@, @Acute alcoholic hepatitis@, @Acute alcoholic intoxication in alcoholism, continuous@, @Other and unspecified alcohol dependence, continuous@, @Acute alcoholic intoxication in alcoholism, unspecified@, @Chronic graft-versus-host disease@, @Alcohol dependence with intoxication, unspecified@, @Alcoholic hepatitis with ascites@].
+Procedures: [@Allogeneic hematopoietic stem cell transpant without purging@, @Allogeneic bone marrow transplant without purging@, @Cord blood stem cell transplant@, @Extirpation of Matter from Superior Mesenteric Vein, Percutaneous Approach@, @Revision of lead [electrode]@, @Other and unspecified repair of atrial septal defect@, @Excision of Right Large Intestine, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Excision of Left Large Intestine, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Detoxification Services for Substance Abuse Treatment@, @Irrigation of Joints using Irrigating Substance, Percutaneous Approach@].
+Medications: [P03A, A11D, A05A, L01A, J02A, B03A, D06B, B02B, M03A, C03X, H01C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10095886:
+First visit
+Diagnoses: [@Nausea with vomiting, unspecified@, @Personal history of malignant neoplasm of prostate@, @Hyperlipidemia, unspecified@, @Major depressive disorder, single episode, unspecified@]
+Procedures: [@Replacement of Left Hip Joint with Synthetic Substitute, Open Approach@]
+Medications: [M01A, J01D, A12A]
+Second visit
+Diagnoses: [@Unilateral primary osteoarthritis, right hip@, @Encounter for immunization@, @Hyperlipidemia, unspecified@, @Anxiety disorder, unspecified@, @Major depressive disorder, single episode, unspecified@]
+Procedures: [@Replacement of Right Hip Joint with Ceramic Synthetic Substitute, Uncemented, Open Approach@]
+Medications: [J01D, A12A, N02A, A06A]
+
+Patient #10352433:
+First visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Amputation of toe@]
+Medications: [S01E, D10A, C08C, C02D, C09A, H04A, C10A, A10A, C07A, A01A, N02A, B05C, N02B, B01A]
+Second visit
+Diagnoses: [@Acute osteomyelitis, ankle and foot@, @Atherosclerosis of native arteries of the extremities with gangrene@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@, @Other specified bacterial infections in conditions classified elsewhere and of unspecified site, other gram-negative organisms@, @Methicillin resistant Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Amputation of limb(s) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Chronic total occlusion of artery of the extremities@, @Long-term (current) use of insulin@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Amputation through foot@, @Revision of amputation stump@, @Angioplasty of other non-coronary vessel(s)@, @Amputation of toe@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on two vessels@, @Insertion of one vascular stent@, @Arteriography of femoral and other lower extremity arteries@, @Central venous catheter placement with guidance@]
+Medications: [S01E, C03A, C01D, C08C, J01M, C09A, C01B, N03A, H04A, C03C, C10A, A04A, A10A, A07A, A02A, C07A, A01A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Coronary atherosclerosis of native coronary artery@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Procedure on vessel bifurcation@, @Arteriography of other intra-abdominal arteries@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@]
+Medications: [C03A, C08C, C02D, C09A, H04A, C10A, A10A, C07A, A01A, B05C, N02B, B01A, A06A]
+
+Patient #10001843:
+First visit
+Diagnoses: [@Stenosis of coronary artery stent, initial encounter@, @Acute diastolic (congestive) heart failure@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Cardiac catheterization as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@, @Unspecified place or not applicable@, @Old myocardial infarction@, @Hypertensive heart disease with heart failure@, @Hyperlipidemia, unspecified@, @Type 2 diabetes mellitus without complications@, @Long term (current) use of insulin@, @Unspecified atrial fibrillation@, @Long term (current) use of anticoagulants@, @Obesity, unspecified@, @Body mass index [BMI] 31.0-31.9, adult@, @Gastro-esophageal reflux disease without esophagitis@]
+Procedures: [@Dilation of Coronary Artery, One Artery with Drug-eluting Intraluminal Device, Percutaneous Approach@, @Fluoroscopy of Multiple Coronary Arteries using Other Contrast@, @Measurement of Cardiac Sampling and Pressure, Left Heart, Percutaneous Approach@]
+Medications: [C03C, A10A, B05C, A12C, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing B03B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving B03B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received B03B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [B03B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10095886:**
+  - **First Visit:** This patient has a history of prostate cancer and is currently dealing with unspecified nausea and vomiting, high cholesterol, and a single episode of major depression. They underwent a left hip replacement surgery and are on medications for pain, infection, and calcium supplementation.
+  - **Second Visit:** The patient returned with right hip osteoarthritis and anxiety, alongside their previous conditions. They received a right hip replacement and continued on similar medications, with the addition of pain management and a laxative.
+
+- **Patient #10352433:**
+  - **First Visit:** This patient has complex cardiovascular and metabolic conditions, including severe peripheral artery disease with gangrene, diabetes, and hypertension. They have a history of colon cancer and are on long-term insulin therapy. A toe amputation was performed, and they are on an extensive medication regimen for cardiovascular and metabolic management.
+  - **Second Visit:** The patient presented with a bacterial infection and complications from previous amputations. They underwent further amputations and vascular procedures. Their medication list expanded to include antibiotics and additional cardiovascular drugs.
+  - **Third Visit:** The patient's conditions remained largely unchanged, with ongoing management of cardiovascular disease and diabetes. They underwent further vascular interventions and continued their comprehensive medication regimen.
+
+- **Patient #10001843:**
+  - **First Visit:** This patient has a history of heart disease, including heart failure and previous myocardial infarction, alongside diabetes and obesity. They are on long-term anticoagulants and insulin. Recent procedures included coronary artery dilation and cardiac monitoring, and they are on medications for heart failure, diabetes, and blood pressure management.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #10352433** is the most suitable candidate for receiving B03B. This decision is based on the patient's complex cardiovascular and metabolic profile, which includes severe peripheral artery disease and a history of cancer. B03B, typically used for anemia associated with chronic conditions, could potentially benefit this patient by improving their overall hematologic status, which may be compromised due to their extensive vascular and metabolic issues.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10352433:
+
+First visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Personal history of malignant neoplasm of large intestine@]
+New diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Personal history of malignant neoplasm of large intestine@, @Chronic graft-versus-host disease@]
+Original procedures: [@Amputation of toe@]
+New procedures: [@Amputation of toe@, @Detoxification Services for Substance Abuse Treatment@]
+Original medications: [S01E, D10A, C08C, C02D, C09A, H04A, C10A, A10A, C07A, A01A, N02A, B05C, N02B, B01A]
+New medications: [B03B, S01E, D10A, C08C, C02D, C09A, H04A, C10A, A10A, C07A, A01A, N02A, B05C, N02B, B01A]
+
+Second visit:
+Original diagnoses: [@Acute osteomyelitis, ankle and foot@, @Atherosclerosis of native arteries of the extremities with gangrene@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@, @Other specified bacterial infections in conditions classified elsewhere and of unspecified site, other gram-negative organisms@, @Methicillin resistant Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Amputation of limb(s) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Chronic total occlusion of artery of the extremities@, @Long-term (current) use of insulin@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Personal history of malignant neoplasm of large intestine@]
+New diagnoses: [@Acute osteomyelitis, ankle and foot@, @Atherosclerosis of native arteries of the extremities with gangrene@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled@, @Other specified bacterial infections in conditions classified elsewhere and of unspecified site, other gram-negative organisms@, @Methicillin resistant Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Amputation of limb(s) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Chronic total occlusion of artery of the extremities@, @Long-term (current) use of insulin@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Personal history of malignant neoplasm of large intestine@, @Alcohol withdrawal@]
+Original procedures: [@Amputation through foot@, @Revision of amputation stump@, @Angioplasty of other non-coronary vessel(s)@, @Amputation of toe@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on two vessels@, @Insertion of one vascular stent@, @Arteriography of femoral and other lower extremity arteries@, @Central venous catheter placement with guidance@]
+New procedures: [@Amputation through foot@, @Revision of amputation stump@, @Angioplasty of other non-coronary vessel(s)@, @Amputation of toe@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Procedure on two vessels@, @Insertion of one vascular stent@, @Arteriography of femoral and other lower extremity arteries@, @Central venous catheter placement with guidance@, @Irrigation of Joints using Irrigating Substance, Percutaneous Approach@]
+Original medications: [S01E, C03A, C01D, C08C, J01M, C09A, C01B, N03A, H04A, C03C, C10A, A04A, A10A, A07A, A02A, C07A, A01A, B05C, A12C, N02B, B01A, A06A]
+New medications: [B03B, S01E, C03A, C01D, C08C, J01M, C09A, C01B, N03A, H04A, C03C, C10A, A04A, A10A, A07A, A02A, C07A, A01A, B05C, A12C, N02B, B01A, A06A]
+
+Third visit:
+Original diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Coronary atherosclerosis of native coronary artery@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of large intestine@]
+New diagnoses: [@Atherosclerosis of native arteries of the extremities with gangrene@, @Ulcer of other part of foot@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Coronary atherosclerosis of native coronary artery@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Personal history of malignant neoplasm of large intestine@, @Acute alcoholic intoxication in alcoholism, continuous@]
+Original procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Procedure on vessel bifurcation@, @Arteriography of other intra-abdominal arteries@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@]
+New procedures: [@Angioplasty of other non-coronary vessel(s)@, @Insertion of non-drug-eluting peripheral (non-coronary) vessel stent(s)@, @Insertion of one vascular stent@, @Procedure on single vessel@, @Procedure on vessel bifurcation@, @Arteriography of other intra-abdominal arteries@, @Arteriography of femoral and other lower extremity arteries@, @Aortography@, @Excision of Right Large Intestine, Via Natural or Artificial Opening Endoscopic, Diagnostic@]
+Original medications: [C03A, C08C, C02D, C09A, H04A, C10A, A10A, C07A, A01A, B05C, N02B, B01A, A06A]
+New medications: [B03B, C03A, C08C, C02D, C09A, H04A, C10A, A10A, C07A, A01A, B05C, N02B, B01A, A06A]
+---

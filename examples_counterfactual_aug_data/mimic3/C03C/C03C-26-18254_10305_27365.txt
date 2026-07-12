@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03C.
+- We also have a list of medical variables possibly associated with C03C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Mitral stenosis with insufficiency@, @Rupture of chordae tendineae@, @Disorders of diaphragm@, @Acute glomerulonephritis with other specified pathological lesion in kidney@, @Other severe protein-calorie malnutrition@, @Other hyperalimentation@, @Other specified hypersensitivity angiitis@, @Other digestive system complications@, @Other bilateral bundle branch block@, @Psychophysical visual disturbances@].
+Procedures: [@Cardioplegia@, @Other operations on heart and pericardium@, @Open heart valvuloplasty of tricuspid valve without replacement@, @Endarterectomy, aorta@, @Trocar cholecystostomy@, @Total esophagectomy@, @Open and other replacement of tricuspid valve with tissue graft@, @Endarterectomy, abdominal arteries@, @Dermal regenerative graft@, @Other lobectomy of lung@].
+Medications: [C03B, A06A, C03X, P02B, M01C, C07A, C03D, N07A, B05C, A01A, A12B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #18254:
+First visit
+Diagnoses: [@Acute duodenal ulcer with hemorrhage, without mention of obstruction@, @End stage renal disease@, @Pulmonary collapse@, @Acute posthemorrhagic anemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Suicidal ideation@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@, @Other esophagitis@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Hemodialysis@]
+Medications: [V03A, C02D, C09A, N05C, N02A, C07A, N02B, A12C, A02B]
+Second visit
+Diagnoses: [@Acute on chronic diastolic heart failure@, @Complications of transplanted kidney@, @End stage renal disease@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Depressive disorder, not elsewhere classified@, @Personal history of peptic ulcer disease@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Renal dialysis status@]
+Procedures: [@Hemodialysis@]
+Medications: [H05B, C05A, V03A, C01D, C02D, C09A, C07A, A01A, N02B, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Hyperpotassemia@, @Other fluid overload@, @End stage renal disease@, @Pneumonia, organism unspecified@, @Complications of transplanted kidney@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic diastolic heart failure@, @Acute kidney failure, unspecified@, @Intestinal infection due to other organism, not elsewhere classified@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Hypoxemia@, @Thrombocytopenia, unspecified@, @Leukocytopenia, unspecified@, @Abnormal coagulation profile@, @Anemia in chronic kidney disease@, @Other and unspecified hyperlipidemia@, @Depressive disorder, not elsewhere classified@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Renal dialysis status@, @Personal history of tobacco use@, @Long-term (current) use of anticoagulants@, @Heart valve replaced by other means@]
+Procedures: [@Hemodialysis@]
+Medications: [H05B, A07D, V03A, C08C, B03B, A04A, C01B, J01D, C09A, A10A, N06A, R03A, C10A, A07A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #10305:
+First visit
+Diagnoses: [@Other emphysema@, @Congestive heart failure, unspecified@, @Delirium due to conditions classified elsewhere@, @Pure hypercholesterolemia@]
+Procedures: [@Spinal tap@]
+Medications: [C05A, D07A, B03B, A07E, D04A, J01C, R01A, J01M, N06A, R03A, C10A, A12B, C07A, B05C, N02B, A12C, A06A, A02B]
+
+Patient #27365:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Atherosclerosis of native arteries of the extremities with gangrene@, @End stage renal disease@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Pulmonary collapse@, @Altered mental status@, @Diabetes with renal manifestations, type II or unspecified type, uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Diabetes with peripheral circulatory disorders, type II or unspecified type, uncontrolled@, @Chronic total occlusion of artery of the extremities@, @Atrial fibrillation@, @Other iatrogenic hypotension@, @Anemia in chronic kidney disease@, @Hypopotassemia@, @Long-term (current) use of insulin@, @Macroglobulinemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Coronary atherosclerosis of native coronary artery@, @Percutaneous transluminal coronary angioplasty status@, @Pure hypercholesterolemia@, @Gout, unspecified@, @Family history of malignant neoplasm of gastrointestinal tract@, @Family history of other cardiovascular diseases@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Other (peripheral) vascular shunt or bypass@, @Peritoneal dialysis@, @Arteriography of other intra-abdominal arteries@, @Arteriography of femoral and other lower extremity arteries@, @Diagnostic ultrasound of heart@]
+Medications: [M04A, C01E, J01E, V03A, H03A, C01D, A04A, J01C, J01D, N05A, C09A, C01C, N06A, N05C, C10A, A07A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Ulcer of heel and midfoot@, @Acidosis@, @Cellulitis and abscess of foot, except toes@, @Chronic diastolic heart failure@, @End stage renal disease@, @Anemia in chronic kidney disease@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Unspecified viral infection@, @Coronary atherosclerosis of native coronary artery@, @Hyperpotassemia@, @Congestive heart failure, unspecified@, @Pure hypercholesterolemia@, @Obstructive sleep apnea (adult)(pediatric)@, @Gout, unspecified@, @Esophageal reflux@, @Unspecified acquired hypothyroidism@, @Cellulitis and abscess of toe, unspecified@]
+Procedures: [@Percutaneous abdominal drainage@, @Peritoneal dialysis@]
+Medications: [D10A, V03A, H03A, J01D, C09A, J01M, A10A, N06A, C10A, A07A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #18254:**
+- **First Visit:** This patient presents with severe gastrointestinal issues, including duodenal and gastric ulcers, alongside end-stage renal disease and pulmonary complications. They are receiving hemodialysis and have a history of depression and suicidal ideation. The treatment includes medications for hypertension, depression, and pain management.
+- **Second Visit:** The patient's condition has progressed to include acute and chronic heart failure, atrial fibrillation, and complications related to a kidney transplant. They continue to undergo hemodialysis and are on a complex medication regimen addressing heart failure, hypertension, and anticoagulation.
+- **Third Visit:** The patient now exhibits fluid overload, hyperpotassemia, and pneumonia, with ongoing renal and heart failure issues. They remain on hemodialysis and have a history of anticoagulant use and heart valve replacement. The medication list is extensive, addressing a wide range of symptoms and conditions.
+
+**Patient #10305:**
+- **First Visit:** This patient suffers from emphysema and congestive heart failure, with delirium linked to other conditions and high cholesterol. The treatment includes medications for heart conditions, cholesterol management, and respiratory issues. A spinal tap was performed, indicating potential neurological concerns.
+
+**Patient #27365:**
+- **First Visit:** The patient is dealing with acute respiratory failure, severe atherosclerosis, and end-stage renal disease, alongside heart failure and diabetes complications. They have undergone various vascular and cardiac procedures and are on a comprehensive medication regimen for heart, kidney, and metabolic conditions.
+- **Second Visit:** The patient's condition includes acute kidney failure, chronic heart failure, and complications from diabetes. They have undergone peritoneal dialysis and continue to manage multiple chronic conditions, including sleep apnea and hypercholesterolemia, with a broad spectrum of medications.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #18254** is the most suitable candidate for receiving C03C. This patient has a complex history of heart failure and renal disease, both of which could potentially benefit from the diuretic effects of C03C. The presence of fluid overload and hyperpotassemia in their third visit further supports the potential benefit of this medication, as it could help manage fluid balance and reduce cardiac strain.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #18254:
+First visit:
+Original diagnoses: [@Acute duodenal ulcer with hemorrhage, without mention of obstruction@, @End stage renal disease@, @Pulmonary collapse@, @Acute posthemorrhagic anemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Suicidal ideation@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@, @Other esophagitis@, @Depressive disorder, not elsewhere classified@]
+New diagnoses: [@Acute duodenal ulcer with hemorrhage, without mention of obstruction@, @End stage renal disease@, @Pulmonary collapse@, @Acute posthemorrhagic anemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Suicidal ideation@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@, @Other esophagitis@, @Depressive disorder, not elsewhere classified@]
+Original procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Hemodialysis@]
+New procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Hemodialysis@]
+Original medications: [V03A, C02D, C09A, N05C, N02A, C07A, N02B, A12C, A02B]
+New medications: [C03C, V03A, C02D, C09A, N05C, N02A, C07A, N02B, A12C, A02B]
+
+Second visit:
+Original diagnoses: [@Acute on chronic diastolic heart failure@, @Complications of transplanted kidney@, @End stage renal disease@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Depressive disorder, not elsewhere classified@, @Personal history of peptic ulcer disease@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Renal dialysis status@]
+New diagnoses: [@Acute on chronic diastolic heart failure@, @Complications of transplanted kidney@, @End stage renal disease@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Depressive disorder, not elsewhere classified@, @Personal history of peptic ulcer disease@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Renal dialysis status@]
+Original procedures: [@Hemodialysis@]
+New procedures: [@Hemodialysis@]
+Original medications: [H05B, C05A, V03A, C01D, C02D, C09A, C07A, A01A, N02B, B01A, A06A, A02B]
+New medications: [C03C, H05B, C05A, V03A, C01D, C02D, C09A, C07A, A01A, N02B, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Hyperpotassemia@, @Other fluid overload@, @End stage renal disease@, @Pneumonia, organism unspecified@, @Complications of transplanted kidney@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic diastolic heart failure@, @Acute kidney failure, unspecified@, @Intestinal infection due to other organism, not elsewhere classified@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Hypoxemia@, @Thrombocytopenia, unspecified@, @Leukocytopenia, unspecified@, @Abnormal coagulation profile@, @Anemia in chronic kidney disease@, @Other and unspecified hyperlipidemia@, @Depressive disorder, not elsewhere classified@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Renal dialysis status@, @Personal history of tobacco use@, @Long-term (current) use of anticoagulants@, @Heart valve replaced by other means@]
+New diagnoses: [@Hyperpotassemia@, @Other fluid overload@, @End stage renal disease@, @Pneumonia, organism unspecified@, @Complications of transplanted kidney@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic diastolic heart failure@, @Acute kidney failure, unspecified@, @Intestinal infection due to other organism, not elsewhere classified@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Hypoxemia@, @Thrombocytopenia, unspecified@, @Leukocytopenia, unspecified@, @Abnormal coagulation profile@, @Anemia in chronic kidney disease@, @Other and unspecified hyperlipidemia@, @Depressive disorder, not elsewhere classified@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Renal dialysis status@, @Personal history of tobacco use@, @Long-term (current) use of anticoagulants@, @Heart valve replaced by other means@]
+Original procedures: [@Hemodialysis@]
+New procedures: [@Hemodialysis@]
+Original medications: [H05B, A07D, V03A, C08C, B03B, A04A, C01B, J01D, C09A, A10A, N06A, R03A, C10A, A07A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C03C, H05B, A07D, V03A, C08C, B03B, A04A, C01B, J01D, C09A, A10A, N06A, R03A, C10A, A07A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+---

@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C02C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C02C.
+- We also have a list of medical variables possibly associated with C02C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Fracture of medial malleolus, closed@, @Struck accidentally by falling object@, @Poisoning by salicylates@, @Hydroureter@, @Hypertensive heart and chronic kidney disease, unspecified, with heart failure and with chronic kidney disease stage I through stage IV, or unspecified@, @Open wound of nose, unspecified site, without mention of complication@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Closed fracture of base of skull without mention of intra cranial injury, with no loss of consciousness@, @Injury to spleen without mention of open wound into cavity, unspecified injury@, @Other pulmonary insufficiency, not elsewhere classified, following trauma and surgery@].
+Procedures: [@Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Other division of bone, scapula, clavicle, and thorax [ribs and sternum]@, @Other diagnostic procedures on large intestine@, @Other excision of joint, foot and toe@, @Other pull-through resection of rectum@, @Other skin traction of limbs@, @Radical dissection of thoracic structures@].
+Medications: [C07A, M04A, A06A, C03B, L04A, L01C, C05A, C02D, D11A, C02A, A11C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #21093:
+First visit
+Diagnoses: [@Acute diastolic heart failure@, @Pneumonia, organism unspecified@, @Chronic pancreatitis@, @Acute respiratory failure@, @Other complications due to other vascular device, implant, and graft@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Unspecified cataract@, @Mitral valve disorders@, @Anemia of other chronic disease@, @Depressive disorder, not elsewhere classified@, @Diabetes with other specified manifestations, type I [juvenile type], not stated as uncontrolled@, @Unspecified essential hypertension@, @Tobacco use disorder@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Accidents occurring in residential institution@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Removal of other device from thorax@]
+Medications: [J05A, N07B, C08C, A04A, N05A, C09A, J01M, N01A, A10A, A07A, C03C, A12B, C07A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes with ketoacidosis, type II or unspecified type, uncontrolled@, @Acute kidney failure, unspecified@, @Chronic pancreatitis@, @Cellulitis and abscess of leg, except foot@, @Hyposmolality and/or hyponatremia@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Methicillin resistant Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Mitral valve disorders@, @Personal history of noncompliance with medical treatment, presenting hazards to health@]
+Procedures: [@Other incision with drainage of skin and subcutaneous tissue@]
+Medications: [J01E, C08C, C01B, N05A, C09A, N01A, A10A, N06A, A07A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #8896:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Dieulafoy lesion (hemorrhagic) of stomach and duodenum@, @Urinary tract infection, site not specified@, @Paroxysmal ventricular tachycardia@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Chronic combined systolic and diastolic heart failure@, @Hyperosmolality and/or hypernatremia@, @Congestive heart failure, unspecified@, @Mitral valve insufficiency and aortic valve insufficiency@, @Cardiac pacemaker in situ@, @Other toe(s) amputation status@, @Unspecified hemorrhoids without mention of complication@, @Esophageal reflux@, @Personal history of tobacco use@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Epistaxis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Chronic airway obstruction, not elsewhere classified@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Occlusion and stenosis of multiple and bilateral precerebral arteries without mention of cerebral infarction@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Insertion of other (naso-)gastric tube@, @Transfusion of packed cells@, @Transfusion of other serum@]
+Medications: [J01C, R01A, R03A, A07A, B05C, A01A, N02B, A06A, A02B]
+Second visit
+Diagnoses: [@Acute on chronic combined systolic and diastolic heart failure@, @Acute kidney failure, unspecified@, @Blood in stool@, @Mechanical complication due to other implant and internal device, not elsewhere classified@, @Congestive heart failure, unspecified@, @Cholecystitis, unspecified@, @Pure hypercholesterolemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Atrial fibrillation@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of tobacco use@, @Aortic valve disorders@, @Subendocardial infarction, subsequent episode of care@, @Other and unspecified angina pectoris@]
+Procedures: [@Trocar cholecystostomy@, @Percutaneous aspiration of gallbladder@, @Other endoscopy of small intestine@, @Closed [endoscopic] biopsy of bronchus@]
+Medications: [C03B, C03A, A10B, C05A, R05C, C08C, C01D, A04A, A02A, C09A, A10A, N05C, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of autologous vein bypass graft@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Diverticulosis of colon (without mention of hemorrhage)@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of temporary transvenous pacemaker system@, @Injection or infusion of platelet inhibitor@]
+Medications: [C01D, A02A, C09A, N05C, C10A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #10246:
+First visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Cardiac complications, not elsewhere classified@, @Coronary atherosclerosis of native coronary artery@, @Other specified cardiac dysrhythmias@, @Unspecified acquired hypothyroidism@, @Aortocoronary bypass status@, @Family history of ischemic heart disease@]
+Procedures: [@Insertion of non-drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of temporary transvenous pacemaker system@, @Injection or infusion of platelet inhibitor@]
+Medications: [N07B, B03B, H03A, N06A, N05C, C10A, C03C, A12B, C07A, A01A, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Mixed acid-base balance disorder@, @Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia]@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Rhabdomyolysis@, @Infection with microorganisms resistant to penicillins@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Venous catheterization for renal dialysis@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D10A, A03F, D07A, C01B, C01C, N05B, R01A, J01M, N01A, A10A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Acute respiratory failure@, @Pneumonia, organism unspecified@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Bacteremia@, @Congestive heart failure, unspecified@, @Cocaine abuse, unspecified@, @Opioid abuse, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [G04B, N07B, S01E, D07A, A07E, D04A, A04A, N05A, C09A, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C02C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C02C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C02C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C02C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #21093:**
+During the first visit, this patient presented with a range of cardiovascular issues, including acute diastolic heart failure and unspecified congestive heart failure, alongside respiratory complications such as pneumonia and acute respiratory failure. The patient also had chronic pancreatitis and diabetes with specific manifestations. Procedures included venous catheterization and device removal from the thorax. Medications were primarily cardiovascular and diabetes-related. In the second visit, the patient experienced acute kidney failure and uncontrolled diabetes with ketoacidosis, along with cellulitis and MRSA infection, indicating a complex medical profile with significant cardiovascular and renal concerns.
+
+**Patient #8896:**
+The first visit revealed acute kidney failure and heart-related issues, including paroxysmal ventricular tachycardia and chronic heart failure. The patient also had gastrointestinal bleeding due to angiodysplasia and a Dieulafoy lesion. Procedures involved venous catheterization and blood transfusions. The second visit showed worsening heart conditions with acute on chronic heart failure and atrial fibrillation, alongside gallbladder issues. The third visit focused on coronary artery disease and hypertension management, with procedures like stenting and catheterization. This patient has a history of complex cardiovascular issues and hypertension, making them a potential candidate for C02C.
+
+**Patient #10246:**
+Initially, this patient suffered from an acute myocardial infarction and other cardiac complications, with a history of coronary artery disease and hypothyroidism. Procedures included coronary stenting and cardiac catheterization. The second visit involved severe respiratory and septic conditions, including acute respiratory failure and septic shock, with procedures for mechanical ventilation and nutritional support. The third visit continued to address respiratory failure and chronic bronchitis, alongside substance abuse issues. This patient's primary concerns are cardiac and respiratory, with significant acute episodes.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #8896** is the most suitable candidate for receiving C02C. This patient has a consistent history of cardiovascular issues, including chronic heart failure and hypertension, which are relevant to the potential benefits of C02C. The presence of coronary artery disease and the need for ongoing management of heart conditions further support the appropriateness of prescribing C02C.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #8896:
+
+First visit:
+Original diagnoses: [@Acute kidney failure, unspecified@, @Dieulafoy lesion (hemorrhagic) of stomach and duodenum@, @Urinary tract infection, site not specified@, @Paroxysmal ventricular tachycardia@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Chronic combined systolic and diastolic heart failure@, @Hyperosmolality and/or hypernatremia@, @Congestive heart failure, unspecified@, @Mitral valve insufficiency and aortic valve insufficiency@, @Cardiac pacemaker in situ@, @Other toe(s) amputation status@, @Unspecified hemorrhoids without mention of complication@, @Esophageal reflux@, @Personal history of tobacco use@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Epistaxis@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, Stage III (moderate)@, @Chronic airway obstruction, not elsewhere classified@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Occlusion and stenosis of multiple and bilateral precerebral arteries without mention of cerebral infarction@]
+New diagnoses: [@Hypertensive heart and chronic kidney disease, unspecified, with heart failure and with chronic kidney disease stage I through stage IV, or unspecified@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Insertion of other (naso-)gastric tube@, @Transfusion of packed cells@, @Transfusion of other serum@]
+New procedures: [@Excision of lesion of adrenal gland@]
+Original medications: [J01C, R01A, R03A, A07A, B05C, A01A, N02B, A06A, A02B]
+New medications: [C02C, C02A]
+
+Second visit:
+Original diagnoses: [@Acute on chronic combined systolic and diastolic heart failure@, @Acute kidney failure, unspecified@, @Blood in stool@, @Mechanical complication due to other implant and internal device, not elsewhere classified@, @Congestive heart failure, unspecified@, @Cholecystitis, unspecified@, @Pure hypercholesterolemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Atrial fibrillation@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Atherosclerosis of native arteries of the extremities with intermittent claudication@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Personal history of tobacco use@, @Aortic valve disorders@, @Subendocardial infarction, subsequent episode of care@, @Other and unspecified angina pectoris@]
+New diagnoses: [@Other pulmonary insufficiency, not elsewhere classified, following trauma and surgery@]
+Original procedures: [@Trocar cholecystostomy@, @Percutaneous aspiration of gallbladder@, @Other endoscopy of small intestine@, @Closed [endoscopic] biopsy of bronchus@]
+New procedures: [@Other sympathectomy and ganglionectomy@]
+Original medications: [C03B, C03A, A10B, C05A, R05C, C08C, C01D, A04A, A02A, C09A, A10A, N05C, C10A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C02C, C02D]
+
+Third visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of autologous vein bypass graft@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Diverticulosis of colon (without mention of hemorrhage)@]
+New diagnoses: [@Injury to spleen without mention of open wound into cavity, unspecified injury@]
+Original procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of temporary transvenous pacemaker system@, @Injection or infusion of platelet inhibitor@]
+New procedures: [@Excision of lesion or tissue of spleen@]
+Original medications: [C01D, A02A, C09A, N05C, C10A, C03C, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+New medications: [C02C, L04A]
+---

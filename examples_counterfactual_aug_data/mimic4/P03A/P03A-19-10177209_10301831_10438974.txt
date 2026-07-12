@@ -1,0 +1,143 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (P03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed P03A.
+- We also have a list of medical variables possibly associated with P03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute alcoholic intoxication in alcoholism, unspecified@, @Alcohol withdrawal@, @Unspecified fall@, @Rash and other nonspecific skin eruption@, @Alcoholic cirrhosis of liver@, @Encephalopathy, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Hypopotassemia@, @Unspecified viral hepatitis C without hepatic coma@, @Hypovolemia@].
+Procedures: [@Spinal tap@, @Percutaneous abdominal drainage@, @Reposition Left Upper Femur with Internal Fixation Device, Percutaneous Approach@, @Venous catheterization, not elsewhere classified@, @Flexible sigmoidoscopy@, @Closed (percutaneous) [needle] biopsy of liver@, @Other partial resection of small intestine@, @Other lysis of peritoneal adhesions@, @Other endoscopy of small intestine@, @Percutaneous transluminal coronary angioplasty [PTCA]@].
+Medications: [D06B, A11D, D11A, B03B, N03A, A12B, J01D, A07A, A02A, A12A, A01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10177209:
+First visit
+Diagnoses: [@Type 2 diabetes mellitus with diabetic peripheral angiopathy with gangrene@, @Chronic systolic (congestive) heart failure@, @Hypertensive heart disease with heart failure@, @Hypotension, unspecified@, @Type 2 diabetes mellitus with diabetic neuropathy, unspecified@, @Old myocardial infarction@, @Occlusion and stenosis of bilateral carotid arteries@, @Obesity, unspecified@, @Body mass index [BMI] 34.0-34.9, adult@, @Chronic obstructive pulmonary disease, unspecified@, @Long term (current) use of insulin@, @Long term (current) use of anticoagulants@, @Presence of aortocoronary bypass graft@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Personal history of nicotine dependence@]
+Procedures: [@Detachment at Left Lower Leg, High, Open Approach@, @Detachment at Right Lower Leg, Low, Open Approach@]
+Medications: [J01M, H04A, C03C, N06A, A10A, A07A, C07A, A12A, A01A, B05C, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Occlusion and stenosis of bilateral carotid arteries@, @Hypertensive heart disease with heart failure@, @Chronic systolic (congestive) heart failure@, @Type 2 diabetes mellitus with diabetic neuropathy, unspecified@, @Gangrene, not elsewhere classified@, @Unspecified atrial fibrillation@, @Aphasia@, @Facial weakness@, @Dysarthria and anarthria@, @Long term (current) use of anticoagulants@, @Old myocardial infarction@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Presence of aortocoronary bypass graft@, @Personal history of nicotine dependence@, @Obesity, unspecified@, @Hyperlipidemia, unspecified@, @Gastro-esophageal reflux disease without esophagitis@, @Barrett's esophagus without dysplasia@, @Chronic obstructive pulmonary disease, unspecified@, @Body mass index [BMI] 33.0-33.9, adult@, @Postprocedural hypotension@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Other place in hospital as the place of occurrence of the external cause@]
+Procedures: [@Extirpation of Matter from Left Internal Carotid Artery, Open Approach@, @Supplement Left Internal Carotid Artery with Nonautologous Tissue Substitute, Open Approach@, @Extirpation of Matter from Left Common Carotid Artery, Open Approach@, @Extirpation of Matter from Left External Carotid Artery, Open Approach@]
+Medications: [C01D, C02D, H04A, C03C, N06A, A10A, C07A, A12A, A01A, B05C, N02B, B01A]
+
+Patient #10301831:
+First visit
+Diagnoses: [@Sepsis, unspecified organism@, @Acute respiratory failure with hypoxia@, @Pneumonia, unspecified organism@, @Severe sepsis with septic shock@, @Acidosis@, @Acute kidney failure, unspecified@, @Chronic pulmonary edema@, @Supraventricular tachycardia@, @Essential (primary) hypertension@, @Vascular dementia, unspecified severity, without behavioral disturbance, psychotic disturbance, mood disturbance, and anxiety@, @Cardiogenic shock@, @Do not resuscitate@, @Encounter for palliative care@, @Hyperlipidemia, unspecified@, @Hypotension, unspecified@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Personal history of COVID-19@, @Presence of aortocoronary bypass graft@]
+Procedures: [@Assistance with Respiratory Ventilation, Less than 24 Consecutive Hours, High Nasal Flow/Velocity@]
+Medications: [N05A]
+Second visit
+Diagnoses: [@Chronic or unspecified duodenal ulcer with hemorrhage@, @Hypovolemic shock@, @Acute kidney failure, unspecified@, @Acute posthemorrhagic anemia@, @Delirium due to known physiological condition@, @Alzheimer's disease, unspecified@, @Presence of aortocoronary bypass graft@, @Physical restraint status@, @Do not resuscitate@, @Atherosclerotic heart disease of native coronary artery without angina pectoris@, @Essential (primary) hypertension@, @Major depressive disorder, single episode, unspecified@, @Anxiety disorder, unspecified@, @Syncope and collapse@, @Diaphragmatic hernia without obstruction or gangrene@, @Gastric ulcer, unspecified as acute or chronic, without hemorrhage or perforation@, @Hypoxemia@]
+Procedures: [@Control Bleeding in Gastrointestinal Tract, Via Natural or Artificial Opening Endoscopic@]
+Medications: [B03B, N06A, A12A, N02B]
+
+Patient #10438974:
+First visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Essential (primary) hypertension@, @Obesity, unspecified@, @Migraine with aura, not intractable, without status migrainosus@, @Gastro-esophageal reflux disease without esophagitis@, @Allergic rhinitis, unspecified@, @Personal history of COVID-19@, @Type 2 diabetes mellitus without complications@, @Body mass index [BMI] 34.0-34.9, adult@]
+Procedures: [@Restriction of Intracranial Artery with Intraluminal Device, Flow Diverter, Percutaneous Approach@]
+Medications: [C02D, N02A, A12C]
+Second visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Nontraumatic subarachnoid hemorrhage, unspecified@, @Nontraumatic intracerebral hemorrhage, intraventricular@, @Essential (primary) hypertension@, @Contact with and (suspected) exposure to COVID-19@, @Hypokalemia@, @Migraine with aura, not intractable, without status migrainosus@, @Anxiety disorder, unspecified@, @Panic disorder [episodic paroxysmal anxiety]@, @Dorsalgia, unspecified@, @Orthostatic hypotension@]
+Procedures: [@Restriction of Intracranial Artery with Intraluminal Device, Percutaneous Approach@, @Insertion of Monitoring Device into Upper Artery, Percutaneous Approach@]
+Medications: [C02D, C01E, D04A, A02A, A01A, A02B, N02A, B05C, A12C, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing P03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving P03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received P03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [P03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #10177209:**
+
+- **First Visit:** This patient presents with a complex cardiovascular profile, including diabetes with complications like peripheral angiopathy and neuropathy, chronic heart failure, and a history of myocardial infarction. They also have chronic obstructive pulmonary disease and obesity. The patient is on long-term insulin and anticoagulants, and has undergone significant surgical interventions on both lower legs.
+  
+- **Second Visit:** The cardiovascular issues persist, with additional complications such as gangrene and atrial fibrillation. Neurological symptoms like aphasia and facial weakness are noted, possibly related to carotid artery disease. The patient continues to manage obesity and COPD, and has a history of transient ischemic attacks. Surgical interventions focus on carotid artery clearance.
+
+**Patient #10301831:**
+
+- **First Visit:** This patient is critically ill, with sepsis leading to respiratory failure and septic shock. They have acute kidney failure and chronic pulmonary edema, alongside cardiovascular issues like supraventricular tachycardia and hypertension. The patient is under palliative care with a do-not-resuscitate order, indicating severe health status.
+
+- **Second Visit:** The patient experiences gastrointestinal bleeding and hypovolemic shock, with ongoing kidney failure. There are cognitive concerns with delirium and Alzheimer's disease. The patient's cardiovascular and gastrointestinal conditions are managed, but their overall prognosis remains poor.
+
+**Patient #10438974:**
+
+- **First Visit:** This patient has a cerebral aneurysm and hypertension, with obesity and diabetes as additional concerns. They experience migraines and gastro-esophageal reflux disease. A recent history of COVID-19 is noted. A procedure was performed to manage the cerebral aneurysm.
+
+- **Second Visit:** The patient suffers from nontraumatic brain hemorrhages, possibly linked to the aneurysm. Anxiety and panic disorders, along with orthostatic hypotension, are present. The patient continues to manage hypertension and migraines, with additional monitoring for cerebral conditions.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient:** Patient #10438974
+
+**Reasoning:** This patient has a cerebral aneurysm and has experienced nontraumatic brain hemorrhages, conditions that could potentially benefit from P03A if it is related to neurological or vascular interventions. The presence of anxiety and panic disorders may also align with the medication's effects, making this patient a plausible candidate for P03A.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #10438974:
+
+**First visit:**
+- Original diagnoses: [@Cerebral aneurysm, nonruptured@, @Essential (primary) hypertension@, @Obesity, unspecified@, @Migraine with aura, not intractable, without status migrainosus@, @Gastro-esophageal reflux disease without esophagitis@, @Allergic rhinitis, unspecified@, @Personal history of COVID-19@, @Type 2 diabetes mellitus without complications@, @Body mass index [BMI] 34.0-34.9, adult@]
+- New diagnoses: [@Epilepsy, unspecified, without mention of intractable epilepsy@, @Hypopotassemia@]
+- Original procedures: [@Restriction of Intracranial Artery with Intraluminal Device, Flow Diverter, Percutaneous Approach@]
+- New procedures: [@Spinal tap@]
+- Original medications: [C02D, N02A, A12C]
+- New medications: [P03A, N03A]
+
+**Second visit:**
+- Original diagnoses: [@Cerebral aneurysm, nonruptured@, @Nontraumatic subarachnoid hemorrhage, unspecified@, @Nontraumatic intracerebral hemorrhage, intraventricular@, @Essential (primary) hypertension@, @Contact with and (suspected) exposure to COVID-19@, @Hypokalemia@, @Migraine with aura, not intractable, without status migrainosus@, @Anxiety disorder, unspecified@, @Panic disorder [episodic paroxysmal anxiety]@, @Dorsalgia, unspecified@, @Orthostatic hypotension@]
+- New diagnoses: [@Encephalopathy, unspecified@]
+- Original procedures: [@Restriction of Intracranial Artery with Intraluminal Device, Percutaneous Approach@, @Insertion of Monitoring Device into Upper Artery, Percutaneous Approach@]
+- New procedures: [@Venous catheterization, not elsewhere classified@]
+- Original medications: [C02D, C01E, D04A, A02A, A01A, A02B, N02A, B05C, A12C, A06A]
+- New medications: [P03A, A11D]
+
+---

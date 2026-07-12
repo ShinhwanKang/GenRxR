@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01A.
+- We also have a list of medical variables possibly associated with L01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Wegener's granulomatosis@, @Other and unspecified intracranial hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Malignant neoplasm of other parts of brain@, @Unspecified otitis media@, @Cystitis, unspecified@, @Acute idiopathic pericarditis@, @Sialoadenitis@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Autologous bone marrow transplant without purging@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Allogeneic bone marrow transplant without purging@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Allogeneic hematopoietic stem cell transpant without purging@, @Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@, @Injection or infusion of cancer chemotherapeutic substance@, @Injection of other agent into spinal canal@].
+Medications: [L01B, L01D, P01A, D06B, J02A, A07D, G03C, L01X, B02B, J01E, D07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #31709:
+First visit
+Diagnoses: [@Diverticulosis of colon with hemorrhage@, @Atrial fibrillation@, @Percutaneous transluminal coronary angioplasty status@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Acute myocardial infarction of other inferior wall, subsequent episode of care@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [R06A, A03B, A07E, D04A, A04A, N05A, N05B, C10A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Angiodysplasia of intestine with hemorrhage@, @Acute posthemorrhagic anemia@, @Atrial fibrillation@, @Esophageal reflux@, @Disorders of phosphorus metabolism@, @Diverticulosis of colon (without mention of hemorrhage)@, @Unspecified essential hypertension@, @Old myocardial infarction@, @Tobacco use disorder@, @Coronary atherosclerosis of native coronary artery@, @Other and unspecified hyperlipidemia@, @Percutaneous transluminal coronary angioplasty status@]
+Procedures: [@Endoscopic destruction of other lesion or tissue of large intestine@, @Transfusion of packed cells@]
+Medications: [R06A, A07E, D04A, N05A, N05B, C10A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #5839:
+First visit
+Diagnoses: [@Cerebral artery occlusion, unspecified with cerebral infarction@, @Ostium secundum type atrial septal defect@]
+Procedures: [@Arteriography of cerebral arteries@, @Injection or infusion of thrombolytic agent@, @Diagnostic ultrasound of heart@]
+Medications: [A02A, N05C, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Ostium secundum type atrial septal defect@, @Iatrogenic pneumothorax@, @Primary hypercoagulable state@, @Long-term (current) use of anticoagulants@, @Encounter for therapeutic drug monitoring@, @Personal history of other diseases of circulatory system@, @Disturbance of skin sensation@]
+Procedures: [@Other and unspecified repair of atrial septal defect@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@, @Transfusion of packed cells@]
+Medications: [M01A, N07A, A02A, C02D, N05A, C01C, N05B, N01A, A10A, N05C, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #9706:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Acute respiratory failure@, @Acute on chronic diastolic heart failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Intestinal infection due to Clostridium difficile@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Hypotension, unspecified@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Biliary cirrhosis@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J01F, H04A, R05C, D07A, B02B, A07E, C02D, J01D, N05A, N03A, C09A, R01A, R03A, A07A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified disease of pericardium@, @Chronic airway obstruction, not elsewhere classified@, @Biliary cirrhosis@, @Urinary tract infection, site not specified@, @Unspecified hypertensive heart disease with heart failure@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Pericardiotomy@, @Pericardiocentesis@]
+Medications: [C01E, C08C, N05C, C03C, C07A, A01A, N02B, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #31709:**
+  - *First Visit:* This patient has a history of cardiovascular issues, including atrial fibrillation and coronary artery disease, which led to a myocardial infarction. They have undergone procedures like angioplasty and received blood transfusions. Their medication regimen includes treatments for heart conditions, hypertension, and cholesterol management.
+  - *Second Visit:* The patient's condition involves gastrointestinal bleeding and anemia, likely related to their diverticulosis. They continue to manage atrial fibrillation and coronary artery disease, with ongoing treatment for hypertension and hyperlipidemia. The addition of esophageal reflux and tobacco use disorder indicates a complex medical profile.
+
+- **Patient #5839:**
+  - *First Visit:* This patient has cerebrovascular issues, including a cerebral infarction due to artery occlusion, and a congenital heart defect (atrial septal defect). They have undergone diagnostic imaging and thrombolytic therapy. Their medications focus on managing heart and circulatory conditions.
+  - *Second Visit:* The patient experiences complications like pneumothorax and hypercoagulability, with a history of circulatory diseases. They have undergone heart surgery to repair the septal defect, with continued anticoagulant therapy and monitoring.
+
+- **Patient #9706:**
+  - *First Visit:* This patient presents with severe respiratory and cardiac issues, including pneumonia, acute respiratory failure, and heart failure. They have experienced kidney failure and chronic bronchitis, requiring intensive care procedures like mechanical ventilation. Their medication list includes antibiotics and treatments for hypertension and heart failure.
+  - *Second Visit:* The patient continues to struggle with heart and liver issues, including biliary cirrhosis and heart failure. They have undergone procedures for pericardial conditions and are managing anemia and urinary tract infections.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #9706** is the most plausible candidate for receiving L01A. This decision is based on their complex medical history involving severe respiratory and cardiac conditions, which may benefit from antineoplastic and immunotherapy treatments. The presence of biliary cirrhosis and heart failure suggests a need for comprehensive management, potentially including L01A.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #9706:
+First visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Acute respiratory failure@, @Acute on chronic diastolic heart failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Intestinal infection due to Clostridium difficile@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Hypotension, unspecified@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Esophageal reflux@, @Biliary cirrhosis@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+New diagnoses: [@Encounter for antineoplastic immunotherapy@, @Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@]
+Original medications: [J01F, H04A, R05C, D07A, B02B, A07E, C02D, J01D, N05A, N03A, C09A, R01A, R03A, A07A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01A, L01B]
+
+Second visit:
+Original diagnoses: [@Unspecified disease of pericardium@, @Chronic airway obstruction, not elsewhere classified@, @Biliary cirrhosis@, @Urinary tract infection, site not specified@, @Unspecified hypertensive heart disease with heart failure@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Esophageal reflux@, @Iron deficiency anemia, unspecified@]
+New diagnoses: [@Acute idiopathic pericarditis@]
+Original procedures: [@Pericardiotomy@, @Pericardiocentesis@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [C01E, C08C, N05C, C03C, C07A, A01A, N02B, B01A, A06A, A02B]
+New medications: [L01A, L01D]
+---

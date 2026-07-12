@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (L01A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed L01A.
+- We also have a list of medical variables possibly associated with L01A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Encounter for antineoplastic immunotherapy@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Wegener's granulomatosis@, @Other and unspecified intracranial hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Malignant neoplasm of other parts of brain@, @Unspecified otitis media@, @Cystitis, unspecified@, @Acute idiopathic pericarditis@, @Sialoadenitis@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Autologous bone marrow transplant without purging@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Allogeneic bone marrow transplant without purging@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Allogeneic hematopoietic stem cell transpant without purging@, @Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@, @Injection or infusion of cancer chemotherapeutic substance@, @Injection of other agent into spinal canal@].
+Medications: [L01B, L01D, P01A, D06B, J02A, A07D, G03C, L01X, B02B, J01E, D07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #19896:
+First visit
+Diagnoses: [@Acute and chronic respiratory failure@, @Pneumonia, organism unspecified@, @Other impaction of intestine@, @Intestinal infection due to Clostridium difficile@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Tracheostomy status@, @Gastrostomy status@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [C01A, N05A, N06A, R03A, A07A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Dissection of aorta, thoracic@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Pneumonitis due to inhalation of food or vomitus@, @Unspecified pleural effusion@, @Iatrogenic pneumothorax@, @Hyperosmolality and/or hypernatremia@, @Unspecified fall@, @Unspecified essential hypertension@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Procedures: [@Resection of vessel with replacement, thoracic vessels@, @Temporary tracheostomy@, @Closed reduction of fracture with internal fixation, femur@, @Diagnostic ultrasound of heart@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Non-invasive mechanical ventilation@, @Pulmonary artery wedge monitoring@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Other incision of pleura@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of other serum@]
+Medications: [N06D, C03A, S01E, C01A, N07A, A03F, D07A, C01D, A07E, A04A, C02D, C01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #19370:
+First visit
+Diagnoses: [@Acute myocardial infarction of other inferior wall, initial episode of care@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@]
+Medications: [C01A, A02A, C09A, N06A, C10A, C07A, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cerebral embolism with cerebral infarction@, @Other pulmonary embolism and infarction@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Acidosis@, @Rhabdomyolysis@, @Other shock without mention of trauma@, @Atrial fibrillation@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Unspecified essential hypertension@]
+Procedures: [@Other incision of skin and subcutaneous tissue@]
+Medications: [C01C, N02A, B05C, A12C]
+
+Patient #18103:
+First visit
+Diagnoses: [@Aortic valve disorders@, @Congestive heart failure, unspecified@, @Acidosis@, @Coronary atherosclerosis of native coronary artery@, @Other chronic pulmonary heart diseases@, @Obesity, unspecified@, @Pure hypercholesterolemia@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@]
+Procedures: [@Open and other replacement of aortic valve@, @Extracorporeal circulation auxiliary to open heart surgery@, @Fiber-optic bronchoscopy@, @Injection or infusion of nesiritide@, @Transfusion of packed cells@]
+Medications: [C03A, S01E, N07A, B03B, C01D, D04A, A02A, C02D, C09A, C01C, N05B, J01M, N01A, A10A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute gastritis, with hemorrhage@, @Subendocardial infarction, initial episode of care@, @Mechanical complication due to heart valve prosthesis@, @Congestive heart failure, unspecified@, @Peripheral vascular complications, not elsewhere classified@, @Acute posthemorrhagic anemia@, @Long-term (current) use of anticoagulants@, @Benign paroxysmal positional vertigo@]
+Procedures: [@Transfusion of packed cells@, @Other irrigation of (naso-)gastric tube@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Colonoscopy@, @Other endoscopy of small intestine@, @Other diagnostic procedures on small intestine@]
+Medications: [R06A, D06A, C08C, B03B, J01C, C09A, N05B, A10A, N05C, C10A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing L01A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving L01A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received L01A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [L01A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #19896:**
+During their first visit, this patient faced severe respiratory challenges, including both acute and chronic respiratory failure, and required mechanical ventilation. They also had a tracheostomy and gastrostomy, indicating long-term respiratory and nutritional support needs. Their conditions were compounded by atrial fibrillation and hypertension. In the second visit, the patient experienced a thoracic aortic dissection, necessitating surgical intervention. They continued to battle respiratory issues, including pneumonitis and pleural effusion, and required extensive cardiovascular and respiratory procedures. The presence of mental disorders and hypertension persisted.
+
+**Patient #19370:**
+Initially, this patient presented with a heart attack affecting the inferior wall, alongside congestive heart failure and atrial fibrillation. They had coronary artery disease and hypertension, with hyperlipidemia as a contributing factor. In the second visit, the patient suffered from a cerebral embolism and another heart attack, indicating significant cardiovascular instability. They also had diabetes and hypertension, with additional complications like acidosis and rhabdomyolysis.
+
+**Patient #18103:**
+This patient had aortic valve disorders and congestive heart failure, requiring aortic valve replacement surgery. They also had coronary artery disease and diabetes with renal complications, indicating a complex cardiovascular and metabolic profile. In the second visit, the patient experienced a heart attack and complications related to their heart valve prosthesis. They also had anemia and were on long-term anticoagulants, with additional issues like gastritis and vertigo.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #19896** is the most plausible candidate for receiving L01A. This patient has a complex medical history with significant cardiovascular and respiratory issues, and they have undergone multiple invasive procedures. The presence of mental disorders and persistent hypertension, along with their need for extensive respiratory support, suggests a potential benefit from antineoplastic therapy, which could address underlying conditions or complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19896:
+First visit:
+Original diagnoses: [@Acute and chronic respiratory failure@, @Pneumonia, organism unspecified@, @Other impaction of intestine@, @Intestinal infection due to Clostridium difficile@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Tracheostomy status@, @Gastrostomy status@, @Other persistent mental disorders due to conditions classified elsewhere@]
+New diagnoses: [@Encounter for antineoplastic immunotherapy@, @Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@]
+Original medications: [C01A, N05A, N06A, R03A, A07A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01A, L01B]
+
+Second visit:
+Original diagnoses: [@Dissection of aorta, thoracic@, @Atrial fibrillation@, @Intestinal infection due to Clostridium difficile@, @Pneumonitis due to inhalation of food or vomitus@, @Unspecified pleural effusion@, @Iatrogenic pneumothorax@, @Hyperosmolality and/or hypernatremia@, @Unspecified fall@, @Unspecified essential hypertension@, @Other persistent mental disorders due to conditions classified elsewhere@]
+New diagnoses: [@Malignant neoplasm of other parts of brain@]
+Original procedures: [@Resection of vessel with replacement, thoracic vessels@, @Temporary tracheostomy@, @Closed reduction of fracture with internal fixation, femur@, @Diagnostic ultrasound of heart@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Closed [endoscopic] biopsy of bronchus@, @Non-invasive mechanical ventilation@, @Pulmonary artery wedge monitoring@, @Infusion of vasopressor agent@, @Transfusion of packed cells@, @Other incision of pleura@, @Insertion of endotracheal tube@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of other serum@]
+New procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Original medications: [N06D, C03A, S01E, C01A, N07A, A03F, D07A, C01D, A07E, A04A, C02D, C01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [L01A, L01D]
+---

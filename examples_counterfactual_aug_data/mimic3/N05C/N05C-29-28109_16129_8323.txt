@@ -1,0 +1,139 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N05C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N05C.
+- We also have a list of medical variables possibly associated with N05C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Critical illness myopathy@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Viral pneumonia, unspecified@, @Regional enteritis of small intestine@, @Open wound of tooth (broken) (fractured) (due to trauma), without mention of complication@, @Traumatic compartment syndrome of lower extremity@, @Injury to liver without mention of open wound into cavity, laceration, minor@, @Takotsubo syndrome@, @Traumatic subcutaneous emphysema@, @Contusion of buttock@].
+Procedures: [@Sinogram of abdominal wall@, @Other suture of abdominal wall@, @Excision of axillary lymph node@, @Repair of fistula involving bladder and intestine@, @Endoscopic insertion of stent (tube) into pancreatic duct@, @Other repair of esophagus@, @Other arthrotomy, shoulder@, @Intravascular imaging of coronary vessels@, @Insertion of choledochohepatic tube for decompression@, @Excision of aneurysm of heart@].
+Medications: [M03A, L01D, A02B, J01A, B05C, N01A, A12C, B02A, J02A, C01C, C03C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #28109:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Urinary tract infection, site not specified@, @Aphasia@, @Sepsis@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Atrial fibrillation@, @Gastrostomy status@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Unspecified essential hypertension@, @Sinoatrial node dysfunction@, @Cardiac pacemaker in situ@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+Medications: [N06D, D11A, J01X, D01A, C05A, J01M, N06A, A07A, A12A, A12B, C07A, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Other staphylococcal septicemia@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Intestinal infection due to Clostridium difficile@, @Aphasia@, @Severe sepsis@, @Infection with microorganisms resistant to penicillins@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Other persistent mental disorders due to conditions classified elsewhere@]
+Procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Percutaneous aspiration of prostate@]
+Medications: [N06B, N06D, N04B, J02A, D11A, J01X, S01E, C01A, D06A, D01A, C05A, R05C, J01M, N06A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+Third visit
+Diagnoses: [@Other staphylococcal septicemia@, @Pneumonitis due to inhalation of food or vomitus@, @Other pulmonary insufficiency, not elsewhere classified@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Mechanical complication of gastrostomy@, @Hyperosmolality and/or hypernatremia@, @Severe sepsis@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Atrial fibrillation@, @Chronic kidney disease, unspecified@, @Anemia, unspecified@, @Late effects of cerebrovascular disease, aphasia@, @Other late effects of cerebrovascular disease, dysphagia@, @Dysphagia, unspecified@, @Encounter for palliative care@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@]
+Medications: [D11A, S01E, C05A, A04A, J01C, N05A, R01A, A07A, N02A, C07A, B05C, A01A, N02B, A12C, A06A]
+
+Patient #16129:
+First visit
+Diagnoses: [@Methicillin susceptible Staphylococcus aureus septicemia@, @Pyogenic arthritis, shoulder region@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Chronic lymphoid leukemia, without mention of having achieved remission@, @Chronic kidney disease, unspecified@, @Acute kidney failure, unspecified@, @Septic shock@, @Other pulmonary insufficiency, not elsewhere classified@, @Pneumonia due to Legionnaires' disease@, @Heart valve replaced by other means@, @Aortocoronary bypass status@, @Personal history of other malignant neoplasm of skin@, @Constipation, unspecified@, @Long-term (current) use of anticoagulants@, @Infection with microorganisms resistant to penicillins@, @Severe sepsis@]
+Procedures: [@Arthrocentesis@, @Venous catheterization, not elsewhere classified@, @Diagnostic ultrasound of heart@, @Transfusion of packed cells@]
+Medications: [J04A, R06A, D06A, R05C, B03B, B02B, D04A, C09A, R01A, R03A, C10A, A07A, A12A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #8323:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Pulmonary collapse@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Unspecified sleep apnea@]
+Procedures: [@(Aorto)coronary bypass of three coronary arteries@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Single internal mammary-coronary artery bypass@, @Incision of vessel, aorta@, @Extracorporeal circulation auxiliary to open heart surgery@, @Diagnostic ultrasound of heart@]
+Medications: [G04C, M01A, N07A, A02A, C02D, J01D, C01C, N01A, A10A, N06A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Other primary cardiomyopathies@, @Coronary atherosclerosis of native coronary artery@, @Nausea with vomiting@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Unspecified sleep apnea@, @Old myocardial infarction@, @Aortocoronary bypass status@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of temporary transvenous pacemaker system@]
+Medications: [G04C, C05A, A02A, N05A, N06A, C10A, A12B, C07A, B05C, A01A, N02B, B01A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N05C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N05C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N05C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N05C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #28109:**
+This patient has a complex medical history with multiple visits. Initially, they presented with infections like septicemia and pneumonia, alongside chronic conditions such as atrial fibrillation and hypertension. Procedures included nutritional support and venous catheterization. Medications were diverse, addressing mental health, infections, and cardiovascular issues. In subsequent visits, complications like acute kidney failure and severe sepsis emerged, with additional procedures like gastrostomy and prostate aspiration. The patient’s medication regimen expanded to include treatments for mental disorders and resistant infections. By the third visit, the patient faced pulmonary issues and complications from previous procedures, requiring palliative care and continued nutritional support.
+
+**Patient #16129:**
+This patient experienced severe infections, including septicemia and pneumonia, alongside chronic conditions like heart failure and chronic kidney disease. Procedures focused on managing fluid and cardiac issues, such as arthrocentesis and heart ultrasound. Medications included treatments for infections, heart conditions, and anticoagulants. The patient's history of leukemia and severe sepsis suggests a complex interplay of immune and cardiovascular challenges.
+
+**Patient #8323:**
+Initially, this patient dealt with coronary artery disease and cardiac complications, including atrial fibrillation and hypertension. Surgical interventions were significant, involving coronary bypass and heart tissue excision. Medications targeted cardiovascular health and sleep apnea. In a later visit, the patient faced cardiomyopathy and myocardial infarction, with procedures like cardiac catheterization and pacemaker insertion. The medication regimen continued to focus on heart health and managing hyperlipidemia.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #28109** is the most plausible candidate for receiving N05C. This patient has a history of mental disorders due to conditions classified elsewhere and aphasia, which may benefit from the anxiolytic or sedative properties of N05C. The presence of severe sepsis and complex medical needs might also justify the use of N05C for managing anxiety or agitation associated with critical illness.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #28109:
+
+First visit:
+Original diagnoses: [@Unspecified septicemia@, @Pneumonia, organism unspecified@, @Urinary tract infection, site not specified@, @Aphasia@, @Sepsis@, @Pseudomonas infection in conditions classified elsewhere and of unspecified site@, @Atrial fibrillation@, @Gastrostomy status@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Unspecified essential hypertension@, @Sinoatrial node dysfunction@, @Cardiac pacemaker in situ@]
+New diagnoses: [@Critical illness myopathy@]
+Original procedures: [@Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [N06D, D11A, J01X, D01A, C05A, J01M, N06A, A07A, A12A, A12B, C07A, A01A, N02B, A12C, B01A, A06A]
+New medications: [N05C]
+
+Second visit:
+Original diagnoses: [@Other staphylococcal septicemia@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Intestinal infection due to Clostridium difficile@, @Aphasia@, @Severe sepsis@, @Infection with microorganisms resistant to penicillins@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Other persistent mental disorders due to conditions classified elsewhere@]
+New diagnoses: [@Viral pneumonia, unspecified@]
+Original procedures: [@Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Percutaneous aspiration of prostate@]
+New procedures: []
+Original medications: [N06B, N06D, N04B, J02A, D11A, J01X, S01E, C01A, D06A, D01A, C05A, R05C, J01M, N06A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A]
+New medications: [N05C]
+
+Third visit:
+Original diagnoses: [@Other staphylococcal septicemia@, @Pneumonitis due to inhalation of food or vomitus@, @Other pulmonary insufficiency, not elsewhere classified@, @Urinary tract infection, site not specified@, @Acute kidney failure, unspecified@, @Mechanical complication of gastrostomy@, @Hyperosmolality and/or hypernatremia@, @Severe sepsis@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Atrial fibrillation@, @Chronic kidney disease, unspecified@, @Anemia, unspecified@, @Late effects of cerebrovascular disease, aphasia@, @Other late effects of cerebrovascular disease, dysphagia@, @Dysphagia, unspecified@, @Encounter for palliative care@]
+New diagnoses: [@Takotsubo syndrome@]
+Original procedures: [@Enteral infusion of concentrated nutritional substances@]
+New procedures: []
+Original medications: [D11A, S01E, C05A, A04A, J01C, N05A, R01A, A07A, N02A, C07A, B05C, A01A, N02B, A12C, A06A]
+New medications: [N05C]
+---

@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (S01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed S01E.
+- We also have a list of medical variables possibly associated with S01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Superficial injury of cornea@, @Open wound of knee, leg [except thigh], and ankle, without mention of complication@, @Fracture of medial malleolus, closed@, @Closed fracture of C5-C7 level with unspecified spinal cord injury@, @Asthma, unspecified type, with status asthmaticus@, @Injury to kidney without mention of open wound into cavity, laceration@, @Other motor vehicle traffic accident involving collision with motor vehicle injuring motorcyclist@, @Thoracic aneurysm, ruptured@, @Flatulence, eructation, and gas pain@, @Urinary frequency@].
+Procedures: [@Closed reduction of dislocation of shoulder@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Radical excision of other lymph nodes@, @Excision of lesion of adrenal gland@, @Other sympathectomy and ganglionectomy@, @Excision of lesion of tendon sheath@, @Excision of lesion or tissue of spleen@, @Excision of cyst of epididymis@, @Other repair of nasal sinus@].
+Medications: [M01C, M03A, C03C, P03A, A02B, C03B, R03A, N01A, J01G, A06A, C01C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #12026:
+First visit
+Diagnoses: [@Cerebral artery occlusion, unspecified with cerebral infarction@, @Hypovolemia@, @Eosinophilia@, @Heart valve replaced by transplant@, @Other postablative hypothyroidism@, @History of fall@, @Dermatitis due to drugs and medicines taken internally@, @Other specified antibiotics causing adverse effects in therapeutic use@, @Cephalosporin group causing adverse effects in therapeutic use@, @Old myocardial infarction@, @Personal history of venous thrombosis and embolism@, @Diarrhea@, @Other nonspecific abnormal serum enzyme levels@]
+Procedures: [@Closed biopsy of skin and subcutaneous tissue@, @Diagnostic ultrasound of heart@, @Arterial catheterization@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@, @Spinal tap@]
+Medications: [G04B, H03A, A07E, D04A, J01D, C01C, N05B, A10A, N05C, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Other anaphylactic reaction@, @Arteritis, unspecified@, @Other postablative hypothyroidism@, @Personal history of venous thrombosis and embolism@, @Heart valve replaced by other means@, @Personal history of other malignant neoplasm of skin@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@]
+Procedures: [@Arteriography of other specified sites@]
+Medications: [R06A, G04B, D07A, H03A, A07E, D04A, A04A, A01A, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Cardiogenic shock@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Unspecified pleural effusion@, @Cardiac arrest@, @Acute kidney failure with lesion of tubular necrosis@, @Thrombocytopenia, unspecified@, @Other complications due to other vascular device, implant, and graft@, @Acute pancreatitis@, @Mitral valve disorders@, @Unspecified acquired hypothyroidism@, @Nonspecific abnormal results of function study of liver@, @Dermatitis due to drugs and medicines taken internally@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Open and other replacement of mitral valve with tissue graft@, @Implant of pulsation balloon@, @Reopening of recent thoracotomy site@, @Other repair or plastic operations on bone, scapula, clavicle, and thorax [ribs and sternum]@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Diagnostic ultrasound of heart@, @Extracorporeal circulation auxiliary to open heart surgery@, @Other incision of pleura@, @Hemodialysis@, @Insertion of temporary transvenous pacemaker system@, @Venous catheterization for renal dialysis@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Pulmonary artery wedge monitoring@, @Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@, @Arterial catheterization@, @Thoracentesis@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of other serum@, @Transfusion of packed cells@]
+Medications: [G04B, C03A, R05D, M03A, D10A, D01A, N07A, C05A, V03A, R05C, A03F, H03A, C01D, D04A, C01B, J01C, C02D, N05A, C01C, N01A, A10A, N05C, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #10689:
+First visit
+Diagnoses: [@Acute myocardial infarction of unspecified site, initial episode of care@, @Acute kidney failure, unspecified@, @Hemorrhage of gastrointestinal tract, unspecified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Thrombocytopenia, unspecified@, @Congestive heart failure, unspecified@, @Intestinal infection due to Clostridium difficile@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Transfusion of packed cells@]
+Medications: [B02A, C02A, H03A, A07E, J01C, R03A, C10A, A12B, C07A, B05C, A01A, N02B, A12C, A02B]
+Second visit
+Diagnoses: [@Angiodysplasia of intestine with hemorrhage@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Stricture and stenosis of esophagus@, @Pure hypercholesterolemia@, @Unspecified acquired hypothyroidism@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Transcatheter embolization for gastric or duodenal bleeding@, @Endoscopic destruction of other lesion or tissue of large intestine@, @Colonoscopy@, @Arteriography of other intra-abdominal arteries@, @Transfusion of packed cells@, @Other endoscopy of small intestine@]
+Medications: [B02A, C02A, C09C, C08C, H03A, A07E, D04A, C10A, C03C, A12B, C07A, N02B, A12C, A06A, A02B]
+
+Patient #3280:
+First visit
+Diagnoses: [@Unspecified gastritis and gastroduodenitis, with hemorrhage@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled@, @Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Nephritis and nephropathy, not specified as acute or chronic, in diseases classified elsewhere@, @Background diabetic retinopathy@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Iron deficiency anemia, unspecified@]
+Procedures: [@Other endoscopy of small intestine@]
+Medications: [C09C, A10A, N06A, C10A, A12B, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing S01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving S01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received S01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [S01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #12026:**
+  - **First Visit:** This patient has a complex medical history, including cerebral artery occlusion leading to cerebral infarction, hypovolemia, and a history of heart valve replacement. They have experienced adverse reactions to medications, including dermatitis and effects from antibiotics. Procedures have focused on cardiovascular monitoring and support, such as arterial and venous catheterization. Medications include treatments for cardiovascular issues, hypothyroidism, and gastrointestinal conditions.
+  - **Second Visit:** The patient continues to experience complications related to their cardiovascular health, with a history of anaphylactic reactions and arteritis. They have undergone arteriography, indicating ongoing vascular concerns. The medication regimen remains focused on managing cardiovascular and thyroid conditions.
+  - **Third Visit:** The patient's condition has escalated to include cardiogenic shock, congestive heart failure, and acute respiratory failure. They have undergone extensive cardiac procedures, including mitral valve replacement and mechanical ventilation. The medication list reflects intensive management of cardiovascular, respiratory, and renal issues.
+
+- **Patient #10689:**
+  - **First Visit:** This patient presents with acute myocardial infarction and acute kidney failure, alongside gastrointestinal bleeding and chronic kidney disease due to hypertension. They have received blood transfusions to manage hemorrhage. Medications target cardiovascular health, kidney function, and hypothyroidism.
+  - **Second Visit:** The patient's gastrointestinal issues persist, with angiodysplasia leading to hemorrhage. They have undergone various endoscopic procedures to control bleeding. Cardiovascular and renal conditions continue to be a focus, with medications adjusted to manage hypercholesterolemia and hypothyroidism.
+
+- **Patient #3280:**
+  - **First Visit:** This patient has a history of type I diabetes with complications affecting the nervous system, kidneys, and eyes. They also suffer from hypertension, hypercholesterolemia, and depression. Procedures have been limited to endoscopic examinations. Medications are primarily aimed at managing diabetes, cardiovascular health, and mental health.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #12026** is the most suitable candidate for receiving S01E. This decision is based on their extensive cardiovascular history, including heart valve replacement and cardiogenic shock, which may benefit from S01E's potential effects on ocular health, given the association with intraocular procedures and conditions.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #12026:
+First visit:
+Original diagnoses: [@Cerebral artery occlusion, unspecified with cerebral infarction@, @Hypovolemia@, @Eosinophilia@, @Heart valve replaced by transplant@, @Other postablative hypothyroidism@, @History of fall@, @Dermatitis due to drugs and medicines taken internally@, @Other specified antibiotics causing adverse effects in therapeutic use@, @Cephalosporin group causing adverse effects in therapeutic use@, @Old myocardial infarction@, @Personal history of venous thrombosis and embolism@, @Diarrhea@, @Other nonspecific abnormal serum enzyme levels@]
+New diagnoses: [@Superficial injury of cornea@, @Urinary frequency@]
+Original procedures: [@Closed biopsy of skin and subcutaneous tissue@, @Diagnostic ultrasound of heart@, @Arterial catheterization@, @Infusion of vasopressor agent@, @Venous catheterization, not elsewhere classified@, @Spinal tap@]
+New procedures: [@Phacoemulsification and aspiration of cataract@]
+Original medications: [G04B, H03A, A07E, D04A, J01D, C01C, N05B, A10A, N05C, A07A, A12A, C03C, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [S01E, M01C]
+
+Second visit:
+Original diagnoses: [@Other anaphylactic reaction@, @Arteritis, unspecified@, @Other postablative hypothyroidism@, @Personal history of venous thrombosis and embolism@, @Heart valve replaced by other means@, @Personal history of other malignant neoplasm of skin@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@]
+New diagnoses: [@Flatulence, eructation, and gas pain@]
+Original procedures: [@Arteriography of other specified sites@]
+New procedures: []
+Original medications: [R06A, G04B, D07A, H03A, A07E, D04A, A04A, A01A, A12C, A06A, A02B]
+New medications: [S01E, C03B]
+
+Third visit:
+Original diagnoses: [@Cardiogenic shock@, @Congestive heart failure, unspecified@, @Acute respiratory failure@, @Unspecified pleural effusion@, @Cardiac arrest@, @Acute kidney failure with lesion of tubular necrosis@, @Thrombocytopenia, unspecified@, @Other complications due to other vascular device, implant, and graft@, @Acute pancreatitis@, @Mitral valve disorders@, @Unspecified acquired hypothyroidism@, @Nonspecific abnormal results of function study of liver@, @Dermatitis due to drugs and medicines taken internally@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@, @Iron deficiency anemia, unspecified@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Open and other replacement of mitral valve with tissue graft@, @Implant of pulsation balloon@, @Reopening of recent thoracotomy site@, @Other repair or plastic operations on bone, scapula, clavicle, and thorax [ribs and sternum]@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Diagnostic ultrasound of heart@, @Extracorporeal circulation auxiliary to open heart surgery@, @Other incision of pleura@, @Hemodialysis@, @Insertion of temporary transvenous pacemaker system@, @Venous catheterization for renal dialysis@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Pulmonary artery wedge monitoring@, @Venous catheterization, not elsewhere classified@, @Infusion of vasopressor agent@, @Arterial catheterization@, @Thoracentesis@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of other serum@, @Transfusion of packed cells@]
+New procedures: [@Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@]
+Original medications: [G04B, C03A, R05D, M03A, D10A, D01A, N07A, C05A, V03A, R05C, A03F, H03A, C01D, D04A, C01B, J01C, C02D, N05A, C01C, N01A, A10A, N05C, C10A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [S01E, R03A]
+---

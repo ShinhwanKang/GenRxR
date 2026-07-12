@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C08D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C08D.
+- We also have a list of medical variables possibly associated with C08D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Unspecified circulatory system disorder@, @Bimalleolar fracture, closed@, @Accidental poisoning by agents primarily affecting cardiovascular system@, @Other cataract@, @Other hemoptysis@, @Malignant neoplasm of ampulla of vater@, @Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@, @Cocaine dependence, unspecified@, @Lichenification and lichen simplex chronicus@, @Other specified hemiplegia and hemiparesis affecting unspecified side@].
+Procedures: [@Closed [endoscopic] [needle] biopsy of nasal sinus@, @Other diagnostic procedures on rectum, rectosigmoid and perirectal tissue@, @Suture of laceration of chest wall@, @Implantation of automatic cardioverter/defibrillator pulse generator only@, @Removal of implanted devices from bone, scapula, clavicle, and thorax [ribs and sternum]@, @Insertion of sternal fixation device with rigid plates@, @Intracardiac echocardiography@, @Application of other cast@, @Replacement of automatic cardioverter/defibrillator pulse generator only@, @Closed [percutaneous] [needle] biopsy of thyroid gland@].
+Medications: [R01B, L01C, A02B, R03D, A06A, P01A, D06B, C01B, J04A, S01E, C03B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #21530:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Human immunodeficiency virus [HIV] disease@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Acute pancreatitis@, @Rhabdomyolysis@, @Subendocardial infarction, initial episode of care@, @Thrombocytopenia, unspecified@, @Paroxysmal ventricular tachycardia@, @Hematemesis@, @Other shock without mention of trauma@, @Diabetes with unspecified complication, type II or unspecified type, uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Unspecified deficiency anemia@, @Delirium due to conditions classified elsewhere@, @Severe sepsis@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Insertion of endotracheal tube@, @Parenteral infusion of concentrated nutritional substances@, @Endoscopic retrograde cholangiopancreatography [ERCP]@, @Incision with removal of foreign body or device from skin and subcutaneous tissue@]
+Medications: [R05D, V03A, D07A, B02B, C02D, C01C, N05B, J01M, N05C, R03A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Mitral valve disorders@, @Cardiac complications, not elsewhere classified@, @Subendocardial infarction, initial episode of care@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Anemia, unspecified@, @Unspecified disorder of kidney and ureter@, @Primary hyperparathyroidism@, @Personal history of other malignant neoplasm of skin@, @Family history of ischemic heart disease@]
+Procedures: [@Single internal mammary-coronary artery bypass@, @Annuloplasty@, @(Aorto)coronary bypass of three coronary arteries@, @Percutaneous angioplasty of extracranial vessel(s)@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous intra-arterial blood gas monitoring@, @Percutaneous insertion of carotid artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of coagulation factors@, @Transfusion of other serum@]
+Medications: [J05A, A10B, N07A, R05C, A03F, C01D, A04A, C09A, C01C, N05B, N01A, A10A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #27235:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Acidosis@, @Severe sepsis@, @Coronary atherosclerosis of native coronary artery@, @Automatic implantable cardiac defibrillator in situ@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R05D, D06A, A02A, C09A, C01C, N05B, R01A, J01M, N05C, R03A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Malignant neoplasm of lower lobe, bronchus or lung@, @Congestive heart failure, unspecified@, @Paroxysmal ventricular tachycardia@, @Chronic airway obstruction, not elsewhere classified@, @Automatic implantable cardiac defibrillator in situ@, @Osteoporosis, unspecified@]
+Procedures: [@Other local excision or destruction of lesion or tissue of lung@, @Regional lymph node excision@, @Fiber-optic bronchoscopy@]
+Medications: [M01A, C08C, D04A, J01D, N05A, C09A, C10A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A06A]
+
+Patient #15219:
+First visit
+Diagnoses: [@Other specified septicemias@, @Diverticulosis of colon (without mention of hemorrhage)@, @Hepatic encephalopathy@, @Alcoholic cirrhosis of liver@, @Hepatorenal syndrome@, @Thrombocytopenia, unspecified@, @Hypopotassemia@, @Congestive heart failure, unspecified@, @Severe sepsis@, @Other and unspecified coagulation defects@, @Anemia, unspecified@, @Portal hypertension@, @Gout, unspecified@, @Unspecified essential hypertension@, @Disorders of magnesium metabolism@]
+Procedures: [@Other and unspecified partial excision of large intestine@, @Temporary colostomy@, @Laparoscopy@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@, @Enteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of coagulation factors@, @Transfusion of other serum@]
+Medications: [C03D, S01E, D01A, B02B, C01B, C01C, N01A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Alcoholic cirrhosis of liver@, @Gout, unspecified@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Personal history of other diseases of digestive system@, @Ileostomy status@, @Personal history of tobacco use@, @Personal history of alcoholism@]
+Procedures: [@Other transplant of liver@, @Transplant from cadaver@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of other serum@, @Venous catheterization, not elsewhere classified@]
+Medications: [J05A, D11A, D01A, J01E, D07A, A07E, N01A, A10A, A07A, A12A, C03C, N02A, B05C, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Complications of transplanted liver@, @Acute venous embolism and thrombosis of unspecified deep vessels of lower extremity@, @Hypopotassemia@, @Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Depressive disorder, not elsewhere classified@, @Other abnormal glucose@, @Adrenal cortical steroids causing adverse effects in therapeutic use@, @Gout, unspecified@]
+Procedures: [@Closed (percutaneous) [needle] biopsy of liver@, @Arteriography of other intra-abdominal arteries@, @Transfusion of other serum@]
+Medications: [L04A, J05A, D11A, N07B, D01A, J01E, R05C, A10A, C03C, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C08D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C08D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C08D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C08D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #21530:**
+- **First Visit:** This patient presents with a complex medical history including HIV, acute respiratory and kidney failure, and severe sepsis. Cardiovascular issues are prominent, with congestive heart failure and a subendocardial infarction. The patient also has metabolic concerns such as uncontrolled diabetes and essential hypertension. Treatment included mechanical ventilation, dialysis, and nutritional support.
+- **Second Visit:** The focus shifts to coronary artery disease and mitral valve disorders, with a history of subendocardial infarction. The patient continues to manage diabetes and hypertension, with additional concerns about kidney and parathyroid function. Cardiovascular procedures, including bypass surgery and stenting, were performed.
+
+**Patient #27235:**
+- **First Visit:** The patient experienced septic shock and acute respiratory failure, alongside congestive heart failure and coronary artery disease. An automatic implantable cardiac defibrillator was noted, and the patient required mechanical ventilation and nutritional support.
+- **Second Visit:** The patient's condition evolved to include a malignant neoplasm of the lung and chronic airway obstruction. Cardiovascular issues persist, with the defibrillator still in place. Surgical interventions included lung lesion excision and bronchoscopy.
+
+**Patient #15219:**
+- **First Visit:** This patient has a history of liver disease, including alcoholic cirrhosis and hepatic encephalopathy, alongside heart failure and hypertension. The patient underwent gastrointestinal procedures and received nutritional and transfusion support.
+- **Second Visit:** The focus is on managing liver cirrhosis and gout, with additional concerns about hypertension and depression. The patient has a history of alcoholism and tobacco use. Liver transplant procedures were performed.
+- **Third Visit:** Post-transplant complications are evident, with venous embolism and hypokalemia. The patient continues to manage gout and depression, with a focus on monitoring glucose levels and steroid effects.
+
+2. Selection of the Most Suitable Patient:
+- **Selected Patient:** Patient #21530
+- **Reasoning:** This patient has a significant cardiovascular history, including congestive heart failure, coronary artery disease, and hypertension, which are relevant to the potential benefits of C08D, a calcium channel blocker. The patient's history of subendocardial infarction and ongoing management of hypertension make them a plausible candidate for this medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #21530:
+First visit:
+Original diagnoses: [@Unspecified septicemia@, @Human immunodeficiency virus [HIV] disease@, @Acute respiratory failure@, @Acute kidney failure, unspecified@, @Congestive heart failure, unspecified@, @Acute pancreatitis@, @Rhabdomyolysis@, @Subendocardial infarction, initial episode of care@, @Thrombocytopenia, unspecified@, @Paroxysmal ventricular tachycardia@, @Hematemesis@, @Other shock without mention of trauma@, @Diabetes with unspecified complication, type II or unspecified type, uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Unspecified deficiency anemia@, @Delirium due to conditions classified elsewhere@, @Severe sepsis@]
+New diagnoses: [@Unspecified circulatory system disorder@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Venous catheterization for renal dialysis@, @Hemodialysis@, @Insertion of endotracheal tube@, @Parenteral infusion of concentrated nutritional substances@, @Endoscopic retrograde cholangiopancreatography [ERCP]@, @Incision with removal of foreign body or device from skin and subcutaneous tissue@]
+New procedures: [@Intracardiac echocardiography@]
+Original medications: [R05D, V03A, D07A, B02B, C02D, C01C, N05B, J01M, N05C, R03A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C08D]
+
+Second visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Mitral valve disorders@, @Cardiac complications, not elsewhere classified@, @Subendocardial infarction, initial episode of care@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Asymptomatic human immunodeficiency virus [HIV] infection status@, @Anemia, unspecified@, @Unspecified disorder of kidney and ureter@, @Primary hyperparathyroidism@, @Personal history of other malignant neoplasm of skin@, @Family history of ischemic heart disease@]
+New diagnoses: [@Other forms of migraine, without mention of intractable migraine without mention of status migrainosus@]
+Original procedures: [@Single internal mammary-coronary artery bypass@, @Annuloplasty@, @(Aorto)coronary bypass of three coronary arteries@, @Percutaneous angioplasty of extracranial vessel(s)@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous intra-arterial blood gas monitoring@, @Percutaneous insertion of carotid artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Transfusion of packed cells@, @Transfusion of platelets@, @Transfusion of coagulation factors@, @Transfusion of other serum@]
+New procedures: [@Replacement of automatic cardioverter/defibrillator pulse generator only@]
+Original medications: [J05A, A10B, N07A, R05C, A03F, C01D, A04A, C09A, C01C, N05B, N01A, A10A, C10A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C08D]
+---

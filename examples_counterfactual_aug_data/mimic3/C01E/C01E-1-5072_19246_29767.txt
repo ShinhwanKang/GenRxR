@@ -1,0 +1,146 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C01E.
+- We also have a list of medical variables possibly associated with C01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Closed fracture of one or more phalanges of foot@, @Closed fracture of eight or more ribs@, @Lyme Disease@, @Superficial injury of cornea@, @Assault by other and unspecified firearm@, @Closed fracture of shaft of clavicle@, @Other specified congenital anomalies of brain@, @Closed fracture of unspecified part of upper end of humerus@, @Injury to liver with open wound into cavity, laceration, unspecified@, @Accidental puncture or laceration of dura during a procedure@].
+Procedures: [@Other surgical occlusion of vessels, upper limb vessels@, @High-dose infusion interleukin-2 [IL-2]@, @Closed [percutaneous] [needle] biopsy of mediastinum@, @Other repair of nasal sinus@, @Refusion of dorsal and dorsolumbar spine, anterior column, anterior technique@, @Other incision of bone without division, other bones@, @Intravascular imaging, other specified vessel(s)@, @Intravascular imaging of intrathoracic vessels@, @Respiratory medication administered by nebulizer@, @Removal of spinal neurostimulator lead(s)@].
+Medications: [V04C, M01A, A16A, N02B, N07A, G03X, L01D, L01A, P03A, J01A, A03A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #5072:
+First visit
+Diagnoses: [@Acute lymphoid leukemia, without mention of having achieved remission@, @Complications of transplanted bone marrow@, @Other pulmonary insufficiency, not elsewhere classified@, @Cytomegaloviral disease@, @Pneumonitis due to inhalation of food or vomitus@, @Acute kidney failure with lesion of tubular necrosis@, @Herpetic gingivostomatitis@]
+Procedures: [@Allogeneic hematopoietic stem cell transpant without purging@, @Biopsy of bone marrow@, @Spinal tap@, @Parenteral infusion of concentrated nutritional substances@, @Esophagogastroduodenoscopy [EGD] with closed biopsy@, @Injection or infusion of cancer chemotherapeutic substance@, @Injection or infusion of biological response modifier [BRM] as an antineoplastic agent@, @Injection of other agent into spinal canal@, @Venous catheterization, not elsewhere classified@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Other bronchoscopy@, @Transfusion of packed cells@]
+Medications: [L01A, L01B, D06B, L04A, A07D, N07B, M04A, D10A, D06A, D01A, C05A, J01E, R05C, C08C, D07A, B03B, B02B, A07E, D04A, A04A, C01B, A02A, C02D, N05A, N05B, J01M, N01A, N05C, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Methicillin susceptible Staphylococcus aureus septicemia@, @Severe sepsis@, @Acute kidney failure, unspecified@, @Pneumonia, organism unspecified@, @Acidosis@, @Congestive heart failure, unspecified@, @Complications of transplanted bone marrow@]
+Procedures: [@Transfusion of packed cells@, @Transfusion of platelets@, @Venous catheterization, not elsewhere classified@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [J02A, J05A, C01A, D01A, R05C, D07A, C01D, D04A, A04A, J01C, C02D, C09A, C01C, R01A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #19246:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other septicemia due to gram-negative organisms@, @Acute kidney failure, unspecified@, @Septic shock@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Severe sepsis@, @Heart valve replaced by other means@, @Aortocoronary bypass status@, @Long-term (current) use of anticoagulants@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Infusion of vasopressor agent@]
+Medications: [C03D, J01C, C09A, C01C, N05B, J01M, N06A, C10A, C03C, A12B, C07A, B05C, A01A, B01A, A02B]
+Second visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Unspecified septicemia@, @Acute posthemorrhagic anemia@, @Thrombocytopenia, unspecified@, @Angiodysplasia of intestine with hemorrhage@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@]
+Procedures: [@Other endoscopy of small intestine@, @Endoscopic control of gastric or duodenal bleeding@, @Colonoscopy@, @Other electric countershock of heart@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01X, D06A, D04A, C01B, A02A, J01D, C09A, C01C, N05B, N06A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Disseminated candidiasis@, @Acute posthemorrhagic anemia@, @Diseases of tricuspid valve@, @Other specified forms of chronic ischemic heart disease@, @Aortocoronary bypass status@, @Heart valve replaced by other means@, @Unspecified osteomyelitis, ankle and foot@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Cardiac pacemaker in situ@]
+Procedures: [@Colonoscopy@, @Other endoscopy of small intestine@, @Transfusion of other serum@, @Transfusion of packed cells@, @Infusion of vasopressor agent@]
+Medications: [R06A, C03D, D01A, C01B, N05B, N06A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #29767:
+First visit
+Diagnoses: [@Chronic obstructive asthma with (acute) exacerbation@, @Acute respiratory failure@, @Pulmonary collapse@, @Chronic diastolic heart failure@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Other iatrogenic hypotension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long QT syndrome@, @Unspecified essential hypertension@, @Other chest pain@, @Esophageal reflux@, @Old myocardial infarction@, @Anxiety state, unspecified@, @Long-term (current) use of aspirin@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of bronchus@, @Venous catheterization, not elsewhere classified@]
+Medications: [J01F, A03B, A07E, J01D, N03A, C09A, C01C, R01A, J01M, N01A, N05C, R03A, A07A, C03C, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Acute on chronic systolic heart failure@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Schizophrenic disorders, residual type, chronic@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Multiple sclerosis@, @Other specified cardiac dysrhythmias@, @Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified@, @Adrenal cortical steroids causing adverse effects in therapeutic use@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Closed [endoscopic] biopsy of bronchus@, @Central venous catheter placement with guidance@]
+Medications: [J01F, H04A, C05A, R05C, D07A, A07E, A02A, J01D, N05A, N03A, C09A, C01C, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, C03C, N02A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #5072:**
+  - **First Visit:** This patient is dealing with acute lymphoid leukemia and complications from a bone marrow transplant, leading to severe pulmonary and kidney issues. They are receiving intensive treatments, including stem cell transplants, biopsies, and mechanical ventilation, alongside a comprehensive medication regimen for cancer and infection control.
+  - **Second Visit:** The patient continues to face severe infections, including sepsis and pneumonia, alongside acute kidney failure and heart failure. Treatments focus on managing these complications with transfusions and nutritional support, while medications target infections and heart conditions.
+
+- **Patient #19246:**
+  - **First Visit:** The patient is experiencing severe cardiac issues, including heart failure and cardiomyopathy, compounded by septic shock and acute kidney failure. They are receiving vasopressors and transfusions, with medications aimed at managing heart conditions and infections.
+  - **Second Visit:** The patient's condition includes anemia and thrombocytopenia, with ongoing heart failure and atrial fibrillation. Procedures focus on endoscopic interventions and cardiac monitoring, while medications continue to address heart and infection-related issues.
+  - **Third Visit:** The patient now presents with gastrointestinal hemorrhage and chronic heart failure, alongside diabetes and candidiasis. Treatments include transfusions and vasopressors, with a medication regimen targeting heart failure, infections, and diabetes management.
+
+- **Patient #29767:**
+  - **First Visit:** This patient is managing chronic respiratory issues, including asthma and acute respiratory failure, alongside heart failure and coronary artery disease. They are undergoing mechanical ventilation and bronchial biopsies, with medications addressing respiratory, cardiac, and anxiety-related conditions.
+  - **Second Visit:** The patient's respiratory failure persists, now with chronic heart failure and coronary artery disease, alongside psychiatric and neurological conditions. Treatments include mechanical ventilation and catheter placements, with medications targeting respiratory, cardiac, and mental health issues.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #19246** is the most plausible candidate for receiving C01E. This patient has a complex cardiac history, including heart failure, cardiomyopathy, and atrial fibrillation, which could potentially benefit from C01E, a medication often used in cardiovascular conditions. The presence of ongoing heart-related issues across multiple visits supports the potential benefit of introducing C01E to their treatment plan.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #19246:
+First visit:
+Original diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other septicemia due to gram-negative organisms@, @Acute kidney failure, unspecified@, @Septic shock@, @Congestive heart failure, unspecified@, @Other primary cardiomyopathies@, @Severe sepsis@, @Heart valve replaced by other means@, @Aortocoronary bypass status@, @Long-term (current) use of anticoagulants@]
+New diagnoses: [@Injury to liver with open wound into cavity, laceration, unspecified@]
+Original procedures: [@Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Infusion of vasopressor agent@]
+New procedures: [@Intravascular imaging, other specified vessel(s)@]
+Original medications: [C03D, J01C, C09A, C01C, N05B, J01M, N06A, C10A, C03C, A12B, C07A, B05C, A01A, B01A, A02B]
+New medications: [C01E, V04C]
+
+Second visit:
+Original diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Unspecified septicemia@, @Acute posthemorrhagic anemia@, @Thrombocytopenia, unspecified@, @Angiodysplasia of intestine with hemorrhage@, @Atrial fibrillation@, @Congestive heart failure, unspecified@, @Aortocoronary bypass status@, @Cardiac pacemaker in situ@]
+New diagnoses: [@Closed fracture of shaft of clavicle@]
+Original procedures: [@Other endoscopy of small intestine@, @Endoscopic control of gastric or duodenal bleeding@, @Colonoscopy@, @Other electric countershock of heart@, @Diagnostic ultrasound of heart@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Respiratory medication administered by nebulizer@]
+Original medications: [J01X, D06A, D04A, C01B, A02A, J01D, C09A, C01C, N05B, N06A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01E, M01A]
+
+Third visit:
+Original diagnoses: [@Hemorrhage of gastrointestinal tract, unspecified@, @Chronic systolic heart failure@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Disseminated candidiasis@, @Acute posthemorrhagic anemia@, @Diseases of tricuspid valve@, @Other specified forms of chronic ischemic heart disease@, @Aortocoronary bypass status@, @Heart valve replaced by other means@, @Unspecified osteomyelitis, ankle and foot@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Cardiac pacemaker in situ@]
+New diagnoses: [@Closed fracture of one or more phalanges of foot@]
+Original procedures: [@Colonoscopy@, @Other endoscopy of small intestine@, @Transfusion of other serum@, @Transfusion of packed cells@, @Infusion of vasopressor agent@]
+New procedures: [@Removal of spinal neurostimulator lead(s)@]
+Original medications: [R06A, C03D, D01A, C01B, N05B, N06A, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [C01E, A16A]
+---

@@ -1,0 +1,147 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (P01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed P01B.
+- We also have a list of medical variables possibly associated with P01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Congenital pigmentary anomalies of skin@, @Sicca syndrome@, @Other specified anomalies of kidney@, @Pneumocystosis@, @Retinal hemorrhage@, @Regional enteritis of small intestine@, @Chronic glomerulonephritis in diseases classified elsewhere@, @Chronic pain syndrome@, @Acquired spondylolisthesis@, @Raynaud's syndrome@].
+Procedures: [@Dilation and curettage following delivery or abortion@, @Other local excision or destruction of lesion or tissue of anus@, @Unilateral vulvectomy@, @Other cardiovascular stress test@, @Phacoemulsification and aspiration of cataract@, @Insertion of intraocular lens prosthesis at time of cataract extraction, one-stage@, @Subtalar fusion@, @Other fusion of foot@, @Bilateral nephrectomy@, @Ureteroscopy@].
+Medications: [P01A, G03C, J04A, L01X, L01A, B02A, R06A, L01B, D10A, J01F, G02C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #17072:
+First visit
+Diagnoses: [@Closed supracondylar fracture of femur@, @Acquired coagulation factor deficiency@, @Kidney replaced by transplant@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Acute posthemorrhagic anemia@, @Unspecified fall@, @Orthostatic hypotension@, @Nonspecific abnormal findings in stool contents@]
+Procedures: [@Open reduction of fracture with internal fixation, femur@, @Other irrigation of (naso-)gastric tube@, @Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@]
+Medications: [J05A, D11A, B02B, A07E, A10A, A12A, N02A, A12B, C07A, B05C, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Complications of transplanted kidney@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other complications due to other vascular device, implant, and graft@, @Congestive heart failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@]
+Procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [D11A, A03B, A07E, C02D, N03A, C09A, C01C, A10A, N06A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+Third visit
+Diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Complications of transplanted kidney@, @Acute kidney failure, unspecified@, @Cellulitis and abscess of upper arm and forearm@, @Hypotension, unspecified@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Arthrocentesis@]
+Medications: [D11A, M04A, B03B, A07E, J01M, A10A, N06A, N05C, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+
+Patient #22251:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Chronic respiratory failure@, @Atrial fibrillation@, @Dependence on respirator, status@, @Gastrostomy status@, @Anemia, unspecified@, @Tracheostomy status@, @Aortocoronary bypass status@, @Asthma, unspecified type, unspecified@, @Unspecified essential hypertension@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [A11C, J01X, C01A, D01A, D07A, N03A, N05B, N05C, R03A, C10A, A07A, C07A, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Closed fracture of base of skull with subarachnoid, subdural, and extradural hemorrhage, with no loss of consciousness@, @Other specified open wounds of ocular adnexa@, @Acute respiratory failure@, @Acute kidney failure with lesion of tubular necrosis@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Accidental fall on or from other stairs or steps@, @Closed fracture of nasal bones@, @Compression of brain@, @Cervical spondylosis without myelopathy@, @Degeneration of cervical intervertebral disc@, @Diarrhea@, @Unspecified essential hypertension@, @Aortocoronary bypass status@, @Infection with microorganisms resistant to penicillins@]
+Procedures: [@Other cervical fusion of the anterior column, anterior technique@, @Temporary tracheostomy@, @Other cervical fusion of the posterior column, posterior technique@, @Excision of intervertebral disc@, @Reconstruction of eyelid with skin flap or graft@, @Repair of injury of extraocular muscle@, @Fusion or refusion of 4-8 vertebrae@, @Venous catheterization, not elsewhere classified@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Transfusion of packed cells@]
+Medications: [M03A, S01E, D07A, B03B, A02A, J01C, N05A, N01A, N05C, R03A, A07A, A12A, C03C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #21743:
+First visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Pneumonia, organism unspecified@, @Acute respiratory failure@, @Hyperosmolality and/or hypernatremia@, @Intermediate coronary syndrome@, @Mixed acid-base balance disorder@, @Shock, unspecified@, @Anemia, unspecified@, @Acute myocardial infarction of other inferior wall, subsequent episode of care@]
+Procedures: [@Implant of pulsation balloon@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Arterial catheterization@, @Injection or infusion of platelet inhibitor@, @Nonoperative removal of heart assist system@]
+Medications: [H03A, N05A, R01A, J01M, R03A, C10A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Urinary tract infection, site not specified@, @Pulmonary collapse@, @Coronary atherosclerosis of native coronary artery@, @Pure hypercholesterolemia@, @Other specified forms of chronic ischemic heart disease@, @Other chronic pulmonary heart diseases@, @Unspecified essential hypertension@, @Old myocardial infarction@]
+Procedures: [@Insertion of non-drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@]
+Medications: [H03A, N05A, C09A, J01M, N06A, C10A, A12B, C07A, A01A, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing P01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving P01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received P01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [P01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #17072:**
+- **First Visit:** This patient has a complex medical history, including a femur fracture requiring surgical fixation and a kidney transplant. They also have type I diabetes with neurological complications and experience issues such as anemia and orthostatic hypotension. The patient underwent several procedures related to their conditions, including gastric tube irrigation and endoscopy.
+- **Second Visit:** The patient's condition worsened, with acute kidney failure and complications from their kidney transplant. They experienced a subendocardial infarction and congestive heart failure. Procedures included cardiac catheterization and mechanical ventilation, indicating severe cardiovascular and respiratory issues.
+- **Third Visit:** The patient continued to face severe health challenges, including another acute myocardial infarction and ongoing kidney transplant complications. They also developed cellulitis and cardiac dysrhythmias, suggesting a need for careful management of their cardiovascular and renal health.
+
+**Patient #22251:**
+- **First Visit:** This patient suffers from chronic respiratory issues, including pneumonia and respiratory failure, and relies on a respirator. They have a history of hypertension and anemia, and procedures reflect their need for nutritional support and ventilation.
+- **Second Visit:** The patient experienced multiple traumatic injuries, including skull and nasal bone fractures, alongside acute respiratory and kidney failures. They also have a history of hypertension and underwent various surgical procedures, including cervical fusion and tracheostomy, indicating complex multi-system involvement.
+
+**Patient #21743:**
+- **First Visit:** This patient presents with severe cardiovascular issues, including heart failure and myocardial infarction, alongside respiratory failure. They underwent several cardiac procedures, such as catheterization and balloon implantation, highlighting their critical cardiac status.
+- **Second Visit:** The patient has ongoing coronary artery disease and hypertension, with a history of myocardial infarction. They experienced pulmonary collapse and urinary tract infection, indicating persistent cardiovascular and respiratory challenges. Procedures included coronary stenting and catheterization, reflecting ongoing management of their heart disease.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #17072** is the most plausible candidate for receiving P01B. This decision is based on their complex medical history, which includes kidney transplant complications and cardiovascular issues. The potential benefits of P01B, which may address conditions like chronic pain syndrome or regional enteritis, could be relevant to their ongoing management, particularly given their history of diabetes and transplant complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #17072:
+
+First visit:
+Original diagnoses: [@Closed supracondylar fracture of femur@, @Acquired coagulation factor deficiency@, @Kidney replaced by transplant@, @Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled@, @Acute posthemorrhagic anemia@, @Unspecified fall@, @Orthostatic hypotension@, @Nonspecific abnormal findings in stool contents@]
+New diagnoses: [@Chronic pain syndrome@]
+Original procedures: [@Open reduction of fracture with internal fixation, femur@, @Other irrigation of (naso-)gastric tube@, @Other endoscopy of small intestine@, @Venous catheterization, not elsewhere classified@]
+New procedures: []
+Original medications: [J05A, D11A, B02B, A07E, A10A, A12A, N02A, A12B, C07A, B05C, A12C, A06A, A02B]
+New medications: [P01B]
+
+Second visit:
+Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute kidney failure, unspecified@, @Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Complications of transplanted kidney@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Other complications due to other vascular device, implant, and graft@, @Congestive heart failure, unspecified@, @Other pulmonary insufficiency, not elsewhere classified@]
+New diagnoses: [@Regional enteritis of small intestine@]
+Original procedures: [@Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: []
+Original medications: [D11A, A03B, A07E, C02D, N03A, C09A, C01C, A10A, N06A, C10A, C03C, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A02B]
+New medications: [P01B]
+
+Third visit:
+Original diagnoses: [@Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled@, @Acute myocardial infarction of unspecified site, initial episode of care@, @Complications of transplanted kidney@, @Acute kidney failure, unspecified@, @Cellulitis and abscess of upper arm and forearm@, @Hypotension, unspecified@, @Other specified cardiac dysrhythmias@]
+New diagnoses: [@Raynaud's syndrome@]
+Original procedures: [@Arthrocentesis@]
+New procedures: []
+Original medications: [D11A, M04A, B03B, A07E, J01M, A10A, N06A, N05C, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+New medications: [P01B]
+---

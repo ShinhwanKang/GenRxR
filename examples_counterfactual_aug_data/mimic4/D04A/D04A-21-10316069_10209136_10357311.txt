@@ -1,0 +1,131 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D04A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D04A.
+- We also have a list of medical variables possibly associated with D04A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Contusion of lung without mention of open wound into thorax@, @Homicidal ideations@, @Encounter for antineoplastic immunotherapy@, @Cephalosporin group causing adverse effects in therapeutic use@, @Left lower quadrant pain@, @Unspecified pruritic disorder@, @Dermatitis due to drugs and medicines taken internally@, @Hypogammaglobulinemia, unspecified@, @Fever@, @Other specified cardiac arrhythmias@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Allogeneic hematopoietic stem cell transpant without purging@, @Transplant from live related donor@, @Allogeneic bone marrow transplant without purging@, @Change Other Device in Trunk Subcutaneous Tissue and Fascia, External Approach@, @Immunization for allergy@, @Open reduction of fracture with internal fixation, tarsals and metatarsals@, @Other partial ostectomy, scapula, clavicle, and thorax [ribs and sternum]@, @Cord blood stem cell transplant@, @Infusion of immunosuppressive antibody therapy@].
+Medications: [L01A, G02C, L01C, N01B, L04A, L01D, J01G, J02A, P01A, D06B, N02C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10316069:
+First visit
+Diagnoses: [@Acute and subacute necrosis of liver@, @Acute kidney failure, unspecified@, @Cyst and pseudocyst of pancreas@, @Alkalosis@, @Intestinal infection due to Clostridium difficile@, @Other ascites@, @Delirium due to conditions classified elsewhere@, @Urinary tract infection, site not specified@, @Unspecified protein-calorie malnutrition@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Chronic viral hepatitis B without mention of hepatic coma without mention of hepatitis delta@, @Other septicemia due to gram-negative organisms@, @Thrombocytopenia, unspecified@, @Sepsis@, @Dementia in conditions classified elsewhere without behavioral disturbance@, @Rheumatoid arthritis@, @Abnormal coagulation profile@, @Dehydration@, @Unspecified essential hypertension@, @Alzheimer's disease@, @Other chronic pulmonary heart diseases@, @Osteoporosis, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Adult failure to thrive@, @Flatulence, eructation, and gas pain@, @Other sequelae of chronic liver disease@, @Depressive disorder, not elsewhere classified@, @Unspecified deficiency anemia@, @Anorexia@, @Do not resuscitate status@, @Percutaneous transluminal coronary angioplasty status@, @Body Mass Index between 19-24, adult@, @Personal history of venous thrombosis and embolism@, @Personal history of other malignant neoplasm of skin@]
+Procedures: [@Central venous catheter placement with guidance@, @Incision with removal of foreign body or device from skin and subcutaneous tissue@]
+Medications: [J01C, B03B, A07E, C10A, A07A, A12A, A01A, A12C, N02B, B01A, A06A]
+
+Patient #10209136:
+First visit
+Diagnoses: [@Cyst and pseudocyst of pancreas@, @Acute pancreatitis@, @Loss of weight@, @Anorexia@, @Constipation, unspecified@, @Chronic pancreatitis@, @Alcohol abuse, in remission@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@]
+Medications: [A09A, D01A, C03D, C09A, H04A, A04A, J01D, A10A, A02B, N02A, B05C, A12C, N02B, B01A]
+Second visit
+Diagnoses: [@Acute pancreatitis@, @Nutritional marasmus@, @Cyst and pseudocyst of pancreas@, @Other ascites@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Other and unspecified alcohol dependence, in remission@]
+Procedures: [@Other enterostomy@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@]
+Medications: [A09A, D01A, C09A, H04A, A04A, J01D, A10A, A02A, A12A, A02B, N02A, B05C, A12C, N02B, B01A]
+
+Patient #10357311:
+First visit
+Diagnoses: [@Other postoperative infection@, @Ileostomy status@, @Removal of other organ (partial) (total) causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@]
+Procedures: [@Culdocentesis@]
+Medications: [G02C, M01A, H03A, J01M, N05A, N03A, N05B, A04A, A12A, A01A, A02B, N02A, N02B, B01A]
+Second visit
+Diagnoses: [@Surgical operation with formation of external stoma as the cause of abnormal reaction of the patient, or of later complication, without mention of misadventure at the time of the procedure@]
+Procedures: [@Excision of Large Intestine, Open Approach@, @Excision of Ileum, Open Approach@, @Reposition Ileum, Open Approach@, @Supplement Abdominal Wall with Synthetic Substitute, Open Approach@]
+Medications: [N05A, A12B, A12A, N02A, B05C, A12C, N02B, B01A]
+Third visit
+Diagnoses: [@Other ascites@, @Unspecified vascular insufficiency of intestine@, @Bipolar disorder, unspecified@, @Paralytic ileus@, @Abnormal involuntary movements@, @Body Mass Index between 19-24, adult@]
+Procedures: [@Open and other right hemicolectomy@, @Other small-to-large intestinal anastomosis@, @Ileostomy, not otherwise specified@, @Other lysis of peritoneal adhesions@, @Repair of other hernia of anterior abdominal wall@, @Application or administration of an adhesion barrier substance@]
+Medications: [N06B, H03A, N05A, N03A, A12B, C03C, A12A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D04A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D04A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D04A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D04A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #10316069:**
+  This patient presents with a complex medical history, including significant liver and kidney issues, such as acute necrosis of the liver and acute kidney failure. They also have chronic conditions like rheumatoid arthritis and Alzheimer's disease. The patient has experienced infections, including a urinary tract infection and sepsis, and has a history of cardiovascular issues like coronary atherosclerosis. Procedures have included the placement of a central venous catheter. The patient's medication regimen includes antibiotics, antihypertensives, and treatments for gastrointestinal symptoms. Given the presence of rheumatoid arthritis, the potential for immunosuppressive therapy could be relevant.
+
+- **Patient #10209136:**
+  This patient has a notable history of pancreatic issues, including acute and chronic pancreatitis, and has experienced significant weight loss and nutritional deficiencies. They have a background of alcohol abuse in remission and manage diabetes with insulin. The patient also deals with gastrointestinal issues like esophageal reflux and gallbladder calculi. Procedures have focused on nutritional support and drainage. The medication list includes treatments for diabetes, hypertension, and pain management. The chronic pancreatitis and nutritional challenges could make this patient a candidate for therapies targeting inflammation or immune modulation.
+
+- **Patient #10357311:**
+  This patient has undergone multiple surgeries, resulting in postoperative complications and the formation of an ileostomy. They have experienced vascular insufficiency of the intestine and have a history of bipolar disorder. The patient has had several abdominal surgeries, including hemicolectomy and intestinal anastomosis. Medications address psychiatric conditions, thyroid issues, and pain. The history of surgical interventions and potential for immune-related complications could make this patient a candidate for therapies addressing inflammation or immune response.
+
+2. Selection of the Most Suitable Patient:
+
+Patient #10209136 is the most plausible candidate for receiving D04A. This patient has chronic pancreatitis and nutritional deficiencies, which could benefit from a medication like D04A if it targets immune modulation or inflammation. The patient's history of alcohol abuse and diabetes further supports the potential need for a comprehensive therapeutic approach that D04A might offer.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10209136:
+First visit:
+Original diagnoses: [@Cyst and pseudocyst of pancreas@, @Acute pancreatitis@, @Loss of weight@, @Anorexia@, @Constipation, unspecified@, @Chronic pancreatitis@, @Alcohol abuse, in remission@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Unspecified essential hypertension@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Long-term (current) use of insulin@, @Esophageal reflux@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@]
+New diagnoses: [@Unspecified pruritic disorder@, @Dermatitis due to drugs and medicines taken internally@]
+Original procedures: [@Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Immunization for allergy@]
+Original medications: [A09A, D01A, C03D, C09A, H04A, A04A, J01D, A10A, A02B, N02A, B05C, A12C, N02B, B01A]
+New medications: [D04A, L04A]
+
+Second visit:
+Original diagnoses: [@Acute pancreatitis@, @Nutritional marasmus@, @Cyst and pseudocyst of pancreas@, @Other ascites@, @Calculus of gallbladder without mention of cholecystitis, without mention of obstruction@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Other and unspecified alcohol dependence, in remission@]
+New diagnoses: [@Hypogammaglobulinemia, unspecified@]
+Original procedures: [@Other enterostomy@, @Enteral infusion of concentrated nutritional substances@, @Percutaneous abdominal drainage@, @Venous catheterization, not elsewhere classified@]
+New procedures: [@Infusion of immunosuppressive antibody therapy@]
+Original medications: [A09A, D01A, C09A, H04A, A04A, J01D, A10A, A02A, A12A, A02B, N02A, B05C, A12C, N02B, B01A]
+New medications: [D04A, L01A]
+
+---

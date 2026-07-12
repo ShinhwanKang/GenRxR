@@ -1,0 +1,131 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01M).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01M.
+- We also have a list of medical variables possibly associated with J01M (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other specified transient cerebral ischemias@, @Acute, but ill-defined, cerebrovascular disease@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Other adrenal hypofunction@, @Closed fracture of one or more phalanges of foot@, @Tumor lysis syndrome@, @Accidents occurring in industrial places and premises@, @Traumatic compartment syndrome of lower extremity@, @Takotsubo syndrome@, @Contusion of buttock@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Other incision of bone without division, scapula, clavicle, and thorax [ribs and sternum]@, @Biopsy of bone, tibia and fibula@, @Other local excision or destruction of lesion of joint, foot and toe@, @Closure of gastrostomy@, @Radical dissection of thoracic structures@, @Other bypass anastomosis for heart revascularization@, @Closure of fistula of large intestine@, @Other counseling@, @Debridement of open fracture site, tarsals and metatarsals@].
+Medications: [P02B, L01A, P01A, L01D, L01B, B02A, L01C, D06B, A07A, J02A, R01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #28358:
+First visit
+Diagnoses: [@Incisional ventral hernia with obstruction@, @Hematoma complicating a procedure@, @Other respiratory complications@, @Pulmonary collapse@, @Peritoneal adhesions (postoperative) (postinfection)@, @Other iatrogenic hypotension@, @Bariatric surgery status@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Asthma, unspecified type, unspecified@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Esophageal reflux@, @Osteoarthrosis, unspecified whether generalized or localized, site unspecified@, @Obesity, unspecified@, @Depressive disorder, not elsewhere classified@, @Personal history of other infectious and parasitic diseases@]
+Procedures: [@Other open incisional hernia repair with graft or prosthesis@, @Other incision of soft tissue@]
+Medications: [C02C, M01A, H04A, D04A, J01D, C09A, C01C, N05B, N01A, N06A, R03A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Unspecified septicemia@, @Intestinal or peritoneal adhesions with obstruction (postoperative) (postinfection)@, @Systemic inflammatory response syndrome due to noninfectious process without acute organ dysfunction@, @Unspecified analgesic and antipyretic causing adverse effects in therapeutic use@, @Esophageal reflux@, @Asthma, unspecified type, unspecified@, @Other and unspecified hyperlipidemia@, @Depressive disorder, not elsewhere classified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Bariatric surgery status@, @Morbid obesity@]
+Procedures: [@Suture of duodenal ulcer site@, @Incisional hernia repair@, @Parenteral infusion of concentrated nutritional substances@]
+Medications: [C02C, R05D, C01D, C02D, N05A, C09A, C01C, N05B, R01A, N01A, N06A, R03A, C10A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #28270:
+First visit
+Diagnoses: [@Acute kidney failure, unspecified@, @Acute respiratory failure@, @Delirium due to conditions classified elsewhere@, @Acidosis@, @Chronic kidney disease, Stage IV (severe)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Anemia in chronic kidney disease@, @Esophageal reflux@, @Intestinal infection due to other organism, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hyperpotassemia@, @Coronary atherosclerosis of native coronary artery@, @Morbid obesity@, @Aortic valve disorders@]
+Procedures: [@Venous catheterization for renal dialysis@, @Non-invasive mechanical ventilation@]
+Medications: [A11C, V03A, B03B, A04A, C01B, C02D, N05A, A10A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Aortic valve disorders@, @Acute on chronic diastolic heart failure@, @End stage renal disease@, @Intermediate coronary syndrome@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Anemia in chronic kidney disease@, @Morbid obesity@, @Percutaneous transluminal coronary angioplasty status@, @Long-term (current) use of insulin@]
+Procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Hemodialysis@]
+Medications: [H05B, A03B, H04A, V03A, C08C, C01D, N03A, C09A, N05B, A10A, N06A, C10A, N02A, C07A, B05C, A01A, N02B, B01A, A06A]
+
+Patient #29615:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Hemorrhage complicating a procedure@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Precipitous drop in hematocrit@, @Other iatrogenic hypotension@, @Chronic total occlusion of coronary artery@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Control of hemorrhage, not otherwise specified@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of two vascular stents@, @Procedure on single vessel@]
+Medications: [A10B, A03B, H04A, R05C, H03A, C01D, A04A, A02A, C09A, N06A, C10A, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Other left bundle branch block@, @Examination of participant in clinical trial@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Iron deficiency anemia, unspecified@, @Obesity, unspecified@, @Unspecified acquired hypothyroidism@, @Nausea with vomiting@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Insertion of three vascular stents@, @Procedure on two vessels@]
+Medications: [R05C, H03A, C01D, A04A, A02A, N05A, C09A, N06A, N05C, C10A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01M, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01M.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01M.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01M, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #28358:**
+During the first visit, this patient presented with a range of conditions primarily related to obesity and metabolic issues, such as diabetes, hypertension, and hyperlipidemia, alongside respiratory complications like asthma and pulmonary collapse. The patient had undergone bariatric surgery previously and was experiencing complications like hernias and adhesions. The treatment included a variety of medications for cardiovascular, metabolic, and psychiatric conditions. In the second visit, the patient developed septicemia and systemic inflammatory response syndrome, indicating a severe infection or inflammatory process, while continuing to manage chronic conditions like diabetes and hypertension. The treatment included interventions for nutritional support and hernia repair.
+
+**Patient #28270:**
+Initially, this patient suffered from acute kidney and respiratory failure, complicated by chronic kidney disease and diabetes with renal manifestations. The patient also dealt with obesity, coronary artery disease, and hypertension. Treatment involved dialysis and mechanical ventilation. By the second visit, the patient's condition had progressed to end-stage renal disease and heart failure, with ongoing coronary artery disease and diabetes complications. The patient was undergoing hemodialysis and cardiac procedures, indicating severe and complex cardiovascular and renal issues.
+
+**Patient #29615:**
+This patient experienced complications from coronary artery disease, including a myocardial infarction and hypertension. The first visit involved interventions like coronary angioplasty and stenting due to coronary occlusions and procedural complications. By the second visit, the patient continued to manage coronary artery disease and hypertension, with additional concerns like anemia and hypothyroidism. The treatment focused on cardiac interventions and managing metabolic conditions.
+
+2. Selection of the Most Suitable Patient:
+Patient #28270 is the most plausible candidate for receiving J01M. This patient has severe renal and cardiovascular conditions, including end-stage renal disease and heart failure, which might benefit from the antibacterial properties of J01M, especially if there is a risk of infection related to dialysis or cardiac procedures.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #28270:
+
+First visit:
+Original diagnoses: [@Acute kidney failure, unspecified@, @Acute respiratory failure@, @Delirium due to conditions classified elsewhere@, @Acidosis@, @Chronic kidney disease, Stage IV (severe)@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Anemia in chronic kidney disease@, @Esophageal reflux@, @Intestinal infection due to other organism, not elsewhere classified@, @Obstructive sleep apnea (adult)(pediatric)@, @Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled@, @Hyperpotassemia@, @Coronary atherosclerosis of native coronary artery@, @Morbid obesity@, @Aortic valve disorders@]
+New diagnoses: [@Other specified transient cerebral ischemias@]
+Original procedures: [@Venous catheterization for renal dialysis@, @Non-invasive mechanical ventilation@]
+New procedures: [@Other counseling@]
+Original medications: [A11C, V03A, B03B, A04A, C01B, C02D, N05A, A10A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01M, P02B]
+
+Second visit:
+Original diagnoses: [@Aortic valve disorders@, @Acute on chronic diastolic heart failure@, @End stage renal disease@, @Intermediate coronary syndrome@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Congestive heart failure, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Anemia in chronic kidney disease@, @Morbid obesity@, @Percutaneous transluminal coronary angioplasty status@, @Long-term (current) use of insulin@]
+New diagnoses: [@Acute, but ill-defined, cerebrovascular disease@]
+Original procedures: [@Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Hemodialysis@]
+New procedures: [@Debridement of open fracture site, tarsals and metatarsals@]
+Original medications: [H05B, A03B, H04A, V03A, C08C, C01D, N03A, C09A, N05B, A10A, N06A, C10A, N02A, C07A, B05C, A01A, N02B, B01A, A06A]
+New medications: [J01M, L01A]
+
+---

@@ -1,0 +1,133 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R03D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R03D.
+- We also have a list of medical variables possibly associated with R03D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Coarctation of aorta (preductal) (postductal)@, @Asthma, unspecified type, with status asthmaticus@, @Glaucoma stage, unspecified@, @Toxic diffuse goiter without mention of thyrotoxic crisis or storm@, @Swelling, mass, or lump in chest@, @Takotsubo syndrome@, @Excessive or frequent menstruation@, @Postmenopausal bleeding@, @Personal history of allergy to other specified medicinal agents@, @Open wound of knee, leg [except thigh], and ankle, complicated@].
+Procedures: [@Other bunionectomy@, @Other surgical occlusion of vessels, aorta, abdominal@, @Thymectomy, not otherwise specified@, @Other excision or destruction of lesion or tissue of cervix@, @Other excision, fusion and repair of toes@, @Repair of hammer toe@, @Esophageal manometry@, @Closed [endoscopic] biopsy of stomach@, @Biopsy of bone, radius and ulna@, @Total elbow replacement@].
+Medications: [M01C, H03B, R03A, R06A, P01A, D07A, G03X, R01A, C08D, A07E, G03C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #1439:
+First visit
+Diagnoses: [@Urinary tract infection, site not specified@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Atrial fibrillation@, @Thrombocytopenia, unspecified@, @Systolic heart failure, unspecified@, @Other and unspecified anticonvulsants causing adverse effects in therapeutic use@, @Radiological procedure and radiotherapy as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Hypovolemia@, @Hyperpotassemia@, @Congestive heart failure, unspecified@, @Delirium due to conditions classified elsewhere@, @Anemia in chronic kidney disease@, @Personal history of malignant neoplasm of large intestine@, @Other specified hypotension@, @Coronary atherosclerosis of native coronary artery@, @Depressive disorder, not elsewhere classified@]
+Procedures: [@Other radiotherapeutic procedure@, @Hemodialysis@, @Venous catheterization, not elsewhere classified@]
+Medications: [V03A, B03B, A02A, N05A, N03A, N05B, J01M, N06A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @End stage renal disease@, @Other convulsions@, @Congestive heart failure, unspecified@, @Other and unspecified angina pectoris@, @Coronary atherosclerosis of native coronary artery@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Excision of lesion or tissue of cerebral meninges@, @Hemodialysis@]
+Medications: [V03A, C08C, C02D, N03A, N06A, N02A, A12B, C07A, A01A, N02B, A06A, A02B]
+
+Patient #13935:
+First visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Other and unspecified angina pectoris@, @Chronic kidney disease, unspecified@, @Mitral valve disorders@, @Cardiac pacemaker in situ@, @Other and unspecified hyperlipidemia@, @Unspecified acquired hypothyroidism@, @Essential thrombocythemia@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Procedure on single vessel@, @Insertion of one vascular stent@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@]
+Medications: [L01X, A07D, C02A, A03B, R05C, C08C, D07A, H03A, C01D, A07E, D04A, A02A, N05A, R03A, C03C, C07A, B05C, A01A, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Systolic heart failure, unspecified@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Blood in stool@, @Acute kidney failure, unspecified@, @Other drugs and medicinal substances causing adverse effects in therapeutic use@, @Coronary atherosclerosis of native coronary artery@, @Unspecified essential hypertension@, @Other left bundle branch block@, @Sinoatrial node dysfunction@, @Cardiac pacemaker in situ@, @Old myocardial infarction@, @Anemia, unspecified@, @Unspecified diseases of blood and blood-forming organs@, @Nausea with vomiting@, @Diarrhea@, @Unspecified acquired hypothyroidism@, @Pure hypercholesterolemia@]
+Procedures: [@Insertion of drug-eluting coronary artery stent(s)@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Transfusion of packed cells@]
+Medications: [L01X, A07D, C02A, H03A, C01D, A02A, C09A, N05B, J01M, C10A, C03C, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+
+Patient #7786:
+First visit
+Diagnoses: [@Acute respiratory failure@, @Staphylococcal septicemia, unspecified@, @Hemorrhage of gastrointestinal tract, unspecified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Malignant neoplasm of bronchus and lung, unspecified@, @Cardiac arrest@]
+Procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Injection or infusion of thrombolytic agent@]
+Medications: [D10A, A10B, C01A, D06A, C05A, D07A, B03B, B02B, C01B, N05A, C01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Congestive heart failure, unspecified@, @Seroma complicating a procedure@, @Malignant neoplasm of bronchus and lung, unspecified@, @Atrial fibrillation@, @Incisional hernia without mention of obstruction or gangrene@, @Peritoneal adhesions (postoperative) (postinfection)@]
+Procedures: [@Exteriorization of small intestine@, @Other anterior resection of rectum@, @Other lysis of peritoneal adhesions@, @Incisional hernia repair@, @Application or administration of an adhesion barrier substance@, @Other repair of omentum@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Transfusion of packed cells@, @Arterial catheterization@]
+Medications: [C03D, A10B, C01A, R01A, N01A, N06A, R03A, A12A, A12B, C07A, A01A, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R03D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R03D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R03D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R03D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+- **Patient #1439:**
+  - **First Visit:** This patient presents with advanced renal and cardiac conditions, including end-stage renal disease and congestive heart failure. They also have atrial fibrillation and a history of cancer. The treatment includes hemodialysis and various medications for heart failure, hypertension, and mental health. The presence of anemia and thrombocytopenia complicates their condition.
+  - **Second Visit:** The patient's condition remains severe, with continued end-stage renal disease and heart issues. They have undergone a cerebral procedure, indicating possible neurological concerns. The treatment plan remains focused on managing heart and kidney conditions.
+
+- **Patient #13935:**
+  - **First Visit:** This patient has significant cardiovascular issues, including coronary artery disease and heart failure, alongside chronic kidney disease and hypothyroidism. They have undergone several cardiac procedures, including stent placements, and are on a complex medication regimen for heart and thyroid conditions.
+  - **Second Visit:** The patient experiences an acute cardiac event (subendocardial infarction) and continues to have heart failure and atrial fibrillation. Kidney function has worsened to acute failure. The treatment includes further cardiac interventions and management of anemia and hypertension.
+
+- **Patient #7786:**
+  - **First Visit:** This patient is critically ill with respiratory failure, septicemia, and a lung malignancy. They have undergone intensive procedures, including mechanical ventilation and biopsies, and are on a broad spectrum of medications, including antibiotics and cardiovascular drugs.
+  - **Second Visit:** The patient continues to battle cancer and heart failure, with complications from previous surgeries. They have undergone additional surgical interventions and continue to receive supportive care for heart and respiratory conditions.
+
+2. Selection of the Most Suitable Patient:
+
+- **Patient #7786** is the most plausible candidate for receiving R03D. This patient has a history of severe respiratory issues, including acute respiratory failure, which aligns with the potential use of R03D for respiratory conditions like asthma. The presence of lung malignancy and ongoing respiratory support suggests that managing respiratory symptoms could be beneficial.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #7786:
+First visit:
+Original diagnoses: [@Acute respiratory failure@, @Staphylococcal septicemia, unspecified@, @Hemorrhage of gastrointestinal tract, unspecified@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Malignant neoplasm of bronchus and lung, unspecified@, @Cardiac arrest@]
+New diagnoses: [@Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Arterial catheterization@, @Injection or infusion of thrombolytic agent@]
+New procedures: []
+Original medications: [D10A, A10B, C01A, D06A, C05A, D07A, B03B, B02B, C01B, N05A, C01C, N05B, R01A, J01M, N01A, A10A, N06A, N05C, R03A, A07A, A12A, N02A, A12B, C07A, B05C, N02B, A12C, B01A, A02B]
+New medications: [R03D]
+
+Second visit:
+Original diagnoses: [@Secondary and unspecified malignant neoplasm of intra-abdominal lymph nodes@, @Congestive heart failure, unspecified@, @Seroma complicating a procedure@, @Malignant neoplasm of bronchus and lung, unspecified@, @Atrial fibrillation@, @Incisional hernia without mention of obstruction or gangrene@, @Peritoneal adhesions (postoperative) (postinfection)@]
+New diagnoses: []
+Original procedures: [@Exteriorization of small intestine@, @Other anterior resection of rectum@, @Other lysis of peritoneal adhesions@, @Incisional hernia repair@, @Application or administration of an adhesion barrier substance@, @Other repair of omentum@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Transfusion of packed cells@, @Arterial catheterization@]
+New procedures: []
+Original medications: [C03D, A10B, C01A, R01A, N01A, N06A, R03A, A12A, A12B, C07A, A01A, A12C, B01A, A02B]
+New medications: [R03D]
+---

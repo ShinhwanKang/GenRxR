@@ -1,0 +1,132 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (N01B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed N01B.
+- We also have a list of medical variables possibly associated with N01B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Injury to other specified intrathoracic organs without mention of open wound into cavity@, @Injury to liver with open wound into cavity, laceration, unspecified@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@, @Flail chest@, @Tracheoesophageal fistula@, @Malignant neoplasm of lower third of esophagus@, @Assault by other and unspecified firearm@, @Malignant neoplasm of rectum@, @Chronic and other pulmonary manifestations due to radiation@, @Emphysematous bleb@].
+Procedures: [@Other surgical collapse of lung@, @Urinary diversion to intestine@, @Other and unspecified pneumonectomy@, @Gastrotomy@, @Other excision of vessels, abdominal veins@, @Local excision of other lesion or tissue of esophagus@, @Suture of laceration of trachea@, @Repair and plastic operations on spleen@, @Repair of other fistula of bladder@, @Lysis of adhesions of trachea or larynx@].
+Medications: [V04C, N02A, D04A, A12A, G03X, R01B, M01A, G02C, G03C, A12C, B01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #2582:
+First visit
+Diagnoses: [@Acute and subacute necrosis of liver@, @Acute kidney failure with lesion of tubular necrosis@, @Congestive heart failure, unspecified@, @Diastolic heart failure, unspecified@, @Bacteremia@, @Other and unspecified alcohol dependence, continuous@, @Acute respiratory failure@, @Alcohol withdrawal@, @Rhabdomyolysis@, @Closed fracture of multiple ribs, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other premature beats@, @Unspecified fall@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C02A, N07B, C01E, C08C, B03B, C01D, A04A, C02D, N05B, R01A, J01M, A10A, N06A, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Duodenitis, without mention of hemorrhage@, @Anemia, unspecified@, @Chronic or unspecified gastric ulcer with hemorrhage, without mention of obstruction@, @Schizoaffective disorder, unspecified@, @Other and unspecified alcohol dependence, unspecified@, @Helicobacter pylori [H. pylori]@, @Unspecified gastritis and gastroduodenitis, without mention of hemorrhage@]
+Procedures: [@Endoscopic control of gastric or duodenal bleeding@, @Transfusion of packed cells@]
+Medications: [B03B, N05A, N05B, N06A, A12B, A12C, A06A, A02B]
+
+Patient #1498:
+First visit
+Diagnoses: [@Acute myocardial infarction of other anterior wall, initial episode of care@, @Other complications due to other cardiac device, implant, and graft@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Coronary atherosclerosis of native coronary artery@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Procedure on single vessel@, @Intravascular imaging of coronary vessels@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Endoscopic control of gastric or duodenal bleeding@, @Transfusion of packed cells@]
+Medications: [M04A, A03B, C01E, N05C, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Cerebral embolism with cerebral infarction@, @Intermediate coronary syndrome@, @Iatrogenic cerebrovascular infarction or hemorrhage@, @Accidental puncture or laceration during a procedure, not elsewhere classified@, @Urinary tract infection, site not specified@, @Cellulitis and abscess of upper arm and forearm@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Chronic kidney disease, unspecified@, @Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS)@, @Percutaneous transluminal coronary angioplasty status@, @Old myocardial infarction@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Pure hypercholesterolemia@, @Gout, unspecified@, @Staphylococcus infection in conditions classified elsewhere and of unspecified site, other staphylococcus@]
+Procedures: [@Endovascular removal of obstruction from head and neck vessel(s)@, @Left heart cardiac catheterization@, @Angiocardiography of right heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@, @Arteriography of cerebral arteries@, @Injection or infusion of thrombolytic agent@, @Procedure on single vessel@]
+Medications: [A03B, J01E, R05C, C01D, A02A, N05B, C10A, A07A, N02A, A12B, C07A, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #26401:
+First visit
+Diagnoses: [@Mitral valve disorders@, @Congestive heart failure, unspecified@, @Primary pulmonary hypertension@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Intermediate coronary syndrome@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Cardiogenic shock@, @Malignant neoplasm of breast (female), unspecified@]
+Procedures: [@Open heart valvuloplasty of mitral valve without replacement@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Implant of pulsation balloon@, @Angiocardiography of left heart structures@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Endoscopic control of gastric or duodenal bleeding@]
+Medications: [M01A, A03B, C01E, N07A, A07E, D04A, C02D, C01C, N05B, R01A, N01A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Mitral valve disorders@, @Urinary complications, not elsewhere classified@, @Acute kidney failure with lesion of tubular necrosis@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Unspecified acquired hypothyroidism@, @Myalgia and myositis, unspecified@, @Aortocoronary bypass status@, @Personal history of malignant neoplasm of bladder@, @Personal history of malignant neoplasm of breast@, @Personal history of irradiation, presenting hazards to health@, @Personal history of tobacco use@, @Family history of ischemic heart disease@]
+Procedures: [@Open and other replacement of mitral valve@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous intra-arterial blood gas monitoring@, @Atrial cardioversion@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+Medications: [L02B, N07A, C05A, B03B, H03A, C01D, C01B, C01C, N01A, A10A, N06A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing N01B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving N01B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received N01B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [N01B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #2582:**
+During the first visit, this patient presented with severe liver and kidney issues, heart failure, respiratory failure, and complications from alcohol dependence. The patient also had diabetes and suffered from a fall. Treatments included venous catheterization and a wide range of medications addressing cardiovascular, psychiatric, and gastrointestinal conditions. In the second visit, the focus shifted to gastrointestinal issues, anemia, and mental health, with continued management of diabetes and hypertension. The treatments included endoscopic procedures and blood transfusions.
+
+**Patient #1498:**
+Initially, this patient experienced a heart attack and complications from cardiac devices, alongside diabetes and gastrointestinal bleeding. The treatment plan involved extensive cardiac procedures, including angioplasty and catheterization, and medications for heart health and diabetes. In the second visit, the patient faced further cardiovascular issues, including a stroke and complications from medical procedures, as well as infections and chronic kidney disease. The treatment continued to focus on cardiac interventions and managing infections and diabetes.
+
+**Patient #26401:**
+This patient had complex cardiac issues, including mitral valve disorders, heart failure, and pulmonary hypertension, along with a history of breast cancer. The treatment involved significant cardiac surgeries and interventions, including valvuloplasty and bypass surgery. In the second visit, the focus remained on cardiac complications, with additional concerns about kidney function and hypertension. The patient also had a history of cancer and lifestyle-related risk factors. The treatment included valve replacement and blood transfusions.
+
+2. Selection of the Most Suitable Patient:
+
+**Selected Patient: #26401**
+This patient is the most suitable candidate for receiving N01B due to their complex cardiac conditions, including heart failure and pulmonary hypertension, which could potentially benefit from the effects of N01B. The patient's history of significant cardiac interventions and ongoing management of cardiac complications aligns with the potential therapeutic use of N01B.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #26401:
+
+First visit:
+Original diagnoses: [@Mitral valve disorders@, @Congestive heart failure, unspecified@, @Primary pulmonary hypertension@, @Angiodysplasia of stomach and duodenum with hemorrhage@, @Intermediate coronary syndrome@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Cardiogenic shock@, @Malignant neoplasm of breast (female), unspecified@]
+New diagnoses: [@Emphysematous bleb@]
+Original procedures: [@Open heart valvuloplasty of mitral valve without replacement@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @(Aorto)coronary bypass of two coronary arteries@, @Extracorporeal circulation auxiliary to open heart surgery@, @Implant of pulsation balloon@, @Angiocardiography of left heart structures@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Endoscopic control of gastric or duodenal bleeding@]
+New procedures: [@Other surgical collapse of lung@]
+Original medications: [M01A, A03B, C01E, N07A, A07E, D04A, C02D, C01C, N05B, R01A, N01A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [N01B, V04C]
+
+Second visit:
+Original diagnoses: [@Mitral valve disorders@, @Urinary complications, not elsewhere classified@, @Acute kidney failure with lesion of tubular necrosis@, @Cardiac complications, not elsewhere classified@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Coronary atherosclerosis of native coronary artery@, @Unspecified acquired hypothyroidism@, @Myalgia and myositis, unspecified@, @Aortocoronary bypass status@, @Personal history of malignant neoplasm of bladder@, @Personal history of malignant neoplasm of breast@, @Personal history of irradiation, presenting hazards to health@, @Personal history of tobacco use@, @Family history of ischemic heart disease@]
+New diagnoses: [@Chronic and other pulmonary manifestations due to radiation@]
+Original procedures: [@Open and other replacement of mitral valve@, @Extracorporeal circulation auxiliary to open heart surgery@, @Continuous intra-arterial blood gas monitoring@, @Atrial cardioversion@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@]
+New procedures: [@Lysis of adhesions of trachea or larynx@]
+Original medications: [L02B, N07A, C05A, B03B, H03A, C01D, C01B, C01C, N01A, A10A, N06A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [N01B, G03X]
+---

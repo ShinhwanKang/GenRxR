@@ -1,0 +1,123 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G04C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G04C.
+- We also have a list of medical variables possibly associated with G04C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Allergic rhinitis, cause unspecified@, @Closed fracture of mandible, unspecified site@, @Incomplete bladder emptying@, @Urinary obstruction, not elsewhere classified@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Other complications due to genitourinary device, implant, and graft@, @Other speech disturbance@, @Other hemoptysis@, @Closed fracture of acromial end of clavicle@, @Secondary and unspecified malignant neoplasm of lymph nodes of multiple sites@].
+Procedures: [@Refusion of dorsal and dorsolumbar spine, anterior column, anterior technique@, @Stretching of foreskin@, @Wide excision of lesion of lip@, @Attachment of pedicle or flap graft to lip and mouth@, @Removal of pyelostomy and nephrostomy tube@, @Repair of laryngeal fracture@, @Other diagnostic procedures on large intestine@, @Resection of vessel with replacement, other vessels of head and neck@, @Revision of corrective procedure on heart@, @Other and open repair of direct inguinal hernia@].
+Medications: [M01C, D11A, C01B, G04B, C07A, C10A, L01A, B02A, C03C, N04B, N07A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #12797:
+First visit
+Diagnoses: [@Personal history of malignant neoplasm of bronchus and lung@]
+Procedures: [@Injection of larynx@, @Laryngoscopy and other tracheoscopy@]
+Medications: [N05B, R01A, J01M, R03A, N02A, B05C, A01A, N02B, A06A]
+Second visit
+Diagnoses: [@Malignant neoplasm of upper lobe, bronchus or lung@, @Hemorrhage complicating a procedure@, @Pneumonitis due to inhalation of food or vomitus@, @Personal history of tobacco use@, @Asthma, unspecified type, unspecified@, @Personal history of malignant neoplasm of breast@, @Unspecified sinusitis (chronic)@]
+Procedures: [@Regional lymph node excision@, @Reopening of recent thoracotomy site@, @Fiber-optic bronchoscopy@, @Other intubation of respiratory tract@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [N01B, M03A, C01E, D07A, D04A, J01D, N03A, R01A, J01M, N01A, R03A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #28742:
+First visit
+Diagnoses: [@Toxic encephalopathy@, @Pneumonia, organism unspecified@, @Unspecified transient cerebral ischemia@, @Acute kidney failure, unspecified@, @Secondary malignant neoplasm of bone and bone marrow@, @Secondary malignant neoplasm of brain and spinal cord@, @Secondary malignant neoplasm of lung@, @Malignant neoplasm of liver, secondary@, @Secondary cardiomyopathy, unspecified@, @Other specified analgesics and antipyretics causing adverse effects in therapeutic use@, @Hypovolemia@, @Other specified hypotension@, @Other and unspecified special symptoms or syndromes, not elsewhere classified@, @Other late effects of cerebrovascular disease, facial weakness@, @Hypocalcemia@, @Personal history of malignant neoplasm of breast@, @Acquired absence of breast and nipple@, @Thrombocytopenia, unspecified@, @Anemia of other chronic disease@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Other specified cardiac dysrhythmias@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@, @Adult failure to thrive@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [C01E, B03B, B02B, D04A, J01C, J01D, N05A, C09A, N05B, C10A, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Hypovolemia@, @Malignant neoplasm of liver, secondary@, @Secondary malignant neoplasm of bone and bone marrow@, @Secondary malignant neoplasm of lung@, @Secondary malignant neoplasm of brain and spinal cord@, @Secondary cardiomyopathy, unspecified@, @Personal history of malignant neoplasm of breast@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Knee joint replacement@, @Anemia in neoplastic disease@, @Long-term (current) use of anticoagulants@, @Personal history of venous thrombosis and embolism@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [B03B, C09A, C10A, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #22954:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Atrial fibrillation@, @Atrial flutter@, @Unspecified schizophrenia, unspecified@, @Chronic obstructive asthma, unspecified@, @Acute respiratory failure@, @Hyposmolality and/or hyponatremia@, @Unspecified essential hypertension@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@]
+Medications: [C02A, D01A, C05A, D07A, A07E, D04A, J01D, N05A, R01A, J01M, N01A, A10A, R03A, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G04C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G04C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G04C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G04C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #12797:**
+During the first visit, this patient had a history of lung cancer and underwent procedures related to the respiratory system, such as laryngeal injections and tracheoscopy. The medication regimen included treatments for anxiety, respiratory issues, and pain management. In the second visit, the patient was diagnosed with a malignant lung tumor and complications like pneumonitis and procedural hemorrhage. The treatment involved extensive respiratory procedures, including bronchoscopy and mechanical ventilation, alongside medications for pain, inflammation, and cardiovascular support. The focus on respiratory and oncological care suggests a complex medical history, but there is no direct indication of urinary or prostate issues that would justify G04C.
+
+**Patient #28742:**
+This patient presented with a complex medical history involving multiple secondary malignancies, including in the liver, bone, and brain, alongside conditions like acute kidney failure and anemia. The first visit included treatment for these conditions with a focus on managing adverse drug effects and maintaining cardiovascular health. The second visit continued to address these malignancies and associated complications, with an emphasis on anticoagulation therapy and anemia management. The absence of urinary or prostate-related diagnoses makes G04C less relevant for this patient.
+
+**Patient #22954:**
+The first visit for this patient involved respiratory issues such as pneumonitis and acute respiratory failure, alongside cardiovascular conditions like atrial fibrillation and hypertension. The treatment included respiratory support and medications for hypertension, infection, and mental health. Notably, the patient also had a urinary tract infection, which could potentially relate to the use of G04C, especially if there are underlying urinary tract symptoms or complications.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: Patient #22954**
+
+**Reasoning:**
+Patient #22954 is the most plausible candidate for receiving G04C due to the presence of a urinary tract infection, which could indicate underlying urinary tract issues. The potential for incomplete bladder emptying or urinary obstruction could justify the use of G04C, which is often prescribed for urinary tract symptoms.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #22954:
+
+First visit:
+Original diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Atrial fibrillation@, @Atrial flutter@, @Unspecified schizophrenia, unspecified@, @Chronic obstructive asthma, unspecified@, @Acute respiratory failure@, @Hyposmolality and/or hyponatremia@, @Unspecified essential hypertension@]
+New diagnoses: [@Incomplete bladder emptying@, @Urinary obstruction, not elsewhere classified@]
+Original procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Closed [endoscopic] biopsy of bronchus@, @Insertion of endotracheal tube@]
+New procedures: []
+Original medications: [C02A, D01A, C05A, D07A, A07E, D04A, J01D, N05A, R01A, J01M, N01A, A10A, R03A, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+New medications: [G04C]
+
+---

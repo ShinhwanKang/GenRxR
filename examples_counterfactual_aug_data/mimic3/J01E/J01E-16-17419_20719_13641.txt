@@ -1,0 +1,151 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01E.
+- We also have a list of medical variables possibly associated with J01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Pneumocystosis@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Late effects of cerebrovascular disease, dysarthria@, @Allergic rhinitis, cause unspecified@, @Body Mass Index 45.0-49.9, adult@, @Complications of transplanted liver@, @Liver replaced by transplant@, @Pancreas replaced by transplant@].
+Procedures: [@Other transplant of liver@, @Transplant from cadaver@, @Total hepatectomy@, @Open biopsy of kidney@, @Therapeutic photopheresis@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Other incision of perirenal or periureteral tissue@, @Nephrostomy@, @Open biopsy of small intestine@, @Thoracoplasty@].
+Medications: [J05A, L04A, D11A, A07E, L01A, P02B, M01C, J02A, D01A, D06B, P01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #17419:
+First visit
+Diagnoses: [@Grand mal status@, @Paranoid type schizophrenia, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@]
+Procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Medications: [G04B, D07A, N05A, N03A, N01A, N06A, R03A, C10A, A12A, A12B, A01A, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Candidal esophagitis@, @Esophageal hemorrhage@, @Paranoid type schizophrenia, chronic@, @Hyposmolality and/or hyponatremia@, @Suicidal ideation@, @Electrolyte and fluid disorders not elsewhere classified@, @Other emphysema@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Retention of urine, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@, @Constipation, unspecified@, @Other late effects of cerebrovascular disease, facial weakness@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Tachycardia, unspecified@]
+Procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Medications: [G04C, D01A, A04A, N05A, N03A, R01A, N06A, R03A, A01A, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Acute kidney failure with lesion of tubular necrosis@, @Septic shock@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Paranoid type schizophrenia, unspecified@, @Acidosis@, @Other specified intestinal obstruction@, @Chronic airway obstruction, not elsewhere classified@, @Other and unspecified hyperlipidemia@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Nontraumatic hematoma of soft tissue@, @Benign essential hypertension@, @Examination of participant in clinical trial@, @Constipation, unspecified@, @Hypocalcemia@, @Severe sepsis@]
+Procedures: [@Central venous catheter placement with guidance@]
+Medications: [G04C, A03B, N07A, C01B, A02A, J01D, N05A, N03A, R01A, J01M, N06A, R03A, A07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #20719:
+First visit
+Diagnoses: [@35-36 completed weeks of gestation@, @Ostium secundum type atrial septal defect@, @Other specified congenital anomalies of heart@, @Other preterm infants, 1,750-1,999 grams@, @Gastrostomy status@, @Need for prophylactic vaccination and inoculation against viral hepatitis@]
+Procedures: [@Enteral infusion of concentrated nutritional substances@, @Prophylactic administration of vaccine against other diseases@]
+Medications: [A12B, B05C, N02B]
+Second visit
+Diagnoses: [@Single liveborn, born in hospital, delivered by cesarean section@, @Ostium secundum type atrial septal defect@, @Neonatal jaundice associated with preterm delivery@, @Other specified congenital anomalies of heart@, @35-36 completed weeks of gestation@, @"Light-for-dates" without mention of fetal malnutrition, 1,750- 1,999 grams@, @Primary apnea of newborn@, @Observation for suspected infectious condition@, @Other respiratory problems after birth@]
+Procedures: [@Other phototherapy@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D06A, J01C, A12B]
+
+Patient #13641:
+First visit
+Diagnoses: [@Atrial fibrillation@, @Congestive heart failure, unspecified@, @Pneumonitis due to inhalation of food or vomitus@, @Chronic airway obstruction, not elsewhere classified@, @Atrial flutter@, @Cellulitis and abscess of leg, except foot@, @Bacteremia@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [D10A, C01A, A03B, C05A, J01C, N05A, R01A, R03A, A12B, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Septic shock@, @Chronic combined systolic and diastolic heart failure@, @Unspecified pleural effusion@, @Acute kidney failure, unspecified@, @Obstructive chronic bronchitis with acute bronchitis@, @Other primary cardiomyopathies@, @Pressure ulcer, lower back@, @Pressure ulcer, other site@, @Severe sepsis@, @Congestive heart failure, unspecified@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Venous (peripheral) insufficiency, unspecified@, @Cardiac pacemaker in situ@, @Atrial fibrillation@, @Long-term (current) use of anticoagulants@, @Coronary atherosclerosis of native coronary artery@, @Other persistent mental disorders due to conditions classified elsewhere@, @Eosinophilia@, @Cephalosporin group causing adverse effects in therapeutic use@, @Accidents occurring in residential institution@, @Chronic kidney disease, unspecified@, @Anemia, unspecified@, @Abnormal coagulation profile@, @Other and unspecified alcohol dependence, continuous@, @Osteoporosis, unspecified@]
+Procedures: [@Other percutaneous procedures on biliary tract@, @Venous catheterization, not elsewhere classified@]
+Medications: [N06D, R03D, A02A, J01C, J01D, N05A, C09A, C01C, R01A, N05C, R03A, A12A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Congestive heart failure, unspecified@, @Atrial fibrillation@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage V or end stage renal disease@, @Chronic kidney disease, unspecified@, @Sinoatrial node dysfunction@, @Alzheimer's disease@, @Dementia in conditions classified elsewhere without behavioral disturbance@]
+Procedures: [@Excision or destruction of other lesion or tissue of heart, endovascular approach@, @Initial insertion of transvenous leads [electrodes] into atrium and ventricle@, @Initial insertion of dual-chamber device@, @Venous catheterization, not elsewhere classified@, @Cardiac mapping@, @Catheter based invasive electrophysiologic testing@]
+Medications: [N06D, R03D, J01F, C01A, A03B, C05A, B02B, A07E, N05A, C09A, R01A, R03A, A07A, C03C, A12B, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #17419:**
+- **First Visit:** This patient presents with a complex psychiatric and respiratory profile, including schizophrenia and chronic airway obstruction. They have undergone procedures for respiratory support, indicating severe breathing difficulties. The medication regimen includes treatments for psychiatric conditions, respiratory issues, and cardiovascular health.
+- **Second Visit:** The patient’s condition has evolved to include gastrointestinal issues like candidal esophagitis and esophageal hemorrhage, alongside persistent psychiatric symptoms. They also exhibit electrolyte imbalances and urinary retention, suggesting systemic complications. The treatment plan remains comprehensive, addressing both psychiatric and physical health.
+- **Third Visit:** The patient now suffers from severe infections, including septicemia and septic shock, alongside acute kidney failure. The presence of severe sepsis and chronic conditions like hypertension and epilepsy indicates a critical and deteriorating health status. The treatment includes antibiotics and other supportive medications.
+
+**Patient #20719:**
+- **First Visit:** This newborn patient, born preterm with congenital heart anomalies, requires nutritional support and vaccination against hepatitis. The clinical focus is on managing congenital and neonatal conditions.
+- **Second Visit:** The patient continues to face challenges typical of preterm infants, such as neonatal jaundice and respiratory issues. The care plan includes phototherapy and nutritional support, with a focus on managing congenital heart defects and preventing infections.
+
+**Patient #13641:**
+- **First Visit:** This patient has a history of cardiovascular issues, including atrial fibrillation and heart failure, alongside respiratory problems and infections like cellulitis. The treatment includes cardiovascular medications and antibiotics.
+- **Second Visit:** The patient experiences a severe systemic infection, septic shock, and kidney failure, compounded by chronic heart failure. The care involves intensive treatment for sepsis and heart conditions, with a focus on managing multiple organ systems.
+- **Third Visit:** The patient’s condition includes advanced heart failure, chronic kidney disease, and cognitive decline, indicating a progression to end-stage disease. The treatment plan is comprehensive, addressing heart, kidney, and cognitive health.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #17419** is the most suitable candidate for receiving J01E. This patient has a history of severe infections, including septicemia and septic shock, which are conditions that could potentially benefit from the introduction of a new antibiotic like J01E. The presence of acute kidney failure and chronic airway obstruction further supports the need for a robust antibiotic treatment to manage potential complications.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #17419:
+First visit:
+Original diagnoses: [@Grand mal status@, @Paranoid type schizophrenia, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@]
+New diagnoses: [@Grand mal status@, @Paranoid type schizophrenia, unspecified@, @Chronic airway obstruction, not elsewhere classified@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@]
+Original procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+New procedures: [@Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@]
+Original medications: [G04B, D07A, N05A, N03A, N01A, N06A, R03A, C10A, A12A, A12B, A01A, A12C, B01A, A02B]
+New medications: [J01E, G04B, D07A, N05A, N03A, N01A, N06A, R03A, C10A, A12A, A12B, A01A, A12C, B01A, A02B]
+
+Second visit:
+Original diagnoses: [@Candidal esophagitis@, @Esophageal hemorrhage@, @Paranoid type schizophrenia, chronic@, @Hyposmolality and/or hyponatremia@, @Suicidal ideation@, @Electrolyte and fluid disorders not elsewhere classified@, @Other emphysema@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Retention of urine, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@, @Constipation, unspecified@, @Other late effects of cerebrovascular disease, facial weakness@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Tachycardia, unspecified@]
+New diagnoses: [@Candidal esophagitis@, @Esophageal hemorrhage@, @Paranoid type schizophrenia, chronic@, @Hyposmolality and/or hyponatremia@, @Suicidal ideation@, @Electrolyte and fluid disorders not elsewhere classified@, @Other emphysema@, @Hypertrophy (benign) of prostate with urinary obstruction and other lower urinary tract symptoms (LUTS)@, @Retention of urine, unspecified@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Unspecified drug or medicinal substance causing adverse effects in therapeutic use@, @Constipation, unspecified@, @Other late effects of cerebrovascular disease, facial weakness@, @Migraine, unspecified, without mention of intractable migraine without mention of status migrainosus@, @Tachycardia, unspecified@]
+Original procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+New procedures: [@Esophagogastroduodenoscopy [EGD] with closed biopsy@]
+Original medications: [G04C, D01A, A04A, N05A, N03A, R01A, N06A, R03A, A01A, A12C, B01A, A06A, A02B]
+New medications: [J01E, G04C, D01A, A04A, N05A, N03A, R01A, N06A, R03A, A01A, A12C, B01A, A06A, A02B]
+
+Third visit:
+Original diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Acute kidney failure with lesion of tubular necrosis@, @Septic shock@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Paranoid type schizophrenia, unspecified@, @Acidosis@, @Other specified intestinal obstruction@, @Chronic airway obstruction, not elsewhere classified@, @Other and unspecified hyperlipidemia@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Nontraumatic hematoma of soft tissue@, @Benign essential hypertension@, @Examination of participant in clinical trial@, @Constipation, unspecified@, @Hypocalcemia@, @Severe sepsis@]
+New diagnoses: [@Septicemia due to escherichia coli [E. coli]@, @Acute kidney failure with lesion of tubular necrosis@, @Septic shock@, @Acute pyelonephritis without lesion of renal medullary necrosis@, @Late effects of cerebrovascular disease, hemiplegia affecting unspecified side@, @Paranoid type schizophrenia, unspecified@, @Acidosis@, @Other specified intestinal obstruction@, @Chronic airway obstruction, not elsewhere classified@, @Other and unspecified hyperlipidemia@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Nontraumatic hematoma of soft tissue@, @Benign essential hypertension@, @Examination of participant in clinical trial@, @Constipation, unspecified@, @Hypocalcemia@, @Severe sepsis@]
+Original procedures: [@Central venous catheter placement with guidance@]
+New procedures: [@Central venous catheter placement with guidance@]
+Original medications: [G04C, A03B, N07A, C01B, A02A, J01D, N05A, N03A, R01A, J01M, N06A, R03A, A07A, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01E, G04C, A03B, N07A, C01B, A02A, J01D, N05A, N03A, R01A, J01M, N06A, R03A, A07A, A01A, N02B, A12C, B01A, A06A, A02B]
+---

@@ -1,0 +1,138 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01M).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01M.
+- We also have a list of medical variables possibly associated with J01M (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Other specified transient cerebral ischemias@, @Acute, but ill-defined, cerebrovascular disease@, @Mucositis (ulcerative) due to antineoplastic therapy@, @Other adrenal hypofunction@, @Closed fracture of one or more phalanges of foot@, @Tumor lysis syndrome@, @Accidents occurring in industrial places and premises@, @Traumatic compartment syndrome of lower extremity@, @Takotsubo syndrome@, @Contusion of buttock@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Other incision of bone without division, scapula, clavicle, and thorax [ribs and sternum]@, @Biopsy of bone, tibia and fibula@, @Other local excision or destruction of lesion of joint, foot and toe@, @Closure of gastrostomy@, @Radical dissection of thoracic structures@, @Other bypass anastomosis for heart revascularization@, @Closure of fistula of large intestine@, @Other counseling@, @Debridement of open fracture site, tarsals and metatarsals@].
+Medications: [P02B, L01A, P01A, L01D, L01B, B02A, L01C, D06B, A07A, J02A, R01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #28883:
+First visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Acute kidney failure, unspecified@, @Acidosis@, @Other pulmonary insufficiency, not elsewhere classified@, @Other impaction of intestine@, @Urinary tract infection, site not specified@, @Severe sepsis@, @Multiple sclerosis@, @Neurogenic bladder NOS@, @Depressive disorder, not elsewhere classified@, @Peripheral vascular disease, unspecified@, @Osteoporosis, unspecified@, @Anemia, unspecified@, @Volume depletion, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Old myocardial infarction@, @Personal history, urinary (tract) infection@, @Other artificial opening of urinary tract status@, @Percutaneous transluminal coronary angioplasty status@, @History of fall@]
+Procedures: [@Venous catheterization, not elsewhere classified@]
+Medications: [M03B, J01C, A07A, N02A, B05C, A01A, A12C, B01A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Pressure ulcer, lower back@, @Acute on chronic diastolic heart failure@, @Coronary atherosclerosis of native coronary artery@, @Multiple sclerosis@, @Neurogenic bladder NOS@, @Peripheral vascular disease, unspecified@, @Osteoporosis, unspecified@, @Depressive disorder, not elsewhere classified@, @History of fall@, @Anemia of other chronic disease@, @Constipation, unspecified@, @Congestive heart failure, unspecified@, @Hypotension, unspecified@, @Mitral valve disorders@]
+Procedures: [@Percutaneous transluminal coronary angioplasty [PTCA]@, @Insertion of drug-eluting coronary artery stent(s)@, @Insertion of four or more vascular stents@, @Procedure on single vessel@, @Left heart cardiac catheterization@, @Aortography@, @Angiocardiography of left heart structures@, @Coronary arteriography using two catheters@, @Transfusion of packed cells@]
+Medications: [M03B, A03B, N05A, C09A, R01A, C10A, A07A, C03C, A12B, C07A, A01A, A12C, B01A, A06A, A02B]
+
+Patient #17278:
+First visit
+Diagnoses: [@Alcohol abuse, continuous@, @Intestinal infection due to Clostridium difficile@, @Acute respiratory failure@, @Toxic encephalopathy@, @Tobacco use disorder@, @Anxiety state, unspecified@]
+Procedures: [@Other operations on lung@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [N07B, B03B, N05B, N01A, A12B, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Acute respiratory failure@, @Chronic airway obstruction, not elsewhere classified@, @Alcohol abuse, continuous@, @Alcohol withdrawal@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Congestive heart failure, unspecified@, @Anxiety state, unspecified@, @Bipolar disorder, unspecified@]
+Procedures: [@Other operations on lung@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Infusion of drotrecogin alfa (activated)@, @Arterial catheterization@, @Alcohol detoxification@]
+Medications: [C02A, N07B, J01E, C08C, B03B, C01B, J01C, C02D, N05A, N05B, R01A, N01A, N05C, R03A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #6856:
+First visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Other pulmonary embolism and infarction@, @Acute venous embolism and thrombosis of deep vessels of distal lower extremity@, @Secondary malignant neoplasm of lung@, @Personal history of malignant neoplasm of large intestine@, @Pure hypercholesterolemia@, @Dysthymic disorder@, @Esophageal reflux@, @Unspecified essential hypertension@, @Mononeuritis of lower limb, unspecified@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Interruption of the vena cava@, @Spinal tap@]
+Medications: [A03F, N05A, N03A, C09A, C01C, N05B, N06A, N02A, B05C, A01A, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Secondary malignant neoplasm of lung@, @Other emphysema@, @Personal history of malignant neoplasm of large intestine@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@]
+Procedures: [@Regional lymph node excision@]
+Medications: [M01A, C01E, N05A, N06A, A12A, C03C, N02A, C07A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Other postoperative infection@, @Peritoneal abscess@, @Abscess of intestine@, @Secondary malignant neoplasm of brain and spinal cord@, @Secondary malignant neoplasm of lung@, @Acute respiratory failure@, @Hyposmolality and/or hyponatremia@, @Diverticulitis of colon (without mention of hemorrhage)@, @Personal history of malignant neoplasm of large intestine@, @Unspecified essential hypertension@, @Other and unspecified hyperlipidemia@, @Personal history of contact with and (suspected) exposure to asbestos@, @Peritoneal adhesions (postoperative) (postinfection)@, @Constipation, unspecified@, @Surgical operation with anastomosis, bypass, or graft, with natural or artificial tissues used as implant causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Anticoagulants causing adverse effects in therapeutic use@, @Streptococcus infection in conditions classified elsewhere and of unspecified site, other streptococcus@, @Hypovolemia@, @Other iatrogenic hypotension@, @Anemia of other chronic disease@]
+Procedures: [@Temporary colostomy@, @Other laparotomy@, @Other lysis of peritoneal adhesions@, @Arterial catheterization@, @Insertion of endotracheal tube@, @Parenteral infusion of concentrated nutritional substances@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@, @Enteral infusion of concentrated nutritional substances@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@]
+Medications: [B02B, J01C, N05B, N01A, N06A, R03A, A07A, A12A, C03C, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01M, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01M.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01M.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01M, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #28883:**
+During the first visit, this patient presented with severe systemic infections, including septicemia and septic shock, alongside acute kidney failure and severe sepsis. They also have a history of cardiovascular issues, such as coronary artery disease and myocardial infarction, and chronic conditions like multiple sclerosis and osteoporosis. The treatment involved venous catheterization and a range of medications for infection, pain, and cardiovascular support. In the second visit, the focus shifted to cardiac complications, including a subendocardial infarction and heart failure, with procedures like coronary angioplasty and stent insertion being performed. The patient continued to manage chronic conditions, with medications addressing cardiovascular health, mental health, and gastrointestinal issues.
+
+**Patient #17278:**
+This patient struggled with respiratory failure and severe infections, including septicemia and sepsis, across both visits. They also dealt with substance abuse issues, including alcohol and tobacco use, which likely exacerbated their respiratory and cardiovascular conditions. The treatment involved mechanical ventilation and lung operations, alongside medications for anxiety, infection, and cardiovascular support. The second visit highlighted the continuation of respiratory and cardiovascular challenges, with additional focus on managing alcohol withdrawal and detoxification.
+
+**Patient #6856:**
+This patient has a complex history of secondary malignant neoplasms affecting the brain, spinal cord, and lungs, with associated complications like pulmonary embolism and hypertension. Across multiple visits, they underwent various surgical and supportive procedures, including brain lesion excision and spinal taps. The treatment regimen included medications for mental health, cardiovascular support, and pain management. The third visit introduced additional complications like postoperative infections and abscesses, requiring intensive procedures and medications to manage infection, respiratory failure, and nutritional support.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient: Patient #17278**
+
+**Reasoning:**
+Patient #17278 is the most suitable candidate for receiving J01M due to their recurrent severe infections, including septicemia and sepsis, which are conditions where antibiotics like J01M could be beneficial. The presence of respiratory failure and the need for mechanical ventilation further highlight the potential need for aggressive antibiotic therapy to manage potential bacterial infections.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #17278:
+
+First visit:
+Original diagnoses: [@Alcohol abuse, continuous@, @Intestinal infection due to Clostridium difficile@, @Acute respiratory failure@, @Toxic encephalopathy@, @Tobacco use disorder@, @Anxiety state, unspecified@]
+New diagnoses: [@Other specified transient cerebral ischemias@, @Acute, but ill-defined, cerebrovascular disease@]
+Original procedures: [@Other operations on lung@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Insertion of endotracheal tube@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Arterial catheterization@, @Other counseling@]
+Original medications: [N07B, B03B, N05B, N01A, A12B, B05C, A01A, N02B, B01A, A06A, A02B]
+New medications: [J01M, L01A]
+
+Second visit:
+Original diagnoses: [@Acute respiratory failure@, @Chronic airway obstruction, not elsewhere classified@, @Alcohol abuse, continuous@, @Alcohol withdrawal@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Congestive heart failure, unspecified@, @Anxiety state, unspecified@, @Bipolar disorder, unspecified@]
+New diagnoses: [@Mucositis (ulcerative) due to antineoplastic therapy@]
+Original procedures: [@Other operations on lung@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @Infusion of drotrecogin alfa (activated)@, @Arterial catheterization@, @Alcohol detoxification@]
+New procedures: [@Debridement of open fracture site, tarsals and metatarsals@]
+Original medications: [C02A, N07B, J01E, C08C, B03B, C01B, J01C, C02D, N05A, N05B, R01A, N01A, N05C, R03A, A12B, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01M, L01D]
+---

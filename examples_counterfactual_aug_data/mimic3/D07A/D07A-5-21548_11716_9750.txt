@@ -1,0 +1,132 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (D07A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed D07A.
+- We also have a list of medical variables possibly associated with D07A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Stomatitis and mucositis, unspecified@, @Takotsubo syndrome@, @Accidental fall from or out of building or other structure@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Other accident caused by striking against or being struck accidentally by objects or persons@, @Asthma, unspecified type, with status asthmaticus@, @Alcohol-induced persisting amnestic disorder@, @Open fracture of unspecified part of fibula with tibia@, @Glaucoma stage, unspecified@, @Unspecified congenital anomaly of heart@].
+Procedures: [@Autologous hematopoietic stem cell transplant without purging@, @Closure of laceration of lung@, @Therapeutic photopheresis@, @Other incision of perirenal or periureteral tissue@, @Debridement of open fracture site, tarsals and metatarsals@, @Biopsy of diaphragm@, @Allogeneic bone marrow transplant without purging@, @Excision of semilunar cartilage of knee@, @Revision of total knee replacement, tibial insert (liner)@, @Reconstruction of eyelid with skin flap or graft@].
+Medications: [A07E, L01A, R03A, R01B, R03D, P02B, R01A, L01D, L01C, P01A, L01B].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #21548:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Unspecified pleural effusion@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Esophageal reflux@, @Other B-complex deficiencies@, @Chronic airway obstruction, not elsewhere classified@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Wheelchair dependence@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Do not resuscitate status@, @Peripheral vascular disease, unspecified@]
+Procedures: [@Thoracentesis@]
+Medications: [G04C, J05A, H04A, R05C, C08C, J01D, R01A, J01M, A10A, R03A, C03C, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Mitral valve insufficiency and aortic valve insufficiency@, @Atrial fibrillation@, @Peripheral vascular disease, unspecified@, @Unspecified essential hypertension@, @Syncope and collapse@, @Other vitamin B12 deficiency anemia@]
+Procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [G04C, D10A, N07A, C08C, A02A, J01C, C02D, N05A, C09A, C01C, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Patient #11716:
+First visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, with no loss of consciousness@, @Atrial fibrillation@, @Heart valve replaced by transplant@, @Unspecified fall@, @Long-term (current) use of anticoagulants@, @Other persistent mental disorders due to conditions classified elsewhere@, @Unspecified essential hypertension@]
+Procedures: [@Incision of cerebral meninges@, @Transfusion of packed cells@]
+Medications: [N06D, C01B, C02D, N05A, N03A, N06A, A07A, A12B, C07A, B05C, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subdural hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness@, @Retention of urine, unspecified@, @Unspecified fall@, @Heart valve replaced by other means@, @Unspecified essential hypertension@]
+Procedures: [@Transfusion of other serum@]
+Medications: [N06D, C01B, A02A, C02D, N05A, N03A, N05B, N06A, A12A, A12B, C07A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #9750:
+First visit
+Diagnoses: [@Acute myocardial infarction of inferolateral wall, initial episode of care@, @Coronary atherosclerosis of native coronary artery@, @Atrial fibrillation@, @Personal history of malignant neoplasm of prostate@, @Unspecified essential hypertension@]
+Procedures: [@(Aorto)coronary bypass of one coronary artery@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Angiocardiography of left heart structures@, @Coronary arteriography using a single catheter@, @Injection or infusion of platelet inhibitor@]
+Medications: [A03B, N07A, D04A, C02D, N01A, A10A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Calculus of gallbladder with acute cholecystitis, without mention of obstruction@, @Unspecified essential hypertension@, @Aortocoronary bypass status@, @Umbilical hernia without mention of obstruction or gangrene@]
+Procedures: [@Cholecystectomy@, @Other open umbilical herniorrhaphy@]
+Medications: [J01C, C09A, N05B, J01M, A12B, C07A, A01A, A12C, B01A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing D07A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving D07A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received D07A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [D07A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #21548:**
+During the first visit, this patient presented with a complex medical history, including pneumonia, pleural effusion, and chronic kidney disease, alongside coronary artery disease and diabetes. The patient underwent thoracentesis and was on a regimen of medications addressing cardiovascular, respiratory, and metabolic conditions. In the second visit, the focus shifted towards cardiac issues, with coronary artery disease and valve insufficiencies being prominent. The patient underwent coronary artery bypass surgery and continued on a comprehensive medication regimen for cardiovascular health.
+
+**Patient #11716:**
+This patient initially presented with a subdural hemorrhage and atrial fibrillation, compounded by hypertension and a history of anticoagulant use. Surgical intervention involved the incision of cerebral meninges, and the patient received blood transfusions. The second visit saw a recurrence of subdural hemorrhage and urinary retention, with continued management of cardiovascular and neurological conditions. The treatment plan included medications for blood pressure and mental health stabilization.
+
+**Patient #9750:**
+The first visit for this patient involved an acute myocardial infarction and atrial fibrillation, with a history of coronary artery disease and prostate cancer. The patient underwent multiple cardiac procedures, including coronary artery bypass and catheterization. In the second visit, the patient dealt with gallbladder issues and an umbilical hernia, necessitating surgical interventions. The medication regimen focused on cardiovascular support and post-surgical care.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #21548** is the most suitable candidate for receiving D07A. This decision is based on the patient's complex cardiovascular and respiratory conditions, which align with the potential benefits of D07A. The patient's history of chronic airway obstruction and coronary artery disease suggests that D07A could be beneficial in managing inflammation and improving respiratory function.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #21548:
+
+First visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Unspecified pleural effusion@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Esophageal reflux@, @Other B-complex deficiencies@, @Chronic airway obstruction, not elsewhere classified@, @Other and unspecified hyperlipidemia@, @Personal history of tobacco use@, @Wheelchair dependence@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Do not resuscitate status@, @Peripheral vascular disease, unspecified@]
+New diagnoses: [@Stomatitis and mucositis, unspecified@, @Asthma, unspecified type, with status asthmaticus@]
+Original procedures: [@Thoracentesis@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [G04C, J05A, H04A, R05C, C08C, J01D, R01A, J01M, A10A, R03A, C03C, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [D07A, R03D]
+
+Second visit:
+Original diagnoses: [@Coronary atherosclerosis of native coronary artery@, @Intermediate coronary syndrome@, @Mitral valve insufficiency and aortic valve insufficiency@, @Atrial fibrillation@, @Peripheral vascular disease, unspecified@, @Unspecified essential hypertension@, @Syncope and collapse@, @Other vitamin B12 deficiency anemia@]
+New diagnoses: [@Takotsubo syndrome@]
+Original procedures: [@(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+New procedures: [@Autologous hematopoietic stem cell transplant without purging@]
+Original medications: [G04C, D10A, N07A, C08C, A02A, J01C, C02D, N05A, C09A, C01C, R01A, J01M, N01A, A10A, N06A, N05C, R03A, C10A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+New medications: [D07A, L01A]
+
+---

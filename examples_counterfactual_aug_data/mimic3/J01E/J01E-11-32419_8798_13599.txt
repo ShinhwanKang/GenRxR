@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (J01E).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed J01E.
+- We also have a list of medical variables possibly associated with J01E (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Pneumocystosis@, @Acute lymphoid leukemia, without mention of having achieved remission@, @Intravenous anesthetics causing adverse effects in therapeutic use@, @Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness@, @Late effects of cerebrovascular disease, dysarthria@, @Allergic rhinitis, cause unspecified@, @Body Mass Index 45.0-49.9, adult@, @Complications of transplanted liver@, @Liver replaced by transplant@, @Pancreas replaced by transplant@].
+Procedures: [@Other transplant of liver@, @Transplant from cadaver@, @Total hepatectomy@, @Open biopsy of kidney@, @Therapeutic photopheresis@, @Diagnostic ultrasound of abdomen and retroperitoneum@, @Other incision of perirenal or periureteral tissue@, @Nephrostomy@, @Open biopsy of small intestine@, @Thoracoplasty@].
+Medications: [J05A, L04A, D11A, A07E, L01A, P02B, M01C, J02A, D01A, D06B, P01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #32419:
+First visit
+Diagnoses: [@Fitting and adjustment of cardiac pacemaker@, @Diastolic heart failure, unspecified@, @Atrioventricular block, complete@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Orthostatic hypotension@, @Atrial fibrillation@, @Aortocoronary bypass status@, @Polyneuropathy in diabetes@]
+Procedures: [@Replacement of any type pacemaker device with dual-chamber device@, @Insertion of temporary transvenous pacemaker system@]
+Medications: [D11A, S01E, C02D, J01D, N03A, C09A, C10A, A07A, N02A, A12B, A01A, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Other specified intestinal obstruction@, @Calculus of gallbladder with other cholecystitis, without mention of obstruction@, @Other ascites@, @Acute kidney failure, unspecified@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Occlusion and stenosis of carotid artery without mention of cerebral infarction@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Polyneuropathy in diabetes@, @Esophageal reflux@, @Hypertensive chronic kidney disease, unspecified, with chronic kidney disease stage I through stage IV, or unspecified@, @Chronic kidney disease, unspecified@, @Backache, unspecified@, @Constipation, unspecified@, @Cardiac pacemaker in situ@, @Unspecified glaucoma@]
+Procedures: [@Open and other right hemicolectomy@, @Ileostomy, not otherwise specified@, @Other appendectomy@, @Cholecystectomy@]
+Medications: [H04A, C01D, J01D, N03A, C09A, J01M, A07A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #8798:
+First visit
+Diagnoses: [@Hemopericardium@, @Congestive heart failure, unspecified@, @Atrial fibrillation@, @Other and unspecified coagulation defects@, @Heart valve replaced by transplant@, @Aortocoronary bypass status@, @Calculus of kidney@, @Gout, unspecified@, @Pure hypercholesterolemia@]
+Procedures: [@Right heart cardiac catheterization@, @Pericardiocentesis@, @Transfusion of other serum@]
+Medications: [M04A, B02B, A02A, C10A, A12B, C07A, A01A, N02B, A06A, A02B]
+Second visit
+Diagnoses: [@Aortic valve disorders@, @Atrial fibrillation@, @Coronary atherosclerosis of native coronary artery@, @Esophageal reflux@, @Pure hypercholesterolemia@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @(Aorto)coronary bypass of three coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@]
+Medications: [M01A, M04A, N07A, A02A, C02D, J01D, C01C, N01A, A10A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #13599:
+First visit
+Diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Septicemia due to pseudomonas@, @Severe sepsis@, @Acute respiratory failure@, @Septic shock@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Pressure ulcer, lower back@, @Hyperosmolality and/or hypernatremia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+Procedures: [@Injection or infusion of oxazolidinone class of antibiotics@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [D06B, J02A, J01X, B03B, B02B, C01C, R01A, A10A, N05C, R03A, C10A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Other postoperative infection@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Other nervous system complications@, @Staphylococcal meningitis@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Acute kidney failure, unspecified@, @Paroxysmal ventricular tachycardia@, @Subendocardial infarction, initial episode of care@, @Other pulmonary embolism and infarction@, @Acute venous embolism and thrombosis of unspecified deep vessels of lower extremity@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Pressure ulcer, lower back@, @Infection with microorganisms resistant to penicillins@, @Atrial fibrillation@, @Anemia, unspecified@]
+Procedures: [@Other exploration and decompression of spinal canal@, @Other repair and plastic operations on spinal cord structures@, @Removal of implanted devices from bone, other bones@, @Excision or destruction of lesion of spinal cord or spinal meninges@, @Bone graft, other bones@, @Refusion of other cervical spine, anterior column, anterior technique@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Injection or infusion of oxazolidinone class of antibiotics@, @Spinal tap@, @Fusion or refusion of 2-3 vertebrae@]
+Medications: [J04A, D06B, J02A, G04B, C03A, J01X, S01E, D06A, V03A, C08C, B03B, B02B, D04A, C01B, A02A, J01C, C02D, J01D, C09A, C01C, R01A, N01A, A10A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Pneumonitis due to inhalation of food or vomitus@, @Malignant neoplasm of other parts of bronchus or lung@, @Obstructive hydrocephalus@, @Paralysis of vocal cords or larynx, unspecified@, @Other postoperative infection@, @Unspecified septicemia@, @Severe sepsis@, @Acute kidney failure, unspecified@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Urinary tract infection, site not specified@, @Acidosis@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Unspecified essential hypertension@, @Anemia, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+Procedures: [@Other excision or destruction of lesion or tissue of brain@, @Other repair of cerebral meninges@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [R05C, A04A, C02D, J01D, N01A, A10A, N06A, N05C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing J01E, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving J01E.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received J01E.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [J01E, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #32419:**
+- **First Visit:** This patient presents with a complex cardiac history, including complete atrioventricular block and diastolic heart failure, necessitating the adjustment and replacement of a pacemaker. They also manage diabetes with neurological complications and hypertension. The presence of atrial fibrillation and orthostatic hypotension suggests a fragile cardiovascular status.
+- **Second Visit:** The patient experiences a range of complications, including pneumonia and acute kidney failure, alongside chronic conditions like coronary atherosclerosis and diabetes. Surgical interventions include a hemicolectomy and cholecystectomy, indicating gastrointestinal issues. The combination of cardiac, renal, and metabolic conditions could justify the use of J01E if an infection susceptible to this antibiotic class is present.
+
+**Patient #8798:**
+- **First Visit:** This patient has significant cardiac issues, including hemopericardium and congestive heart failure, alongside atrial fibrillation. They have undergone procedures like pericardiocentesis and cardiac catheterization, indicating severe cardiac distress. The presence of a heart valve transplant and aortocoronary bypass status underscores the complexity of their cardiac care.
+- **Second Visit:** The focus remains on cardiac health, with aortic valve disorders and coronary atherosclerosis being prominent. Surgical interventions include aortic valve replacement and coronary bypass, suggesting ongoing severe cardiac issues. The patient's conditions do not immediately suggest a need for J01E, as there is no clear indication of a bacterial infection that would require this antibiotic.
+
+**Patient #13599:**
+- **First Visit:** This patient is critically ill with severe infections, including septicemia and septic shock, and requires mechanical ventilation. They also suffer from acute kidney failure and diabetes, complicating their care. The presence of severe sepsis and pressure ulcers indicates a high risk of further infections.
+- **Second Visit:** The patient continues to battle severe infections, including staphylococcal meningitis and methicillin-susceptible pneumonia. The presence of acute kidney failure and atrial fibrillation adds complexity to their treatment. The ongoing severe infections make this patient a strong candidate for J01E, especially if resistant bacterial strains are involved.
+- **Third Visit:** The patient is dealing with malignancies and severe infections, including pneumonitis and septicemia. The presence of obstructive hydrocephalus and vocal cord paralysis suggests neurological complications. The persistent infections and potential for resistant bacterial strains continue to support the use of J01E.
+
+2. Selection of the Most Suitable Patient:
+- **Patient #13599** is the most plausible candidate for receiving J01E. This patient has a history of severe infections, including septicemia and pneumonia, which could benefit from a broad-spectrum antibiotic like J01E. The presence of resistant bacterial strains further justifies the use of this medication.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #13599:
+First visit:
+Original diagnoses: [@Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Septicemia due to pseudomonas@, @Severe sepsis@, @Acute respiratory failure@, @Septic shock@, @Acute kidney failure, unspecified@, @Urinary tract infection, site not specified@, @Pressure ulcer, lower back@, @Hyperosmolality and/or hypernatremia@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Unspecified essential hypertension@, @Coronary atherosclerosis of unspecified type of vessel, native or graft@, @Aortocoronary bypass status@]
+New diagnoses: [@Infection with microorganisms resistant to penicillins@]
+Original procedures: [@Injection or infusion of oxazolidinone class of antibiotics@, @Insertion of endotracheal tube@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Open biopsy of kidney@]
+Original medications: [D06B, J02A, J01X, B03B, B02B, C01C, R01A, A10A, N05C, R03A, C10A, A12A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01E, L04A]
+
+Second visit:
+Original diagnoses: [@Other postoperative infection@, @Unspecified septicemia@, @Severe sepsis@, @Septic shock@, @Other nervous system complications@, @Staphylococcal meningitis@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Acute kidney failure, unspecified@, @Paroxysmal ventricular tachycardia@, @Subendocardial infarction, initial episode of care@, @Other pulmonary embolism and infarction@, @Acute venous embolism and thrombosis of unspecified deep vessels of lower extremity@, @Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled@, @Pressure ulcer, lower back@, @Infection with microorganisms resistant to penicillins@, @Atrial fibrillation@, @Anemia, unspecified@]
+New diagnoses: [@Pneumocystosis@]
+Original procedures: [@Other exploration and decompression of spinal canal@, @Other repair and plastic operations on spinal cord structures@, @Removal of implanted devices from bone, other bones@, @Excision or destruction of lesion of spinal cord or spinal meninges@, @Bone graft, other bones@, @Refusion of other cervical spine, anterior column, anterior technique@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@, @Venous catheterization, not elsewhere classified@, @Arterial catheterization@, @Injection or infusion of oxazolidinone class of antibiotics@, @Spinal tap@, @Fusion or refusion of 2-3 vertebrae@]
+New procedures: [@Therapeutic photopheresis@]
+Original medications: [J04A, D06B, J02A, G04B, C03A, J01X, S01E, D06A, V03A, C08C, B03B, B02B, D04A, C01B, A02A, J01C, C02D, J01D, C09A, C01C, R01A, N01A, A10A, N05C, R03A, A07A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01E, J05A]
+
+Third visit:
+Original diagnoses: [@Secondary malignant neoplasm of brain and spinal cord@, @Pneumonitis due to inhalation of food or vomitus@, @Malignant neoplasm of other parts of bronchus or lung@, @Obstructive hydrocephalus@, @Paralysis of vocal cords or larynx, unspecified@, @Other postoperative infection@, @Unspecified septicemia@, @Severe sepsis@, @Acute kidney failure, unspecified@, @Infection and inflammatory reaction due to indwelling urinary catheter@, @Urinary tract infection, site not specified@, @Acidosis@, @Urinary catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Unspecified essential hypertension@, @Anemia, unspecified@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@]
+New diagnoses: [@Complications of transplanted liver@]
+Original procedures: [@Other excision or destruction of lesion or tissue of brain@, @Other repair of cerebral meninges@, @Percutaneous [endoscopic] gastrostomy [PEG]@, @Enteral infusion of concentrated nutritional substances@]
+New procedures: [@Other transplant of liver@]
+Original medications: [R05C, A04A, C02D, J01D, N01A, A10A, N06A, N05C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [J01E, L01A]
+---

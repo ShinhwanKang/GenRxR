@@ -1,0 +1,134 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (B03B).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed B03B.
+- We also have a list of medical variables possibly associated with B03B (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Unarmed fight or brawl@, @Closed fracture of metacarpal bone(s), site unspecified@, @Unspecified nonpsychotic mental disorder@, @Fracture of calcaneus, closed@, @Alcoholic fatty liver@, @Supraventricular premature beats@, @Closed fracture of patella@, @Alcoholic gastritis, without mention of hemorrhage@, @Amphetamine or related acting sympathomimetic abuse, unspecified@, @Other and unspecified alcohol dependence, episodic@].
+Procedures: [@Allogeneic hematopoietic stem cell transpant without purging@, @Combined alcohol and drug detoxification@, @Ankle fusion@, @Closed reduction of fracture with internal fixation, phalanges of hand@, @Allogeneic bone marrow transplant without purging@, @Other surgical occlusion of vessels, lower limb veins@, @Other surgical occlusion of vessels, upper limb vessels@, @Revision of hip replacement, not otherwise specified@, @Other miscellaneous procedures@, @Phacoemulsification and aspiration of cataract@].
+Medications: [A11D, A16A, P03A, M01C, L01B, L01A, L01D, C03X, D06B, N07B, P01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #20471:
+First visit
+Diagnoses: [@Other and unspecified cerebral laceration and contusion, without mention of open intracranial wound, with loss of consciousness of unspecified duration@, @Methicillin susceptible pneumonia due to Staphylococcus aureus@, @Assault by unspecified means@]
+Procedures: [@Arterial catheterization@, @Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@]
+Medications: [J01C, N03A, J01M, N01A, A07A, A12A, A12B, N02B, A12C, B01A, A06A]
+Second visit
+Diagnoses: [@Other pulmonary embolism and infarction@, @Subdural hemorrhage@, @Pneumonitis due to inhalation of food or vomitus@, @Pulmonary collapse@, @Anticoagulants causing adverse effects in therapeutic use@]
+Procedures: [@Interruption of the vena cava@]
+Medications: [J01M, N05C, A07A, N02A, B05C, A01A, N02B, A12C, B01A, A06A]
+
+Patient #29576:
+First visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Benign essential hypertension@]
+Procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@]
+Medications: [C08C, A04A, C02D, N02A, A12B, C07A, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Other complications due to other vascular device, implant, and graft@, @Ostium secundum type atrial septal defect@, @Unspecified essential hypertension@, @Tobacco use disorder@, @Other specified procedures as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Other specified cardiac dysrhythmias@]
+Procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@]
+Medications: [C03A, C08C, A04A, C02D, C09A, C10A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Tobacco use disorder@, @Other acute postoperative pain@]
+Procedures: [@Endovascular (total) embolization or occlusion of head and neck vessels@, @Arteriography of cerebral arteries@]
+Medications: [C08C, A04A, C02D, C09A, C10A, N02A, C07A, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #14078:
+First visit
+Diagnoses: [@Acute kidney failure with lesion of tubular necrosis@, @Nonunion of fracture@, @Late effect of fracture of lower extremities@, @Dermatitis due to drugs and medicines taken internally@, @Other specified antibiotics causing adverse effects in therapeutic use@, @Asthma, unspecified type, unspecified@, @Unspecified essential hypertension@, @Gout, unspecified@, @Esophageal reflux@, @Long-term (current) use of aspirin@]
+Procedures: [@Other skin graft to other sites@, @Graft of muscle or fascia@, @Biopsy of bone, tibia and fibula@, @Insertion or replacement of (cement) spacer@, @Closed biopsy of skin and subcutaneous tissue@]
+Medications: [C03A, M01A, C09C, M04A, J01X, C01E, C08C, D07A, D04A, A04A, J01D, N05A, N03A, N05B, J01M, N01A, N06A, R03A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Closed fracture of upper end of fibula with tibia@, @Closed fracture of base of skull with subarachnoid, subdural, and extradural hemorrhage, with brief [less than one hour] loss of consciousness@, @Closed fracture of orbital floor (blow-out)@, @Alcohol abuse, unspecified@, @Traumatic compartment syndrome of lower extremity@, @Unspecified essential hypertension@, @Open wound of forehead, without mention of complication@, @Closed fracture of one or more phalanges of foot@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Anemia, unspecified@, @Swelling, mass, or lump in head and neck@, @Unspecified otitis media@]
+Procedures: [@Other skin graft to other sites@, @Application of external fixator device, tibia and fibula@, @Other incision of soft tissue@, @Other suture of muscle or fascia@, @Local excision of lesion or tissue of bone, tibia and fibula@, @Open reduction of fracture with internal fixation, tibia and fibula@, @Removal of implanted devices from bone, tibia and fibula@, @Application of external fixator device, ring system@, @Arthrocentesis@, @Closure of skin and subcutaneous tissue of other sites@, @Transfusion of packed cells@, @Other immobilization, pressure, and attention to wound@, @Venous catheterization, not elsewhere classified@, @Injection of therapeutic substance into joint or ligament@, @Injection of steroid@]
+Medications: [M01A, M04A, D10A, D06A, C01E, A07E, J01C, J01D, N03A, N05B, J01M, N05C, R03A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing B03B, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving B03B.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received B03B.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [B03B, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #20471:**
+During the first visit, this patient experienced a significant head injury with a cerebral contusion and pneumonia caused by Staphylococcus aureus. The patient was also a victim of an assault. Treatment involved mechanical ventilation and arterial catheterization, along with antibiotics and pain management. In the second visit, the patient developed a pulmonary embolism and subdural hemorrhage, possibly linked to anticoagulant use. The treatment included vena cava interruption to prevent further embolic events.
+
+**Patient #29576:**
+Initially, this patient presented with a nonruptured cerebral aneurysm and hypertension, managed through vascular embolization procedures and antihypertensive medications. In the second visit, complications from vascular devices and an atrial septal defect were noted, alongside tobacco use disorder and past transient ischemic attacks. The third visit showed persistent hypertension and hypercholesterolemia, with ongoing management of the cerebral aneurysm and postoperative pain. The patient's treatment plan included cholesterol-lowering agents and continuous monitoring of vascular health.
+
+**Patient #14078:**
+This patient initially suffered from acute kidney failure and complications from previous fractures, alongside dermatitis from medication use and asthma. Treatment involved skin grafts and biopsies, with medications for hypertension, gout, and esophageal reflux. In the second visit, the patient had multiple fractures, alcohol abuse, and anemia, requiring extensive orthopedic procedures and blood transfusions. The patient's history of noncompliance with medical treatment was also noted.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #14078** is the most plausible candidate for receiving B03B. The presence of anemia and a history of fractures, combined with alcohol abuse, suggests potential benefits from B03B, which is often used to address anemia and improve bone health.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #14078:
+First visit:
+Original diagnoses: [@Acute kidney failure with lesion of tubular necrosis@, @Nonunion of fracture@, @Late effect of fracture of lower extremities@, @Dermatitis due to drugs and medicines taken internally@, @Other specified antibiotics causing adverse effects in therapeutic use@, @Asthma, unspecified type, unspecified@, @Unspecified essential hypertension@, @Gout, unspecified@, @Esophageal reflux@, @Long-term (current) use of aspirin@]
+New diagnoses: [@Alcoholic fatty liver@, @Anemia, unspecified@]
+Original procedures: [@Other skin graft to other sites@, @Graft of muscle or fascia@, @Biopsy of bone, tibia and fibula@, @Insertion or replacement of (cement) spacer@, @Closed biopsy of skin and subcutaneous tissue@]
+New procedures: [@Phacoemulsification and aspiration of cataract@]
+Original medications: [C03A, M01A, C09C, M04A, J01X, C01E, C08C, D07A, D04A, A04A, J01D, N05A, N03A, N05B, J01M, N01A, N06A, R03A, A07A, A12A, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [B03B, A11D]
+
+Second visit:
+Original diagnoses: [@Closed fracture of upper end of fibula with tibia@, @Closed fracture of base of skull with subarachnoid, subdural, and extradural hemorrhage, with brief [less than one hour] loss of consciousness@, @Closed fracture of orbital floor (blow-out)@, @Alcohol abuse, unspecified@, @Traumatic compartment syndrome of lower extremity@, @Unspecified essential hypertension@, @Open wound of forehead, without mention of complication@, @Closed fracture of one or more phalanges of foot@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Anemia, unspecified@, @Swelling, mass, or lump in head and neck@, @Unspecified otitis media@]
+New diagnoses: [@Other and unspecified alcohol dependence, episodic@]
+Original procedures: [@Other skin graft to other sites@, @Application of external fixator device, tibia and fibula@, @Other incision of soft tissue@, @Other suture of muscle or fascia@, @Local excision of lesion or tissue of bone, tibia and fibula@, @Open reduction of fracture with internal fixation, tibia and fibula@, @Removal of implanted devices from bone, tibia and fibula@, @Application of external fixator device, ring system@, @Arthrocentesis@, @Closure of skin and subcutaneous tissue of other sites@, @Transfusion of packed cells@, @Other immobilization, pressure, and attention to wound@, @Venous catheterization, not elsewhere classified@, @Injection of therapeutic substance into joint or ligament@, @Injection of steroid@]
+New procedures: [@Combined alcohol and drug detoxification@]
+Original medications: [M01A, M04A, D10A, D06A, C01E, A07E, J01C, J01D, N03A, N05B, J01M, N05C, R03A, A12A, N02A, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+New medications: [B03B, L01A]
+---

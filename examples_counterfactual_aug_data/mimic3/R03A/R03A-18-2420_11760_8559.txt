@@ -1,0 +1,141 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R03A.
+- We also have a list of medical variables possibly associated with R03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@, @Bronchiectasis with acute exacerbation@, @Thoracoscopic surgical procedure converted to open procedure@, @Other hyperalimentation@, @Influenza with other respiratory manifestations@, @Rosacea@, @Swelling, mass, or lump in chest@, @Calculus of gallbladder and bile duct without cholecystitis, with obstruction@, @Drug-induced psychotic disorder with hallucinations@, @Other motor vehicle nontraffic accident involving collision with stationary object injuring driver of motor vehicle other than motorcycle@].
+Procedures: [@Internal fixation of bone without fracture reduction, scapula, clavicle, and thorax [ribs and sternum]@, @Endoscopic removal of bronchial device(s) or substances@, @Total esophagectomy@, @Extracorporeal membrane oxygenation [ECMO]@, @Replacement of laryngeal or tracheal stent@, @Other repair of omentum@, @Reclosure of postoperative disruption of abdominal wall@, @Intrathoracic esophagogastrostomy@, @Closed [percutaneous] [needle] biopsy of thyroid gland@, @Tracheostomy toilette@].
+Medications: [R01A, C03X, P02B, M01C, R03D, D07A, A02B, J01G, M03A, R05C, B01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #2420:
+First visit
+Diagnoses: [@Unspecified viral hepatitis C without hepatic coma@, @Anemia of other chronic disease@, @Personal history of noncompliance with medical treatment, presenting hazards to health@, @Unspecified septicemia@, @Acute kidney failure, unspecified@, @Unspecified osteomyelitis, ankle and foot@, @Viral hepatitis B without mention of hepatic coma, acute or unspecified, without mention of hepatitis delta@, @Alkalosis@, @Cellulitis and abscess of foot, except toes@, @Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled@, @Sepsis@, @Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled@, @Ulcer of other part of foot@, @Unspecified essential hypertension@, @Dysthymic disorder@, @Peripheral vascular disease, unspecified@, @Other bone involvement in diseases classified elsewhere@]
+Procedures: [@Excisional debridement of wound, infection, or burn@, @Biopsy of bone, tarsals and metatarsals@, @Other partial ostectomy, tarsals and metatarsals@, @Other partial ostectomy, other bones@, @Other incision with drainage of skin and subcutaneous tissue@, @Venous catheterization, not elsewhere classified@]
+Medications: [C03B, H04A, J01C, C02D, N03A, C09A, A10A, N06A, A07A, N02A, A12B, B05C, N02B, A12C, B01A, A06A, A02B]
+
+Patient #11760:
+First visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@, @Other iatrogenic hypotension@, @Edema@, @Tobacco use disorder@]
+Procedures: [@Clipping of aneurysm@, @Arteriography of cerebral arteries@]
+Medications: [C02D, N02A, A12B, B05C, A01A, N02B, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Cerebral aneurysm, nonruptured@]
+Procedures: [@Clipping of aneurysm@]
+Medications: [C02D, N05C, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #8559:
+First visit
+Diagnoses: [@Malignant neoplasm of other specified part of esophagus@, @Defibrination syndrome@, @Secondary malignant neoplasm of bone and bone marrow@, @Acute respiratory failure@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Gross hematuria@, @Heart valve replaced by transplant@]
+Procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+Medications: [L01B, L01X, J01F, A03B, C01E, B02B, A04A, J01D, R01A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+Second visit
+Diagnoses: [@Aortic valve disorders@, @Hemorrhage complicating a procedure@, @Systolic heart failure, unspecified@, @Atrial fibrillation@, @Other chronic pulmonary heart diseases@, @Dental caries, unspecified@, @Obesity, unspecified@, @Unspecified sleep apnea@, @Personal history of tobacco use@]
+Procedures: [@Open and other replacement of aortic valve@, @Extracorporeal circulation auxiliary to open heart surgery@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Diagnostic ultrasound of heart@, @Other surgical extraction of tooth@, @Removal of residual root@]
+Medications: [M01A, C01A, C01E, N07A, C05A, D04A, J01C, C02D, N01A, A10A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+Third visit
+Diagnoses: [@Malignant neoplasm of other specified part of esophagus@, @Defibrination syndrome@, @Acute posthemorrhagic anemia@, @Hematemesis@, @Hyperosmolality and/or hypernatremia@, @Thrombocytopenia, unspecified@, @Ulcer of other part of foot@, @Atrial fibrillation@, @Fever, unspecified@, @Leukocytopenia, unspecified@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Heart valve replaced by other means@]
+Procedures: [@Venous catheterization, not elsewhere classified@, @Other radiotherapeutic procedure@, @Parenteral infusion of concentrated nutritional substances@, @Injection or infusion of cancer chemotherapeutic substance@]
+Medications: [L01B, L01X, D06A, C05A, A03F, B02B, A04A, C01B, N05B, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+### Step 1: Summaries of Each Patient
+
+**Patient #2420:**
+This patient presents with a complex medical history, including chronic viral hepatitis C and B, anemia, and acute kidney failure. They also have diabetes with complications, hypertension, and peripheral vascular disease. The patient has undergone procedures for wound and bone infections, indicating a history of chronic infections and possible complications from diabetes. The presence of sepsis and osteomyelitis suggests significant systemic infection risks. Given the respiratory-related conditions in the background, prescribing R03A, typically used for respiratory issues, does not seem directly relevant unless respiratory symptoms develop.
+
+**Patient #11760:**
+This patient has a history of cerebral aneurysm and associated procedures like aneurysm clipping and cerebral arteriography. They also experience iatrogenic hypotension and edema, with a noted tobacco use disorder. The primary focus of their treatment is neurological and cardiovascular, with no current respiratory issues noted. The absence of respiratory conditions makes prescribing R03A unlikely unless new respiratory symptoms arise.
+
+**Patient #8559:**
+The patient has a history of esophageal cancer with metastasis, acute respiratory failure, and atrial fibrillation. They have undergone cancer treatments and cardiac procedures, including valve replacement. The presence of acute respiratory failure and chronic pulmonary heart disease indicates potential respiratory complications, making them a plausible candidate for R03A if respiratory support is needed. They also have a history of systemic issues like anemia and thrombocytopenia, which complicate their treatment.
+
+### Step 2: Selection of the Most Suitable Patient
+
+**Selected Patient:** Patient #8559
+
+**Reasoning:** This patient has experienced acute respiratory failure and chronic pulmonary heart disease, suggesting a potential benefit from R03A, which is often prescribed for respiratory conditions. The presence of these respiratory issues aligns with the medication's intended use, making them the most plausible candidate for receiving R03A.
+
+### Step 3: Generate Counterfactual Data for the Selected Patient
+
+---
+Counterfactual Data for Patient #8559:
+
+**First visit:**
+- Original diagnoses: [@Malignant neoplasm of other specified part of esophagus@, @Defibrination syndrome@, @Secondary malignant neoplasm of bone and bone marrow@, @Acute respiratory failure@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Gross hematuria@, @Heart valve replaced by transplant@]
+- New diagnoses: [@Malignant neoplasm of other specified part of esophagus@, @Defibrination syndrome@, @Secondary malignant neoplasm of bone and bone marrow@, @Acute respiratory failure@, @Atrial fibrillation@, @Unspecified essential hypertension@, @Gross hematuria@, @Heart valve replaced by transplant@, @Asthma, unspecified type, with (acute) exacerbation@]
+- Original procedures: [@Injection or infusion of cancer chemotherapeutic substance@]
+- New procedures: [@Injection or infusion of cancer chemotherapeutic substance@, @Endoscopic removal of bronchial device(s) or substances@]
+- Original medications: [L01B, L01X, J01F, A03B, C01E, B02B, A04A, J01D, R01A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+- New medications: [R03A, L01B, L01X, J01F, A03B, C01E, B02B, A04A, J01D, R01A, A07A, A12A, C03C, N02A, A12B, B05C, A01A, N02B, A12C, A06A, A02B]
+
+**Second visit:**
+- Original diagnoses: [@Aortic valve disorders@, @Hemorrhage complicating a procedure@, @Systolic heart failure, unspecified@, @Atrial fibrillation@, @Other chronic pulmonary heart diseases@, @Dental caries, unspecified@, @Obesity, unspecified@, @Unspecified sleep apnea@, @Personal history of tobacco use@]
+- New diagnoses: [@Aortic valve disorders@, @Hemorrhage complicating a procedure@, @Systolic heart failure, unspecified@, @Atrial fibrillation@, @Other chronic pulmonary heart diseases@, @Dental caries, unspecified@, @Obesity, unspecified@, @Unspecified sleep apnea@, @Personal history of tobacco use@, @Bronchiectasis with acute exacerbation@]
+- Original procedures: [@Open and other replacement of aortic valve@, @Extracorporeal circulation auxiliary to open heart surgery@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Diagnostic ultrasound of heart@, @Other surgical extraction of tooth@, @Removal of residual root@]
+- New procedures: [@Open and other replacement of aortic valve@, @Extracorporeal circulation auxiliary to open heart surgery@, @Combined right and left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Diagnostic ultrasound of heart@, @Other surgical extraction of tooth@, @Removal of residual root@, @Replacement of laryngeal or tracheal stent@]
+- Original medications: [M01A, C01A, C01E, N07A, C05A, D04A, J01C, C02D, N01A, A10A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+- New medications: [R03A, M01A, C01A, C01E, N07A, C05A, D04A, J01C, C02D, N01A, A10A, N05C, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+
+**Third visit:**
+- Original diagnoses: [@Malignant neoplasm of other specified part of esophagus@, @Defibrination syndrome@, @Acute posthemorrhagic anemia@, @Hematemesis@, @Hyperosmolality and/or hypernatremia@, @Thrombocytopenia, unspecified@, @Ulcer of other part of foot@, @Atrial fibrillation@, @Fever, unspecified@, @Leukocytopenia, unspecified@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Heart valve replaced by other means@]
+- New diagnoses: [@Malignant neoplasm of other specified part of esophagus@, @Defibrination syndrome@, @Acute posthemorrhagic anemia@, @Hematemesis@, @Hyperosmolality and/or hypernatremia@, @Thrombocytopenia, unspecified@, @Ulcer of other part of foot@, @Atrial fibrillation@, @Fever, unspecified@, @Leukocytopenia, unspecified@, @Antineoplastic and immunosuppressive drugs causing adverse effects in therapeutic use@, @Heart valve replaced by other means@, @Influenza with other respiratory manifestations@]
+- Original procedures: [@Venous catheterization, not elsewhere classified@, @Other radiotherapeutic procedure@, @Parenteral infusion of concentrated nutritional substances@, @Injection or infusion of cancer chemotherapeutic substance@]
+- New procedures: [@Venous catheterization, not elsewhere classified@, @Other radiotherapeutic procedure@, @Parenteral infusion of concentrated nutritional substances@, @Injection or infusion of cancer chemotherapeutic substance@, @Tracheostomy toilette@]
+- Original medications: [L01B, L01X, D06A, C05A, A03F, B02B, A04A, C01B, N05B, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+- New medications: [R03A, L01B, L01X, D06A, C05A, A03F, B02B, A04A, C01B, N05B, A07A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, A06A, A02B]
+---

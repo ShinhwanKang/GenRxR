@@ -1,0 +1,145 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (R05D).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed R05D.
+- We also have a list of medical variables possibly associated with R05D (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Acute bronchitis@, @Influenza due to unidentified influenza virus with other respiratory manifestations@, @First-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Second-degree perineal laceration, delivered, with or without mention of antepartum condition@, @Outcome of delivery, single liveborn@, @Carrier or suspected carrier of group B streptococcus@, @Other viral diseases in the mother, delivered, with or without mention of antepartum condition@, @Other current conditions classifiable elsewhere of mother, delivered, with or without mention of antepartum condition@, @Post term pregnancy, delivered, with or without mention of antepartum condition@, @Asthma, unspecified type, with (acute) exacerbation@].
+Procedures: [@Endoscopic excision or destruction of lesion or tissue of lung@, @Excision of Left Knee Joint, Percutaneous Endoscopic Approach@, @Excision of Trachea, Via Natural or Artificial Opening Endoscopic, Diagnostic@, @Other operations on intestines@, @Other operations assisting delivery@, @Upper GI series@, @Barium swallow@, @Small bowel series@, @Extirpation of Matter from Upper Artery, Open Approach@, @Excision of Upper Artery, Open Approach@].
+Medications: [H01B, C05A, J07A, R05C, C01E, R01B, J01F, A06A, G03A, L01D, R01A].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10161764:
+First visit
+Diagnoses: [@Other and unspecified hyperlipidemia@, @Obesity, unspecified@, @Anxiety state, unspecified@, @Depressive disorder, not elsewhere classified@, @Unspecified essential hypertension@, @Long-term (current) use of aspirin@, @Acquired absence of intestine (large) (small)@, @Personal history of malignant neoplasm of large intestine@, @Personal history of malignant neoplasm of breast@, @Personal history of malignant neoplasm of rectum, rectosigmoid junction, and anus@]
+Procedures: [@Laparoscopic incisional hernia repair with graft or prosthesis@, @Laparoscopic robotic assisted procedure@]
+Medications: [M03B, C01E, C10A, N06A, C07A, A12A, A01A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Lumbosacral spondylosis without myelopathy@, @Acquired spondylolisthesis@, @Other and unspecified hyperlipidemia@, @Arthropathy, unspecified, site unspecified@, @Unspecified essential hypertension@, @Depressive disorder, not elsewhere classified@, @Personal history of malignant neoplasm of large intestine@]
+Procedures: [@Lumbar and lumbosacral fusion of the anterior column, posterior technique@, @Other exploration and decompression of spinal canal@, @Other repair and plastic operations on spinal cord structures@, @Fusion or refusion of 2-3 vertebrae@]
+Medications: [M03B, C03A, M01A, C10A, A04A, J01D, N06A, C07A, A12A, N02A, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Infection following a procedure, initial encounter@, @Sepsis, unspecified organism@, @Urinary tract infection, site not specified@, @Unspecified Escherichia coli [E. coli] as the cause of diseases classified elsewhere@, @Essential (hemorrhagic) thrombocythemia@, @Personal history of other malignant neoplasm of large intestine@, @Essential (primary) hypertension@, @Unspecified urinary incontinence@, @Personal history of malignant neoplasm of breast@, @Type 2 diabetes mellitus without complications@]
+Procedures: [@Removal of Intraluminal Device from Ureter, Via Natural or Artificial Opening Endoscopic@]
+Medications: [L01X, J01M, A10A, C07A, A12A, B05C, A12C, B01A]
+
+Patient #10595272:
+First visit
+Diagnoses: [@Body Mass Index 40.0-44.9, adult@, @Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Knee joint replacement@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Asthma, unspecified type, unspecified@, @Unspecified essential hypertension@, @Obesity, unspecified@]
+Procedures: [@Revision of knee replacement, total (all components)@, @Biopsy of bone, other bones@, @Removal of (cement) spacer@]
+Medications: [L01B, C03A, D07A, B03B, C09A, R03A, C03C, C10A, A04A, A07A, A02A, A12A, A02B, N02A, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Rheumatoid arthritis@, @Body Mass Index 40.0-44.9, adult@, @Knee joint replacement@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Obesity, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Asthma, unspecified type, unspecified@]
+Procedures: [@Arthrotomy for removal of prosthesis without replacement, knee@, @Other local excision or destruction of lesion of joint, knee@, @Open biopsy of soft tissue@, @Insertion or replacement of (cement) spacer@, @Central venous catheter placement with guidance@]
+Medications: [C03A, D07A, C09A, D04A, R03A, N03A, H04A, A12B, C10A, A04A, J01D, A10A, A07A, A02A, N02A, B05C, A12C, N02B, B01A, A06A]
+Third visit
+Diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@, @Hypopotassemia@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Personal history of tobacco use@]
+Procedures: [@Electrocardiogram@, @Routine chest x-ray, so described@, @Other nonoperative respiratory measurements@, @Respiratory medication administered by nebulizer@, @Other puncture of vein@]
+Medications: [J01F, A07E, R03A, A12B, B01A]
+
+Patient #10572054:
+First visit
+Diagnoses: [@Autoimmune thyroiditis@, @Endocrine, nutritional and metabolic diseases complicating childbirth@, @Encounter for screening for other viral diseases@, @Abnormality in fetal heart rate and rhythm complicating labor and delivery@, @Single live birth@, @Other immediate postpartum hemorrhage@, @Hypokalemia@, @Maternal care for benign tumor of corpus uteri, third trimester@, @Labor and delivery complicated by cord around neck, without compression, not applicable or unspecified@]
+Procedures: [@Introduction of Hormone into Female Reproductive, Via Natural or Artificial Opening@, @Extraction of Products of Conception, Low, Open Approach@, @Dilation of Cervix with Intraluminal Device, Via Natural or Artificial Opening@, @Introduction of Other Hormone into Peripheral Vein, Percutaneous Approach@]
+Medications: [C01E, A02A, A12A, N02A, A12C]
+Second visit
+Diagnoses: [@Endocrine, nutritional and metabolic diseases complicating childbirth@, @Hypothyroidism, unspecified@, @37 weeks gestation of pregnancy@, @Single live birth@, @Maternal care for low transverse scar from previous cesarean delivery@, @Other specified noninflammatory disorders of uterus@]
+Procedures: [@Extraction of Products of Conception, Low, Open Approach@]
+Medications: [A07E, C01E, D04A, A12A, N02A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing R05D, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving R05D.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received R05D.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [R05D, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+Patient #10161764:
+This patient has a history of hyperlipidemia, obesity, anxiety, depression, and hypertension. They have undergone several surgical procedures, including hernia repair and spinal surgeries. The patient also has a history of cancer in the large intestine, breast, and rectum. During their third visit, they experienced an infection and sepsis, alongside a urinary tract infection and type 2 diabetes. The patient's medical history suggests a complex profile with multiple chronic conditions, but no direct respiratory issues that would typically warrant R05D, which is often used for respiratory conditions.
+
+Patient #10595272:
+This patient presents with obesity, knee joint issues requiring replacement, asthma, and hypertension. They have experienced complications from surgical implants and have a history of hypercholesterolemia. During their third visit, they had an exacerbation of asthma, which is a key condition that could potentially benefit from R05D, given its association with respiratory conditions. The patient also has a history of hypopotassemia and tobacco use, which are relevant to their overall respiratory health.
+
+Patient #10572054:
+This patient has a history of autoimmune thyroiditis and complications during childbirth, including postpartum hemorrhage and fetal heart rate abnormalities. They have undergone procedures related to childbirth and hormone introduction. The patient's conditions are largely related to reproductive health and childbirth, with no significant respiratory issues that would justify the use of R05D.
+
+2. Selection of the Most Suitable Patient:
+Patient #10595272 is the most plausible candidate for receiving R05D due to their history of asthma and recent exacerbation, which aligns with the medication's association with respiratory conditions. The presence of asthma, particularly with acute exacerbation, suggests that R05D could potentially provide therapeutic benefits.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10595272:
+First visit:
+Original diagnoses: [@Body Mass Index 40.0-44.9, adult@, @Osteoarthrosis, localized, not specified whether primary or secondary, lower leg@, @Knee joint replacement@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Asthma, unspecified type, unspecified@, @Unspecified essential hypertension@, @Obesity, unspecified@]
+New diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@]
+Original procedures: [@Revision of knee replacement, total (all components)@, @Biopsy of bone, other bones@, @Removal of (cement) spacer@]
+New procedures: []
+Original medications: [L01B, C03A, D07A, B03B, C09A, R03A, C03C, C10A, A04A, A07A, A02A, A12A, A02B, N02A, N02B, B01A, A06A]
+New medications: [R05D]
+
+Second visit:
+Original diagnoses: [@Rheumatoid arthritis@, @Body Mass Index 40.0-44.9, adult@, @Knee joint replacement@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Accidents occurring in other specified places@, @Obesity, unspecified@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Asthma, unspecified type, unspecified@]
+New diagnoses: []
+Original procedures: [@Arthrotomy for removal of prosthesis without replacement, knee@, @Other local excision or destruction of lesion of joint, knee@, @Open biopsy of soft tissue@, @Insertion or replacement of (cement) spacer@, @Central venous catheter placement with guidance@]
+New procedures: []
+Original medications: [C03A, D07A, C09A, D04A, R03A, N03A, H04A, A12B, C10A, A04A, J01D, A10A, A07A, A02A, N02A, B05C, A12C, N02B, B01A, A06A]
+New medications: [R05D]
+
+Third visit:
+Original diagnoses: [@Asthma, unspecified type, with (acute) exacerbation@, @Hypopotassemia@, @Other and unspecified hyperlipidemia@, @Unspecified essential hypertension@, @Personal history of tobacco use@]
+New diagnoses: []
+Original procedures: [@Electrocardiogram@, @Routine chest x-ray, so described@, @Other nonoperative respiratory measurements@, @Respiratory medication administered by nebulizer@, @Other puncture of vein@]
+New procedures: []
+Original medications: [J01F, A07E, R03A, A12B, B01A]
+New medications: [R05D]
+---

@@ -1,0 +1,130 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (G03C).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed G03C.
+- We also have a list of medical variables possibly associated with G03C (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Chronic graft-versus-host disease@, @Sicca syndrome@, @Other disorders of plasma protein metabolism@, @Bipolar I disorder, most recent episode (or current) depressed, unspecified@, @Closed fracture of nasal bones@, @Fever@, @Other lymphedema@, @Malignant neoplasm of pancreas, part unspecified@, @Fall from bed, initial encounter@, @Other disorders of bilirubin metabolism@].
+Procedures: [@Occlusion of Vagina, Via Natural or Artificial Opening@, @Removal of Neurostimulator Lead from Spinal Cord, Open Approach@, @Replacement of tube or enterostomy device of large intestine@, @Intravascular pressure measurement, other specified and unspecified vessels@, @Excision of Vulva, External Approach, Diagnostic@, @Other repair of intestine@, @Partial shoulder replacement@, @Excision or destruction of other lesion or tissue of heart, open approach@, @Other cholecystostomy@, @Suture of laceration of nose@].
+Medications: [L01D, G03A, J01G, N01B, M03A, A03A, J02A, C03B, P01B, J01X, S01E].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #10605241:
+First visit
+Diagnoses: [@Pneumonia, organism unspecified@, @Closed fracture of lumbar vertebra without mention of spinal cord injury@, @Secondary malignant neoplasm of brain and spinal cord@, @Urinary tract infection, site not specified@, @Unspecified fall@, @Personal history of malignant neoplasm of kidney@, @Disorders of phosphorus metabolism@, @Acquired absence of kidney@, @Hematuria, unspecified@, @Other and unspecified special symptoms or syndromes, not elsewhere classified@]
+Procedures: [@Lumbar and lumbosacral fusion of the anterior column, posterior technique@, @Repair of vertebral fracture@, @Excision of bone for graft, other bones@, @Fusion or refusion of 2-3 vertebrae@]
+Medications: [B03A, J01E, B03B, J01M, N05A, N03A, C10A, J01D, A07A, C07A, N02A, A12C, N02B, B01A, A06A]
+Second visit
+Diagnoses: [@Other alteration of consciousness@, @Secondary malignant neoplasm of brain and spinal cord@, @Other B-complex deficiencies@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Lumbago@, @Personal history of malignant neoplasm of kidney@]
+Procedures: [@Other nonoperative respiratory measurements@]
+Medications: [C01B, N05A, N03A, C10A, C07A, N02A, N02B, B01A, A06A]
+
+Patient #10570689:
+First visit
+Diagnoses: [@Compression of brain@, @Cerebral edema@, @Hypo-osmolality and hyponatremia@, @Encounter for palliative care@, @Do not resuscitate@, @Unspecified convulsions@]
+Procedures: [@Respiratory Ventilation, Less than 24 Consecutive Hours@, @Insertion of Infusion Device into Right Atrium, Percutaneous Approach@, @Insertion of Endotracheal Airway into Trachea, Via Natural or Artificial Opening@]
+Medications: [N01A, H04A, A10A, A01A, B05C, A12C, A06A]
+Second visit
+Diagnoses: [@Cerebral edema@, @Compression of brain@, @Other nontraumatic intracerebral hemorrhage@, @Urinary tract infection, site not specified@, @Irritable bowel syndrome without diarrhea@, @Major depressive disorder, single episode, unspecified@, @Anxiety disorder, unspecified@, @Nausea@]
+Procedures: [@Excision of Cerebral Hemisphere, Open Approach@]
+Medications: [A03F, C02D, J01M, N03A, N05B, H04A, A04A, J01D, A10A, A02A, A01A, A02B, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Patient #10081794:
+First visit
+Diagnoses: [@Other mechanical complication of other internal orthopedic device, implant, and graft@, @Acute posthemorrhagic anemia@, @Pathologic fracture of vertebrae@, @Degeneration of lumbar or lumbosacral intervertebral disc@, @Lumbosacral spondylosis without myelopathy@, @Surgical operation with implant of artificial internal device causing abnormal patient reaction, or later complication,without mention of misadventure at time of operation@, @Atrial fibrillation@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@]
+Procedures: [@Lumbar and lumbosacral fusion of the anterior column, anterior technique@, @Refusion of dorsal and dorsolumbar spine, posterior column, posterior technique@, @Other excision of joint, other specified sites@, @Fusion or refusion of 2-3 vertebrae@, @Insertion of interbody spinal fusion device@, @Insertion of recombinant bone morphogenetic protein@, @Fusion or refusion of 9 or more vertebrae@, @Insertion of catheter into spinal canal for infusion of therapeutic or palliative substances@]
+Medications: [C03A, D07A, C09A, D04A, H04A, C10A, A04A, N06A, A07A, A02A, C07A, N02A, B05C, N02B, A06A]
+Second visit
+Diagnoses: [@Scoliosis [and kyphoscoliosis], idiopathic@, @Acute posthemorrhagic anemia@, @Atrial fibrillation@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Long-term (current) use of anticoagulants@, @Unspecified essential hypertension@, @Spondylosis of unspecified site, without mention of myelopathy@, @Other specified surgical operations and procedures causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation@, @Hypocalcemia@, @Disorders of phosphorus metabolism@]
+Procedures: [@Dorsal and dorsolumbar fusion of the anterior column, anterior technique@, @Dorsal and dorsolumbar fusion of the posterior column, posterior technique@, @Other partial ostectomy, other bones@, @Excision of intervertebral disc@, @Excision of bone for graft, other bones@, @Fusion or refusion of 4-8 vertebrae@, @Insertion of interbody spinal fusion device@, @Insertion of recombinant bone morphogenetic protein@]
+Medications: [B02B, C09A, D04A, N03A, C03C, C10A, A07A, A02A, C07A, A01A, N02A, B05C, A12C, N02B, B01A, A06A]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing G03C, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving G03C.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received G03C.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [G03C, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. Summaries of Each Patient:
+
+**Patient #10605241:**
+During the first visit, this patient presented with a complex medical history including pneumonia, a closed lumbar vertebra fracture, and secondary malignant neoplasms affecting the brain and spinal cord. They also had a urinary tract infection and a history of kidney cancer, which resulted in an acquired absence of a kidney. Treatment involved spinal fusion and repair procedures, likely due to the vertebral fracture. Medications included antibiotics, pain management, and treatments for neurological and cardiovascular conditions. In the second visit, the patient's focus shifted towards managing consciousness alterations, hypertension, and hypercholesterolemia, alongside their ongoing cancer history. The treatments were less invasive, focusing on nonoperative respiratory measurements and continued medication for cardiovascular and neurological support.
+
+**Patient #10570689:**
+This patient has severe neurological issues, including brain compression and cerebral edema, requiring critical care interventions such as respiratory ventilation and infusion device insertions. They are under palliative care with a DNR order, indicating a serious prognosis. Medications are aimed at managing pain, electrolytes, and other supportive care needs. In the second visit, the patient continued to experience cerebral edema and brain compression, with additional complications such as nontraumatic intracerebral hemorrhage and psychiatric conditions like depression and anxiety. The treatment included a significant surgical procedure to excise part of the cerebral hemisphere, with medications addressing neurological, psychiatric, and gastrointestinal symptoms.
+
+**Patient #10081794:**
+This patient has a history of orthopedic complications, including mechanical issues with internal devices and vertebral fractures, leading to multiple spinal fusion surgeries. They also have cardiovascular concerns, such as atrial fibrillation and a history of TIA, requiring anticoagulant therapy. During the first visit, the focus was on addressing the mechanical and degenerative spinal issues through extensive surgical interventions. In the second visit, the patient presented with scoliosis and continued cardiovascular management, alongside complications from previous surgeries. The treatment plan included further spinal fusion procedures and medications for cardiovascular and metabolic support.
+
+2. Selection of the Most Suitable Patient:
+
+**Patient #10605241** is the most plausible candidate for receiving G03C. This is due to their history of secondary malignant neoplasms and complex metabolic conditions, which may benefit from hormonal treatments associated with G03C. Additionally, their ongoing management of chronic conditions and history of cancer aligns with potential uses of G03C in managing hormonal imbalances or related symptoms.
+
+3. Generate Counterfactual Data for the Selected Patient:
+
+---
+Counterfactual Data for Patient #10605241:
+First visit:
+Original diagnoses: [@Pneumonia, organism unspecified@, @Closed fracture of lumbar vertebra without mention of spinal cord injury@, @Secondary malignant neoplasm of brain and spinal cord@, @Urinary tract infection, site not specified@, @Unspecified fall@, @Personal history of malignant neoplasm of kidney@, @Disorders of phosphorus metabolism@, @Acquired absence of kidney@, @Hematuria, unspecified@, @Other and unspecified special symptoms or syndromes, not elsewhere classified@]
+New diagnoses: [@Chronic graft-versus-host disease@, @Sicca syndrome@]
+Original procedures: [@Lumbar and lumbosacral fusion of the anterior column, posterior technique@, @Repair of vertebral fracture@, @Excision of bone for graft, other bones@, @Fusion or refusion of 2-3 vertebrae@]
+New procedures: [@Intravascular pressure measurement, other specified and unspecified vessels@]
+Original medications: [B03A, J01E, B03B, J01M, N05A, N03A, C10A, J01D, A07A, C07A, N02A, A12C, N02B, B01A, A06A]
+New medications: [G03C, L01D]
+
+Second visit:
+Original diagnoses: [@Other alteration of consciousness@, @Secondary malignant neoplasm of brain and spinal cord@, @Other B-complex deficiencies@, @Pure hypercholesterolemia@, @Unspecified essential hypertension@, @Lumbago@, @Personal history of malignant neoplasm of kidney@]
+New diagnoses: [@Bipolar I disorder, most recent episode (or current) depressed, unspecified@]
+Original procedures: [@Other nonoperative respiratory measurements@]
+New procedures: [@Excision or destruction of other lesion or tissue of heart, open approach@]
+Original medications: [C01B, N05A, N03A, C10A, C07A, N02A, N02B, B01A, A06A]
+New medications: [G03C, J02A]
+---

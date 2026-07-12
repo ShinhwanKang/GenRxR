@@ -1,0 +1,135 @@
+@@@@@Input@@@@@
+
+
+Purpose:
+We want to generate counterfactual data to see how a patient's clinical information would change if prescribed the target medication (C03A).
+
+Background Info:
+- We have 3 different patients’ recent admissions data.
+- Each patient has diagnoses, procedures, and medications (ATC3 codes).
+- None of these patients have been prescribed C03A.
+- We also have a list of medical variables possibly associated with C03A (sorted by Relative Risk):
+  Medical variables potentially associated with the target medication, sorted in descending order based on their Relative Risk values:
+Diagnoses: [@Motor vehicle traffic accident of unspecified nature injuring driver of motor vehicle other than motorcycle@, @Injury to spleen without mention of open wound into cavity, laceration extending into parenchyma@, @Flail chest@, @Traumatic subcutaneous emphysema@, @Closed fracture of scapula, unspecified part@, @Accidental fall from ladder@, @Unspecified antibiotic causing adverse effects in therapeutic use@, @Dissection of other artery@, @Chronic respiratory disease arising in the perinatal period@, @Autoimmune hepatitis@].
+Procedures: [@Alcohol rehabilitation and detoxification@, @Dilation and manipulation of enterostomy stoma@, @Laparoscopic robotic assisted procedure@, @Other diagnostic procedures on spinal cord and spinal canal structures@, @Bone graft, other bones@, @Percutaneous aspiration of seminal vesicle@, @Revision of anastomosis of biliary tract@, @Insertion of totally implantable infusion pump@, @Other change in muscle or tendon length@, @Re-entry operation (aorta)@].
+Medications: [C03B, C03C, C01D, M03A, A03A, B05C, B02A, R01B, C02D, R05C, C08C].
+
+
+Below is the clinical information for each patient:
+
+Patient Clinical Information:
+Patient #19827:
+First visit
+Diagnoses: [@Pneumonitis due to inhalation of food or vomitus@, @Acute respiratory failure@, @Paraplegia@, @Pressure ulcer, lower back@, @Acute kidney failure, unspecified@, @Chronic systolic heart failure@, @Unspecified septicemia@, @Severe sepsis@, @Acidosis@, @Septic shock@, @Pressure ulcer, buttock@, @Personal history of venous thrombosis and embolism@, @Long-term (current) use of anticoagulants@, @Congestive heart failure, unspecified@, @Cardiac arrest@, @Other specified forms of chronic ischemic heart disease@]
+Procedures: [@Continuous invasive mechanical ventilation for less than 96 consecutive hours@, @Insertion of endotracheal tube@, @Venous catheterization, not elsewhere classified@, @Transfusion of packed cells@, @Enteral infusion of concentrated nutritional substances@]
+Medications: [J01G, M03B, A03B, A03F, B03B, A04A, A02A, J01D, N03A, C01C, N05B, R01A, N06A, N05C, R03A, A07A, C03C, N02A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Cellulitis and abscess of upper arm and forearm@, @Infection and inflammatory reaction due to other vascular device, implant, and graft@, @Coronary atherosclerosis of native coronary artery@, @Methicillin susceptible Staphylococcus aureus in conditions classified elsewhere and of unspecified site@, @Infection with microorganisms resistant to penicillins@, @Asthma, unspecified type, unspecified@, @Degeneration of lumbar or lumbosacral intervertebral disc@]
+Procedures: [@(Aorto)coronary bypass of one coronary artery@, @Left heart cardiac catheterization@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Coronary arteriography using two catheters@, @Angiocardiography of left heart structures@, @Venous catheterization, not elsewhere classified@, @Injection or infusion of platelet inhibitor@, @Other incision with drainage of skin and subcutaneous tissue@]
+Medications: [A03B, C01E, C02D, J01D, N05B, A10A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Third visit
+Diagnoses: [@Unspecified septicemia@, @Septic shock@, @Pneumonitis due to inhalation of food or vomitus@, @Urinary tract infection, site not specified@, @Paraplegia@, @Pressure ulcer, lower back@, @Pressure ulcer, hip@, @Chronic systolic heart failure@, @Severe sepsis@, @Esophageal reflux@, @Epilepsy, unspecified, without mention of intractable epilepsy@, @Neurogenic bladder NOS@, @Asthma, unspecified type, unspecified@, @Coronary atherosclerosis of native coronary artery@, @Congestive heart failure, unspecified@, @Aortocoronary bypass status@, @Unspecified accident@]
+Procedures: [@Nonexcisional debridement of wound, infection or burn@]
+Medications: [J01G, M03B, R05C, B03B, A02A, N03A, R01A, N06A, R03A, C10A, A07A, N02A, A12B, B05C, A01A, A12C, B01A, A06A, A02B]
+
+Patient #776:
+First visit
+Diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Hypopotassemia@, @Coronary atherosclerosis of native coronary artery@, @Mitral valve disorders@, @Anemia, unspecified@, @Disorders of magnesium metabolism@]
+Procedures: [@Open heart valvuloplasty of mitral valve without replacement@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Pulmonary artery wedge monitoring@, @Monitoring of cardiac output by other technique@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@]
+Medications: [M01A, N07A, D04A, A02A, C02D, C01C, N05B, R01A, J01M, N01A, A10A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+Second visit
+Diagnoses: [@Mechanical complication due to heart valve prosthesis@, @Iatrogenic pneumothorax@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Percutaneous transluminal coronary angioplasty status@, @Coronary atherosclerosis of native coronary artery@, @Aortocoronary bypass status@]
+Procedures: [@Open and other replacement of aortic valve with tissue graft@, @Continuous intra-arterial blood gas monitoring@, @Extracorporeal circulation auxiliary to open heart surgery@, @Injection into thoracic cavity@]
+Medications: [M01A, C01E, N07A, A02A, C02D, J01D, C09A, C01C, N01A, A10A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+
+Patient #21645:
+First visit
+Diagnoses: [@Unspecified viral hepatitis C with hepatic coma@, @Acute kidney failure, unspecified@, @Blood in stool@, @Obstructive chronic bronchitis with (acute) exacerbation@, @Diastolic heart failure, unspecified@, @Esophageal varices in diseases classified elsewhere, without mention of bleeding@, @Gastric ulcer, unspecified as acute or chronic, without mention of hemorrhage or perforation, without mention of obstruction@, @Cirrhosis of liver without mention of alcohol@, @Anemia, unspecified@, @Unspecified essential hypertension@, @Congestive heart failure, unspecified@, @Osteoporosis, unspecified@, @Unspecified glaucoma@, @Sinoatrial node dysfunction@, @Personal history of transient ischemic attack (TIA), and cerebral infarction without residual deficits@, @Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled@, @Other specified hypotension@]
+Procedures: [@Other endoscopy of small intestine@, @Transfusion of packed cells@, @Venous catheterization, not elsewhere classified@]
+Medications: [N06D, D11A, S01E, R05C, C08C, D07A, C01D, A07E, J01D, N05A, R01A, N05C, R03A, A07A, C03C, N02A, A12B, C07A, B05C, N02B, A06A, A02B]
+
+Clinical Information for 3 different patients. Each patient has a different number of visits. None of these patients have been prescribed the target medication.
+
+Instructions (Perform these steps in order and show each step's result):
+
+1. Summaries of Each Patient:
+   - Summarize the key points of each patient's clinical data in your own words. When referencing diagnoses, procedures, or medications, avoid simply listing their names—aim to integrate them naturally into the summary.
+   - Focus on the major conditions or treatments relevant to prescribing C03A, ensuring enough medical detail to justify whether prescribing is appropriate or not.
+   - If there are multiple visits (with potentially different clinical contexts), provide a concise summary for each distinct context.
+   - Keep your writing concise, avoid repeating the same sentence structure, and ensure your summary is clear and coherent.
+
+2. Selection of the Most Suitable Patient:
+   - Based on the summaries, decide which single patient is the most plausible candidate for receiving C03A.
+   - Briefly explain the reasoning (e.g., comorbidities, diagnoses, potential benefits).
+
+3. Generate Counterfactual Data for the Selected Patient:
+   - Imagine this patient actually received C03A.
+   - Add or remove diagnoses/procedures/medications as needed to maintain medical consistency.
+   - You may reference the associated variables (diagnoses, procedures, medications) from the background info, but avoid logical contradictions (e.g., conflicting conditions).
+   - Output Format (strict template):
+     
+     ---
+     Counterfactual Data for Patient #<Patient ID>:
+     First visit:
+     Original diagnoses: [@Diagnosis 1@, @Diagnosis 2@, ...]
+     New diagnoses: [@Added diagnosis 1@, @Added diagnosis 2@, ...]
+     Original procedures: [@Procedure 1@, @Procedure 2@, ...]
+     New procedures: [@Added procedure 1@, @Added procedure 2@, ...]
+     Original medications: [Medication1, Medication2, ...]
+     New medications: [C03A, Added Medication2, ...]
+     
+     Second visit:
+     ...
+     
+     Third visit:
+     ...
+     ---
+
+Please follow the above steps exactly.
+
+
+
+
+
+@@@@@Answer@@@@@
+
+1. **Summaries of Each Patient:**
+
+   **Patient #19827:**
+   - **First Visit:** This patient presented with severe respiratory and cardiac conditions, including acute respiratory failure and chronic heart failure, alongside septicemia and septic shock. The patient required mechanical ventilation and nutritional support through enteral infusion. Medications included anticoagulants and heart failure treatments.
+   - **Second Visit:** The patient experienced a subendocardial infarction and cellulitis, with complications from vascular devices. Coronary artery disease was evident, requiring coronary bypass surgery and catheterizations. Medications continued to focus on heart and vascular health.
+   - **Third Visit:** Recurrent septicemia and septic shock were noted, with ongoing paraplegia and pressure ulcers. Chronic heart failure persisted, and the patient had a history of coronary artery disease. Treatments included wound care and medications for heart and respiratory conditions.
+
+   **Patient #776:**
+   - **First Visit:** This patient had a history of heart conditions, including heart failure and coronary artery disease, necessitating multiple cardiac procedures such as valvuloplasty and stenting. The patient also experienced acute respiratory failure and electrolyte imbalances. Medications targeted heart health and symptom management.
+   - **Second Visit:** The patient faced mechanical complications from a heart valve prosthesis and underwent aortic valve replacement. Hypertension and hypercholesterolemia were managed alongside coronary artery disease. Medications continued to address cardiovascular health and related complications.
+
+   **Patient #21645:**
+   - **First Visit:** This patient suffered from liver disease, including hepatitis C with hepatic coma and cirrhosis, alongside acute kidney failure and chronic bronchitis. Heart failure and hypertension were also present. The patient received blood transfusions and medications for liver, heart, and respiratory conditions.
+
+2. **Selection of the Most Suitable Patient:**
+
+   **Selected Patient:** Patient #776
+   - **Reasoning:** This patient has a significant history of heart failure, coronary artery disease, and hypertension, which are conditions where diuretics like C03A could be beneficial. The presence of heart valve issues and the need for cardiac procedures further support the potential utility of C03A to manage fluid overload and reduce cardiac workload.
+
+3. **Generate Counterfactual Data for the Selected Patient:**
+
+   ---
+   Counterfactual Data for Patient #776:
+   
+   First visit:
+   Original diagnoses: [@Subendocardial infarction, initial episode of care@, @Acute respiratory failure@, @Congestive heart failure, unspecified@, @Urinary tract infection, site not specified@, @Hypopotassemia@, @Coronary atherosclerosis of native coronary artery@, @Mitral valve disorders@, @Anemia, unspecified@, @Disorders of magnesium metabolism@]
+   New diagnoses: [@Autoimmune hepatitis@]
+   Original procedures: [@Open heart valvuloplasty of mitral valve without replacement@, @Insertion of drug-eluting coronary artery stent(s)@, @Left heart cardiac catheterization@, @Coronary arteriography using two catheters@, @Injection or infusion of platelet inhibitor@, @Continuous invasive mechanical ventilation for 96 consecutive hours or more@, @(Aorto)coronary bypass of two coronary arteries@, @Single internal mammary-coronary artery bypass@, @Extracorporeal circulation auxiliary to open heart surgery@, @Pulmonary artery wedge monitoring@, @Monitoring of cardiac output by other technique@, @Arterial catheterization@, @Venous catheterization, not elsewhere classified@]
+   New procedures: [@Insertion of totally implantable infusion pump@]
+   Original medications: [M01A, N07A, D04A, A02A, C02D, C01C, N05B, R01A, J01M, N01A, A10A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+   New medications: [C03A, C03B]
+
+   Second visit:
+   Original diagnoses: [@Mechanical complication due to heart valve prosthesis@, @Iatrogenic pneumothorax@, @Other primary cardiomyopathies@, @Congestive heart failure, unspecified@, @Mitral valve disorders@, @Unspecified essential hypertension@, @Pure hypercholesterolemia@, @Percutaneous transluminal coronary angioplasty status@, @Coronary atherosclerosis of native coronary artery@, @Aortocoronary bypass status@]
+   New diagnoses: [@Chronic respiratory disease arising in the perinatal period@]
+   Original procedures: [@Open and other replacement of aortic valve with tissue graft@, @Continuous intra-arterial blood gas monitoring@, @Extracorporeal circulation auxiliary to open heart surgery@, @Injection into thoracic cavity@]
+   New procedures: [@Other diagnostic procedures on spinal cord and spinal canal structures@]
+   Original medications: [M01A, C01E, N07A, A02A, C02D, J01D, C09A, C01C, N01A, A10A, N05C, R03A, C10A, A12A, C03C, N02A, A12B, C07A, B05C, A01A, N02B, A12C, B01A, A06A, A02B]
+   New medications: [C03A, C08C]
+   ---
